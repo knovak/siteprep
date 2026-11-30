@@ -981,7 +981,7 @@
           "end": "2027-04-21",
           "amount": 734.3,
           "party": "Pairs priced in two-person rooms",
-          "partyEvidence": "November 26 room quote. TourRadar priced four guests in its Standard Double/Twin category at US$2,937.20 on its Black Friday offer. Two people share each room and the seller pairs companions booking together. Bed types and named pairings were unspecified. The page showed US$587.44 due at booking and the balance due March 1, 2027. No traveler details were entered. On November 29 the direct operator priced four travelers at US$2,937, before assigning rooms.",
+          "partyEvidence": "November 26 room quote. TourRadar priced four guests in its Standard Double/Twin category at US$2,937.20 on its Black Friday offer. Two people share each room and the seller pairs companions booking together. Bed types and named pairings were unspecified. The page showed US$587.44 due at booking and the balance due March 1, 2027. No traveler details were entered. On November 29 the direct operator priced four travelers at US$2,937, before assigning rooms. The Australian storefront separately showed A$4,701 including tax for four on November 29, before any room assignment.",
           "fare": "Per adult, paired-room quote via TourRadar",
           "roomQuote": {
             "seller": "TourRadar",
@@ -3468,7 +3468,7 @@
       "style": "Escorted rail tours",
       "itinerary": "Seven days from Lima back to Lima. Fly to Cusco, stay in the Sacred Valley and take the Voyager train for a guided visit to Machu Picchu. Spend two nights in Cusco before flying back to Lima.",
       "accommodation": "Both dated service summaries itemized two rooms at every stop. The itinerary uses Jose Antonio Executive Hotel in Lima on the first and last nights, Hotel Agusto’s in Urubamba for one night, El MaPi by Inkaterra in Aguas Calientes for one night, and Jose Antonio Cuzco Hotel for two nights. The seller treats bedding as a preference subject to each hotel.",
-      "costs": "June 1 and June 15 each cost US$6,796 for four on the land-only rate. The price includes round-trip domestic flights, train, six nights, six breakfasts, three dinners, scheduled sightseeing and included entrance fees. International flights, airport transfers on land-only bookings, optional outings and unspecified gratuities are extra. On November 27, June 8 priced one pair at US$3,598. The November 28 search for four calculated US$7,196 but flagged the June 10 train and package inventory as unavailable.",
+      "costs": "June 1 and June 15 each cost US$6,796 for four on the land-only rate. The price includes round-trip domestic flights, train, six nights, six breakfasts, three dinners, scheduled sightseeing and included entrance fees. International flights, airport transfers on land-only bookings, optional outings and unspecified gratuities are extra. On November 27, June 8 priced one pair at US$3,598. The November 28 search for four calculated US$7,196 but flagged the June 10 train and package inventory as unavailable. A November 29 check with two twins again priced June 8 at US$7,196 and flagged the June 10 Voyager and package as unavailable for four.",
       "terms": "US$300 nonrefundable deposit per person. Standard balance is due 90 days before departure. The cancellation fee is US$300 per traveler through 91 days before departure, 50% at 90–31 days, 90% at 30–2 days and 100% from one day before departure. Issued airline tickets can carry additional charges. For Machu Picchu the operator requires passport details 180 days before travel, or at booking inside that window.",
       "operatorReview": "Trustpilot displayed 4.6/5 across 942 Gate 1 reviews, including reports in November 2026. Travelers commonly praised guides and organization. Some found hotels, meals or long outings uneven. The sample covers several countries.",
       "operatorReviewShort": "4.6/5 · 942 operator reviews",
@@ -3809,6 +3809,197 @@
             {
               "label": "Plan A calendar and service selection",
               "url": "https://www.gate1travel.com/tour/peru-tours-10daffpea27.aspx#prices"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 236,
+      "name": "A Week in Peru · Lima, Cuzco & Machu Picchu",
+      "operator": "EF Go Ahead Tours",
+      "style": "Escorted rail tours",
+      "itinerary": "Eight days from Lima. Fly to Cusco on day two. Visit Chinchero and take the train from Ollantaytambo to Aguas Calientes on day four. Tour Machu Picchu on day five, stay in the Sacred Valley, then fly back to Lima on day seven for an evening departure. Day eight is the scheduled arrival home.",
+      "accommodation": "Six hotel nights across Lima (one), Cusco (two), Aguas Calientes (one) and Urubamba (two), plus a Lima dayroom before the overnight flight. EF lists Hilton Garden Inn Lima Miraflores, Hilton Garden Inn Cusco, El MaPi by Inkaterra and Sonesta Posadas del Inca Yucay as examples. Final hotels are usually supplied about 30 days before departure. The date selector did not show bedroom assignments.",
+      "costs": "Four adults arranging their own international flights, without the extension, priced at US$13,356 on May 1 and US$12,156 on June 5. Includes two domestic flights, rail, scheduled entrances, six hotel nights and selected meals. Budget separately for gateway transfers when arranging your own flights, other meals, tips and optional Maras and Moray sightseeing. The advertised sale ended November 29. April 17 was waitlisted and the May 15 selector stopped at two travelers.",
+      "terms": "AutoPay showed US$396 due for four, with the balance due 30 days before departure. EF allows up to 30 days to cancel for a refund with AutoPay or full payment, and up to 72 hours on manual payments, subject to the tour finalization date. After that window, non-European land cancellation fees begin at US$450 per person and reach 100% in the last seven days.",
+      "operatorReview": "EF displayed 4.8/5 from 111 traveler ratings on this itinerary. Travelers praised guide support and organization. The unclaimed goaheadtours.com Trustpilot profile averaged 2/5 from 20 reviews across tours, with complaints about flight assistance and substitutions. Those reviewers did not all travel on this route.",
+      "accommodationReview": "Booking.com guest scores for the sample hotels were 8.8/10 from 508 for Lima, 9.1/10 from 495 for Cusco, 7.5/10 from 362 for El MaPi and 9.4/10 from 358 for Sonesta Yucay. El MaPi scored 9.2 for location. Sonesta scored 9.7 for comfort. Exact rooms and properties for the two departures remain unassigned.",
+      "operatorReviewShort": "4.8/5 · 111 itinerary ratings",
+      "accommodationReviewShort": "Four sample hotels · 7.5–9.4/10",
+      "reviewChecked": "2026-11-29",
+      "locations": [
+        "lima",
+        "hilton-lima",
+        "cusco",
+        "hilton-cusco",
+        "chinchero",
+        "ollantaytambo",
+        "pueblo",
+        "el-mapi",
+        "machupicchu",
+        "urubamba",
+        "yucay",
+        "sonesta-yucay"
+      ],
+      "sources": [
+        {
+          "label": "Itinerary, departure selector, sample hotels and traveler reviews",
+          "url": "https://www.goaheadtours.com/guided-tours/a-week-in-peru-lima-cuzco-machu-picchu"
+        },
+        {
+          "label": "EF booking terms",
+          "url": "https://www.goaheadtours.com/about/terms"
+        },
+        {
+          "label": "Payment and cancellation schedules",
+          "url": "https://www.goaheadtours.com/about/payment-plans"
+        },
+        {
+          "label": "Independent operator reviews",
+          "url": "https://www.trustpilot.com/review/goaheadtours.com"
+        },
+        {
+          "label": "Lima guest scores",
+          "url": "https://www.booking.com/hotel/pe/hilton-garden-inn-lima-miraflores.html"
+        },
+        {
+          "label": "Cusco guest scores",
+          "url": "https://www.booking.com/hotel/pe/hilton-garden-inn-cusco.html"
+        },
+        {
+          "label": "El MaPi guest scores",
+          "url": "https://www.booking.com/hotel/pe/el-mapi-byinkaterra.html"
+        },
+        {
+          "label": "Sonesta Yucay guest scores",
+          "url": "https://www.booking.com/hotel/pe/sonesta-posada-del-inca-yucay.html"
+        }
+      ],
+      "departures": [
+        {
+          "start": "2027-05-01",
+          "end": "2027-05-08",
+          "amount": 3339,
+          "currency": "USD",
+          "fare": "per adult, four-traveler land quote",
+          "general": "Places advertised",
+          "generalEvidence": "The date card advertised two promotional places at US$3,339, reduced from US$3,639. The booking selector accepted four.",
+          "party": "Four priced · rooms unconfirmed",
+          "partyEvidence": "The four-traveler summary displayed US$13,356 with US$396 due on AutoPay despite the two promotional places on the card. No room allocation was shown.",
+          "checked": "2026-11-29",
+          "sources": [
+            {
+              "label": "Itinerary, departure selector, sample hotels and traveler reviews",
+              "url": "https://www.goaheadtours.com/guided-tours/a-week-in-peru-lima-cuzco-machu-picchu"
+            }
+          ]
+        },
+        {
+          "start": "2027-06-05",
+          "end": "2027-06-12",
+          "amount": 3039,
+          "currency": "USD",
+          "fare": "per adult, four-traveler land quote",
+          "general": "Places advertised",
+          "generalEvidence": "The US date selector showed four promotional places at US$3,039 each.",
+          "party": "Four priced · rooms unconfirmed",
+          "partyEvidence": "Selecting four travelers, own flights and no extension returned US$12,156 and US$396 due on AutoPay. Continuing led to an account sign-in before room or bed selection.",
+          "checked": "2026-11-29",
+          "sources": [
+            {
+              "label": "Itinerary, departure selector, sample hotels and traveler reviews",
+              "url": "https://www.goaheadtours.com/guided-tours/a-week-in-peru-lima-cuzco-machu-picchu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 463,
+      "name": "Hiker’s Journey to Machu Picchu",
+      "operator": "Wilderness Travel",
+      "style": "Walking and rail",
+      "itinerary": "Eight days, Cusco round trip. Hike in the Sacred Valley and near Ollantaytambo, then take the train to KM104 on day six and walk the Inca Trail to Machu Picchu through the Sun Gate. Return to the citadel on day seven before traveling to Cusco.",
+      "accommodation": "Casa Andina Premium Cusco on the first and last nights, Aranwa Sacred Valley on nights two and three, Las Qolqas EcoResort on nights four and five, and Inkaterra Machu Picchu Pueblo on night six. Las Qolqas has fixed, en suite tented bungalows with king or twin beds, private decks and woodstoves. The operator allows substitutions.",
+      "costs": "At four to six participants the base is US$6,995 per adult, plus a US$105 KM104 permit. Estimated total for four is US$28,400. At seven to ten participants the base falls to US$6,495, or US$6,195 at eleven to fifteen. Includes guided outings, ground transport and most meals. Travel to and from Cusco, optional tips and insurance are extra. The final group size and permit price can change.",
+      "terms": "US$600 deposit per traveler, balance due 90 days before departure. Minimum cancellation fee US$105 per person. The fee rises to 25% at 61–90 days, 50% at 46–60 days and 100% within 45 days.",
+      "operatorReview": "Trustpilot displayed 4.9/5 from 195 operator-wide reviews. Travelers frequently praised the guides. The Peru trip page also publishes testimonials selected by Wilderness Travel. Neither source provides a representative score for this June departure.",
+      "accommodationReview": "Booking.com showed Casa Andina Premium Cusco at 9.1/10 from 1,011 guests, Aranwa at 9.4/10 and Las Qolqas at 9.1/10 from 191. Las Qolqas scored 9.6 for cleanliness and comfort and 8.7 for value. The November 28 research for Inkaterra recorded 9.0/10 from 242 Expedia reviews, including praise for the gardens and a report of evening train noise.",
+      "operatorReviewShort": "4.9/5 · 195 operator reviews",
+      "accommodationReviewShort": "Four properties · 9.0–9.4/10",
+      "reviewChecked": "2026-11-29",
+      "locations": [
+        "cusco",
+        "casa-andina-cusco",
+        "aranwa-valley",
+        "ollantaytambo",
+        "las-qolqas",
+        "km104",
+        "winaywayna",
+        "sungate",
+        "machupicchu",
+        "pueblo",
+        "inkaterra-pueblo"
+      ],
+      "sources": [
+        {
+          "label": "Itinerary, accommodation and booking terms",
+          "url": "https://www.wildernesstravel.com/trip/peru-machu-picchu-sacred-valley-hiking-tour/"
+        },
+        {
+          "label": "Room configuration and live departure selection",
+          "url": "https://wt.guestportal.tourcube.net/booking-engine?tripCode=%2F10308"
+        },
+        {
+          "label": "Detailed 2026–27 itinerary, group rates and permit fee",
+          "url": "https://s3.us-west-1.wasabisys.com/wildernesstravel/portal/hikers-journey-to-machu-picchu-itinerary-2026.pdf"
+        },
+        {
+          "label": "Resort bungalow details",
+          "url": "https://lasqolqas.com/faq/"
+        },
+        {
+          "label": "Independent operator reviews",
+          "url": "https://www.trustpilot.com/review/wildernesstravel.com"
+        },
+        {
+          "label": "Casa Andina guest scores",
+          "url": "https://www.booking.com/hotel/pe/casa-andina-private-collection-cusco.html"
+        },
+        {
+          "label": "Sacred Valley hotel guest reviews",
+          "url": "https://www.booking.com/hotel/pe/aranwa-sacred-valley-wellness.html"
+        },
+        {
+          "label": "Las Qolqas guest scores",
+          "url": "https://www.booking.com/hotel/pe/las-qolqas-ecoresort-ollantaytambo-ollantaytambo.html"
+        },
+        {
+          "label": "Inkaterra guest reviews",
+          "url": "https://www.expedia.com/Machu-Picchu-Hotels-Inkaterra-Machu-Picchu-Pueblo-Hotel.h894836.Hotel-Information"
+        }
+      ],
+      "departures": [
+        {
+          "start": "2027-06-05",
+          "end": "2027-06-12",
+          "amount": 7100,
+          "currency": "USD",
+          "fare": "per adult, 4–6 group tier incl. permit",
+          "general": "Places advertised",
+          "generalEvidence": "The operator listed June 5–12. Its booking portal showed a Book action for June 5 and a US$6,995 per-person base.",
+          "party": "Two rooms selected · unconfirmed",
+          "partyEvidence": "The public form accepted two double rooms with one bed each for four people together, then offered the June 5 departure. It did not return a four-person invoice or confirm individual hotel or permit assignments. US$28,400 is the published four-person calculation including permits.",
+          "checked": "2026-11-29",
+          "sources": [
+            {
+              "label": "Room configuration and live departure selection",
+              "url": "https://wt.guestportal.tourcube.net/booking-engine?tripCode=%2F10308"
+            },
+            {
+              "label": "Detailed 2026–27 itinerary, group rates and permit fee",
+              "url": "https://s3.us-west-1.wasabisys.com/wildernesstravel/portal/hikers-journey-to-machu-picchu-itinerary-2026.pdf"
             }
           ]
         }
@@ -4231,8 +4422,8 @@
       "name": "Gate 1 · 7 Day Peru & Machu Picchu · Friday departure",
       "style": "Escorted rail tours",
       "status": "Train and citadel tickets on request",
-      "reason": "Fri May 21–Thu May 27, 2027 reappeared on the operator calendar at US$1,539 per adult. The four-adult Services screen showed two double rooms for every hotel night and calculated US$6,156 with domestic air. The May 23 Voyager train for four and Machu Picchu admission were on request. The operator also warns that the group could receive different circuits.",
-      "checked": "2026-11-28",
+      "reason": "Fri May 21–Thu May 27, 2027 reappeared on the operator calendar at US$1,539 per adult. The four-adult Services screen showed two double rooms for every hotel night and calculated US$6,156 with domestic air. The May 23 Voyager train for four and Machu Picchu admission were on request. The operator also warns that the group could receive different circuits. On November 29, selecting two twin rooms also returned US$6,156 across all six nights. The May 23 train and admission were still on request.",
+      "checked": "2026-11-29",
       "next": "Select May 21, two rooms of two adults and no international flights. Recheck the train line and the admission notice in Services before counting this Friday departure as available.",
       "sources": [
         {
@@ -4341,6 +4532,40 @@
         {
           "label": "Independent traveler accounts and operator response",
           "url": "https://www.tripadvisor.com/Attraction_Review-g298441-d4206733-Reviews-Peru_Birding_Tours-Puerto_Maldonado_Madre_de_Dios_Region.html"
+        }
+      ]
+    },
+    {
+      "id": 208,
+      "name": "Peru and the Amazon · May 3–11",
+      "style": "Escorted rail tours",
+      "status": "Sold out · waitlist",
+      "reason": "Jensen McKay listed the May 3–11, 2027 departure as sold out, with waitlist registration. The nine available places shown on the same page belong to August. The advertised US$3,999 per person includes Salt Lake City international air and domestic flights. Its terms describe nonrefundable payments and a balance by check 130 days before departure.",
+      "next": "Recheck the May departure for a reopened booking and a simultaneous two-room allocation.",
+      "checked": "2026-11-29",
+      "sources": [
+        {
+          "label": "Jensen McKay dates, airfare and payment terms",
+          "url": "https://www.jensenmckaytours.com/peruandamazon"
+        }
+      ]
+    },
+    {
+      "id": 653,
+      "name": "Tour with Train to Machu Picchu · May 1 and June 1",
+      "style": "Escorted rail tours",
+      "status": "Departures and four-person fare need confirmation",
+      "reason": "Peru Expeditions lists May 1–8 and June 1–8, 2027 at US$2,950 per person with a Join Now link. Its trip sheet also says no open group exists to join and quotes US$2,800 each at four participants (US$11,200 calculated). The enquiry did not establish which price applies, a running group or two private rooms. Published terms specify a balance 40 days before travel and no refund inside 30 days.",
+      "next": "Check for a dated operator booking that confirms group status, rate and both rooms.",
+      "checked": "2026-11-29",
+      "sources": [
+        {
+          "label": "Departures and enquiry",
+          "url": "https://peru-expeditions.org/best-of-peru/tour-with-train-to-machu-picchu/"
+        },
+        {
+          "label": "Group price grid and terms",
+          "url": "https://peru-expeditions.org/best-of-peru/tour-with-train-to-machu-picchu/?pdf=54908"
         }
       ]
     }
@@ -4769,6 +4994,62 @@
       "type": "Package hotel",
       "address": "Isla Esteves s/n, Puno. The marker locates the hotel dock.",
       "source": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1872/cap01/cap01.pdf"
+    },
+    "hilton-lima": {
+      "name": "Hilton Garden Inn Lima Miraflores",
+      "lat": -12.1237,
+      "lng": -77.033,
+      "type": "Package hotel",
+      "address": "Malecón Balta 770, Miraflores, Lima",
+      "source": "https://www.hilton.com/en/hotels/limlmgi-garden-inn-lima-miraflores/hotel-location/"
+    },
+    "hilton-cusco": {
+      "name": "Hilton Garden Inn Cusco",
+      "lat": -13.5154666,
+      "lng": -71.98566814,
+      "type": "Package hotel",
+      "address": "Avenida Abancay 207, Santa Ana, Cusco",
+      "source": "https://www.booking.com/hotel/pe/hilton-garden-inn-cusco.html"
+    },
+    "el-mapi": {
+      "name": "El MaPi by Inkaterra",
+      "lat": -13.15446,
+      "lng": -72.52483,
+      "type": "Package hotel",
+      "address": "Avenida Pachacútec 109, Aguas Calientes",
+      "source": "https://mapcarta.com/N7048038286"
+    },
+    "sonesta-yucay": {
+      "name": "Sonesta Posadas del Inca Yucay",
+      "lat": -13.3165,
+      "lng": -72.08801,
+      "type": "Package hotel",
+      "address": "Plaza Manco II 123, Yucay",
+      "source": "https://mapcarta.com/es/W1563905021"
+    },
+    "casa-andina-cusco": {
+      "name": "Casa Andina Premium Cusco",
+      "lat": -13.519476,
+      "lng": -71.974546,
+      "type": "Package hotel",
+      "address": "Plazoleta Limacpampa Chico 473, Cusco (plaza orientation point)",
+      "source": "https://www.booking.com/hotel/pe/casa-andina-private-collection-cusco.html"
+    },
+    "las-qolqas": {
+      "name": "Las Qolqas EcoResort",
+      "lat": -13.24841,
+      "lng": -72.24921,
+      "type": "Package hotel",
+      "address": "Camino a Willoq km 2, Ollantaytambo",
+      "source": "https://lasqolqas.com/faq/"
+    },
+    "inkaterra-pueblo": {
+      "name": "Inkaterra Machu Picchu Pueblo Hotel",
+      "lat": -13.15812,
+      "lng": -72.52293,
+      "type": "Package hotel",
+      "address": "Railway km 110, Aguas Calientes (hotel grounds)",
+      "source": "https://mapcarta.com/30770984"
     }
   }
 }
