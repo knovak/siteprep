@@ -50,4 +50,7 @@ where a street address is unavailable.
 Keep a rejected or unverified option under its original ID in `holding`.
 Retain its reason, dated sources and next check. When excluding a previously active itinerary, keep its complete record and departures in holding so the build can display the earlier evidence. Record changes of status in
 the research notes. The focused Playwright coverage is
-`tests/e2e/machu-picchu-packages.spec.js`.
+`tests/e2e/machu-picchu-packages.spec.js`. The cross-deck check in
+`tests/e2e/eclipse-package-table.spec.js` verifies every room-evidence option has
+hover text, an accessible description, and a touch-visible explanation. A missing
+definition reports the page path and exact option value.
