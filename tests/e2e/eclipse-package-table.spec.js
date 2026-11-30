@@ -157,7 +157,7 @@ test('room-evidence definitions are available by hover, keyboard and touch on al
     expect(await options.count()).toBeGreaterThan(1);
     for (const option of await options.all()) {
       const hoverText = await option.locator('..').getAttribute('title');
-      expect(hoverText).toBeTruthy();
+      expect(hoverText, `${path}: missing explanation for ${await option.inputValue()}`).toBeTruthy();
       await expect(option).toHaveAccessibleDescription(hoverText);
     }
     const help = menu.getByRole('button', { name: 'Show explanations' });
