@@ -8,7 +8,7 @@ The [comparison](./sections/machu-picchu-packages/overview.html) has one row per
 
 ## Where to start
 
-The least expensive four-adult G Adventures Classic start is April 15. The November 29 operator quote was US$2,937. TourRadar’s November 26 paired-room quote was US$2,937.20, with bed type unspecified. On The Go’s last two-double quote was US$3,258 plus the Lima–Cusco flight on November 26. Costsaver’s November 29 booking screen quoted US$4,950 for two twins on three dates, starting and ending in the Cusco area. [G Adventures April 15](./sections/machu-picchu-packages/overview.html#departure-329-2027-04-15) · [On The Go](./sections/machu-picchu-packages/overview.html#package-765) · [Costsaver](./sections/machu-picchu-packages/overview.html#package-648)
+The least expensive four-adult G Adventures Classic start is April 15. The November 30 operator quote was US$2,937. TourRadar’s November 26 paired-room quote was US$2,937.20, with bed type unspecified. On The Go’s last two-double quote was US$3,258 plus the Lima–Cusco flight on November 26. Costsaver’s November 30 booking screen quoted US$4,950 for two twins on three dates, starting and ending in the Cusco area. [G Adventures April 15](./sections/machu-picchu-packages/overview.html#departure-329-2027-04-15) · [On The Go](./sections/machu-picchu-packages/overview.html#package-765) · [Costsaver](./sections/machu-picchu-packages/overview.html#package-648)
 
 Gate 1 priced two double rooms or two twin rooms at US$6,796 for four on June 1 and June 15, including domestic flights and train. Each hotel confirms the bedding. [Gate 1 departures](./sections/machu-picchu-packages/overview.html#package-173)
 
@@ -16,7 +16,7 @@ Caravan’s April 23–May 1 tour quoted US$8,380 for four in two private rooms 
 
 For one bed per couple, [Natural Habitat](./sections/machu-picchu-packages/overview.html#package-298) priced four departures at US$32,076 including internal air. [Insight Vacations on May 1](./sections/machu-picchu-packages/overview.html#departure-413-2027-05-01) and [June 12](./sections/machu-picchu-packages/overview.html#departure-413-2027-06-12) offered two twin rooms. For a lodge trek, [Backroads](./sections/machu-picchu-packages/overview.html#package-637) allowed two rooms to be selected before login.
 
-[EF’s June 5 rail departure](./sections/machu-picchu-packages/overview.html#departure-236-2027-06-05) quoted US$12,156 for four including domestic flights. Room assignments were behind sign-in. For the [June 5 Wilderness Travel hike](./sections/machu-picchu-packages/overview.html#departure-463-2027-06-05), two one-bed rooms could be selected together. The four-person estimate is US$28,400 including trail permits, with two nights in fixed, en suite tented bungalows.
+[EF’s June 5 rail departure](./sections/machu-picchu-packages/overview.html#departure-236-2027-06-05) quoted US$13,556 for four including domestic flights on November 30, US$1,400 above the previous day’s quote. Room assignments were behind sign-in. For the [June 5 Wilderness Travel hike](./sections/machu-picchu-packages/overview.html#departure-463-2027-06-05), two one-bed rooms could be selected together. The four-person estimate is US$28,400 including trail permits, with two nights in fixed, en suite tented bungalows.
 
 ## How to read the availability checks
 
@@ -217,6 +217,39 @@ Jensen McKay’s May 3 departure is sold out. Peru Expeditions’ May and June t
 Peru’s Ministry of Culture sets daily citadel capacity at 4,500 during this spring window through June 18. The 5,600 high-season limit starts June 19. Apply the limit to the **day of the visit**, including for tours that start by June 15 and reach the citadel later. Neither limit establishes a circuit or tickets for the four travelers. [Ministry resolution RM 408-2026-MC](https://transparencia.cultura.gob.pe/sites/default/files/transparencia/2026/10/resoluciones-ministeriales/rm-408-2026-mc.pdf)
 
 On the next check, price both EF dates again after the sale and revisit May 15 for a fourth seat. For Wilderness Travel, look for the actual June group tier, a priced allocation for both rooms and the four named permits.
+
+## November 30, 2026 refresh
+
+Checked public prices and hotel selections in Pacific time for four adults traveling as two couples. There are **132 dated departures across 33 itineraries**. Of the 22 dates with a joint two-room price, 13 were priced again today. Seven On The Go and TourRadar room quotes date to November 26. Caravan and the ten-day Gate 1 room quotes date to November 29.
+
+### Road Scholar and EF Go Ahead
+
+[Road Scholar’s A Taste of Peru {855}](./sections/machu-picchu-packages/overview.html#package-855) offered a double room on four departures. The regular program welcomes couples. Its solo-only program has a different number. The June 9 micro group is limited to 12. Selecting the date on the lodging page showed Sonesta Posada del Inca Yucay for that group and Casa Andina Premium Valle Sagrado for the other three. Seven named hotel nights are itemized in the nine-day program. The second couple’s room remains unverified on all four dates. [Operator calendar](https://www.roadscholar.org/find-an-adventure/22809/A-Taste-of-Peru-Discover-Lima-Sacred-Valley-Machu-Picchu/dates/) · [Date-specific lodging](https://www.roadscholar.org/find-an-adventure/22809/A-Taste-of-Peru-Discover-Lima-Sacred-Valley-Machu-Picchu/lodging/)
+
+| Departure in 2027 | One double for two | Estimate for four | Balance due for one pair |
+| --- | ---: | ---: | --- |
+| May 25–June 2 | US$6,898 | US$13,796 | US$6,398 on March 11 |
+| June 5–13 | US$6,898 | US$13,796 | US$6,398 on March 22 |
+| June 9–17 | US$7,898 | US$15,796 | US$7,398 on March 26 |
+| June 15–23 | US$6,898 | US$13,796 | US$6,398 on April 1 |
+
+Each quoted pair owed US$500 at enrollment. The dates above include two domestic flights, scheduled ground travel and customary gratuities. The two-traveler calendar marked April 17 and 27 and May 4, 8, 12 and 22 sold out. The sold-out May micro group starts **May 22** on this grid. May 25 was available in the small-group format.
+
+[EF Go Ahead {236}](./sections/machu-picchu-packages/overview.html#package-236) priced June 5 at **US$13,556 for four**, up US$1,400 from November 29. May 1 remained US$13,356. Both November 30 offers showed US$396 due on AutoPay. The amounts cover the base tour before international flights. Four participants were priced together without a bedroom assignment. The date cards showed four promotional places on both dates, two places on May 15 and a waitlist for April 17. [EF tour and offers](https://www.goaheadtours.com/guided-tours/a-week-in-peru-lima-cuzco-machu-picchu)
+
+### Room quotes and smaller groups
+
+- **Gate 1** again priced June 1 and June 15 at US$6,796 for four in two double rooms across all six nights, with four Voyager passengers and domestic flights. Hotels decide final bedding. June 8 calculated US$7,196, but the train and the package were unavailable for four. Friday May 21 showed US$6,156 in doubles with rail and admission still on request. The ten-day Plan A form did not produce a fresh service summary. [Seven-day calendar](https://www.gate1travel.com/Cms/Package/PE-7DPEMFT-PKG-27#prices) · [Friday holding entry](./sections/machu-picchu-packages/overview-reject.html#package-683)
+- **Costsaver and Insight** reproduced all five joint two-twin-room prices. Costsaver still showed US$4,950 for four on May 7, June 4 and June 11. Insight showed US$17,704 on May 1 and US$16,044 on June 12. The payment deadlines in the dated entries apply to the offers. [Costsaver](./sections/machu-picchu-packages/overview.html#package-648) · [Insight](./sections/machu-picchu-packages/overview.html#package-413)
+- **Natural Habitat** reproduced six joint room quotes, with US$2,496 internal air included in each total. Two one-bed doubles cost US$32,076 on May 8, May 29, June 5 and June 12. One double and one twin cost US$33,276 on April 24 and US$32,076 on May 15. April 17 returned on request. **Caravan** again showed April 23 available for four guests in two rooms. The US$8,380 itemized price is from November 29. [Natural Habitat](./sections/machu-picchu-packages/overview.html#package-298) · [Caravan](./sections/machu-picchu-packages/overview.html#package-750)
+- **G Adventures** returned 67 dated direct totals in USD for four adults across the four included itineraries. April 15 was US$2,937. The seven-day Classic advertised only two spots on April 22, May 2 and May 22. The eight-day Adventure had two on April 22, as did National Geographic Journeys on April 17. All five dates and the seven-day June 15 were disabled for four. The eight-day May 16 was selectable at US$1,572 per adult. Its last exact total dates to November 29. Earlier TourRadar room quotes keep their own dates. [Seven-day Classic](./sections/machu-picchu-packages/overview.html#package-329) · [Eight-day Adventure](./sections/machu-picchu-packages/overview.html#package-784) · [Journeys](./sections/machu-picchu-packages/overview.html#package-580) · [Geluxe](./sections/machu-picchu-packages/overview.html#package-482)
+- **57hours** returned US$5,016 including fees for four on May 22. May 8 and June 5 opened at US$1,254 for one, without a fresh four-person total. The Adios open-group list still showed the rail, walking, food, short trail, Titicaca and multisport departures. Andino marked its May 12 eight- and ten-day trips available. Serious Travels still advertised 23 seats. MNR’s host listed one king room and two shared places. Exclusive use of a second room remains unverified. [57hours](./sections/machu-picchu-packages/overview.html#package-816) · [Adios](https://www.adiosadventuretravel.com/trips/small-group/) · [Andino](https://www.andinoperutours.com/en/fixed-departures-in-peru/) · [MNR](./sections/machu-picchu-packages/overview.html#package-918)
+
+### Holding and follow-up
+
+[Soulscape {299}](./sections/machu-picchu-packages/overview-reject.html#package-299) publishes room rates and requires an application. Two garden doubles would cost at least US$14,220 for four including tips. The exact room stock remains unknown. [Alexander+Roberts {353}](./sections/machu-picchu-packages/overview-reject.html#package-353) publishes April 16, May 20 and June 11 starts. Its ten-day brochure and the reseller’s nine-day dates disagree and the reseller offers a quote request. Brian Judd remained waitlist-only, Jensen McKay remained sold out, and Beyond Adventures still listed June 4–11 without resolving the trail lodging.
+
+On The Go blocked the public booking page. The earlier TourRadar check triggered a timed hold, so this refresh used the direct G Adventures calendar. The Road Scholar Amazon cabin, Wilderness, Backroads, New Paths, Peru Hike and other departures without a new dated party result retain their previous evidence. No traveler details or requests were submitted. Next priorities are Road Scholar’s second room, June 15 on G Adventures Classic, and EF and Costsaver fares after the November 30 offers.
 
 ## Next refresh
 
