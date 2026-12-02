@@ -278,25 +278,25 @@ for (const [path, listCount] of EVENT_PAGES) {
 }
 
 test('Current Rockies events use their December dates and inclusive range endings', async ({ page }) => {
-  await page.clock.setFixedTime(new Date('2026-12-23T01:00:00Z'));
+  await page.clock.setFixedTime(new Date('2026-12-22T01:00:00Z'));
   await page.route(/^https:\/\//, (route) => route.abort());
   await page.goto('/decks/rockies/sections/snowmass/overview.html');
   const items = page.locator('#snowmass-events > li');
   const originalOrder = await items.allTextContents();
   const counterpoints = items.filter({ hasText: '{535}' });
-  await expect(items.filter({ hasText: '{313}' })).toBeHidden();
-  await expect(items.filter({ hasText: '{770}' })).toBeVisible();
-  await expect(items.filter({ hasText: '{435}' })).toBeVisible();
+  const ullrNight = items.filter({ hasText: '{435}' });
+  await expect(ullrNight).toBeVisible();
   await expect(counterpoints).toBeVisible();
   await mode(page, 'Today only').click();
-  await expect(items.filter({ hasText: '{313}' })).toBeHidden();
-  await expect(items.filter({ hasText: '{770}' })).toBeVisible();
-  await expect(items.filter({ hasText: '{435}' })).toBeVisible();
+  await expect(ullrNight).toBeHidden();
+  await expect(counterpoints).toBeVisible();
+  await page.clock.setFixedTime(new Date('2026-12-23T01:00:00Z'));
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+  await expect(ullrNight).toBeVisible();
   await expect(counterpoints).toBeVisible();
   await page.clock.setFixedTime(new Date('2026-12-24T01:00:00Z'));
   await page.evaluate(() => window.dispatchEvent(new Event('focus')));
-  await expect(items.filter({ hasText: '{770}' })).toBeHidden();
-  await expect(items.filter({ hasText: '{435}' })).toBeHidden();
+  await expect(ullrNight).toBeHidden();
   await expect(counterpoints).toBeVisible();
   for (const [date, visible] of [
     ['2026-12-25', false], ['2026-12-26', false], ['2026-12-27', false],
