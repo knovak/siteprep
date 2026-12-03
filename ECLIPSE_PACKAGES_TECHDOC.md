@@ -128,3 +128,24 @@ Helwan, with coordinates in research notes. The broad Luxor marker also labels
 the unassigned Grand Sun boarding region. Source paragraphs still drive all
 38 table rows, filters and sorts; earlier reviews and holding records retain
 their original dates unless specifically revisited.
+
+## 3 December 2026 inventory refresh
+
+The inventory remains 38 offers: Eclipse Travel Tangier {488} was added and
+sold-out Astro Trails Red Sea {301} moved with its full previous record to
+holding. Holding has 263 records. All 37 retained availability/party paragraphs
+were refreshed, with the 26 November text preserved inside dated details.
+General stock at Mara {284} remains explicitly recheck-needed. The previous six
+retrieval gaps were resolved; priced selections for four remain distinct from
+final room assignments and operator-reported rooms. Zero {323} now reports four
+places; the cannot-fit label no longer applies.
+
+The map removes Marsa Alam and Hamata points unique to {301}, and adds three
+sourced city-level Morocco orientation points. Both displays have 56 markers;
+the five country markers remain unchanged. No map is added to holding. The
+existing source extraction, sorts, filters and tests continue to drive/validate
+the comparison; no second availability dataset or booking behavior was added.
+
+Newly archived availability paragraphs use the ordinary `note` class, preserving
+their text without presenting them as current table fields. This keeps a missing
+current room paragraph from falling back to the immediately preceding snapshot.
