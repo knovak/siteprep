@@ -160,7 +160,7 @@ test('guest, duration, USD price and room-evidence filters compose without break
   await box('Two-cabin quote (not held)').check();
   await expect(page.locator(rows)).toHaveCount(6);
   expect(await subset.evaluateAll((elements) => elements.map((row) => row.dataset.packageId).sort()))
-    .toEqual(['package-138', 'package-404', 'package-582', 'package-607', 'package-872', 'package-976']);
+    .toEqual(['package-138', 'package-404', 'package-511', 'package-607', 'package-872', 'package-976']);
   await box('Named cabins listed (not held)').check();
   await box('Two-cabin quote (not held)').uncheck();
   await expect(page.locator(rows)).toHaveCount(1);
@@ -262,17 +262,17 @@ test('Delfina date-specific booking lead is distinct from actual two-cabin proof
 test('June records follow current stock and fare evidence with unverified two-cabin status', async ({ page }) => {
   await page.goto(url);
   const cases = [
-    ['711', '2027-06-03', '4893'],
+    ['711', '2027-06-03', '4659'],
     ['715', '2027-06-09', '5385'],
-    ['716', '2027-06-17', '5616'],
+    ['716', '2027-06-17', '5615'],
   ];
   for (const [id, date, price] of cases) {
     const detail = page.locator(`li#package-${id}`);
     await expect(detail).toHaveCount(1);
     await expect(detail.locator('.package-dates')).toHaveAttribute('data-start', date);
     await expect(detail.locator('.package-price')).toHaveAttribute('data-usd', price);
-    await expect(detail.locator('.package-availability')).toContainText('November 26, 2026');
-    await expect(detail.locator('.package-availability a[href*="galapagosdanatours.com"]').first()).toHaveAttribute('href', /galapagosdanatours.com/);
+    await expect(detail.locator('.package-availability')).toContainText('December 3, 2026');
+    await expect(detail.locator('.package-availability a').first()).toHaveAttribute('href', /galapagosdanatours.com|agencies.galavail.com/);
     await expect(detail.locator('.party-availability')).toContainText('unverified');
     await expect(page.locator(`${rows}[data-package-id="package-${id}"]`)).toHaveCount(1);
   }
@@ -286,19 +286,19 @@ test('June records follow current stock and fare evidence with unverified two-ca
   await expect(page.locator('footer.site-footer')).toHaveCount(1);
 });
 
-test('new research distinguishes extension-inclusive USD prices from split-currency fares', async ({ page }) => {
+test('current research retains extension-inclusive costs and exact USD party subtotals', async ({ page }) => {
   await page.goto(url);
-  await expect(page.locator('.package-list > li').filter({ has: page.locator('strong', { hasText: /^O\.A\.T\. —/ }) })).toHaveCount(16);
+  await expect(page.locator('.package-list > li').filter({ has: page.locator('strong', { hasText: /^O\.A\.T\. —/ }) })).toHaveCount(14);
   for (const [id, price] of [['564', '10898'], ['154', '10298'], ['848', '10398'], ['156', '9698']]) {
     await expect(page.locator(`#package-${id} .package-price`)).toHaveAttribute('data-usd', price);
   }
   await page.locator('[data-filter="price"]').click();
   await page.getByRole('checkbox', { name: 'US$5,000–US$10,000' }).check();
-  for (const id of ['661', '396', '778', '838']) {
+  for (const id of ['661', '778', '838']) {
     await expect(page.locator(`tr[data-package-id="package-${id}"]`)).toHaveCount(1);
     const price = page.locator(`#package-${id} .package-price`);
     await expect(price).toContainText('US$880');
-    expect(await price.getAttribute('data-usd')).toBeNull();
+    expect(Number(await price.getAttribute('data-usd'))).toBeGreaterThan(5000);
   }
   await expect(page.locator('#package-976 .package-dates')).toContainText('Sun Jun 20');
 });

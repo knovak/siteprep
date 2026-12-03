@@ -159,3 +159,26 @@ all sort controls and unknown values, preserve detailed-list order, verify
 collapsed-topic navigation and mobile containment, and check notes navigation
 and the single shared footer. Capture the changed pages with `npm run screenshot`
 under `screenshots/` after that build, as required by `BUILD_TECHDOC.md`.
+
+## December 3 inventory snapshot
+
+The December 3 refresh has 48 main / 89 holding records and 137 permanent IDs.
+Nine moves preserve the full records in holding; Grace May18 and Grand Majestic
+Apr22 return under their original IDs. Isabela Jun7 {173} and Monserrat Jun3
+{319} are new main dates; Galaxy Stella Jun2 {507} is discovery holding.
+
+The six quoted-room filter records are now Natural Paradise Apr27 {511},
+Integrity {138}, Isabela II {872}, and three June Natural Habitat starts
+{607}/{404}/{976}. Rosalinda Apr16 {582} moved to holding after a specific
+one-room / On request result overrode its Good calendar label. Delfina {706}
+remains named-room evidence. No quote is a reservation. Current paragraphs
+feed the comparison; prior paragraphs are retained in ordinary HTML details
+blocks without their current-field class. No table or map code changed.
+
+G Adventures' three remaining main dates use direct USD four-adult totals;
+the USD per-person key divides the exact party total by four and adds the
+US$220 local fee. This preserves rounding differences and is not an AUD
+conversion. Monserrat keys now use cruise plus park/TCT; the older fixed fuel
+allowance remains separately labeled planning history because the current
+operator leaves fuel unpriced. Existing browser expectations follow these
+current records and the 14 surviving O.A.T. starts.
