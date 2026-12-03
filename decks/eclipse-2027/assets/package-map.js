@@ -352,20 +352,6 @@
     "zoom": 6
   },
   {
-    "name": "Marsa Alam",
-    "country": "Egypt",
-    "lat": 25.07,
-    "lng": 34.9,
-    "description": "Airport / coastal transfer hub"
-  },
-  {
-    "name": "Hamata / Wadi Lahmy Azur Resort",
-    "country": "Egypt",
-    "lat": 24.23709,
-    "lng": 35.4143,
-    "description": "Resort reference; obtain exact observing position"
-  },
-  {
     "name": "Southampton",
     "country": "Transit",
     "lat": 50.91,
@@ -399,6 +385,27 @@
     "lat": 29.859,
     "lng": 31.3427,
     "description": "Temple World astronomy excursion; outside totality"
+  },
+  {
+    "name": "Casablanca / الدار البيضاء",
+    "country": "Morocco",
+    "lat": 33.6,
+    "lng": -7.633,
+    "description": "Route hub / Radisson suggested-stay city; not an exact hotel or eclipse pin"
+  },
+  {
+    "name": "Erfoud / أرفود",
+    "country": "Morocco",
+    "lat": 31.43611,
+    "lng": -4.23278,
+    "description": "Kasbah Chergui stay region, hotel substitution possible; not the eclipse site"
+  },
+  {
+    "name": "Ouarzazate / ورزازات",
+    "country": "Morocco",
+    "lat": 30.917,
+    "lng": -6.917,
+    "description": "Karam stay city; Palace/Resort identity to confirm, not the eclipse site"
   }
 ];
   const colors = { Spain:'#db7c19', Morocco:'#b63f66', Algeria:'#168268', Tunisia:'#774fc4', Egypt:'#2467bc', Transit:'#607080' };

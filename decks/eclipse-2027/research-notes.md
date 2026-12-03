@@ -1,10 +1,11 @@
 # Eclipse 2027 package research and upkeep
 
-Availability review: 26 November 2026 (America/Los_Angeles). All 37 previously
-included records were revisited or their exact retrieval attempted; 38 are now
-included after one addition. Some live quotes remain dated 25 November because
-Chrome disconnected. Earlier reviews retain their dates; Temple World and its
-accommodation evidence are separately assessed 26 November.
+Availability review: 3 December 2026 (America/Los_Angeles). All 38 prior offers
+were revisited or their exact sources attempted. Added one distinct Morocco
+route and moved one sold-out Egypt departure to holding, leaving 38 included.
+Current general stock remains unconfirmed for Mara Hathor; room limitations are
+explicit for every offer. Earlier reviews retain their dates; the new Eclipse
+Travel assessment has a separate 3 December source-snapshot check.
 
 The deck compares packages that include viewing the 2 August 2027 total solar
 eclipse. The five topics are classified by the eclipse viewing country/region,
@@ -48,6 +49,210 @@ Every main-page description has `.package-availability` and
 The first records general stock; the second records the strongest evidence for
 the requested party. Unknown room stock is not sold out. See
 `../../ECLIPSE_PACKAGES_TECHDOC.md` for the extraction and validation contract.
+
+## 3 December 2026 refresh
+
+Reviewed 3 December, America/Los_Angeles. Verified PR #691 merged on 27 November,
+then fetched main at `643d19fdc` and used an isolated worktree. Revisited or
+attempted the exact sources for all **38 previous offers**. The resulting
+comparison still has **38 offers**: Spain 5, Morocco 3, Algeria 2, Tunisia 1,
+Egypt 27. Added Eclipse Travel's new Tangier route {488}; moved sold-out Astro
+Trails Red Sea {301} to holding with its full 26 November record intact. All
+retained IDs and relative order are preserved. Holding now has **263 records**:
+259 previous records, the moved departure, and three new grouped leads.
+
+### Material stock and party findings
+
+- **Zero Spain {323}:** the rendered homepage and direct public retrieval both
+  say **four places**, versus two on 26 November. The exact product remains In
+  stock at €1,000 reservation plus €3,799 balance. Four full fares are €19,196;
+  no two-room allocation is exposed. The previous cannot-fit restriction is
+  superseded by an unconfirmed two-room status, not a booking confirmation.
+- **Dabuka {369}:** now **one place**, down from three. {575} remains two places;
+  neither can take four. Sun Reborn {161} is now eight, down from ten. All other
+  included catalogue counts and all 13 exercised four-adult totals are unchanged.
+- **Virgin {815}:** the exact two-sailor flow now exposes **The Sea Terrace at
+  US$10,686**, taxes/fees included. Sea View, Insider, Central/Limited View/XL Sea
+  Terrace and ordinary RockStar are unavailable. Mega RockStar still starts at
+  US$27,478. Two Sea Terrace cabins would be US$21,372 at that rate, but the flow
+  handles one cabin and refers multiple cabins to Group Bookings. No Select
+  cabin, hold or payment was submitted.
+- **Dragoman {462}:** dated WeTravel selection shows **five places**, down from
+  seven. Quantity four reproduces £15,180. It still lists a past-due 23 November
+  installment; the current selection shows £1,200 deposit, £4,400 past due and
+  £9,580 on 28 March. Amount due and private hotel rooms/tents require confirmation.
+- **Encounters C {366}:** the current row still says two GEM Plaza rooms. Entering
+  four Twin/Double travelers reduces the field to **three**, displays a maximum
+  three warning and totals £17,985. All other add-traveler buttons are then
+  disabled. No valid current four-person/two-room selection was exposed.
+- **Al Wadi {240}:** four rooms remain; two Double packages €6,800 + €7,000 =
+  €13,800. Room-only €5,800/€6,000 rates are separate. **Villa Kamose {973}** still
+  lists two suites at US$10,000 each. Both fit the party on published room counts,
+  subject to simultaneous allocation and bed confirmation; no stock was held.
+- **Astro Trails Red Sea {301}:** the exact itinerary heading and current status
+  index both say **SOLD OUT**. Other available extension labels do not reopen it.
+  Moved to holding, keeping all prior markup/reviews. Removed the two map points
+  unique to this offer (Marsa Alam and Hamata/Wadi Lahmy Azur).
+- **Mara Hathor {284}:** revised 2 December programme offers a conditional 10%
+  discount for bookings from 30 November with 50% deposit within 48 hours of
+  initial enquiry. €25,000 pp becomes €22,500 only if accepted under that offer;
+  four-fare arithmetic €100,000 / €90,000 is not a room quote. Junior Suites remain
+  sold. The former tours-index Available label was not reproduced, so current
+  general inventory is explicitly **not fully reconfirmed**. A 20-guest maximum
+  or promotion is not remaining stock. The entry stays dated and flagged pending
+  a fresh allocation rather than being called sold out.
+
+### Previously unverified inventories and other retained offers
+
+All six sources left unverified on 26 November were accessible this run:
+Royal {234} rendered **20 of 20** places, but three shared-gîte nights cannot meet
+two private rooms throughout; Dragoman was checked as above; Adonis {403} accepts
+four Classic Double Main Deck travelers at **US$63,996** (US$25,600 deposit,
+US$19,200 15 January, US$19,196 15 April), without final room/cabin assignments.
+Insight pair calculators reproduce **US$12,008 {972}, US$9,200 {891} and US$8,850
+{880}**. Each is one cabin only and directs multiple cabins to enquiry; multiplying
+a pair price does not prove a second cabin. Programme fare/fee/end-date conflicts
+remain. Optional conference selectors were left at zero; no claim is made that
+all mandatory participation charges have been settled.
+
+The three META two-package/four-guest flows were reproduced without traveler
+details, terms acceptance or payment:
+
+| ID | Selection for four | Base total | Initial card payment including fee |
+|---|---|---|---|
+| {270} | Two Land Packages, two guests each | US$9,476 | US$2,928 |
+| {214} | Two Nile Deck cabins, two guests each | US$27,960 | US$8,640 |
+| {555} | Two double-occupancy packages, two guests each | US$13,960 | US$4,314 |
+
+These priced selections do not finalize hotel/guesthouse/train allocations or
+beds. The non-refundable 30/30/40 schedule and 3% card fee remain. Royal, Dragoman,
+Adonis and Insight no longer carry last run's retrieval-failure status; Mara is
+the one current general-inventory recheck-needed record.
+
+Other current operator pages still show Spice's 4 own-flight/2 double/10
+twin-share/6 single places (overlapping); Balmoral G £2,699 and E £2,899 with limited
+cabins; Hotel Valentin's four available categories; Joe Capobianco's five spots;
+RJ Algeria's Available/16 row; SOAR's available-now early-bird tier; and Temple
+World's Good twin/double stock. New Scientist's 86 hotel rooms booked is a group
+size, not remaining inventory. Spice now names host Pam Harte. Joe's unrelated
+Spain navigation/booking links are flagged. Temple's past-year March payment
+error and other eligibility/ship/hotel/transfer caveats remain. Historic review
+assessments were not re-dated merely because stock was revisited.
+
+### Dabuka: full catalogue and party calculator record
+
+Expanded **23/23** cards at <https://eclipse-2027.com/trips>: 21 eclipse trips and
+two meteor trips outside eclipse day. All five closed eclipse departures remain
+Fully booked. The one-day difference between rendered dates and product/ISO
+calendar dates persists; no written correction was obtained. Do not attribute it
+to timezone formatting as a verified cause. The exact existing calculator URLs
+remain beside each detailed entry.
+
+| ID | Current places | 3 December four-adult result |
+|---|---|---|
+| {683} | 15 | €6,280; private rooms unallocated |
+| {546} | 14 | €8,240; private rooms unallocated |
+| {798} | 18 | €13,400; private rooms unallocated |
+| {974} | 14 | €11,580; rooms/tents unallocated |
+| {938} | 14 | €13,720; rooms/tents unallocated |
+| {161} | 8 | €17,880; private rooms/cabins unallocated |
+| {920} | 7 | €15,024 calculator; whole-charter scope unresolved |
+| {936} | 8 | €7,440; rooms/tents unallocated |
+| {789} | 9 | €14,260; private rooms unallocated |
+| {708} | 9 | €10,440; rooms/tents unallocated |
+| {369} | 1 | Cannot take four; calculator not exercised |
+| {575} | 2 | Cannot take four; calculator not exercised |
+| {413} | 10 | €19,620; rooms/cabins unallocated |
+| {778} | 6 | €17,700; rooms/cabins unallocated |
+| {127} | 9 | €18,440; rooms/cabins unallocated |
+
+Calculator controls stopped before Confirm Booking. Their countdown banner is
+not evidence that a deliberate hold was created; no confirmation was submitted.
+
+### New discovery, holding and review limits
+
+Broad discovery used National Eclipse's current [tour directory](https://nationaleclipse.com/events/2027-total-solar-eclipse-tours.html),
+operator catalogues and searches across all five countries: 2027 available eclipse
+tours; Morocco/Spain remaining spaces; Algeria Oran offers; Tunisia current dated
+packages; Egypt/Luxor new cruise packages. Directory fares and search snippets
+were treated as leads only. Coverage is broad, not an exhaustive fresh review of
+all 259 older holdings.
+
+Added **Eclipse Travel Tangier {488}**, a distinct 31 July–10 August route, from
+US$4,440 pp. The [operator status page](https://eclipsetravel.com/future-solar-travel-packages/)
+explicitly marks it Available. The [exact itinerary](https://eclipsetravel.com/package/morocco-solar-eclipse-tour-2027-tangier/)
+gives five single supplements but no double-room stock; four-fare arithmetic is
+US$17,760 before extras. The entry flags the Fes entrance-fees contradiction,
+Karam Resort/Palace naming, unnamed ground operator, substitutions and unpublished
+coastal observing coordinates. [Tangier's independent prediction](https://www.timeanddate.com/eclipse/in/morocco/tanger?iso=20270802)
+confirms totality in the city; it cannot validate an undisclosed venue. General
+[agency conditions](https://eclipsetravel.com/terms/) are separated from the still
+needed departure-specific quote. The two old Eclipse Travel Morocco itineraries
+remain sold out in holding {335}.
+
+New provider/accommodation assessment for {488} is dated 3 December, with source
+snapshots rather than claimed real-time aggregates. Eclipse Travel Trustpilot's
+country views show 4.8/5 from 1,119–1,127 reports, mostly other destinations.
+Pestana Expedia shows 9.0/10 from 243, with September 2026 cleanliness/staff/space
+praise. Radisson Booking shows 8.8/10 from 2,102; Karam Palace 8.2/10 from 133;
+Kenzi Rose Garden 8.1/10 from 7,528. These have uneven recency/sample scopes.
+Barceló's direct full-review page required robot verification; Chergui's direct
+Tripadvisor page failed. Search extracts cannot establish their current aggregate
+or recent complaints. Karam's review does not validate a differently named Resort.
+All exact source links are in the new description; no rating was transferred
+between businesses or from META to the similarly named Australian agency.
+
+Three new holding records:
+
+- **VENT {942}:** dated Tangier/Spain tour and limited singles exist, but a complete
+  applicable double/twin fare, suitable remaining allocation and independent
+  accommodation assessments remain unresolved. No two-room stock claim.
+- **Tarot {911}:** nine-day dated operator programme reserves limited individual
+  cabins, but no full fare, remaining count or exact ship is published.
+- **Nile Time {897}:** three exact cruise programmes. The four-day double rate is
+  US$2,600 pp, and Magic I/II double rate US$3,049; cheaper headlines are triples.
+  No two-cabin selection; special terms require a quote. Magic I's day-two sailing
+  conflicts with its Luxor eclipse-mooring summary. Possible overlap with existing
+  Nile Cruisen holding {112} is unverified, not counted as independent stock.
+
+Revisited **21 existing holding records**: {335}, {603}, {918}, {242}, {222},
+{291}, {197}, {388}, {775}, {376}, {922}, {574}, {909}, {675}, {531}, {196},
+{534}, {848}, {779}, {875}, {706}. The other **238** old records keep their prior
+content and dates. NRIAG {242}'s rendered panel now describes a US$1,000 pp/night
+**twin room with two beds and shared bathroom**, replacing the old two-room suite
+wording. The US$750 double has bathrooms outside the rooms. Its full three-night
+window is now explicit: 31 July–3 August; US$9,000/two doubles or US$12,000/two
+twins for four are arithmetic only. Payment instructions are to be announced;
+remaining room counts/refunds remain unknown. No registration was submitted.
+TravelQuest all-2027 waitlists, closed META/Dabuka catalogue entries and InLuxor
+closures were rechecked without erasing earlier evidence.
+
+### Retrieval, maps and next checks
+
+Chrome remained usable throughout these checks. Direct HTTP returned TLS handshake
+failures for Dabuka, so rendered catalogue/calculators supplied the evidence.
+Royal and WeTravel HTTP shells were resolved in Chrome. Eclipse Travel and Tarot
+public HTTP returned 403, but web retrieval exposed the actual operator programme
+and status. No security warning, robot verification or TLS protection was bypassed.
+The initially attempted `/morocco/tangier` prediction URL failed; the working
+provider path is `/morocco/tanger`, now used in the description.
+
+Map data removes two points unique to held {301} and adds city-level orientation
+for [Casablanca](https://en.wikipedia.org/wiki/Casablanca) (33.600, -7.633),
+[Erfoud](https://en.wikipedia.org/wiki/Erfoud) (31.43611, -4.23278) and
+[Ouarzazate](https://en.wikipedia.org/wiki/Ouarzazate) (30.917, -6.917): **56 points**
+per display. These indicate stay/route regions, not exact hotels or observing
+coordinates. Existing Tangier/Fes/Marrakesh markers cover the other new route
+cities. The Pestana address comes from its [official hotel page](https://www.pestana.com/en/hotel/pestana-tanger).
+
+Priorities: confirm simultaneous rooms at Al Wadi/Villa Kamose and all public
+party selections; resolve Encounters' traveler cap; reconfirm Zero's four scarce
+places and Dabuka's one/two; recover Mara's remaining cabin allocation and discount
+scope; obtain Eclipse Travel's complete quote, final hotels and observing site;
+resolve Temple's payment/eligibility/ship/hotel/transfer caveats; obtain NRIAG room
+stock and payment/refund terms; correct Dabuka travel dates. No operator messages,
+traveler details, terms acceptance, payments, reservations or deliberate holds.
+
 
 ## 26 November 2026 refresh
 
