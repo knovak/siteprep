@@ -61,7 +61,10 @@ for (const p of [...packages, ...holding.filter(item => item.departures)]) {
     starts.add(d.start);
   }
 }
-const records = packages.flatMap(p => p.departures.map(d => ({ p, d }))).sort(recordsByStyle);
+const departures = packages.flatMap(p => p.departures.map(d => ({ p, d }))).sort(recordsByStyle);
+const records = departures.filter(({ d }) => !d.holdingReason);
+const heldDates = departures.filter(({ d }) => d.holdingReason);
+const itineraryCount = new Set(records.map(({ p }) => p.id)).size;
 const cols = [
   ['style', 'Travel style'], ['name', 'Package'], ['start', 'Departure'], ['days', 'Days'],
   ['amount', 'Per adult'], ['general', 'Tour availability'], ['party', 'Four adults · two rooms'],
@@ -93,13 +96,14 @@ const checked = records.map(r => r.d.checked).sort().at(-1);
 const header = cols.map(([key,label]) => `<th scope="col"><button type="button" data-sort="${key}">${escape(label)}</button></th>`).join('');
 const comparison = `<p class="package-shortcuts">${pointers}</p>
 <p>Latest availability check ${escape(displayDate(checked))}. See each departure for the observed room setup and any confirmation still needed.</p>
-<div class="package-controls" id="package-controls"><span id="package-count" role="status">${records.length} departures · ${packages.length} itineraries</span></div>
+<div class="package-controls" id="package-controls"><span id="package-count" role="status">${records.length} departures · ${itineraryCount} itineraries</span></div>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable package comparison"><table id="package-comparison" class="package-comparison">
 <thead><tr>${header}</tr></thead><tbody>${records.map(row).join('\n')}</tbody></table></div>`;
 
 function departureDetail(p, d) {
   return `<li id="departure-${p.id}-${d.start}">
 <strong>${escape(displayDate(d.start))} – ${escape(displayDate(d.end))}</strong> · ${days(d)} days / ${days(d)-1} nights
+${d.holdingReason ? line('In research holding', d.holdingReason) : ''}
 ${line('Price', price(d) + ' · ' + d.fare)}
 ${line('Tour availability', d.general + '. ' + d.generalEvidence)}
 ${line('Two couples', d.party + '. ' + d.partyEvidence)}
@@ -145,8 +149,13 @@ const research = holding.filter(p => p.status !== 'User rejected');
 function holdingList(items, empty) {
   return items.length ? '<ul class="package-list">' + items.map(holdingEntry).join('\n') + '</ul>' : '<p>' + empty + '</p>';
 }
+const heldDateList = heldDates.map(({ p, d }) =>
+  `<li><a href="overview.html#departure-${p.id}-${d.start}">${entryLabel(p)} · ${escape(displayDate(d.start))}</a> · ${escape(d.holdingReason)}</li>`
+).join('');
 const holdingMarkup = `<h2>Research holding</h2><p>These options can be reconsidered when the stated condition changes.</p>
-${holdingList(research, 'No leads currently in holding.')}<h2>User-rejected options</h2>
+${heldDateList ? '<h3>Held departures on listed itineraries</h3><ul>' + heldDateList + '</ul><h3>Other itineraries</h3>' : ''}
+${holdingList(research, 'No leads currently in holding.')}
+<h2>User-rejected options</h2>
 ${holdingList(rejected, 'No user-rejected options recorded.')}`;
 function fillPage(name, blocks) {
   const url = new URL(name, folder);
