@@ -77,6 +77,7 @@ test('room quotes link to a dated party allocation and excluded itineraries keep
   for (const { id, departure } of quotes) {
     const link = page.locator(`.room-quotes a[href="#departure-${id}-${departure.start}"]`);
     await expect(link.locator('..')).toContainText(departure.roomQuote.seller);
+    await expect(link.locator('..').locator('time')).toHaveAttribute('datetime', departure.checked);
     await link.click();
     await expect(page.locator(`#departure-${id}-${departure.start}`)).toBeVisible();
   }

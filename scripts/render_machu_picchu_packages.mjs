@@ -90,7 +90,7 @@ const pricedRooms = records.filter(({ d }) => d.roomQuote)
 const roomQuotes = pricedRooms.map(({ p, d }) => {
   const total = new Intl.NumberFormat('en-US', { style: 'currency', currency: d.currency }).format(d.roomQuote.total);
   return `<li><a href="#departure-${p.id}-${d.start}">${escape(displayDate(d.start))} · ${escape(p.name)}</a>
-    · <strong>${escape(total)} ${escape(d.currency)}</strong> for four via ${escape(d.roomQuote.seller)}. ${escape(d.party)}.</li>`;
+    · <strong>${escape(total)} ${escape(d.currency)}</strong> for four via ${escape(d.roomQuote.seller)}. ${escape(d.party)}. Checked <time datetime="${escape(d.checked)}">${escape(displayDate(d.checked))}</time>.</li>`;
 }).join('\n');
 const checked = records.map(r => r.d.checked).sort().at(-1);
 const header = cols.map(([key,label]) => `<th scope="col"><button type="button" data-sort="${key}">${escape(label)}</button></th>`).join('');
