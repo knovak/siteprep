@@ -28,9 +28,16 @@ fare basis, general stock, room evidence, check date and sources. Optional
 specific departure overrides that default. Keep a group's exact checkout total
 in its evidence when it differs from four times the rounded per-adult rate.
 
+When one date on an otherwise listed itinerary loses qualifying inventory, set
+its `holdingReason`, remove its current `roomQuote` and describe the previous
+quote in the dated evidence. The holding page links to the original departure
+anchor. The comparison and room-quote list omit the held date. Clear the reason
+when a later check establishes qualifying inventory again. Whole itineraries
+in research holding continue to use the top-level `holding` array.
+
 A departure with a public room quote can set `roomQuote` to an object with
 `seller` and the exact four-person `total` in the departure currency. The
-renderer lists these dates before the comparison. Use the fare from the same
+renderer lists these dates before the comparison and displays when each room price was verified. Keep the quote’s check date when a repeat attempt stops before a price appears. Use the fare from the same
 seller in that row and record any alternative direct quote in the evidence.
 Distinguish an explicit two-room selection from four people in a category
 whose terms pair travel partners. For an explicit double-room quote, use “Two double rooms priced together” and record any later operator confirmation in the dated evidence. When the operator calls the rooms doubles and specifies two separate beds in each, use “Two private two-bed rooms priced together”. Use “Double + twin priced together” for a mixed bed configuration. Keep an on-request calculation in the dated evidence and omit it from the room-quote list. A price for one pair does not qualify.
