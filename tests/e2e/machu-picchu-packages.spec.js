@@ -2,7 +2,9 @@ const { test, expect } = require('@playwright/test');
 const inventory = require('../../decks/peru/sections/machu-picchu-packages/packages.json');
 
 const section = '/decks/peru/sections/machu-picchu-packages';
-const active = inventory.packages;
+const active = inventory.packages.map(item => ({
+  ...item, departures: item.departures.filter(departure => !departure.holdingReason),
+}));
 const dates = active.flatMap((item) => item.departures.map((departure) => departure.start));
 
 test('the comparison exposes each dated departure and its source itinerary', async ({ page }) => {
@@ -53,6 +55,12 @@ test('the research and holding pages link back and keep rejected IDs separate', 
   expect(new Set(holdingIds).size).toBe(holdingIds.length);
   expect(holdingIds.filter((id) => activeIds.has(id))).toEqual([]);
   await page.goto(section + '/overview-reject.html');
+  for (const item of inventory.packages) {
+    for (const departure of item.departures.filter(d => d.holdingReason)) {
+      const target = '#departure-' + item.id + '-' + departure.start;
+      await expect(page.locator('a[href="overview.html' + target + '"]')).toBeVisible();
+    }
+  }
   for (const item of inventory.holding) await expect(page.locator('main')).toContainText(item.name);
   await expect(page.locator('.map-container')).toHaveCount(0);
   await page.getByRole('link', { name: 'Research notes', exact: true }).click();
@@ -69,6 +77,7 @@ test('room quotes link to a dated party allocation and excluded itineraries keep
   for (const { id, departure } of quotes) {
     const link = page.locator(`.room-quotes a[href="#departure-${id}-${departure.start}"]`);
     await expect(link.locator('..')).toContainText(departure.roomQuote.seller);
+    await expect(link.locator('..').locator('time')).toHaveAttribute('datetime', departure.checked);
     await link.click();
     await expect(page.locator(`#departure-${id}-${departure.start}`)).toBeVisible();
   }
