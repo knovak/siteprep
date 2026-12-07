@@ -6645,7 +6645,7 @@
           "fare": "Per adult sharing · land only",
           "general": "Sponsor lists available",
           "generalEvidence": "Smithsonian marks this departure Available and publishes land-only and air-inclusive double-occupancy fares. The balance is due January 5, 2027.",
-          "party": "Two rooms unconfirmed",
+          "party": "Rooms unconfirmed",
           "partyEvidence": "The dated reservation form asks for passenger details before assigning travelers to rooms. Browser verification prevented a live two-room quote. Smithsonian confirms requests separately.",
           "checked": "2026-12-07",
           "sources": [
@@ -6732,7 +6732,7 @@
           "fare": "Per adult sharing · land only",
           "general": "Sponsor lists available",
           "generalEvidence": "Smithsonian marks this departure Available and publishes land-only and air-inclusive double-occupancy fares. The balance is due December 12, 2026.",
-          "party": "Two rooms unconfirmed",
+          "party": "Rooms unconfirmed",
           "partyEvidence": "The dated reservation form asks for passenger details before assigning travelers to rooms. Browser verification prevented a live two-room quote. Smithsonian confirms requests separately.",
           "checked": "2026-12-07",
           "sources": [
@@ -6758,7 +6758,7 @@
           "fare": "Per adult sharing · land only",
           "general": "Sponsor lists available",
           "generalEvidence": "Smithsonian marks this departure Available and publishes land-only and air-inclusive double-occupancy fares. The balance is due January 9, 2027.",
-          "party": "Two rooms unconfirmed",
+          "party": "Rooms unconfirmed",
           "partyEvidence": "The dated reservation form asks for passenger details before assigning travelers to rooms. Browser verification prevented a live two-room quote. Smithsonian confirms requests separately.",
           "checked": "2026-12-07",
           "sources": [
@@ -6784,7 +6784,7 @@
           "fare": "Per adult sharing · land only",
           "general": "Sponsor lists available",
           "generalEvidence": "Smithsonian marks this departure Available and publishes land-only and air-inclusive double-occupancy fares. The balance is due January 30, 2027.",
-          "party": "Two rooms unconfirmed",
+          "party": "Rooms unconfirmed",
           "partyEvidence": "The dated reservation form asks for passenger details before assigning travelers to rooms. Browser verification prevented a live two-room quote. Smithsonian confirms requests separately.",
           "checked": "2026-12-07",
           "sources": [
@@ -6877,9 +6877,9 @@
           ],
           "amount": 18650,
           "fare": "Per adult in lowest listed double · group flights extra",
-          "general": "Double cabins listed",
+          "general": "Two or more numbered double cabins listed",
           "generalEvidence": "The calendar advertised fares from US$16,500. The dated cabin list showed 4 individually numbered double cabins. The lowest available category was 03 at US$18,650 per person.",
-          "party": "Two ship cabins listed · hotels unconfirmed",
+          "party": "Four selected · rooms unconfirmed",
           "partyEvidence": "With four adults and two cabins selected, the operator listed cabin 328 (category 03, US$18,650 per adult) and cabin 424 (category AS, US$22,430 per adult). At double occupancy the two fares imply US$82,160 for four before group flights. Hotel bedrooms and a joint invoice remain unconfirmed."
         },
         {
@@ -6899,9 +6899,9 @@
           ],
           "amount": 17789,
           "fare": "Per adult in lowest listed double · group flights extra",
-          "general": "Double cabins listed",
+          "general": "Two or more numbered double cabins listed",
           "generalEvidence": "The calendar advertised fares from US$15,800. The dated cabin list showed 3 individually numbered double cabins. The lowest available category was 03 at US$17,789 per person.",
-          "party": "Two ship cabins listed · hotels unconfirmed",
+          "party": "Four selected · rooms unconfirmed",
           "partyEvidence": "With four adults and two cabins selected, the operator listed cabin 311 (category 03, US$17,789 per adult) and cabin 320 (category AS, US$21,290 per adult). At double occupancy the two fares imply US$78,158 for four before group flights. Hotel bedrooms and a joint invoice remain unconfirmed."
         },
         {
@@ -7140,9 +7140,9 @@
           ],
           "amount": 23150,
           "fare": "Per adult in lowest listed double · group flights extra",
-          "general": "Double cabins listed",
+          "general": "Two or more numbered double cabins listed",
           "generalEvidence": "The calendar advertised fares from US$23,150. The dated cabin list showed 5 individually numbered double cabins. The lowest available category was SU at US$23,150 per person.",
-          "party": "Two ship cabins listed · hotels unconfirmed",
+          "party": "Four selected · rooms unconfirmed",
           "partyEvidence": "With four adults and two cabins selected, the operator listed cabin 203 (category SU, US$23,150 per adult) and cabin 205 (category SU, US$23,150 per adult). At double occupancy the two fares imply US$92,600 for four before group flights. Hotel bedrooms and a joint invoice remain unconfirmed."
         },
         {
@@ -7162,9 +7162,9 @@
           ],
           "amount": 23750,
           "fare": "Per adult in lowest listed double · group flights extra",
-          "general": "Double cabins listed",
+          "general": "Two or more numbered double cabins listed",
           "generalEvidence": "The calendar advertised fares from US$23,750. The dated cabin list showed 4 individually numbered double cabins. The lowest available category was SU at US$23,750 per person.",
-          "party": "Two ship cabins listed · hotels unconfirmed",
+          "party": "Four selected · rooms unconfirmed",
           "partyEvidence": "With four adults and two cabins selected, the operator listed cabin 308 (category SU, US$23,750 per adult) and cabin 218 (category IS, US$30,350 per adult). At double occupancy the two fares imply US$108,200 for four before group flights. Hotel bedrooms and a joint invoice remain unconfirmed."
         },
         {
@@ -7468,9 +7468,9 @@
           ],
           "amount": 23490,
           "fare": "Per adult in lowest listed double · group flights extra",
-          "general": "Double cabins listed",
+          "general": "Two or more numbered double cabins listed",
           "generalEvidence": "The calendar advertised fares from US$15,330. The dated cabin list showed 3 individually numbered double cabins. The lowest available category was 05 at US$23,490 per person.",
-          "party": "Two ship cabins listed · hotels unconfirmed",
+          "party": "Four selected · rooms unconfirmed",
           "partyEvidence": "With four adults and two cabins selected, the operator listed cabin 602 (category 05, US$23,490 per adult) and cabin 604 (category 06, US$24,760 per adult). At double occupancy the two fares imply US$96,500 for four before group flights. Hotel bedrooms and a joint invoice remain unconfirmed."
         }
       ]
