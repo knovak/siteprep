@@ -63,17 +63,18 @@ knovak/skills, and not giving them the full documentation and test cases."
 
 "private skills can be developed, but release for sharing is by the user"
 
+Asked whether that covers skills already released: "yes, a sweep may write a PR
+to modify a skill that is already released"
+
 ### What this settles, and what it does not
 
+- The sweep may develop any skill through pull requests, released or not.
 - Releasing a skill for sharing — marking it released, publishing it to
   `knovak/skills`, tagging a version — happens only when the user asks, the same
   rule `release-initiative` follows for production.
-- Given in answer to the sweep question, this reads as: the sweep may develop
-  skills through pull requests, and may never release one. Correct this entry if
-  that reading is wrong.
-- Not settled: the answer names private (unreleased) skills. Whether the sweep
-  may also refine a skill that is already released, ahead of the user's next
-  release, is open.
+- A sweep's change to a released skill lands in siteprep and reaches users only
+  at the user's next release of that skill, since `knovak/skills` holds released
+  versions.
 
 ## 2026-12-08 — Is a custom domain wanted, so the site can serve a well-known skills index?
 

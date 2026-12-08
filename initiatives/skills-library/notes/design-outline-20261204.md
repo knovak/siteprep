@@ -324,8 +324,8 @@ on 2026-12-08; the answers and what they leave open are in `../decisions.md`.
    private repository with the same layout? *Answered: in siteprep, with a file
    that says which skills are released.*
 3. May the initiatives sweep propose skill refinements, or do skills change only
-   when the user asks? *Answered: skills can be developed; release for sharing
-   is the user's decision.*
+   when the user asks? *Answered: the sweep may open pull requests on any skill,
+   released or not; release for sharing is the user's decision.*
 4. Which model or models are evals recorded against, and what is the cost
    ceiling per release? *Open.*
 5. Is a custom domain wanted, so the site can serve a well-known skills index?
