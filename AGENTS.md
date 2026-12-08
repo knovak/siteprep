@@ -143,6 +143,7 @@ When adding a deck or section, it will usually refer to an area, such as a count
   - the altitude and a brief summary of the climate
   - a very brief history, including the founding date, with a link to the Wikipedia page for more information
   - one short item stating whether crime poses a danger in the location and, if so, how severe that danger is
+  - if air or water quality poses an issue in the location, note it telling how severe the danger is, and what is commonly done to deal with it
 - an Attractions topic with a few popular tourist attractions, including a modern art museum or national park if nearby; provide location info for each attraction
 - if the area is a city, a Neighborhoods topic listing the neighborhoods that are walkable or important for visitors
 
