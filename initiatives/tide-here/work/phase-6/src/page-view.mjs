@@ -1,7 +1,7 @@
 import { localDateForInstant } from '../../phase-1/src/day-model.mjs';
 import { calculateMoonPhase, eventDisplayState } from '../../phase-4/src/astronomy.mjs';
 import { FAILURE_MESSAGES } from '../../phase-5/src/resolve-forecast.mjs';
-import { EXTREMITY_CAVEAT, extremityHeadline, extremitySentence, rankTide } from '../../phase-15/src/extremity.mjs';
+import { EXTREMITY_CAVEAT, extremityHeadline, extremitySentence, quantileAt, rankTide } from '../../phase-15/src/extremity.mjs';
 
 const STATE_ACTIONS = Object.freeze({
   'invalid-input': 'Edit the entry',
@@ -107,15 +107,43 @@ export function moonPhaseIcon(phase, southernHemisphere = false) {
   });
 }
 
+export function formatHeight(height, unit) {
+  const primary = `${height.toFixed(2)} ${unit}`;
+  if (unit !== 'm') return primary;
+  const feet = (height / 0.3048).toFixed(1);
+  return `${primary}, ${feet === '-0.0' ? '0.0' : feet}ft`;
+}
+
+// Distances from the top of the annual scale, as fractions of its height.
+function dayRange(day, record) {
+  if (!record || Number(day.date.slice(0, 4)) !== record.year) return null;
+  const upper = quantileAt(record, 'high', 0.90);
+  const lower = quantileAt(record, 'low', 0.10);
+  if (!Number.isFinite(upper) || !Number.isFinite(lower) || upper <= lower) return null;
+  let high = -Infinity;
+  let low = Infinity;
+  for (const event of day.tides) {
+    if (event.unit !== record.unit || !Number.isFinite(event.height)) return null;
+    if (event.type === 'high') high = Math.max(high, event.height);
+    if (event.type === 'low') low = Math.min(low, event.height);
+  }
+  if (high <= low) return null;
+  const position = (height) => Math.min(1, Math.max(0, (upper - height) / (upper - lower)));
+  return {
+    top: position(high),
+    bottom: position(low),
+    description: `For ${record.year}, the top edge marks the highest 10% of high tides (${formatHeight(upper, record.unit)} and above). The bottom edge marks the lowest 10% of low tides (${formatHeight(lower, record.unit)} and below). Today's high is ${formatHeight(high, record.unit)} and low is ${formatHeight(low, record.unit)}.`
+  };
+}
+
 // A marked height carries its level and the explanation shown on click or tap.
-export function tideExtremity(event, record, { modelPoint = false } = {}) {
+export function tideExtremity(event, record, { modelPoint = false, height } = {}) {
   const rank = rankTide(record, event);
   if (!rank) return null;
-  const height = `${event.height.toFixed(2)} ${event.unit}`;
   return Object.freeze({
     level: rank.level,
     top: rank.top,
-    headline: extremityHeadline(rank, height),
+    headline: extremityHeadline(rank, height ?? formatHeight(event.height, event.unit)),
     sentence: extremitySentence(rank, { modelPoint }),
     caveat: EXTREMITY_CAVEAT
   });
@@ -130,16 +158,19 @@ export function dayViewModel(day, timeZone, currentInstant = new Date(), { latit
   return Object.freeze({
     date: day.date,
     isToday,
-    tideProgress: isToday ? progress : null,
+    tideProgress: isToday && progress ? { ...progress, range: dayRange(day, extremity) } : null,
     label: coastDateLabel(day.date),
-    tides: Object.freeze(day.tides.map((event) => Object.freeze({
-      type: event.type === 'high' ? 'High tide' : 'Low tide',
-      kind: event.type,
-      extremity: tideExtremity(event, extremity, { modelPoint }),
-      time: formatCoastTime(event.at, timeZone),
-      height: `${event.height.toFixed(2)} ${event.unit}`,
-      isPast: new Date(event.at).getTime() < currentTime
-    }))),
+    tides: Object.freeze(day.tides.map((event) => {
+      const height = formatHeight(event.height, event.unit);
+      return Object.freeze({
+        type: event.type === 'high' ? 'High tide' : 'Low tide',
+        kind: event.type,
+        extremity: tideExtremity(event, extremity, { modelPoint, height }),
+        time: formatCoastTime(event.at, timeZone),
+        height,
+        isPast: new Date(event.at).getTime() < currentTime
+      });
+    })),
     sunrise: astronomyEvent(day, 'sunrise', timeZone),
     sunset: astronomyEvent(day, 'sunset', timeZone),
     moonrise: astronomyEvent(day, 'moonrise', timeZone),

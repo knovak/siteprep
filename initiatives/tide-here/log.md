@@ -398,3 +398,7 @@ Kept hosted acceptance open with an external blocker. Details and sample limits
 are in `notes/extremity-hosted-verification-2026-11-25.md`. All 172 initiative
 tests and six focused browser checks passed. No deployment, access change,
 storage initialization or production action was performed by this sweep.
+
+## 2026-12-08 — Release
+
+Released to production — ChatGPT Site, version 11, `736591b`. 3 commit(s) since the previous release. <https://tide-here-five-coast-local-days.ken-novak.chatgpt.site> See releases.md.

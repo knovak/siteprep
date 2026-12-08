@@ -19,8 +19,7 @@ function finite(value) {
   return typeof value === 'number' && Number.isFinite(value);
 }
 
-function quantiles(values) {
-  const sorted = [...values].sort((left, right) => left - right);
+function quantiles(sorted) {
   return EXTREMITY_PROBABILITIES.map((probability) => (
     sorted[Math.min(sorted.length - 1, Math.floor(probability * sorted.length))]
   ));
@@ -56,6 +55,8 @@ export function buildExtremityRecord({ provider, stationId, datum, unit = 'm', y
     error.code = 'extremity-insufficient-events';
     throw error;
   }
+  highs.sort((left, right) => left - right);
+  lows.sort((left, right) => left - right);
   return Object.freeze({
     schema: EXTREMITY_SCHEMA,
     provider: String(provider),
@@ -65,6 +66,8 @@ export function buildExtremityRecord({ provider, stationId, datum, unit = 'm', y
     year,
     computedAt: new Date(computedAt ?? Date.now()).toISOString(),
     probabilities: EXTREMITY_PROBABILITIES,
+    maxHigh: highs.at(-1),
+    minLow: lows[0],
     high: Object.freeze(quantiles(highs).map(roundHeight)),
     low: Object.freeze(quantiles(lows).map(roundHeight)),
     highCount: highs.length,
@@ -100,7 +103,7 @@ export function recordMatches(record, { provider, stationId, datum, unit = 'm', 
     && Number.isInteger(record.lowCount) && record.lowCount >= MINIMUM_EVENTS);
 }
 
-function quantileAt(record, kind, probability) {
+export function quantileAt(record, kind, probability) {
   return record[kind][EXTREMITY_PROBABILITIES.indexOf(probability)];
 }
 

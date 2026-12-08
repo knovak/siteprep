@@ -105,7 +105,7 @@ export class ExtremityLoader {
 
   load(target, station) {
     if (!target) return { promise: Promise.resolve(null), cancel() {} };
-    const cached = this.cache.read(target);
+    const cached = this.cached(target);
     if (cached) return { promise: Promise.resolve(cached), cancel() {} };
     const key = extremityKey(target);
     let entry = this.pending.get(key);

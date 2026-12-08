@@ -341,6 +341,22 @@ surrounding events leave the fill unavailable rather than assuming a cycle.
 Current tide styling, direction, fill, and today's moon icon update while the
 page is visible. Later moon icons use each day's local-noon phase.
 
+Forecast cards, marked-height explanations and legend samples show metres to two
+decimal places followed by feet to one decimal place. Both values use the same
+source prediction and datum.
+
+Today's arrow has a fixed width inside a lightly outlined frame. The upper and
+lower edges represent the 90th percentile of the station's predicted highs and
+the 10th percentile of its predicted lows for the year. The arrow extends
+between the highest high and lowest low on the displayed local day, including
+turns that have already passed. Heights between the cutoffs are placed linearly.
+Heights at or beyond either cutoff touch the edge. Hover text and the
+accessible label give both cutoffs and the actual daily heights. Its direction
+and blue fill continue to follow the current tide cycle. On a cold load the first
+forecast shows a centered arrow. The existing background annual request supplies
+both bounds. A cached annual range sets the scale on the first render. The arrow
+stays centered when a high, a low or a usable annual range is unavailable.
+
 ## 10. Validation contract
 
 Implementation is not complete until fixtures and live smoke tests cover:

@@ -13,19 +13,19 @@
         "slug": "tide-here-test",
         "url": "https://tide-here-test.ken-novak.chatgpt.site",
         "access": "public",
-        "deployed_at": "2026-11-25T10:03:00.221437Z",
-        "version": 19,
-        "commit": "444d8272b742e83ad70349f2890f34056c4a46e0",
-        "tree": "9ec8fc539c8793788035cd6e632fe138f7f295ee"
+        "deployed_at": "2026-12-08T22:41:40.238031+00:00",
+        "version": 22,
+        "commit": "736591bfcd01be34761c984527ff066c9f02913d",
+        "tree": "236bc4726c0ace948f841129e628d0b30433121d"
       },
       "prod": {
         "slug": "tide-here-five-coast-local-days",
         "url": "https://tide-here-five-coast-local-days.ken-novak.chatgpt.site",
         "access": "public",
-        "deployed_at": "2026-11-25T10:11:34.653818Z",
-        "version": 10,
-        "commit": "231641a5a5f0e341bf607ea8ba4178e9a606aa94",
-        "tree": "9ec8fc539c8793788035cd6e632fe138f7f295ee"
+        "deployed_at": "2026-12-08T22:52:21.722468+00:00",
+        "version": 11,
+        "commit": "736591bfcd01be34761c984527ff066c9f02913d",
+        "tree": "236bc4726c0ace948f841129e628d0b30433121d"
       }
     }
   ],

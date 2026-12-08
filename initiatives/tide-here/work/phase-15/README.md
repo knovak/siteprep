@@ -112,6 +112,8 @@ Every source produces the same small record for a station and year:
   "unit": "m",
   "year": 2026,
   "computedAt": "2026-11-24T20:31:05Z",
+  "maxHigh": 3.964,
+  "minLow": -1.311,
   "probabilities": [0.01, 0.02, 0.05, 0.1, 0.2, 0.25, 0.5, 0.75, 0.8, 0.9, 0.95, 0.98, 0.99],
   "high": [2.26, 2.302, 2.42, 2.594, 2.856, 2.933, 3.265, 3.501, 3.542, 3.649, 3.741, 3.84, 3.907],
   "low": [-1.165, -1.074, -0.801, -0.493, -0.196, -0.057, 0.81, 1.972, 2.155, 2.378, 2.473, 2.591, 2.653],
@@ -126,6 +128,13 @@ probability rather than by array position, and interpolates between quantiles fo
 the highest N%" sentence. Quantiles are computed from the sorted heights with
 the same index rule as `mockups/build-data.mjs`. The record never carries
 coordinates, place names or user input.
+
+`maxHigh` and `minLow` retain the unrounded endpoints of the sorted annual
+series for compatibility with earlier clients. Today's arrow uses the 0.90
+high and 0.10 low quantiles as the top and bottom of a linear height scale.
+Daily extremes at or beyond either cutoff touch that edge. The tooltip gives
+both cutoffs and the actual daily extremes in metres and feet. Percentile-only
+v1 records already contain everything the arrow needs.
 
 A record is only valid for the exact `provider`, `stationId`, `datum`, `unit`
 and `year` it names. If any of these differs from the displayed forecast, the

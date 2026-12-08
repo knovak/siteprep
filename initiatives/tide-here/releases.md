@@ -3,6 +3,18 @@
 Written by `initiatives.mjs deployments … record --env prod`.
 Newest first.
 
+## 2026-12-08 — ChatGPT Site — version 11
+
+<https://tide-here-five-coast-local-days.ken-novak.chatgpt.site>
+
+Released `736591b` · 3 commit(s) since the previous release · test last deployed 2026-12-08 at `736591b`.
+
+Changes since the previous release, in `initiatives/tide-here/work`:
+
+- Give the Today tide arrow frame a pale yellow background
+- Scale the Tide Here arrow between annual high and low decile cutoffs
+- Show today's tide range within annual predictions and display feet
+
 ## 2026-11-09 — ChatGPT Site — version 9
 
 <https://tide-here-five-coast-local-days.ken-novak.chatgpt.site>
