@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises';
 import test from 'node:test';
 
 import {loadAustraliaPreparedOfficial} from '../../phase-11/fixtures/australia-prepared-official.mjs';
-import { dayViewModel, forecastViewModel, formatCoastTime, providerLabel, statePresentation, tideProgress, moonPhaseIcon } from '../src/page-view.mjs';
+import { dayViewModel, forecastViewModel, formatCoastTime, formatHeight, providerLabel, statePresentation, tideProgress, moonPhaseIcon } from '../src/page-view.mjs';
 
 const australiaPreparedOfficial = await loadAustraliaPreparedOfficial();
 
@@ -153,8 +153,38 @@ test('a matching extremity record marks only particularly high highs and low low
     ]
   }, 'America/Los_Angeles', '2026-08-20T13:00:00Z', { extremity: record });
   assert.deepEqual(marked.tides.map((tide) => tide.extremity?.level ?? null), ['exceptional', null, 'notable']);
-  assert.equal(marked.tides[0].extremity.headline, 'Particularly high · 3.86 m');
+  assert.equal(marked.tides[0].extremity.headline, 'Particularly high · 3.86 m, 12.7ft');
   assert.match(marked.tides[0].extremity.sentence, /^Among the highest 2% of 2026's high tides here/);
   assert.match(marked.tides[0].extremity.caveat, /storm surge/);
   assert.equal(dayViewModel(day, 'America/Los_Angeles', '2026-08-20T13:00:00Z').tides[0].extremity, null);
+});
+
+test('heights retain metric precision and convert the unrounded prediction to feet', () => {
+  assert.equal(formatHeight(2.1, 'm'), '2.10 m, 6.9ft');
+  assert.equal(formatHeight(-0.14, 'm'), '-0.14 m, -0.5ft');
+  assert.equal(formatHeight(-0.001, 'm'), '-0.00 m, 0.0ft');
+  assert.equal(formatHeight(0.504, 'm'), '0.50 m, 1.7ft');
+  assert.equal(formatHeight(2, 'ft'), '2.00 ft');
+});
+
+test("the arrow spans today's outer turns on the annual scale in either direction", async () => {
+  const {buildExtremityRecord} = await import('../../phase-15/src/extremity.mjs');
+  const {noaaYearEvents} = await import('../../phase-15/src/extremity-sources.mjs');
+  const year = JSON.parse(await readFile(new URL('../../phase-15/fixtures/noaa-9447130-2026-hilo.fixture.json', import.meta.url), 'utf8'));
+  const record = buildExtremityRecord({provider: 'noaa', stationId: '9447130', datum: 'MLLW', year: 2026, events: noaaYearEvents(year, 2026)});
+  const high = (height) => ({...day.tides[0], height});
+  const low = (height) => ({...high(height), type: 'low'});
+  const tides = [high(2), low(1), high(record.maxHigh), low(0)];
+  const range = (events, annual, direction = 'up') => dayViewModel({...day, tides: events}, 'UTC', '2026-08-20T13:00:00Z', {
+    progress: {direction}, extremity: annual
+  }).tideProgress.range;
+  const rising = range(tides, record);
+  assert.equal(rising.top, 0);
+  assert.equal(rising.bottom, record.maxHigh / (record.maxHigh - record.minLow));
+  assert.deepEqual(range(tides, record, 'down'), rising);
+  assert.equal(range([...tides, low(record.minLow)], record).bottom, 1);
+  assert.equal(range([high(2)], record), null);
+  assert.equal(range(tides, null), null);
+  assert.equal(range(tides, {...record, maxHigh: record.minLow}), null);
+  assert.equal(range(tides, {...record, year: 2025}), null);
 });

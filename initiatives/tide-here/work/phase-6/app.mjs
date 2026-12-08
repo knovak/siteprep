@@ -6,7 +6,7 @@ import { ASTRONOMY_UNAVAILABLE, Astronomy } from '../phase-4/src/astronomy.mjs';
 import { Geocoder, GEOCODER_UNAVAILABLE, INVALID_INPUT, PLACE_NOT_FOUND, parsePlaceInput } from '../phase-5/src/geocoder.mjs';
 import { COAST_CHOICE_REQUIRED, TideHereService } from '../phase-5/src/resolve-forecast.mjs';
 import { ForecastCache, LocalHistory } from '../phase-7/src/local-data.mjs';
-import { forecastViewModel, providerLabel, statePresentation } from './src/page-view.mjs';
+import { forecastViewModel, formatHeight, providerLabel, statePresentation } from './src/page-view.mjs';
 import { AUSTRALIAN_PROVIDER_ID, FES_PROVIDER_ID, loadAvailableStations, StoredTideClient } from './src/stored-tide-client.mjs';
 import { EXTREMITY_LEVELS } from '../phase-15/src/extremity.mjs';
 import { ExtremityCache, ExtremityLoader, extremityKey, extremityTarget } from '../phase-15/src/extremity-cache.mjs';
@@ -456,13 +456,22 @@ function tideIndicator(progress) {
   indicator.dataset.direction = progress.direction;
   indicator.dataset.fill = progress.fill === null ? 'unknown' : String(progress.fill);
   const nextTime = formatIndicatorTime(progress.nextAt);
-  const description = `${progress.label}. Next ${progress.nextType} tide ${nextTime}. ${progress.description}`;
+  const range = progress.range;
+  const scaleDescription = range?.description ?? 'Arrow centered until both daily and annual tide ranges are available.';
+  const description = `${progress.label}. Next ${progress.nextType} tide ${nextTime}. ${scaleDescription} ${progress.description}`;
   indicator.setAttribute('role', 'img');
   indicator.setAttribute('aria-label', description);
   indicator.title = description;
-  const svg = svgElement('svg', { viewBox: '0 0 44 70', 'aria-hidden': 'true', focusable: 'false' });
-  const path = 'M22 3 L41 29 H30 V67 H14 V29 H3 Z';
-  const attributes = { d: path, ...(progress.direction === 'down' ? { transform: 'rotate(180 22 35)' } : {}) };
+  const svg = svgElement('svg', { viewBox: '0 0 48 80', 'aria-hidden': 'true', focusable: 'false' });
+  // Leave one unit for the outline at each end. The unscaled arrow is centered.
+  const top = range ? 1 + 78 * range.top : 9;
+  const bottom = range ? 1 + 78 * range.bottom : 71;
+  const height = bottom - top;
+  const rising = progress.direction === 'up';
+  const tip = rising ? top : bottom;
+  const tail = rising ? bottom : top;
+  const shoulder = tip + (tail - tip) * 0.4;
+  const attributes = { d: `M24 ${tip} L42 ${shoulder} H32 V${tail} H16 V${shoulder} H6 Z` };
   const clipId = `tide-arrow-${++svgSequence}`;
   const clip = svgElement('clipPath', { id: clipId });
   clip.append(svgElement('path', attributes));
@@ -470,12 +479,12 @@ function tideIndicator(progress) {
   defs.append(clip);
   svg.append(defs, svgElement('path', { ...attributes, class: 'tide-arrow-base' }));
   if (progress.fill !== null) svg.append(svgElement('rect', {
-    x: 0, y: 3 + 64 * (1 - progress.fill), width: 44, height: 64 * progress.fill,
+    x: 0, y: bottom - height * progress.fill, width: 48, height: height * progress.fill,
     'clip-path': `url(#${clipId})`, class: 'tide-arrow-fill'
   }));
   svg.append(svgElement('path', { ...attributes, class: 'tide-arrow-outline' }));
   if (progress.fill === null) {
-    const unknown = svgElement('text', { x: 22, y: 48, 'text-anchor': 'middle', class: 'tide-fill-unknown' });
+    const unknown = svgElement('text', { x: 24, y: (top + bottom) / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'tide-fill-unknown' });
     unknown.textContent = '?';
     svg.append(unknown);
   }
@@ -571,7 +580,7 @@ document.addEventListener('keydown', (event) => {
 });
 
 function swatch(kind, level) {
-  const sample = textNode('span', '0.00 m', 'extreme-swatch');
+  const sample = textNode('span', formatHeight(0, 'm'), 'extreme-swatch');
   sample.dataset.kind = kind;
   sample.dataset.level = level;
   sample.setAttribute('aria-hidden', 'true');
@@ -704,7 +713,7 @@ function showForecast(forecast, { scroll = true } = {}) {
   const sourceLead = model.source?.dataClass === 'test-fixture'
     ? `${model.provider} synthetic fixture`
     : `${model.provider} predictions`;
-  $('#source-copy').textContent = `${sourceLead} · ${model.stationKind} station · heights in metres relative to ${model.datum}. Times are formatted explicitly in ${model.timeZone}.`;
+  $('#source-copy').textContent = `${sourceLead} · ${model.stationKind} station · heights in metres and feet relative to ${model.datum}. Times are formatted explicitly in ${model.timeZone}.`;
   $('#source-attribution').textContent = model.source?.attribution ?? '';
   $('#source-attribution').hidden = !model.source?.attribution;
   $('#source-disclaimer').textContent = model.source?.disclaimer ?? '';

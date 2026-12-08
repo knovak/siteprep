@@ -49,6 +49,8 @@ test('the Seattle 2026 record matches the measured quantiles in the specificatio
   const record = seattleRecord();
   assert.equal(record.highCount, 705);
   assert.equal(record.lowCount, 705);
+  assert.equal(record.maxHigh, 3.964);
+  assert.equal(record.minLow, -1.311);
   assert.deepEqual(record.high, [2.26, 2.302, 2.42, 2.594, 2.856, 2.933, 3.265, 3.501, 3.542, 3.649, 3.741, 3.84, 3.907]);
   assert.deepEqual(record.low, [-1.165, -1.074, -0.801, -0.493, -0.196, -0.057, 0.81, 1.972, 2.155, 2.378, 2.473, 2.591, 2.653]);
   assert.ok(JSON.stringify(record).length < 600, 'the record stays small');
@@ -180,6 +182,18 @@ test('blocked storage still keeps the record for this page', () => {
   assert.equal(cache.write(seattle, seattleRecord()), false);
   assert.ok(cache.read(seattle));
   assert.equal(new ExtremityCache({storage: blocked}).read(seattle), null);
+});
+
+test('a percentile-only cache entry supplies marks while its annual bounds are refreshed', async () => {
+  const cache = new ExtremityCache();
+  const record = seattleRecord();
+  const {maxHigh, minLow, ...old} = record;
+  cache.write(seattle, old);
+  const loader = new ExtremityLoader({cache, fetchRecord: async () => record});
+  assert.equal(cache.read(seattle), old);
+  assert.equal(loader.cached(seattle), null);
+  await loader.load(seattle, {}).promise;
+  assert.equal(loader.cached(seattle), record);
 });
 
 test('the loader shares one request per station and cancels it for a superseded search', async () => {
