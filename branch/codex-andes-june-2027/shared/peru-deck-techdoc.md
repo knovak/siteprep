@@ -20,6 +20,8 @@ the copied HTML. The published comparison can be read without JavaScript.
 The notes renderer also converts `decks/peru/machu-picchu-research-notes.md`
 into a linked page in the build output.
 
+The inclusive `startWindow.first` and `startWindow.last` in the inventory apply to the package start date, even when the return is later. The builder uses those bounds for the page headings, table, room quotes, details and maps. It keeps dated evidence outside the window in a collapsed archive on the holding page. If every in-window date is held, the itinerary is shown in holding.
+
 Each itinerary has one permanent three-digit ID, a travel style, locations,
 review evidence and an array of dated departures. Enter start and end dates
 in ISO format. A departure records its original currency, per-adult amount,
