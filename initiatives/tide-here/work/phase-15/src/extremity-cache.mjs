@@ -1,7 +1,7 @@
 // Keeps extremity records in browser storage and loads missing ones in the
 // background. Every storage access is guarded: blocked or full storage only
 // means the record is fetched again next time.
-import { hasAnnualBounds, recordMatches } from './extremity.mjs';
+import { recordMatches } from './extremity.mjs';
 
 export const EXTREMITY_CACHE_PREFIX = 'tide-here.extremity.v1.';
 export const EXTREMITY_CACHE_LIMIT = 50;
@@ -100,8 +100,7 @@ export class ExtremityLoader {
   }
 
   cached(target) {
-    const record = this.cache.read(target);
-    return hasAnnualBounds(record) ? record : null;
+    return this.cache.read(target);
   }
 
   load(target, station) {

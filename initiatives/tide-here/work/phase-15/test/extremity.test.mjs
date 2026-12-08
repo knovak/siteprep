@@ -184,16 +184,16 @@ test('blocked storage still keeps the record for this page', () => {
   assert.equal(new ExtremityCache({storage: blocked}).read(seattle), null);
 });
 
-test('a percentile-only cache entry supplies marks while its annual bounds are refreshed', async () => {
+test('a percentile-only cache entry supplies marks and the arrow scale without another fetch', async () => {
   const cache = new ExtremityCache();
   const record = seattleRecord();
   const {maxHigh, minLow, ...old} = record;
   cache.write(seattle, old);
-  const loader = new ExtremityLoader({cache, fetchRecord: async () => record});
-  assert.equal(cache.read(seattle), old);
-  assert.equal(loader.cached(seattle), null);
-  await loader.load(seattle, {}).promise;
-  assert.equal(loader.cached(seattle), record);
+  let requests = 0;
+  const loader = new ExtremityLoader({cache, fetchRecord: async () => { requests++; return record; }});
+  assert.equal(loader.cached(seattle), old);
+  assert.equal(await loader.load(seattle, {}).promise, old);
+  assert.equal(requests, 0);
 });
 
 test('the loader shares one request per station and cancels it for a superseded search', async () => {

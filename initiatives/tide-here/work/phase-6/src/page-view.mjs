@@ -1,7 +1,7 @@
 import { localDateForInstant } from '../../phase-1/src/day-model.mjs';
 import { calculateMoonPhase, eventDisplayState } from '../../phase-4/src/astronomy.mjs';
 import { FAILURE_MESSAGES } from '../../phase-5/src/resolve-forecast.mjs';
-import { EXTREMITY_CAVEAT, extremityHeadline, extremitySentence, hasAnnualBounds, rankTide } from '../../phase-15/src/extremity.mjs';
+import { EXTREMITY_CAVEAT, extremityHeadline, extremitySentence, quantileAt, rankTide } from '../../phase-15/src/extremity.mjs';
 
 const STATE_ACTIONS = Object.freeze({
   'invalid-input': 'Edit the entry',
@@ -116,7 +116,10 @@ export function formatHeight(height, unit) {
 
 // Distances from the top of the annual scale, as fractions of its height.
 function dayRange(day, record) {
-  if (!hasAnnualBounds(record) || record.maxHigh === record.minLow || Number(day.date.slice(0, 4)) !== record.year) return null;
+  if (!record || Number(day.date.slice(0, 4)) !== record.year) return null;
+  const upper = quantileAt(record, 'high', 0.90);
+  const lower = quantileAt(record, 'low', 0.10);
+  if (!Number.isFinite(upper) || !Number.isFinite(lower) || upper <= lower) return null;
   let high = -Infinity;
   let low = Infinity;
   for (const event of day.tides) {
@@ -125,11 +128,11 @@ function dayRange(day, record) {
     if (event.type === 'low') low = Math.min(low, event.height);
   }
   if (high <= low) return null;
-  const position = (height) => Math.min(1, Math.max(0, (record.maxHigh - height) / (record.maxHigh - record.minLow)));
+  const position = (height) => Math.min(1, Math.max(0, (upper - height) / (upper - lower)));
   return {
     top: position(high),
     bottom: position(low),
-    description: `The box spans the ${record.year} predicted low of ${formatHeight(record.minLow, record.unit)} to the predicted high of ${formatHeight(record.maxHigh, record.unit)}. The arrow spans today's low of ${formatHeight(low, record.unit)} to today's high of ${formatHeight(high, record.unit)}.`
+    description: `For ${record.year}, the top edge marks the highest 10% of high tides (${formatHeight(upper, record.unit)} and above). The bottom edge marks the lowest 10% of low tides (${formatHeight(lower, record.unit)} and below). Today's high is ${formatHeight(high, record.unit)} and low is ${formatHeight(low, record.unit)}.`
   };
 }
 
