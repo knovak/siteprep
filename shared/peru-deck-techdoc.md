@@ -1,7 +1,7 @@
 # Peru deck technical notes
 
 The Peru deck is a conventional static deck under `decks/peru/`. Its deck-owned
-`assets/styles.css` supplies the earth-and-gold visual theme. Its
+`assets/styles.css` uses the same blue palette as the Ecuador deck. Its
 `assets/scripts.js` registers the site service worker and loads the shared
 `SiteNav` and `CollapsibleTopics` libraries, resolving paths from the script URL
 so both the deck index and nested section pages work under deployment prefixes.
@@ -19,6 +19,8 @@ renders the table, detailed entries, holding records and route locations in
 the copied HTML. The published comparison can be read without JavaScript.
 The notes renderer also converts `decks/peru/machu-picchu-research-notes.md`
 into a linked page in the build output.
+
+The inclusive `startWindow.first` and `startWindow.last` in the inventory apply to the package start date, even when the return is later. The builder uses those bounds for the page headings, table, room quotes, details and maps. It keeps dated evidence outside the window in a collapsed archive on the holding page. If every in-window date is held, the itinerary is shown in holding.
 
 Each itinerary has one permanent three-digit ID, a travel style, locations,
 review evidence and an array of dated departures. Enter start and end dates

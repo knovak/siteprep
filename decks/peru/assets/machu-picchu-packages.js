@@ -68,6 +68,7 @@
             'Four selectable · prior quote': 'The calendar accepted four adults. The last exact party total comes from the earlier date in the departure details.',
             'One cabin priced for two': 'The cruise checkout priced one double cabin for two adults. The second cabin and rooms on land still need confirmation.',
             'One king room listed': 'One private king room was listed. A second private bedroom for the other couple still needs confirmation.',
+            'Fewer than four places': 'The dated operator calendar lists only one to three available places for this group.',
             'Rooms unconfirmed': 'The evidence leaves open whether each couple can have a private bedroom throughout the itinerary.',
             'Two rooms selected · unconfirmed': 'The form accepted two rooms for two adults each. The operator still needs to confirm the price and room allocation.',
           } },
