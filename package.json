@@ -18,7 +18,8 @@
     "build": "bash scripts/build.sh",
     "setup:browsers": "playwright install chromium",
     "setup:browsers:ci": "playwright install --with-deps chromium",
-    "screenshot": "playwright screenshot"
+    "screenshot": "playwright screenshot",
+    "pretest": "node qa-tide-arrow.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.8.3",
