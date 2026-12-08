@@ -99,3 +99,21 @@ cut its link to the initiative that produced it. Set either field by editing
 
 These run as part of `npm run build`; see BUILD_TECHDOC.md for the build,
 browser setup, and screenshot workflow.
+
+## RMD calculator versions
+
+The RMD demo's main page is the basic calculator. Its README supplies the
+extended-version link in the generated demos index. The extended page runs
+`extended.js` and uses a local copy of Chart.js 4.4.1 under `vendor/` so the
+graph also works offline. The included license accompanies the upstream UMD
+distribution.
+
+In the extended model the two gross withdrawal targets add up to the basic
+model's target. Both accounts grow before year-end withdrawals. Expenses take
+priority, and the gross conversion is capped by the Roth target, the amount
+left after expenses, and the withdrawal above the RMD. The flat tax rate applies
+to all actual withdrawals. The conversion after withholding enters the Roth
+balance, and the rest of the after-tax distribution is cash. The summary, graph,
+table and TSV export use the same annual records. The RMD browser tests compare
+the extended non-Roth projection with the basic calculator and check withholding,
+shortfalls, RMD limits, compounding and exported values.
