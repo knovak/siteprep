@@ -75,11 +75,6 @@ export function buildExtremityRecord({ provider, stationId, datum, unit = 'm', y
   });
 }
 
-// Earlier v1 records still contain usable percentile marks.
-export function hasAnnualBounds(record) {
-  return finite(record?.maxHigh) && finite(record?.minLow) && record.maxHigh >= record.minLow;
-}
-
 function sameProbabilities(values) {
   return Array.isArray(values)
     && values.length === EXTREMITY_PROBABILITIES.length
@@ -108,7 +103,7 @@ export function recordMatches(record, { provider, stationId, datum, unit = 'm', 
     && Number.isInteger(record.lowCount) && record.lowCount >= MINIMUM_EVENTS);
 }
 
-function quantileAt(record, kind, probability) {
+export function quantileAt(record, kind, probability) {
   return record[kind][EXTREMITY_PROBABILITIES.indexOf(probability)];
 }
 

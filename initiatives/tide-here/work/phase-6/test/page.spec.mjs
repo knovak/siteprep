@@ -798,12 +798,20 @@ test('particularly high and low tides are underlined after the forecast without 
   expect(arrowBefore.y + arrowBefore.height / 2).toBeCloseTo(frameBefore.y + frameBefore.height / 2, 1);
   release();
   await expect(page.locator('.height.extreme')).toHaveCount(3);
-  await expect(indicator).toHaveAttribute('aria-label', /box spans the 2026 predicted low/);
+  await expect(indicator).toHaveAttribute('aria-label', /top edge marks the highest 10% of high tides.*bottom edge marks the lowest 10% of low tides/);
   expect(await frame.boundingBox()).toEqual(frameBefore);
   const arrowAfter = await arrow.boundingBox();
   expect(arrowAfter.width).toBe(arrowBefore.width);
   expect(arrowAfter.height).not.toBe(arrowBefore.height);
   expect(arrowAfter.y).not.toBe(arrowBefore.y);
+  // Today's high of 3.60 m falls just below Seattle's upper cutoff (3.649 m).
+  // The low of -0.90 m passes the lower cutoff (-0.493 m) and meets the frame.
+  const endpoints = await arrow.evaluate(path => {
+    const {y, height} = path.getBBox();
+    return {top: y, bottom: y + height};
+  });
+  expect(endpoints.top).toBeCloseTo(1 + 78 * (3.649 - 3.60) / (3.649 + 0.493), 4);
+  expect(endpoints.bottom).toBeCloseTo(79, 4);
   expect(await heightPositions(page)).toEqual(before);
   const exceptional = page.locator('.height.extreme[data-level="exceptional"]');
   await expect(exceptional).toHaveCount(1);
@@ -829,7 +837,7 @@ test('particularly high and low tides are underlined after the forecast without 
   // A cached record marks the first render and needs no second year request.
   await page.reload();
   await expect(page.locator('.height.extreme')).toHaveCount(3);
-  await expect(indicator).toHaveAttribute('aria-label', /box spans the 2026 predicted low/);
+  await expect(indicator).toHaveAttribute('aria-label', /top edge marks the highest 10% of high tides.*bottom edge marks the lowest 10% of low tides/);
   expect(yearRequests).toHaveLength(1);
 });
 

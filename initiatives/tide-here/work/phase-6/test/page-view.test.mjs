@@ -167,24 +167,34 @@ test('heights retain metric precision and convert the unrounded prediction to fe
   assert.equal(formatHeight(2, 'ft'), '2.00 ft');
 });
 
-test("the arrow spans today's outer turns on the annual scale in either direction", async () => {
+test("the arrow clamps the day's outer turns to the high and low decile cutoffs in either direction", async () => {
   const {buildExtremityRecord} = await import('../../phase-15/src/extremity.mjs');
   const {noaaYearEvents} = await import('../../phase-15/src/extremity-sources.mjs');
   const year = JSON.parse(await readFile(new URL('../../phase-15/fixtures/noaa-9447130-2026-hilo.fixture.json', import.meta.url), 'utf8'));
   const record = buildExtremityRecord({provider: 'noaa', stationId: '9447130', datum: 'MLLW', year: 2026, events: noaaYearEvents(year, 2026)});
   const high = (height) => ({...day.tides[0], height});
   const low = (height) => ({...high(height), type: 'low'});
-  const tides = [high(2), low(1), high(record.maxHigh), low(0)];
+  const upper = record.high[record.probabilities.indexOf(0.9)];
+  const lower = record.low[record.probabilities.indexOf(0.1)];
+  const tides = [high(2), low(1), high(upper), low(0)];
   const range = (events, annual, direction = 'up') => dayViewModel({...day, tides: events}, 'UTC', '2026-08-20T13:00:00Z', {
     progress: {direction}, extremity: annual
   }).tideProgress.range;
   const rising = range(tides, record);
   assert.equal(rising.top, 0);
-  assert.equal(rising.bottom, record.maxHigh / (record.maxHigh - record.minLow));
+  assert.equal(rising.bottom, upper / (upper - lower));
   assert.deepEqual(range(tides, record, 'down'), rising);
-  assert.equal(range([...tides, low(record.minLow)], record).bottom, 1);
+  assert.equal(range([...tides, low(lower)], record).bottom, 1);
+  const beyond = range([high(upper + 0.5), low(lower - 0.5)], record);
+  assert.equal(beyond.top, 0);
+  assert.equal(beyond.bottom, 1);
+  assert.ok(beyond.description.includes(`Today's high is ${formatHeight(upper + 0.5, 'm')}`));
+  const quarter = lower + (upper - lower) / 4;
+  const interior = range([high(quarter), low(lower - 0.1)], record);
+  assert.ok(Math.abs(interior.top - 0.75) < 1e-9);
+  assert.equal(interior.bottom, 1);
   assert.equal(range([high(2)], record), null);
   assert.equal(range(tides, null), null);
-  assert.equal(range(tides, {...record, maxHigh: record.minLow}), null);
+  assert.equal(range(tides, {...record, high: record.high.map(() => lower)}), null);
   assert.equal(range(tides, {...record, year: 2025}), null);
 });

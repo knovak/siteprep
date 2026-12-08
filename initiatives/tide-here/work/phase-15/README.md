@@ -130,8 +130,11 @@ the same index rule as `mockups/build-data.mjs`. The record never carries
 coordinates, place names or user input.
 
 `maxHigh` and `minLow` retain the unrounded endpoints of the sorted annual
-series and set the vertical scale of today's arrow. Older v1 records still
-supply percentile marks while the background loader refreshes their bounds.
+series for compatibility with earlier clients. Today's arrow uses the 0.90
+high and 0.10 low quantiles as the top and bottom of a linear height scale.
+Daily extremes at or beyond either cutoff touch that edge. The tooltip gives
+both cutoffs and the actual daily extremes in metres and feet. Percentile-only
+v1 records already contain everything the arrow needs.
 
 A record is only valid for the exact `provider`, `stationId`, `datum`, `unit`
 and `year` it names. If any of these differs from the displayed forecast, the
