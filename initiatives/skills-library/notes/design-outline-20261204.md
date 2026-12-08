@@ -2,8 +2,9 @@
 
 Written at the user's request in the conversation that started this initiative,
 after the survey in `../background.md` and before any objectives. Nothing here
-is adopted: `objectives.md` and `spec.md` decide what is kept, and the
-decisions at the end are open.
+is adopted: `objectives.md` and `spec.md` decide what is kept. The decisions at
+the end were open when this was written; answers are recorded in
+`../decisions.md`.
 
 ## Summary
 
@@ -241,7 +242,9 @@ session, from an attached computer, or from a ZIP.
 5. The agent invents two or three fake inputs and runs the skill on them. The
    user reviews the outputs; approved ones become examples.
 6. Set the status to experimental and open a PR.
-7. Replace the user's personal copy with an install of the repository version,
+7. Make a local zip copy of the user's old skill files, for recovery if
+   something breaks.
+8. Replace the user's personal copy with an install of the repository version,
    so there is one copy.
 
 ### README template
@@ -310,13 +313,20 @@ session, from an attached computer, or from a ZIP.
      this needs a custom domain or a `knovak.github.io` repository)
    - signing, if registries start to require it
 
-## Open decisions
+## Decisions
 
-1. Install from a mirror repository, or straight from siteprep?
+These were open when the outline was written. The user answered 1, 2, 3 and 5
+on 2026-12-08; the answers and what they leave open are in `../decisions.md`.
+
+1. Install from a mirror repository, or straight from siteprep? *Answered: a
+   mirror, `knovak/skills`.*
 2. Where do private skills live, given that siteprep is public? A separate
-   private repository with the same layout?
+   private repository with the same layout? *Answered: in siteprep, with a file
+   that says which skills are released.*
 3. May the initiatives sweep propose skill refinements, or do skills change only
-   when the user asks?
+   when the user asks? *Answered: skills can be developed; release for sharing
+   is the user's decision.*
 4. Which model or models are evals recorded against, and what is the cost
-   ceiling per release?
+   ceiling per release? *Open.*
 5. Is a custom domain wanted, so the site can serve a well-known skills index?
+   *Answered: not at this time.*

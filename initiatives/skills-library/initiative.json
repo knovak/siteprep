@@ -12,6 +12,15 @@
       "value": "high",
       "effort": "small",
       "advances_stage": true
+    },
+    {
+      "id": "confidential-skills",
+      "title": "Decide where skills whose content cannot be public are kept",
+      "state": "blocked",
+      "value": "medium",
+      "effort": "small",
+      "advances_stage": false,
+      "blocked_by": "human:every skill in siteprep is readable by anyone, so a skill holding personal details (such as personal finances) needs another home, or stays out of the repository"
     }
   ]
 }
