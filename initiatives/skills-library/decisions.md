@@ -91,3 +91,55 @@ to modify a skill that is already released"
 - The build can still generate the index file, so adding a domain later means
   moving one file.
 - Nothing to revisit until a domain is wanted.
+
+## 2026-12-08 — Proposal: where should genuinely confidential skills live?
+
+This is a recommendation for review, not an answer already given by the user.
+It addresses `confidential-skills` without changing the earlier decision that
+unreleased, publicly readable skills can remain in siteprep.
+
+### Alternatives considered
+
+| Option | Strengths | Weaknesses |
+|---|---|---|
+| A. Keep confidential originals in their existing private location outside the siteprep checkout; import only a reviewed, generic copy | Requires no new repository or service; preserves the working original; a reusable procedure can still enter the public library once personal inputs are separated | The public library cannot version, back up, or synchronize the confidential original; its owner must maintain that separately |
+| B. Use a separate private repository with a similar skill layout | Adds version history and a shared source for multiple authorized devices or collaborators | Needs a separately chosen repository, access and backup arrangements; adds another publishing boundary to maintain |
+| C. Exclude confidential skills from this workflow entirely | Smallest maintenance scope; no private storage workflow to design | Gives up a route for bringing the reusable, nonconfidential part into the library |
+
+### Recommendation
+
+**Recommend A for the initial library.** Leave each confidential original in
+its existing private location outside siteprep. When it has a useful generic
+procedure, prepare a separate copy outside the public checkout, replace personal
+inputs with placeholders, and use explicitly synthetic examples. Only the
+reviewed generic copy enters siteprep. If the procedure itself cannot be made
+public, keep the entire skill outside the repository.
+
+The release file distinguishes released from unreleased public source. Neither
+an unreleased flag, an internal marker, nor an ignored folder inside siteprep is
+the storage boundary for confidential material. Import tooling must review the
+candidate before copying it into the public checkout, and keep recovery copies,
+real inputs, outputs and private configuration outside it as well.
+
+### What would change the answer
+
+Choose B if confidential skills need shared version history, synchronization
+across machines, or access by other people. Choose C if maintaining even a
+generic public copy is unwanted. A review comment saying "use B" or "use C"
+is enough to redirect this proposal; no justification is required.
+
+### What this would settle, and what it leaves open
+
+- Adopting this proposal settles the initial storage policy, not a migration.
+  This change creates no private repository, moves no skill and grants no
+  access. The blocker on main remains until the PR is merged.
+- Preserve the user's release decisions: publicly readable unreleased skills
+  may live in siteprep, only user-approved releases go to `knovak/skills`, and
+  development through sweep PRs does not itself release a skill.
+- The specification must define import staging, review findings, placeholder
+  handling, recovery and how a generic copy relates to its private original.
+  It must not record private contents or identifying local paths in public
+  metadata or logs.
+- Private backup and cross-device synchronization are outside the initial
+  library. Revisit B if those become requirements; creating that repository
+  and choosing its access would need a separate user instruction.
