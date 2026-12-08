@@ -1,10 +1,10 @@
 :root {
-  --primary: #7c2d12;
-  --accent: #ca8a04;
+  --primary: #1e3a8a;
+  --accent: #0ea5e9;
   --text: #1f2937;
   --card-bg: #ffffff;
   --muted: #6b7280;
-  --highlight: #fef3c7;
+  --highlight: #e0f2fe;
 }
 
 * {
@@ -76,7 +76,7 @@ footer {
   background: var(--highlight);
   padding: 0.75rem 1rem;
   border-radius: 10px;
-  border: 1px solid #fde68a;
+  border: 1px solid #bfdbfe;
 }
 
 .toc-grid {
@@ -296,7 +296,7 @@ a.tag:focus {
 
 #package-controls button:enabled:hover {
   border-color: var(--primary);
-  background: #fff7ed;
+  background: var(--highlight);
 }
 
 #package-controls button:disabled {
@@ -333,12 +333,6 @@ a.tag:focus {
   vertical-align: top;
 }
 
-#package-comparison thead th {
-  color: #48291e;
-  background: #f3e9de;
-  border-bottom-color: #c2a995;
-}
-
 #package-comparison thead button[data-sort] {
   display: inline-flex;
   align-items: baseline;
@@ -355,7 +349,6 @@ a.tag:focus {
 
 #package-comparison .sort-indicator {
   flex-shrink: 0;
-  color: #775c4e;
   font-weight: 500;
 }
 
@@ -366,10 +359,10 @@ a.tag:focus {
   max-width: 9.5rem;
   margin-top: .25rem;
   padding: .2rem .12rem;
-  border: 1px solid #ac9f94;
+  border: 1px solid #cbd5e1;
   border-radius: .3rem;
-  background: #fffcf8;
-  color: #443b36;
+  background: var(--card-bg);
+  color: #0f172a;
   font-family: inherit;
   font-size: .76rem;
 }
@@ -377,7 +370,7 @@ a.tag:focus {
 #package-comparison :focus-visible,
 #package-controls :focus-visible,
 .table-scroll:has(#package-comparison):focus-visible {
-  outline: 2px solid #235b8d;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -387,8 +380,7 @@ a.tag:focus {
   font-weight: 600;
 }
 
-#package-comparison tbody tr:nth-child(even) { background: #f7f9f9; }
-#package-comparison tbody tr:hover { background: #fff6e8; }
+#package-comparison tbody tr:hover { background: var(--highlight); }
 #package-comparison tbody tr:last-child > * { border-bottom: 0; }
 
 #package-comparison tbody td:nth-child(3),
