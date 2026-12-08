@@ -1,0 +1,26 @@
+{
+  "title": "Skills Library",
+  "summary": "Publish my agent skills from a top-level skills/ area so anyone can install, test, and adapt them in the LLM they prefer.",
+  "stage": "wish",
+  "value": "high",
+  "outputs": [],
+  "todo": [
+    {
+      "id": "draft-objectives",
+      "title": "Draft objectives.md - what \"done\" would mean, drawing on background.md and notes/design-outline-20261204.md",
+      "state": "actionable",
+      "value": "high",
+      "effort": "small",
+      "advances_stage": true
+    },
+    {
+      "id": "confidential-skills",
+      "title": "Decide where skills whose content cannot be public are kept",
+      "state": "blocked",
+      "value": "medium",
+      "effort": "small",
+      "advances_stage": false,
+      "blocked_by": "human:every skill in siteprep is readable by anyone, so a skill holding personal details (such as personal finances) needs another home, or stays out of the repository"
+    }
+  ]
+}
