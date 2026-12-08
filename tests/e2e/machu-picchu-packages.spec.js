@@ -2,9 +2,12 @@ const { test, expect } = require('@playwright/test');
 const inventory = require('../../decks/peru/sections/machu-picchu-packages/packages.json');
 
 const section = '/decks/peru/sections/machu-picchu-packages';
-const active = inventory.packages.map(item => ({
+const inWindow = departure => departure.start >= inventory.startWindow.first && departure.start <= inventory.startWindow.last;
+const current = inventory.packages.map(item => ({ ...item, departures: item.departures.filter(inWindow) }))
+  .filter(item => item.departures.length);
+const active = current.map(item => ({
   ...item, departures: item.departures.filter(departure => !departure.holdingReason),
-}));
+})).filter(item => item.departures.length);
 const dates = active.flatMap((item) => item.departures.map((departure) => departure.start));
 
 test('the comparison exposes each dated departure and its source itinerary', async ({ page }) => {
@@ -19,6 +22,10 @@ test('the comparison exposes each dated departure and its source itinerary', asy
   const unresolved = await page.evaluate((targets) => targets.filter((target) =>
     !target || !document.getElementById(target.slice(1))), rendered.map((row) => row.target));
   expect(unresolved).toEqual([]);
+  expect(rendered.every(row => row.start >= '2027-06-01' && row.start <= '2027-06-08')).toBe(true);
+  expect(rendered.some(row => row.start === '2027-06-08')).toBe(true);
+  await expect(page.locator('#departure-364-2027-06-08')).toContainText('Jun 9, 2027');
+  await expect(page.locator('#departure-364-2027-06-12')).toHaveCount(0);
   for (const style of new Set(rendered.map((row) => row.style))) {
     const starts = rendered.filter((row) => row.style === style).map((row) => row.start);
     expect(starts).toEqual([...starts].sort());
@@ -55,10 +62,14 @@ test('the research and holding pages link back and keep rejected IDs separate', 
   expect(new Set(holdingIds).size).toBe(holdingIds.length);
   expect(holdingIds.filter((id) => activeIds.has(id))).toEqual([]);
   await page.goto(section + '/overview-reject.html');
-  for (const item of inventory.packages) {
+  for (const item of current) {
     for (const departure of item.departures.filter(d => d.holdingReason)) {
       const target = '#departure-' + item.id + '-' + departure.start;
-      await expect(page.locator('a[href="overview.html' + target + '"]')).toBeVisible();
+      if (activeIds.has(item.id)) {
+        await expect(page.locator('a[href="overview.html' + target + '"]')).toBeVisible();
+      } else {
+        await expect(page.locator(target)).toHaveCount(1);
+      }
     }
   }
   for (const item of inventory.holding) await expect(page.locator('main')).toContainText(item.name);

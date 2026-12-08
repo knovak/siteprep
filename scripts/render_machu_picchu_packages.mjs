@@ -2,8 +2,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const folder = new URL('../gh-pages/decks/peru/sections/machu-picchu-packages/', import.meta.url);
 const inventory = JSON.parse(readFileSync(new URL('packages.json', folder), 'utf8'));
-const { packages, holding, locations } = inventory;
-const ids = [...packages, ...holding].map(item => item.id);
+const { packages: allPackages, holding, locations, startWindow } = inventory;
+const ids = [...allPackages, ...holding].map(item => item.id);
 if (new Set(ids).size !== ids.length || ids.some(id => !Number.isInteger(id) || id < 100 || id > 999)) {
   throw new Error('Machu Picchu package IDs must be unique three-digit numbers.');
 }
@@ -44,7 +44,7 @@ function recordsByStyle(a, b) {
     || a.p.name.localeCompare(b.p.name);
 }
 
-for (const p of [...packages, ...holding.filter(item => item.departures)]) {
+for (const p of [...allPackages, ...holding.filter(item => item.departures)]) {
   if (!p.departures?.length) throw new Error('Missing departures for ' + p.id);
   p.departures = p.departures.map(d => ({ ...p.departureDefaults, ...d }))
     .sort((a, b) => a.start.localeCompare(b.start));
@@ -61,6 +61,14 @@ for (const p of [...packages, ...holding.filter(item => item.departures)]) {
     starts.add(d.start);
   }
 }
+// Scope the published comparison by the operator’s first itinerary day.
+const inWindow = d => d.start >= startWindow.first && d.start <= startWindow.last;
+const current = allPackages.map(p => ({ ...p, departures: p.departures.filter(inWindow) }))
+  .filter(p => p.departures.length);
+const packages = current.filter(p => p.departures.some(d => !d.holdingReason));
+const heldOnly = current.filter(p => p.departures.every(d => d.holdingReason));
+const archived = allPackages.map(p => ({ ...p, departures: p.departures.filter(d => !inWindow(d)) }))
+  .filter(p => p.departures.length);
 const departures = packages.flatMap(p => p.departures.map(d => ({ p, d }))).sort(recordsByStyle);
 const records = departures.filter(({ d }) => !d.holdingReason);
 const heldDates = departures.filter(({ d }) => d.holdingReason);
@@ -83,7 +91,7 @@ function row({ p, d }) {
     <td>${escape(d.general)}</td><td>${escape(d.party)}</td><td>${escape(operator)}</td><td>${escape(lodging)}</td></tr>`;
 }
 const pointers = [[637, 'Two rooms selected on a lodge trek'], [329, 'Seven-day rail departures'], [364, 'Two-day private rail trip']]
-  .filter(([id]) => packages.some(p => p.id === id && (id !== 637 || p.departures.some(d => d.party.startsWith('Two rooms selected')))))
+  .filter(([id]) => packages.some(p => p.id === id && (id !== 637 || p.departures.some(d => d.party?.startsWith('Two rooms selected')))))
   .map(([id,label]) => `<a href="#package-${id}">${label}</a>`).join(' · ');
 const pricedRooms = records.filter(({ d }) => d.roomQuote)
   .sort((a, b) => a.d.start.localeCompare(b.d.start));
@@ -152,11 +160,19 @@ function holdingList(items, empty) {
 const heldDateList = heldDates.map(({ p, d }) =>
   `<li><a href="overview.html#departure-${p.id}-${d.start}">${entryLabel(p)} · ${escape(displayDate(d.start))}</a> · ${escape(d.holdingReason)}</li>`
 ).join('');
+const archivedDetails = archived.map(p => {
+  const anchor = current.some(item => item.id === p.id) ? 'archive-' + p.id : 'package-' + p.id;
+  return `<li id="${anchor}"><strong>${entryLabel(p)}:</strong>
+    <ul class="departure-evidence">${p.departures.map(d => departureDetail(p, d)).join('')}</ul></li>`;
+}).join('');
 const holdingMarkup = `<h2>Research holding</h2><p>These options can be reconsidered when the stated condition changes.</p>
 ${heldDateList ? '<h3>Held departures on listed itineraries</h3><ul>' + heldDateList + '</ul><h3>Other itineraries</h3>' : ''}
+${heldOnly.length ? '<h3>Only held starts in the current window</h3><ul class="package-list">' + heldOnly.map(detail).join('') + '</ul>' : ''}
 ${holdingList(research, 'No leads currently in holding.')}
 <h2>User-rejected options</h2>
-${holdingList(rejected, 'No user-rejected options recorded.')}`;
+${holdingList(rejected, 'No user-rejected options recorded.')}
+<details><summary>Past research outside the current start window</summary>
+<ul class="package-list">${archivedDetails}</ul></details>`;
 function fillPage(name, blocks) {
   const url = new URL(name, folder);
   let html = readFileSync(url, 'utf8');
@@ -167,7 +183,10 @@ function fillPage(name, blocks) {
   }
   writeFileSync(url, html);
 }
+const startLabel = new Intl.DateTimeFormat('en-US', {month:'short', day:'numeric', year:'numeric', timeZone:'UTC'})
+  .formatRange(new Date(startWindow.first + 'T00:00:00Z'), new Date(startWindow.last + 'T00:00:00Z'));
 fillPage('overview.html', {
+  'start-window': escape(startLabel),
   'room-quotes': roomQuotes ? `<h2>Departures with room quotes</h2>
     <p>Each total covers all four adults. Open a date for the booking evidence and bed arrangement.</p>
     <ul class="room-quotes">${roomQuotes}</ul>` : '',
@@ -175,4 +194,7 @@ fillPage('overview.html', {
   'package-details': details,
   'package-locations': map,
 });
-fillPage('overview-reject.html', {'holding-records':holdingMarkup});
+fillPage('overview-reject.html', {
+  'start-window': escape(startLabel),
+  'holding-records': holdingMarkup,
+});
