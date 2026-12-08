@@ -19,13 +19,20 @@ try {
   for (const key of Object.keys(roots)) roots[key]=join(roots[key],'site-public');
   inputs = 'production build';
 } catch { console.log('Using the unbundled browser entry points for both versions.'); }
+let springTideSample = false;
 const server = createServer(async(req,res)=>{
   try {
     const url = new URL(req.url,'http://localhost');
     const [,version,...parts] = url.pathname.split('/');
     if (Object.hasOwn(roots,version) && parts.length && !parts.includes('..')) {
       const path=join(roots[version],...parts);
-      const data=await readFile(path);
+      let data=await readFile(path);
+      if(springTideSample && parts.join('/')==='phase-0/fixtures/noaa-seattle-hilo.json'){
+        const json=JSON.parse(data);
+        const heights=['3.800','-0.900','3.600','2.300','3.400','-0.300','3.050'];
+        json.predictions.forEach((event,i)=>{event.v=heights[i]??event.v;});
+        data=Buffer.from(JSON.stringify(json));
+      }
       const type=path.endsWith('.mjs')?'text/javascript':path.endsWith('.html')?'text/html':path.endsWith('.css')?'text/css':'application/json';
       res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store'});res.end(data);return;
     }
@@ -83,9 +90,11 @@ try {
   await mkdir('playwright-report',{recursive:true});
   await mkdir('screenshots',{recursive:true});
   await writeFile('playwright-report/tide-timing.json',JSON.stringify(report,null,2));
-  const ready='.current .tide-indicator[aria-label*="box spans"]';
+  springTideSample=true;
+  const ready='.current .tide-indicator[aria-label*="top edge marks the highest 10%"]';
   const cli=spawn('npm',['run','screenshot','--','--viewport-size','490,900','--wait-for-selector',ready,url('candidate'),'screenshots/tide-here-annual-page.png'],{stdio:'inherit'});
   assert.equal(await new Promise(resolve=>cli.on('close',resolve)),0);
+  await writeFile('playwright-report/tide-here-decile-page.png',await readFile('screenshots/tide-here-annual-page.png'));
   const page=await browser.newPage({viewport});
   await page.goto(url('candidate'));
   await page.waitForSelector(ready);
