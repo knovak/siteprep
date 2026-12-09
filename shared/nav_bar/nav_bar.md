@@ -1,7 +1,7 @@
 # SiteNav - shared header navigation bar
 
 Renders the header pill row - `🏠 Home`, `⬆️ Top of deck`, `🔺 Documents`,
-`🧪 Demos` - by replacing the page's `.card-header .tag` element.
+`🧪 Demos`, `🧭 Initiatives`, `◀`, `▶` - by replacing the page's `.card-header .tag` element.
 
 This was previously a `buildHeaderTags()` function copied byte-for-byte into all
 fifteen decks' `assets/scripts.js`, with its `.tag-nav` rules copied into all
@@ -44,16 +44,26 @@ when the page has no mount point.
 
 | Option | Default | Meaning |
 |---|---|---|
-| `buttons` | `['home', 'top', 'documents', 'demos']` | Which buttons, in order |
+| `buttons` | `['home', 'top', 'documents', 'demos', 'initiatives', 'back', 'forward']` | Which buttons, in order |
 | `current` | none | Button id to mark with `.is-current` and `aria-current="page"` |
 | `docsHref` | the footer's Google Drive link | Override the Documents target |
 | `mount` | `.card-header .tag` | Selector for the element to replace |
 
-Available button ids: `home`, `top`, `documents`, `demos`, `initiatives`.
+Available button ids: `home`, `top`, `documents`, `demos`, `initiatives`, `back`, `forward`.
 
 `top` renders only when the page is **inside** a collection entry - it points at
 `decks/<deck>/index.html` from a deck page, and reads "Top of deck". On a TOC
 page it is skipped, because it would duplicate Home.
+
+`back` and `forward` are icon-only native buttons after the navigation links.
+They call `window.history.back()` and `window.history.forward()` so the same
+session history is used in a browser or an installed standalone web app. They
+have accessible names, tooltips, keyboard focus indicators, and 44px minimum
+touch targets on coarse-pointer devices. Both remain available: the History
+API does not reliably expose whether either direction has an entry. If there
+is no entry in that direction, the browser does nothing. No history is stored
+or managed by SiteNav itself. Custom `buttons` arrays still control which
+buttons appear.
 
 ### `SiteNav.versionRoot()`
 

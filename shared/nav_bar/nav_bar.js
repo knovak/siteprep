@@ -16,7 +16,7 @@
   var DEFAULT_DOCS_HREF =
     'https://drive.google.com/drive/folders/1BDF-8Vz_8P5PIH_78GikTFfYA_ZtOoUS?usp=drive_link';
 
-  var DEFAULT_BUTTONS = ['home', 'top', 'documents', 'demos', 'initiatives'];
+  var DEFAULT_BUTTONS = ['home', 'top', 'documents', 'demos', 'initiatives', 'back', 'forward'];
 
   /**
    * Collections that own a "top of" button. The key is the path segment; the
@@ -117,7 +117,9 @@
       home: { href: resolve('index.html', root), label: 'Home', icon: '🏠' },
       documents: { href: options.docsHref || docsHref(), label: 'Documents', icon: '🔺' },
       demos: { href: resolve('demos/index.html', root), label: 'Demos', icon: '🧪' },
-      initiatives: { href: resolve('initiatives/index.html', root), label: 'Initiatives', icon: '🧭' }
+      initiatives: { href: resolve('initiatives/index.html', root), label: 'Initiatives', icon: '🧭' },
+      back: { label: 'Back', icon: '◀', action: function () { global.history.back(); } },
+      forward: { label: 'Forward', icon: '▶', action: function () { global.history.forward(); } }
     };
 
     // "Top of" only exists when the page is inside a collection entry. On a TOC
@@ -157,7 +159,24 @@
 
     wanted.forEach(function (id) {
       var spec = specs[id];
-      if (!spec || !spec.href) return;
+      if (!spec) return;
+
+      // These are actions on the browser's session history, not page links.
+      // Keep both available: the History API cannot reliably tell us whether
+      // an entry exists in either direction. At either end it simply does nothing.
+      if (spec.action) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'tag history-control';
+        button.textContent = spec.icon;
+        button.setAttribute('aria-label', spec.label);
+        button.title = spec.label;
+        button.addEventListener('click', spec.action);
+        nav.appendChild(button);
+        return;
+      }
+
+      if (!spec.href) return;
 
       var link = document.createElement('a');
       link.className = 'tag';
