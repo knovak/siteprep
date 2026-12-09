@@ -27,3 +27,30 @@
 .tag-nav .tag.is-current {
   font-weight: 600;
 }
+
+/* Native buttons inherit the deck's pill colors without the browser's button
+   chrome. Keep a clear focus indicator and a comfortable touch target. */
+.tag-nav button.history-control {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  box-sizing: border-box;
+  font-family: inherit;
+  line-height: inherit;
+  justify-content: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  cursor: pointer;
+}
+
+.tag-nav button.history-control:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .tag-nav button.history-control {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
