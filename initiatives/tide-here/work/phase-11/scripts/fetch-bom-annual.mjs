@@ -2,24 +2,24 @@ import {execFile} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import {basename, join} from 'node:path';
 import {promisify} from 'node:util';
 import {gzipSync} from 'node:zlib';
 
 import {addBomUtcOffsets, parseBomAnnualBbox, parseBomCoordinates, parseBomDatum} from '../src/bom-annual-pdf.mjs';
 
 const run = promisify(execFile);
-const [selectionPath, sourceOutputPath, manifestOutputPath] = process.argv.slice(2);
+const [selectionPath, sourceOutputPath, manifestOutputPath, pdfDirectory] = process.argv.slice(2);
 
-if (!selectionPath || !sourceOutputPath || !manifestOutputPath) {
-  console.error('Usage: node fetch-bom-annual.mjs <selection.json> <source.json.gz> <manifest.json>');
+if (!selectionPath || !sourceOutputPath || !manifestOutputPath || !pdfDirectory) {
+  console.error('Usage: node fetch-bom-annual.mjs <selection.json> <source.json.gz> <manifest.json> <local-pdf-directory>');
   process.exitCode = 2;
 } else {
   const selection = JSON.parse(await readFile(selectionPath, 'utf8'));
   if (selection.schema !== 'tide-here/bom-annual-port-selection/v1' || !Array.isArray(selection.ports)) {
     throw new Error('Unsupported Bureau annual port selection');
   }
-  if (!/^\d{4}-bom-v\d+$/.test(selection.datasetVersion ?? '')) {
+  if (!Number.isInteger(selection.year) || !new RegExp(`^${selection.year}-bom-v\\d+$`).test(selection.datasetVersion ?? '')) {
     throw new Error('Bureau annual port selection requires an immutable datasetVersion');
   }
   const temporaryDirectory = await mkdtemp(join(tmpdir(), 'tide-here-bom-'));
@@ -27,9 +27,13 @@ if (!selectionPath || !sourceOutputPath || !manifestOutputPath) {
     const sourceFiles = [];
     const ports = [];
     for (const [index, port] of selection.ports.entries()) {
-      const response = await fetch(port.sourceUrl, {headers: {'user-agent': 'Tide Here annual tide-table preparation'}});
-      if (!response.ok) throw new Error(`${port.sourceUrl} returned HTTP ${response.status}`);
-      const bytes = Buffer.from(await response.arrayBuffer());
+      const source = new URL(port.sourceUrl);
+      const fileName = basename(source.pathname);
+      if (source.origin !== 'https://www.bom.gov.au'
+          || !new RegExp(`^IDO59001_${selection.year}_[A-Z]+_TP\\d+\\.pdf$`).test(fileName)) {
+        throw new Error(`Unexpected Bureau PDF name or origin for ${port.id}`);
+      }
+      const bytes = await readFile(join(pdfDirectory, fileName));
       const checksum = createHash('sha256').update(bytes).digest('hex');
       const pdfPath = join(temporaryDirectory, `${index}.pdf`);
       const bboxPath = join(temporaryDirectory, `${index}.html`);
@@ -39,6 +43,9 @@ if (!selectionPath || !sourceOutputPath || !manifestOutputPath) {
         run('pdftotext', ['-layout', pdfPath, '-'], {maxBuffer: 10 * 1024 * 1024}),
         readFile(bboxPath, 'utf8'),
       ]);
+      if (!new RegExp(`\\b${selection.year}\\s*$`, 'm').test(layoutText.split('\f')[0].split('\n').slice(0, 15).join('\n'))) {
+        throw new Error(`${port.name}: PDF header does not show ${selection.year}`);
+      }
       const coordinates = parseBomCoordinates(layoutText);
       const datum = parseBomDatum(layoutText);
       let parsedPredictions;

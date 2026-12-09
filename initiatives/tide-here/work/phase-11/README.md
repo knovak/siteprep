@@ -37,7 +37,8 @@ and not from `/init`:
 node initiatives/tide-here/work/phase-11/scripts/fetch-bom-annual.mjs \
   initiatives/tide-here/work/phase-11/data/bom-port-selection-2026.json \
   initiatives/tide-here/work/phase-11/data/bom-annual-2026.source.json.gz \
-  initiatives/tide-here/work/phase-11/data/bom-annual-2026.manifest.json
+  initiatives/tide-here/work/phase-11/data/bom-annual-2026.manifest.json \
+  /path/to/official-bureau-pdfs
 
 node initiatives/tide-here/work/phase-11/scripts/prepare-australia.mjs \
   initiatives/tide-here/work/phase-11/data/bom-annual-2026.source.json.gz \
@@ -48,7 +49,7 @@ node initiatives/tide-here/work/phase-11/scripts/prepare-australia.mjs \
   --catalogue
 ```
 
-The fetcher downloads only the selected official PDFs, records the immutable
+The preparation script reads only the selected official PDFs from a local folder, records the immutable
 dataset version plus byte size and SHA-256 for each one in the manifest, uses
 Poppler's positioned-text output to reconstruct all
 months, validates coordinates and datum, and converts each local source time
@@ -138,3 +139,51 @@ changed manifest or damaged selected object is detected on the next request.
 `australia-shards.test.mjs` compares every port's complete normalized forecast
 with the v1 reader, including the October daylight-saving transition, and
 checks exact preservation of every annual event.
+
+## New Year rollover (Stage 4 and later)
+
+Keep the existing annual archive active while adding the next year. Starting on
+December 28 local time, a five-day window can require two files. The registry
+keeps the original catalogue reference and an optional `annualDataRefs` map of
+year to immutable archive. Initialization verifies every shard before changing
+the registry; subsequent FES imports retain any installed Bureau years.
+A mixed forecast returns separate source records for each year, never mixes
+datums, and fails explicitly if any required year is absent. The annual arrow
+uses the first displayed local year; the yearly calculation includes local
+January 1 tides whose UTC timestamps are December 31. When available, the last
+December tide supplies the January 1 pre-first-event arrow cycle.
+
+For the 2027 release:
+
+1. Reconcile the [Bureau's annual indexes][bureau-index] with the existing
+   station IDs and IANA zones; do not assume that a URL's year is its only
+   change. Prepare a new selection and verify the required attribution as
+   printed in the 2027 tables. Do not substitute AHO files or an approximate
+   prediction for the Bureau archive.
+2. When automated acquisition is not permitted, use official PDFs obtained
+   through a permitted channel. Place them in a local folder with their
+   official filenames. Pass that folder as the fourth argument to
+   `fetch-bom-annual.mjs`, which performs no network requests in that mode and
+   still records the source URL, downloaded PDF's checksum, and event count.
+3. Verify the generated selection, manifest and compressed source. Generate
+   `fixtures/australia-prepared-2027.mjs` with `prepare-australia.mjs --module`,
+   then add its loader to `fixtures/australia-annual-releases.mjs`. Keep the
+   original catalogue intact. The supplemental year must cover the same
+   station IDs as the base catalogue. If the Bureau inventory changes, review
+   the catalogue migration separately rather than dropping a port silently.
+4. Initialize only the test site first and check `GET /health` for the new
+   `annualDatasets` entry. For Brisbane Bar and Sydney (Fort Denison), check
+   the five-day windows starting December 27, December 28 and January 1 in
+   each port's local time. Compare the displayed January 1 events with the
+   Bureau PDFs, confirm both years are official on a mixed response, and
+   check that the arrow uses 2026 until January 1, then 2027. Sydney should
+   show UTC+11 in January and Brisbane UTC+10. Do not activate production
+   merely because the synthetic regression passes.
+
+The December 9, 2026 production check found that both ports returned five
+official days starting December 27, but `dataset-year-unavailable` for windows
+starting December 28 and January 1. The regression covers both station zones
+and both years, using a synthetic 2027 archive until the official files can be
+prepared. No 2027 archive is registered by this code alone.
+
+[bureau-index]: https://www.bom.gov.au/oceanography/projects/ntc/tide_tables.shtml

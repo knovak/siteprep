@@ -2,7 +2,7 @@ import {
   activateImportedJsonDataset,
   importJsonDatasetObject,
 } from '../../phase-10/src/json-dataset.mjs';
-import {initializeProviderRegistry} from '../../phase-10/src/provider-registry.mjs';
+import {initializeProviderRegistry, loadActiveProviderRegistry} from '../../phase-10/src/provider-registry.mjs';
 import {stageFourProviderRegistry} from '../fixtures/provider-registry.mjs';
 
 const ATLAS = Object.freeze({
@@ -34,11 +34,14 @@ function validateGlobalDataset(dataset) {
   return dataset;
 }
 
-function importedRegistry(dataset) {
+function importedRegistry(dataset, active) {
   const safeVersion = dataset.version.toLowerCase().replace(/[^a-z0-9.-]+/g, '-');
+  const existingAustralia = active?.providers.find(provider => provider.id === 'australia-standard-ports');
+  const annualVersions = Object.values(existingAustralia?.annualDataRefs ?? {}).map(ref => ref.version);
+  const archiveSuffix = annualVersions.length ? `-au-years-${annualVersions.join('-')}` : '';
   return {
     ...stageFourProviderRegistry,
-    version: `stage-4-global-${safeVersion}-au-ports-r2`,
+    version: `stage-4-global-${safeVersion}-au-ports-r2${archiveSuffix}`,
     preparedAt: dataset.preparedAt,
     providers: stageFourProviderRegistry.providers.map(provider => (
       provider.id === 'fes2022'
@@ -51,7 +54,8 @@ function importedRegistry(dataset) {
             },
             attribution: dataset.attribution,
           }
-        : {...provider}
+        : provider.id === 'australia-standard-ports' && existingAustralia?.annualDataRefs
+          ? {...existingAustralia} : {...provider}
     )),
   };
 }
@@ -102,7 +106,8 @@ export async function importFesDataset({request, url, store, now = () => new Dat
     if (!Array.isArray(payload?.objects)) throw new Error('The imported FES object inventory is required');
     await validateInventory(store, dataset, payload.objects);
     const imported = await activateImportedJsonDataset(store, payload, {now});
-    const registry = await initializeProviderRegistry(store, importedRegistry(dataset), {now, verifyObjectsFor: ['australia-standard-ports']});
+    const active = await loadActiveProviderRegistry(store);
+    const registry = await initializeProviderRegistry(store, importedRegistry(dataset, active.registry), {now, verifyObjectsFor: ['australia-standard-ports']});
     return {dataset: imported, registry};
   }
   throw new Error('Unknown dataset import route');

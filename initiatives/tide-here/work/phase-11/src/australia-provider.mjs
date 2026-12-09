@@ -1,4 +1,4 @@
-import {placeInstantInRow} from '../../phase-1/src/day-model.mjs';
+import {localDateForInstant, localMidnightUtc, placeInstantInRow} from '../../phase-1/src/day-model.mjs';
 import {loadVerifiedDatasetObject, verifyDatasetVersion} from '../../phase-10/src/json-dataset.mjs';
 import {buildExtremityRecord} from '../../phase-15/src/extremity.mjs';
 
@@ -103,17 +103,30 @@ async function loadPortEvents(store, descriptor, stationId) {
   return {dataset, station, events};
 }
 
+function annualDescriptor(descriptor, year) {
+  const dataRef = descriptor.annualDataRefs?.[String(year)];
+  return dataRef ? {...descriptor, dataRef} : descriptor;
+}
+
+async function loadPortYear(store, descriptor, stationId, year) {
+  const result = await loadPortEvents(store, annualDescriptor(descriptor, year), stationId);
+  if (result.dataset.dataset.year !== year) {
+    throw datasetError(
+      `Australian predictions are not loaded for ${year}`,
+      'dataset-year-unavailable',
+    );
+  }
+  return result;
+}
+
 // Ranks heights against the port's stored annual predictions (Phase 15).
 export async function extremityAustralianStandardPort({store, request, descriptor, now = () => new Date()}) {
   const stationId = request?.station?.id;
   const year = request?.year;
   if (!stationId || !Number.isInteger(year)) throw new Error('Australian extremity requires a station and a year');
-  const {dataset, station, events} = await loadPortEvents(store, descriptor, stationId);
-  if (dataset.dataset.year !== year) {
-    const error = new Error(`Australian predictions are loaded only for ${dataset.dataset.year}`);
-    error.code = 'dataset-year-unavailable';
-    throw error;
-  }
+  const {station, events} = await loadPortYear(store, descriptor, stationId, year);
+  const from = Date.parse(localMidnightUtc(`${year}-01-01`, station.timeZone));
+  const to = Date.parse(localMidnightUtc(`${year + 1}-01-01`, station.timeZone));
   return buildExtremityRecord({
     provider: descriptor.id,
     stationId: station.id,
@@ -121,7 +134,7 @@ export async function extremityAustralianStandardPort({store, request, descripto
     unit: 'm',
     year,
     events: events
-      .filter(event => event.unit === 'm' && String(event.at).slice(0, 4) === String(year))
+      .filter(event => event.unit === 'm' && Date.parse(event.at) >= from && Date.parse(event.at) < to)
       .map(event => ({type: event.type, height: event.height})),
     computedAt: now(),
   });
@@ -129,21 +142,38 @@ export async function extremityAustralianStandardPort({store, request, descripto
 
 export async function forecastAustralianStandardPort({store, request, descriptor}) {
   validateRequest(request);
-  const {dataset, station, events} = await loadPortEvents(store, descriptor, request.station.id);
-  if (request.rows.some(row => Number(row.date.slice(0, 4)) !== dataset.dataset.year)) {
-    const error = new Error(`Australian predictions are loaded only for ${dataset.dataset.year}`);
-    error.code = 'dataset-year-unavailable';
-    throw error;
+  const years = [...new Set(request.rows.map(row => Number(row.date.slice(0, 4))))];
+  const archives = await Promise.all(years.map(year => loadPortYear(store, descriptor, request.station.id, year)));
+  const {station} = archives[0];
+  for (const {dataset, station: port} of archives) {
+    if (request.timeZone !== port.timeZone) throw new Error('Forecast time zone does not match the Australian port');
+    if (station.datum !== port.datum) {
+      throw datasetError('Australian prediction datum differs between annual tables', 'dataset-date-unavailable');
+    }
+    if (request.rows.some(row => Number(row.date.slice(0, 4)) === dataset.dataset.year
+        && (row.date < dataset.dataset.coverageStart || row.date > dataset.dataset.coverageEnd))) {
+      throw datasetError(
+        `Australian prediction coverage is ${dataset.dataset.coverageStart} through ${dataset.dataset.coverageEnd}`,
+        'dataset-date-unavailable',
+      );
+    }
   }
-  if (request.rows.some(row => row.date < dataset.dataset.coverageStart || row.date > dataset.dataset.coverageEnd)) {
-    const error = new Error(`Australian prediction coverage is ${dataset.dataset.coverageStart} through ${dataset.dataset.coverageEnd}`);
-    error.code = 'dataset-date-unavailable';
-    throw error;
-  }
-  if (request.timeZone !== station.timeZone) throw new Error('Forecast time zone does not match the Australian port');
 
   const days = emptyDays(request.rows);
   const start = Date.parse(request.rows[0].startUtc);
+  const events = archives.flatMap(archive => archive.events);
+  // The first arrow cycle on January 1 can start with the final December tide.
+  // That lookback is optional; it cannot force a valid January forecast to fall back.
+  const previousYear = Number(localDateForInstant(start - 1, station.timeZone).slice(0, 4));
+  if (!years.includes(previousYear) && descriptor.annualDataRefs) {
+    const previous = await loadPortYear(store, descriptor, station.id, previousYear).catch(error => {
+      if (['dataset-year-unavailable', 'coverage-unavailable', 'stored-dataset-unavailable'].includes(error.code)) return null;
+      throw error;
+    });
+    if (previous?.station.datum === station.datum && previous.station.timeZone === station.timeZone) {
+      events.push(...previous.events);
+    }
+  }
   let previousTide = null;
   for (const event of events) {
     if (Date.parse(event.at) < start
@@ -166,9 +196,9 @@ export async function forecastAustralianStandardPort({store, request, descriptor
   const warnings = [];
   if (eventCount === 0) warnings.push({
     code: 'tides-unavailable',
-    message: `No stored Australian predictions are available for these ${dataset.dataset.year} dates.`,
+    message: `No stored Australian predictions are available for these dates.`,
   });
-  if (!dataset.dataset.isOfficial) warnings.push({
+  if (archives.some(({dataset}) => !dataset.dataset.isOfficial)) warnings.push({
     code: 'fixture-data',
     message: 'Synthetic Stage 3 fixture only; no Bureau or Australian Hydrographic Office predictions are included.',
   });
@@ -189,7 +219,7 @@ export async function forecastAustralianStandardPort({store, request, descriptor
     timeZone: station.timeZone,
     days,
     previousTide,
-    sources: [{
+    sources: archives.map(({station, dataset}) => ({
       provider: descriptor.id,
       country: station.country,
       stationId: station.id,
@@ -207,7 +237,7 @@ export async function forecastAustralianStandardPort({store, request, descriptor
       dataClass: dataset.dataset.dataClass,
       approximate: !dataset.dataset.isOfficial,
       official: dataset.dataset.isOfficial,
-    }],
+    })),
     warnings,
   };
 }

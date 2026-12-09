@@ -34,6 +34,16 @@ export function validateProviderRegistry(registry) {
     if (provider.execution === 'server-stored' && provider.status !== 'planned' && !provider.dataRef) {
       throw new Error(`Stored provider ${provider.id} requires a dataset reference`);
     }
+    if (provider.annualDataRefs !== undefined) {
+      if (provider.execution !== 'server-stored' || !provider.dataRef
+          || !provider.annualDataRefs || typeof provider.annualDataRefs !== 'object'
+          || Array.isArray(provider.annualDataRefs)
+          || Object.entries(provider.annualDataRefs).some(([year, ref]) => (
+            !/^\d{4}$/.test(year) || !ref?.id || !ref?.version
+          ))) {
+        throw new Error(`Invalid annual dataset references for ${provider.id}`);
+      }
+    }
     if (provider.execution === 'browser-direct' && provider.dataRef) {
       throw new Error(`Browser provider ${provider.id} cannot reference stored data`);
     }
@@ -62,16 +72,27 @@ function registryKey(registry) {
 async function verifiedReferences(store, registry, {verifyObjectsFor = []} = {}) {
   // Provider manifests are independent; preserve registry order while overlapping
   // their object-store round trips. Selected-object checks remain per provider.
-  return Promise.all(registry.providers.filter(provider => provider.dataRef).map(async provider => {
+  const refs = registry.providers.flatMap(provider => {
+    const primary = provider.dataRef ? [{provider, dataset: provider.dataRef}] : [];
+    const annual = Object.entries(provider.annualDataRefs ?? {}).map(([year, dataset]) => (
+      {provider, dataset, year: Number(year)}
+    ));
+    return [...primary, ...annual];
+  });
+  return Promise.all(refs.map(async ({provider, dataset, year}) => {
     const verified = await verifyDatasetVersion(
       store,
-      provider.dataRef,
+      dataset,
       verifyObjectsFor.includes(provider.id) ? {verifyObjects: true} : undefined,
     );
     if (!verified.ready) throw new Error(`Dataset for ${provider.id} is not ready: ${verified.reason}`);
+    if (year !== undefined && verified.manifest.dataset.year !== year) {
+      throw new Error(`Dataset year for ${provider.id} does not match ${year}`);
+    }
     return {
       provider: provider.id,
-      dataset: provider.dataRef,
+      dataset,
+      ...(year === undefined ? {} : {year}),
       manifestKey: verified.manifestKey,
       manifestSha256: verified.manifestSha256,
     };
