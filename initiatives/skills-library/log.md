@@ -1,0 +1,9 @@
+# Log
+
+## 2026-12-08 — Decide where skills whose content cannot be public are kept
+
+Proposed keeping confidential originals outside siteprep and importing only reviewed generic copies. Alternatives and reversal criteria are in decisions.md; the recommendation takes effect only if the user merges this proposal.
+
+## 2026-12-08 — Draft objectives.md - what "done" would mean, drawing on background.md and notes/design-outline-20261204.md
+
+Drafted objectives.md with observable acceptance evidence for portable downloads, examples, imports, refinement, explicit releases and model evaluation. Preserved the user decisions; seeded specification work and the cost authorization needed before paid evaluations. Confidential storage remains a proposal for user review.
