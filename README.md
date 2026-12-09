@@ -18,7 +18,8 @@ This repository holds experimental deck content and a simple static build pipeli
 - **rockies-2026** – Past deck for Westcliffe, Santa Fe, and Taos in September 2026.
 - **eclipse-2028** – Future deck for the July 22, 2028 eclipse across Australia and New Zealand, with local timings and path maps.
 - **ecuador** – Future planning for Ecuador, beginning with boat-based exploration of the Galápagos Islands.
-- **peru** – Future planning for Machu Picchu, the Sacred Valley, and Cusco alongside a Galápagos cruise.
+- **peru** – June 2027 planning for Lima, Cuzco, Machu Picchu and Puno on Lake Titicaca.
+- **chile** – Option deck for Santiago, May 15–21, 2027. Its deck assets use the standard blue stylesheet and the same service-worker, SiteNav and CollapsibleTopics loader as Peru. Both decks use StandardMap for location maps and EventDateFilter on their dated city pages.
 
 
 The US West, Rockies 2026, and Eclipse 2028 decks use the existing deck asset
