@@ -1,18 +1,10 @@
 {
   "title": "Skills Library",
   "summary": "Publish my agent skills from a top-level skills/ area so anyone can install, test, and adapt them in the LLM they prefer.",
-  "stage": "shaped",
+  "stage": "specified",
   "value": "high",
   "outputs": [],
   "todo": [
-    {
-      "id": "draft-spec",
-      "title": "Draft spec.md with alternatives for the Skills Library objectives and recorded decisions",
-      "state": "actionable",
-      "value": "high",
-      "effort": "medium",
-      "advances_stage": true
-    },
     {
       "id": "authorize-paid-evals",
       "title": "Authorize the model/service and spending ceiling before paid skill evaluations",
@@ -21,6 +13,14 @@
       "effort": "small",
       "advances_stage": false,
       "blocked_by": "cost:user authorization of the model/service and per-run spending ceiling before any paid skill evaluations; no paid evaluation is authorized by the sweep"
+    },
+    {
+      "id": "draft-plan",
+      "title": "Draft plan.md and test-plan.md for the Skills Library specification, separating initiative prototypes from repository integration and publication authorization",
+      "state": "actionable",
+      "value": "high",
+      "effort": "medium",
+      "advances_stage": true
     }
   ]
 }

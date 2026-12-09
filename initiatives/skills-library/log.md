@@ -7,3 +7,7 @@ Proposed keeping confidential originals outside siteprep and importing only revi
 ## 2026-12-08 — Draft objectives.md - what "done" would mean, drawing on background.md and notes/design-outline-20261204.md
 
 Drafted objectives.md with observable acceptance evidence for portable downloads, examples, imports, refinement, explicit releases and model evaluation. Preserved the user decisions; seeded specification work and the cost authorization needed before paid evaluations. Confidential storage remains a proposal for user review.
+
+## 2026-12-09 — Draft spec.md with alternatives for the Skills Library objectives and recorded decisions
+
+Drafted the Skills Library specification: canonical discovery paths, pinned release registry and recovery, complete packages, import and reimport review, runtime and evaluation acceptance, and explicit integration boundaries. Rechecked primary format and installer documentation; the standalone tag-bookmarks script suite passed 26 tests. Seeded draft-plan and retained the paid-evaluation cost blocker.
