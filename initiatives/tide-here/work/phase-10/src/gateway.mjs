@@ -83,6 +83,7 @@ export function createProviderGatewayApp({
               status: provider.status,
               execution: provider.execution,
               dataset: provider.dataRef ?? null,
+              ...(provider.annualDataRefs ? {annualDatasets: provider.annualDataRefs} : {}),
             })),
           });
         }
