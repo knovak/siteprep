@@ -55,13 +55,19 @@ async function setValue(page, selector, value) {
  *  `hash` is the part of the address after the page, starting with "#".
  *  Each group keeps most of its controls under a Details section that starts
  *  closed; most tests here are about what the controls do, so every Details
- *  section is opened unless `details: 'closed'` is asked for. */
-async function openBeta(page, hash = '', { details = 'open' } = {}) {
+ *  section is opened unless `details: 'closed'` is asked for.
+ *
+ *  The page reads cloud presets from the folders in its cloud-presets.json.
+ *  So that no test depends on a real folder, every test replaces that
+ *  configuration: with none, unless `cloud` gives one, or `cloud: 'embedded'`
+ *  keeps the page's own. */
+async function openBeta(page, hash = '', { details = 'open', cloud = { sources: [] } } = {}) {
   const problems = { errors: [], requests: [] };
   page.on('pageerror', (error) => problems.errors.push(String(error)));
   page.on('request', (request) => {
     if (!request.url().startsWith('blob:') && !request.url().split('#')[0].endsWith(BETA)) problems.requests.push(request.url());
   });
+  if (cloud !== 'embedded') await page.addInitScript((config) => { window.sbdcCloudPresets = config; }, cloud);
   await page.goto(BETA + hash);
   await settled(page);
   if (details === 'open') await openAllDetails(page);
@@ -127,6 +133,59 @@ const readout = async (page) => {
 async function chooseShells(page, value) {
   await page.locator('#shells').selectOption(value);
   await settled(page);
+}
+
+/* ---- cloud presets: a stand-in for a shared Google Drive folder ---- */
+
+const CORS = { 'access-control-allow-origin': '*' };
+const CLOUD_CONFIG = {
+  timeout_seconds: 10,
+  sources: [{ kind: 'google-drive', label: 'Shared presets', folder: '1AbCdEfGhIjKlMnOpQrStUv',
+    key: 'AIzaTESTKEY0123456789abcdefghijklmnop' }],
+};
+/** The folder's files: a YAML file, a JSON file, a Google Doc, a file with a
+ *  mistake, a copy of a built-in preset, and a file that is not a preset. */
+const CLOUD_FILES = [
+  { id: 'f1', name: '10-quito.yaml', mimeType: 'application/x-yaml', body: [
+    'name: Quito, Ecuador, an hour after sunset, March 20', 'category: Places',
+    'description: The equator at the March equinox, an hour after sunset.',
+    'author: Ken Novak', 'created: 2026-12-09', 'source: a test fixture', '',
+    'observer:', '  latitude: -0.2', '  date: Mar 20', '  time: sunset +60', ''].join('\n') },
+  { id: 'f2', name: '20-oslo.json', mimeType: 'application/json', body: JSON.stringify({
+    name: 'Oslo midsummer', category: 'High latitudes', description: 'Oslo near midsummer, when the sky never gets dark.',
+    author: 'A. Tester', created: '2026-12-01',
+    observer: { latitude: 59.9, date: 'Jun 21', time: '23:30' }, display: { moon: 'off' } }, null, 2) },
+  { id: 'f3', name: '30-bad.yaml', mimeType: 'text/plain', body: 'name: Bad\ndescription: x\nobserver:\n  latitude: north\n' },
+  { id: 'f4', name: '40-doc.yaml', mimeType: 'application/vnd.google-apps.document',
+    body: '﻿name: “From a Google Doc”\r\ndescription: Written in a Google Doc.\r\nobserver:\r\n  latitude: 10\r\n' },
+  { id: 'f5', name: '50-copy.yaml', mimeType: 'text/plain',
+    body: 'name: New York City, 30 minutes after sunset, October 20\ndescription: A copy.\nobserver:\n  latitude: 40.7\n' },
+  { id: 'f6', name: 'README.txt', mimeType: 'text/plain', body: 'not a preset' },
+];
+
+/** Answer the Drive API for CLOUD_CONFIG's folder with `files`. With
+ *  `hold: true` the folder's list is not sent until `release()` is called,
+ *  so a test can look at the page while the folder has not yet answered.
+ *  Returns { answered, release }. */
+async function routeDrive(page, files, { hold = false } = {}) {
+  let release = () => {};
+  const held = hold ? new Promise((resolve) => { release = resolve; }) : Promise.resolve();
+  const counter = { answered: 0, release: () => release() };
+  await page.route('https://www.googleapis.com/drive/v3/files?**', async (route) => {
+    await held;
+    counter.answered++;
+    await route.fulfill({ contentType: 'application/json', headers: CORS, body: JSON.stringify({
+      files: files.map(({ id, name, mimeType, body }) => ({ id, name, mimeType, size: String(body.length) })),
+    }) });
+  });
+  await page.route('https://www.googleapis.com/drive/v3/files/**', async (route) => {
+    const id = new URL(route.request().url()).pathname.split('/')[4];
+    const file = files.find((f) => f.id === id);
+    counter.answered++;
+    await route.fulfill(file ? { contentType: 'text/plain', headers: CORS, body: file.body }
+      : { status: 404, contentType: 'application/json', headers: CORS, body: '{"error":{"message":"File not found"}}' });
+  });
+  return counter;
 }
 
 test.describe('SBDC beta', () => {
@@ -1016,6 +1075,167 @@ test.describe('SBDC beta', () => {
     expect(overflow).toBeLessThanOrEqual(0);
     await page.locator('#close-presets').click();
     await expect(page.locator('#presets')).toBeHidden();
+    expect(problems.errors).toEqual([]);
+  });
+
+  // ---- cloud presets: read from a shared folder while the page starts ----
+
+  test('cloud presets join the list while the page starts, with who made them and where they came from', async ({ page }) => {
+    const drive = await routeDrive(page, CLOUD_FILES, { hold: true });
+    const problems = await openBeta(page, '', { details: 'closed', cloud: CLOUD_CONFIG });
+    // the sky is drawn while the folder has not answered: nothing waits for it
+    expect(drive.answered).toBe(0);
+    await expect(page.locator('#preset-browse')).toHaveText('Browse presets (6)');
+    await page.locator('#preset-browse').click();
+    const status = page.locator('#preset-cloud');
+    await expect(status).toHaveAttribute('data-state', 'loading');
+    await expect(status).toContainText('Loading cloud presets from Shared presets');
+    // the built-in presets can be used meanwhile
+    await expect(page.locator('#preset-list .preset-item')).toHaveCount(6);
+
+    // the list is drawn again as they arrive, while it is open
+    drive.release();
+    await expect(status).toHaveAttribute('data-state', 'loaded');
+    await expect(status).toContainText('3 cloud presets from Shared presets');
+    await expect(page.locator('#preset-count')).toHaveText('9 presets');
+    await expect(page.locator('#preset-browse')).toHaveText('Browse presets (9)');
+    // a cloud preset is listed under the category its file names, marked, with its metadata
+    const quito = page.locator('.preset-item', { hasText: 'Quito' });
+    await expect(quito.locator('.preset-item-cloud')).toHaveText('cloud');
+    await expect(quito.locator('.preset-item-meta')).toHaveText('by Ken Novak · 2026-12-09 · source: a test fixture · from Shared presets');
+    await expect(page.locator('.preset-cat')).toHaveText(['Places', 'Compared with sdross0', 'High latitudes', 'Other', 'Cloud presets']);
+    // a file with a mistake is named, with its mistake, and the rest load
+    await status.locator('summary').click();
+    await expect(status).toContainText('Files not loaded (2)');
+    await expect(status).toContainText('30-bad.yaml: line 4: observer.latitude: expected a number');
+    await expect(status).toContainText('50-copy.yaml: another preset is already named "New York City, 30 minutes after sunset, October 20"');
+    // "cloud" and an author are words the filter finds
+    await page.locator('#preset-search').fill('cloud');
+    await expect(page.locator('#preset-list .preset-item')).toHaveCount(3);
+    await page.locator('#preset-search').fill('ken novak');
+    await expect(page.locator('#preset-list .preset-item')).toHaveCount(1);
+    await page.locator('#preset-search').fill('');
+
+    // a YAML file
+    await quito.click();
+    await settled(page);
+    await expect(page.locator('#preset-name')).toHaveText('Quito, Ecuador, an hour after sunset, March 20');
+    await expect(page.locator('#preset-meta')).toHaveText('by Ken Novak · 2026-12-09 · source: a test fixture · from Shared presets');
+    await expect(page.locator('#lat-num')).toHaveValue('-0.2');
+    await expect(page.locator('#readout-sub')).toContainText('60 min after sunset');
+    // a JSON file, whose Moon is off
+    await choosePreset(page, 'Oslo', { details: 'closed' });
+    await expect(page.locator('#preset-category')).toHaveText('High latitudes');
+    await expect(page.locator('#lat-num')).toHaveValue('59.9');
+    await expect(page.locator('#moon')).toHaveValue('off');
+    // a Google Doc, exported as text
+    await choosePreset(page, 'From a Google Doc', { details: 'closed' });
+    await expect(page.locator('#lat-num')).toHaveValue('10');
+
+    // an export of a loaded cloud preset carries its metadata, ready to be edited and shared again
+    const fs = require('node:fs/promises');
+    await choosePreset(page, 'Quito', { details: 'closed' });
+    await page.locator('#settings-more summary').click();
+    const [file] = await Promise.all([page.waitForEvent('download'), page.locator('#settings-export').click()]);
+    const text = await fs.readFile(await file.path(), 'utf8');
+    expect(text).toMatch(/^author: Ken Novak$/m);
+    expect(text).toMatch(/^created: "2026-12-09"$/m);
+    expect(text).toMatch(/^source: a test fixture$/m);
+
+    // the language switch reaches the cloud entry and the card
+    await page.locator('#lang-toggle').click();
+    await expect(page.locator('#preset-meta')).toHaveText('par Ken Novak · 2026-12-09 · source : a test fixture · depuis Shared presets');
+    await page.locator('#preset-browse').click();
+    await expect(page.locator('#preset-cloud .preset-cat')).toHaveText('Préréglages en ligne');
+    await page.keyboard.press('Escape');
+
+    // the folder was read through the Drive API, and nothing else was asked for
+    expect(problems.requests.length).toBeGreaterThan(0);
+    for (const url of problems.requests) expect(url).toMatch(/^https:\/\/www\.googleapis\.com\/drive\/v3\/files/);
+    expect(problems.errors).toEqual([]);
+  });
+
+  test('a cloud folder that cannot be reached, or refuses, leaves the page as it was, with an entry that says so', async ({ page }) => {
+    await page.route('https://www.googleapis.com/**', (route) => route.abort('internetdisconnected'));
+    await page.route('https://presets.example.org/**', (route) => route.fulfill({
+      status: 403, contentType: 'application/json', headers: CORS,
+      body: JSON.stringify({ error: { code: 403, message: 'Requests from referer null are blocked.' } }),
+    }));
+    const problems = await openBeta(page, '', { details: 'closed', cloud: {
+      sources: [CLOUD_CONFIG.sources[0], { kind: 'index', label: 'Team index', url: 'https://presets.example.org/sbdc.json' }],
+    } });
+    await page.locator('#preset-browse').click();
+    const status = page.locator('#preset-cloud');
+    await expect(status).toHaveAttribute('data-state', 'unavailable');
+    const [drive, index] = [status.locator('.preset-cloud-source').nth(0), status.locator('.preset-cloud-source').nth(1)];
+    await expect(drive).toContainText('Cloud presets from Shared presets are unavailable: the page could not reach it; ' +
+      'it may be offline, or the network may not allow it. The built-in presets are all here.');
+    await expect(index).toContainText('Cloud presets from Team index are unavailable: it refused the request.');
+    await expect(index.locator('.preset-cloud-detail')).toHaveText('HTTP 403: Requests from referer null are blocked.');
+    // the built-in presets are all there and work, and nothing interrupted the page
+    await expect(page.locator('#preset-list .preset-item')).toHaveCount(6);
+    await expect(page.locator('#preset-count')).toHaveText('6 presets');
+    await page.locator('#preset-list .preset-item').first().click();
+    await settled(page);
+    await expect(page.locator('#preset-name')).toHaveText(/^New York City/);
+    await expect(page.locator('#errbar')).toHaveCount(0);
+    await expect(page.locator('#settings-status')).toHaveText('');
+    expect(problems.errors).toEqual([]);
+  });
+
+  test('a cloud folder that does not answer is given up after the timeout, and the page does not wait for it', async ({ page }) => {
+    // the answer never comes, as on a network that drops the request
+    await page.route('https://www.googleapis.com/**', () => {});
+    const opened = Date.now();
+    const problems = await openBeta(page, '', { details: 'closed', cloud: { ...CLOUD_CONFIG, timeout_seconds: 6 } });
+    // the sky is drawn while the request is still waiting
+    await page.locator('#preset-browse').click();
+    const status = page.locator('#preset-cloud');
+    await expect(status).toHaveAttribute('data-state', 'loading');
+    await expect(status).toHaveAttribute('data-state', 'unavailable', { timeout: 15000 });
+    await expect(status).toContainText('Cloud presets from Shared presets are unavailable: it did not answer within 6 seconds.');
+    expect(Date.now() - opened).toBeGreaterThanOrEqual(6000);
+    await expect(page.locator('#preset-list .preset-item')).toHaveCount(6);
+    expect(problems.errors).toEqual([]);
+  });
+
+  test('a link to a cloud preset shows that preset once it has arrived', async ({ page, context }) => {
+    await routeDrive(page, CLOUD_FILES);
+    await openBeta(page, '', { details: 'closed', cloud: CLOUD_CONFIG });
+    await page.locator('#preset-browse').click();
+    await expect(page.locator('#preset-cloud')).toHaveAttribute('data-state', 'loaded');
+    await page.keyboard.press('Escape');
+    await choosePreset(page, 'Oslo', { details: 'closed' });
+    await page.locator('#settings-more summary').click();
+    await page.locator('#settings-link').click();
+    const hash = new URL(page.url()).hash;
+    expect(hash).toContain('name=Oslo');
+
+    const other = await context.newPage();
+    const drive = await routeDrive(other, CLOUD_FILES, { hold: true });
+    const problems = await openBeta(other, hash, { details: 'closed', cloud: CLOUD_CONFIG });
+    // the settings come from the link at once; the preset is not here yet
+    await expect(other.locator('#lat-num')).toHaveValue('59.9');
+    await expect(other.locator('#preset-name')).toHaveText('No preset');
+    drive.release();
+    await expect(other.locator('#preset-name')).toHaveText('Oslo midsummer');
+    await expect(other.locator('#preset-meta')).toContainText('from Shared presets');
+    expect(problems.errors).toEqual([]);
+  });
+
+  test('the cloud configuration the page was built with is the one it reads', async ({ page }) => {
+    // whatever folders cloud-presets.json names, no test reaches them
+    await page.route('https://www.googleapis.com/**', (route) => route.abort('internetdisconnected'));
+    const problems = await openBeta(page, '', { details: 'closed', cloud: 'embedded' });
+    const config = await page.evaluate(() => JSON.parse(document.getElementById('sbdc-cloud').textContent));
+    await page.locator('#preset-browse').click();
+    if (config.sources.length === 0) {
+      // no folder: no request and no cloud entry
+      await expect(page.locator('#preset-cloud')).toHaveCount(0);
+      expect(problems.requests).toEqual([]);
+    } else {
+      await expect(page.locator('#preset-cloud')).toHaveCount(1);
+    }
     expect(problems.errors).toEqual([]);
   });
 });

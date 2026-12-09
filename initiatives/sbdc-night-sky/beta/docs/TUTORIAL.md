@@ -48,6 +48,8 @@ The beta has six. Three are places: New York City half an hour after sunset in O
 
 Once you change a control, the card says which preset the settings started from. Opening a Details section is not a change.
 
+**Cloud presets.** The list can also hold presets from a shared folder, which a few people keep up to date. They arrive a moment after the page opens, are marked **cloud**, and show who made them, when and from what, and which folder they came from. You do not have to wait for them: the built-in presets are there from the start. If the folder cannot be reached — a network that blocks it, or no network — the end of the list says that cloud presets are unavailable, and nothing else changes.
+
 ## Looking around
 
 Drag the sky to turn; scroll or pinch to zoom between a 20° close-up and a 140° panorama. The compass badge shows which way you face, and the hills carry the compass points. A small crosshair marks the **celestial pole**, which sits at an altitude equal to your latitude. Hover or tap a bright point: a satellite reports its orbit family, position, range, shell and magnitude; a cluster reports its members, size and combined magnitude; the brightest stars give their names. With the sky focused, arrows pan, `+`/`−` zoom and Space plays or pauses.

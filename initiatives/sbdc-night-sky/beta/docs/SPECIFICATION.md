@@ -85,18 +85,20 @@ The calculation runs off the main thread and can be cancelled. A night uses up t
 
 ## 3. Architecture
 
-**Deliverable:** one standalone HTML file, about 460 KB, no network access, everything inline. The build fails if the page exceeds 600 KB or references any external resource.
+**Deliverable:** one standalone HTML file, about 490 KB, everything inline, that needs no network access. Its one possible request is for cloud presets, from the folders named in `cloud-presets.json`, and only when it names some (Section 6). The build fails if the page exceeds 600 KB or its markup references any external resource.
 
 Source modules, kept separate until the build inlines them into one scope:
 
 - `data/sbdc-data.json` — every constant, assumption and dataset (Section 5), embedded as `<script type="application/json" id="sbdc-data">`.
 - `src/model.js` — pure functions, no DOM: ephemerides of the Sun and Moon, coordinate transforms, constellation generator, shadow test, magnitude and phase laws, sky brightness with twilight, skyglow and moonlight, visibility, summed light, and the night and year sampling.
 - `src/render.js` — Canvas 2D renderer for the three projections, hills, compass, Moon and long-exposure trails.
-- `src/settings.js` — the settings schema, the YAML writer and reader, links, and the control panel's groups.
+- `src/settings.js` — the settings schema, the YAML writer, the YAML and JSON readers, the rules for a preset, links, and the control panel's groups.
+- `src/cloud.js` — no DOM: checks `cloud-presets.json` and reads preset files from shared folders, giving each folder a result and never an error.
 - `src/format.js`, `src/provenance.js` — text formatting; the settings reference and PNG metadata.
 - `src/ui.js` — controls, panel arrangement, preset browser, readouts, Night & year.
 - `src/analysis-worker.js` — the night and year calculations, run in a worker built from the same model code.
-- `presets/*.yaml` — one settings file per preset, embedded by the build in the order of their leading numbers.
+- `presets/*.yaml`, `presets/*.json` — one settings file per preset, embedded by the build in the order of their leading numbers.
+- `cloud-presets.json` — the shared folders cloud presets are read from; none yet.
 
 **Reproducibility:** all random placement uses a seeded generator; the seed is a setting. A settings file or link reproduces a sky exactly, and a saved PNG records its settings.
 
@@ -187,21 +189,22 @@ Replacing the JSON block changes the simulation with no code edits.
 
 Every setting travels as one settings object, in one format:
 
-- **A settings file** is YAML in five sections: `observer`, `constellation`, `display`, `advanced` and `panel`. An export lists every setting with a comment. Times are relative to sunset or sunrise (`sunset +30`) or a clock time in quotes. A key left out takes its default, so a file always gives the same result. A file with a mistake changes nothing and the panel lists each mistake by line; a value out of range moves to the nearest end and an unknown key is ignored, both reported.
+- **A settings file** is YAML, or JSON with the same keys, in five sections: `observer`, `constellation`, `display`, `advanced` and `panel`. An export lists every setting with a comment. Times are relative to sunset or sunrise (`sunset +30`) or a clock time in quotes. A key left out takes its default, so a file always gives the same result. A file with a mistake changes nothing and the panel lists each mistake by line; a value out of range moves to the nearest end and an unknown key is ignored, both reported.
 - **A link** carries the settings that differ from the defaults after `#`, as `section.key=value` pairs, under the same rules. Nothing is sent anywhere.
-- **A preset** is a settings file in `presets/` with three lines of text before its settings: a `name`, a one- or two-sentence `description` (at most 320 characters), and an optional `category`. The build refuses a preset with a mistake, an unknown key, an out-of-range value, a missing or repeated name, or a missing or overlong description.
+- **A preset** is a settings file in `presets/` with up to six lines of text before its settings: a `name`, a one- or two-sentence `description` (at most 320 characters), and an optional `category`, `author`, `created` date (2026-12-09) and `source`. The build refuses a preset with a mistake, an unknown key, an out-of-range value, a missing or repeated name, a missing or overlong description, an overlong text field, or a date written another way.
+- **A cloud preset** is the same kind of file in a shared folder, read while the page starts. The page does not wait for it: the cloud presets join the preset list when they arrive, marked "cloud", and a folder that cannot be reached within `timeout_seconds` (10) is one entry at the end of the list saying why. A file with a mistake is not loaded and is named there with its mistake. A Google Drive folder is read through the Drive API with a browser API key; any https address that answers with a list of presets can be a source too. `beta/README.md`, "Cloud presets", has the setup.
 - **The panel section** holds, for each group, the controls shown outside Details (none, or up to three, in order) and whether its Details section is open.
 - **The settings reference** in an export's file name and a saved PNG is a hash of the settings without the panel section, so two pictures of the same sky have the same reference.
 
-The **preset browser** lists every preset with its description under its category, with a word filter, category buttons, and keyboard use; on a phone it fills the screen.
+The **preset browser** lists every preset with its description under its category, with who made it, when and from what where the file says, a word filter, category buttons, and keyboard use; on a phone it fills the screen.
 
 ## 7. Standalone
 
-The simulator remains a single standalone file. The reasons of the released specification still hold, and nothing in the beta needs a server: the settings travel in files and links, and the Moon and the hours are computed on the device.
+The simulator remains a single standalone file. The reasons of the released specification still hold, and nothing in the beta needs a server: the settings travel in files and links, and the Moon and the hours are computed on the device. Cloud presets are an addition the page can do without: when no folder is configured it makes no request, and when a folder cannot be reached it works as it does without one.
 
 ## 8. Non-functional requirements
 
-Performance: interactive pan and zoom at 300,000 satellites on a recent laptop; the night calculation does not block input (cancellation acknowledged in about 30 ms in a phone-sized Chromium profile). Compatibility: current Chrome, Edge, Firefox and Safari, desktop and phone; the page is never wider than the screen. Accessibility: native buttons and disclosures; keyboard shortcuts only while the sky is focused; a modal Assumptions panel that takes and returns focus; a keyboard chart-time slider with a text equivalent; counts as live text. No external network requests.
+Performance: interactive pan and zoom at 300,000 satellites on a recent laptop; the night calculation does not block input (cancellation acknowledged in about 30 ms in a phone-sized Chromium profile). Compatibility: current Chrome, Edge, Firefox and Safari, desktop and phone; the page is never wider than the screen. Accessibility: native buttons and disclosures; keyboard shortcuts only while the sky is focused; a modal Assumptions panel that takes and returns focus; a keyboard chart-time slider with a text equivalent; counts as live text. No external network requests, except for cloud presets when a folder is configured; those do not delay the first picture.
 
 ## 9. Verification
 

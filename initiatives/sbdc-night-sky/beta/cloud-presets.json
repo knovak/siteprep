@@ -1,0 +1,11 @@
+{
+  "_about": "The shared folders the simulator reads more presets from while it starts. See \"Cloud presets\" in README.md. With no sources the page makes no network request.",
+  "_example": {
+    "kind": "google-drive",
+    "label": "Shared presets",
+    "folder": "the folder's ID, or its link: https://drive.google.com/drive/folders/...",
+    "key": "a browser API key for the Google Drive API, AIza..."
+  },
+  "timeout_seconds": 10,
+  "sources": []
+}

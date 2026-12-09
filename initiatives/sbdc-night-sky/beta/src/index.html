@@ -6,7 +6,7 @@
 <meta name="sbdc-build" content="/*INJECT:BUILD*/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SBDC Night-Sky Simulator</title>
-<meta name="description" content="Interactive, physics-based simulation of how a large constellation of space-based data centers would appear in the night sky. Standalone — runs entirely offline.">
+<meta name="description" content="Interactive, physics-based simulation of how a large constellation of space-based data centers would appear in the night sky. Standalone — runs entirely offline; it may also read shared presets from a cloud folder.">
 <style>
 /*INJECT:CSS*/
 </style>
@@ -37,6 +37,7 @@
         <div id="preset-name">No preset</div>
         <p id="preset-desc"></p>
         <button id="preset-more" type="button" aria-controls="preset-desc" aria-expanded="false" hidden>more</button>
+        <p id="preset-meta"></p>
       </div>
       <div class="row preset-row">
         <button id="preset-browse" class="primary" aria-haspopup="dialog">Browse presets</button>
@@ -52,7 +53,7 @@
             <button id="settings-export">Export settings</button>
             <button id="settings-import">Import settings…</button>
             <input id="settings-file" type="file" hidden
-                   accept=".yaml,.yml,.txt,text/yaml,application/yaml,application/x-yaml,text/plain">
+                   accept=".yaml,.yml,.json,.txt,text/yaml,application/yaml,application/x-yaml,application/json,text/plain">
           </div>
           <div class="hint" id="hint-settings">Export saves every setting as a text file that can be edited and imported again. Copy link puts the settings in the page address</div>
         </div>
@@ -429,6 +430,9 @@
 </script>
 <script type="application/json" id="sbdc-presets">
 /*INJECT:PRESETS*/
+</script>
+<script type="application/json" id="sbdc-cloud">
+/*INJECT:CLOUD*/
 </script>
 <script type="module">
 /*INJECT:JS*/

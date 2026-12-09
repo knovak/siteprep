@@ -440,3 +440,67 @@ Moon's month coarsely.
 - The questions left open by the earlier entries stand: whether the opening
   view and the two 30-minute presets should move later in the evening, and the
   sticky sky on phones.
+
+## 2026-12-09 — Beta: presets read from a shared folder
+
+The user asked for entries in the preset list to be drawn from cloud storage,
+"pointing to a gdrive folder that is open for reading without authentication",
+so that a few people can keep presets up to date and every user of the
+simulator can read them, without a special-purpose website. The built-in
+presets stay; the cloud ones are a supplement. Each file carries its own name,
+description and source; the format gains fields for its author and date. A
+network that cannot reach the folder must not interrupt the user, startup must
+not wait for the folder, files may be JSON or YAML, and a file need not list
+every setting.
+
+**A Google Drive folder, read through the Drive API with a browser API key.**
+A page cannot list a Drive folder with no identity at all: the Drive API
+refuses a request without a key or a sign-in, and Drive's own folder pages
+cannot be read by another site. A browser API key is the smallest identity
+Google accepts. It sits in the page, is limited to the Drive API and to the
+site's address, and reads only files shared with anyone. It needs a Google
+Cloud project, which the user creates once; there is no cost. `cloud-presets.json`
+ships with no folder, so the published beta makes no request until the user
+adds one.
+
+**The spec's "no external network requests" gains one exception.** The page
+still needs no network: with no folder configured it makes no request, and
+when a folder cannot be reached the only sign is one entry at the end of the
+preset list. The build's check for references in the markup is unchanged.
+
+**Nothing waits.** The requests start first thing at boot and the sky is
+drawn without them. A folder that has not answered in `timeout_seconds` (10)
+is given up, and its requests cancelled.
+
+**The same rules as a built-in preset**, applied by one function,
+`settingsPresetCheck`, in the build and in the page. A cloud file with a
+mistake, or with a name another preset already has, is not loaded and is
+named in the list with its mistake; a note (a value moved into range, an
+unknown key) does not stop a cloud preset, as it does a built-in one, because
+a folder may hold files written for a later version.
+
+**The defaults already make files compact.** A key left out of a settings file
+takes the simulator's default, as it has since 2026-11-11, so a cloud preset
+lists only what it changes. No folder-wide defaults file was added: a preset
+would then mean different things in different folders.
+
+### Alternatives considered
+
+| Option | Consequence |
+| --- | --- |
+| Drive folder, Drive API, browser API key | Plain files in an ordinary Drive folder; one key to create once. Chosen. |
+| Drive folder behind a Google Apps Script web app | No key, and the folder need not be public; a script to deploy and keep. Supported as a source of kind `index`, untested against a live script. |
+| A GitHub repository or Pages folder | No key; every editor needs a GitHub account and a commit. Also possible with kind `index`. |
+| Read Drive's public folder page directly | Not possible: other sites cannot read it. |
+| Keep the last folder contents in the browser for offline use | Not built: a copy could be out of date without saying so. |
+
+### What this settles, and what it does not
+
+- The user still has to create the folder and the key, and put both in
+  `beta/cloud-presets.json`; `beta/README.md`, "Setting up a Google Drive
+  folder", has the steps.
+- With the key limited to the site's address, a copy of the page opened from a
+  file shows cloud presets as unavailable. Whether to drop that limit is the
+  user's choice when the key is made.
+- The built-in presets have `created` dates and, for the sdross0 ones, a
+  `source`; who to name as their `author` is left to the user.

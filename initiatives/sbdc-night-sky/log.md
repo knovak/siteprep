@@ -290,3 +290,18 @@ The Moon now defaults to "As on this date". The place presets and the opening vi
 The Drive folder's documents were checked against the repository: all eleven documents and data files and the source zip match the adoption manifest's byte sizes, and the repository's copies and all 29 source files are unchanged since adoption, so they describe the released simulator. None described the beta.
 
 At the user's request the beta now has its own documents, in `beta/docs/`: a README, a tutorial, a specification and a report in place of the final report, written in the released documents' structure with the beta's numbers, and 35 screenshots and five animations of the published beta in `beta/docs/images/`. They carry the credit line "beta, 2026-11-26". Copies are in a new `beta` folder of the Drive folder as Google Docs, with the beta page, its data file, its source, the beta upgrade plan, the two audit notes, the saved plan for this work, and a copy of the slide tutorial updated for the beta; the documents and the deck in the parent folder were not changed. The overview page gained a history and links, and the demos index links the beta documents and slide tutorial.
+
+## 2026-12-09 — Beta: cloud presets
+
+The beta can read more presets from shared folders while it starts: a Google
+Drive folder through the Drive API with a browser API key, or any https
+address that answers with a list of presets. The page does not wait for them;
+they join the preset browser when they arrive, marked "cloud", and a folder
+that cannot be reached, refuses, or does not answer within 10 seconds is one
+entry at the end of the list. Settings files may now be JSON as well as YAML,
+and a preset may name its `author`, the date it was `created` and its
+`source`, shown on the card and in the list. `beta/cloud-presets.json` names
+no folder yet, so the published beta makes no request until the user adds
+one; `beta/README.md`, "Cloud presets", has the setup. The simulator, the model
+and its fixtures are unchanged, as are `lib/`, `work/` and
+`demos/SBDC Night Sky/`. 178 Node tests and 41 browser tests pass.
