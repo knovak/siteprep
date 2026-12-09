@@ -79,10 +79,10 @@
           "currency": "USD",
           "fare": "per adult incl. booking fee",
           "general": "Places advertised",
-          "generalEvidence": "The operator opened this dated trip for four travelers. The guide requests named permits after booking.",
+          "generalEvidence": "On December 9 the June 5–10 booking summary accepted four people. The guide requests named permits after booking.",
           "party": "Four priced · rooms unconfirmed",
-          "partyEvidence": "On December 7 the dated form priced four travelers at US$5,016 including fees. The operator requests names for permits and provides no room selection at this step.",
-          "checked": "2026-12-07",
+          "partyEvidence": "The December 9 summary for June 5–10 showed four people and US$5,016 with the booking fees. On December 7 the dated form priced four travelers at US$5,016 including fees. The operator requests names for permits and provides no room selection at this step.",
+          "checked": "2026-12-09",
           "sources": [
             {
               "label": "Four-traveler checkout",
@@ -181,10 +181,10 @@
           "currency": "USD",
           "fare": "Per adult · US$18,956 for four",
           "general": "Offered for four",
-          "generalEvidence": "The December 8 dated checkout priced four adults.",
+          "generalEvidence": "Four adults could select this departure on the December 9 US calendar.",
           "party": "Four priced · rooms unconfirmed",
-          "partyEvidence": "The December 8 checkout priced four at US$18,956 including tax. It requested traveler names before assigning rooms. The December 7 checkout priced four at US$18,396 including tax. It requested traveler names before assigning rooms. On December 4 the direct USD checkout priced four travelers together at US$15,637 including tax. Bedrooms are assigned after traveler details. On November 30 the Australian checkout quoted A$22,437 including tax for four, before room assignment.",
-          "checked": "2026-12-08",
+          "partyEvidence": "On December 9 the dated checkout priced four travelers at US$18,956, including taxes. It did not assign bedrooms. The December 8 checkout priced four at US$18,956 including tax. It requested traveler names before assigning rooms. The December 7 checkout priced four at US$18,396 including tax. It requested traveler names before assigning rooms. On December 4 the direct USD checkout priced four travelers together at US$15,637 including tax. Bedrooms are assigned after traveler details. On November 30 the Australian checkout quoted A$22,437 including tax for four, before room assignment.",
+          "checked": "2026-12-09",
           "sources": [
             {
               "label": "Operator’s dated checkout",
@@ -1608,15 +1608,15 @@
           "start": "2027-06-01",
           "end": "2027-06-07",
           "amount": 1049,
-          "partyEvidence": "The December 8 checkout priced four at US$4,196 including tax. It requested traveler names before assigning rooms. On December 4 the direct USD checkout priced four travelers together at US$3,567 including tax. Bedrooms are assigned after traveler details. On November 30 the Australian checkout quoted A$5,709 including tax for four, before room assignment.",
+          "partyEvidence": "On December 9 the dated checkout priced four travelers at US$4,196, including taxes. It did not assign bedrooms. The December 8 checkout priced four at US$4,196 including tax. It requested traveler names before assigning rooms. On December 4 the direct USD checkout priced four travelers together at US$3,567 including tax. Bedrooms are assigned after traveler details. On November 30 the Australian checkout quoted A$5,709 including tax for four, before room assignment.",
           "sources": [
             {
               "label": "Dated G Adventures checkout",
               "url": "https://www.gadventures.com/checkout/26380/overview/#date/2027-06-01"
             }
           ],
-          "checked": "2026-12-08",
-          "generalEvidence": "The December 8 dated checkout priced four adults.",
+          "checked": "2026-12-09",
+          "generalEvidence": "Four adults could select this departure on the December 9 US calendar.",
           "general": "6 places listed",
           "party": "Four priced · rooms unconfirmed",
           "fare": "Per adult · US$4,196 for four"
@@ -1625,15 +1625,15 @@
           "start": "2027-06-02",
           "end": "2027-06-08",
           "amount": 1049,
-          "partyEvidence": "The December 8 checkout priced four at US$4,196 including tax. It requested traveler names before assigning rooms. On December 4 the direct USD checkout priced four travelers together at US$3,567 including tax. Bedrooms are assigned after traveler details. On November 30 the Australian checkout quoted A$5,709 including tax for four, before room assignment.",
+          "partyEvidence": "On December 9 the dated checkout priced four travelers at US$4,196, including taxes. It did not assign bedrooms. The December 8 checkout priced four at US$4,196 including tax. It requested traveler names before assigning rooms. On December 4 the direct USD checkout priced four travelers together at US$3,567 including tax. Bedrooms are assigned after traveler details. On November 30 the Australian checkout quoted A$5,709 including tax for four, before room assignment.",
           "sources": [
             {
               "label": "Dated G Adventures checkout",
               "url": "https://www.gadventures.com/checkout/26380/overview/#date/2027-06-02"
             }
           ],
-          "checked": "2026-12-08",
-          "generalEvidence": "The December 8 dated checkout priced four adults.",
+          "checked": "2026-12-09",
+          "generalEvidence": "Four adults could select this departure on the December 9 US calendar.",
           "general": "Offered for four",
           "party": "Four priced · rooms unconfirmed",
           "fare": "Per adult · US$4,196 for four"
@@ -1642,15 +1642,15 @@
           "start": "2027-06-03",
           "end": "2027-06-09",
           "amount": 1049,
-          "partyEvidence": "The December 8 checkout priced four at US$4,196 including tax. It requested traveler names before assigning rooms. On December 4 the direct USD checkout priced four travelers together at US$3,567 including tax. Bedrooms are assigned after traveler details. On November 30 the Australian checkout quoted A$5,709 including tax for four, before room assignment.",
+          "partyEvidence": "On December 9 the dated checkout priced four travelers at US$4,196, including taxes. It did not assign bedrooms. The December 8 checkout priced four at US$4,196 including tax. It requested traveler names before assigning rooms. On December 4 the direct USD checkout priced four travelers together at US$3,567 including tax. Bedrooms are assigned after traveler details. On November 30 the Australian checkout quoted A$5,709 including tax for four, before room assignment.",
           "sources": [
             {
               "label": "Dated G Adventures checkout",
               "url": "https://www.gadventures.com/checkout/26380/overview/#date/2027-06-03"
             }
           ],
-          "checked": "2026-12-08",
-          "generalEvidence": "The December 8 dated checkout priced four adults.",
+          "checked": "2026-12-09",
+          "generalEvidence": "Four adults could select this departure on the December 9 US calendar.",
           "general": "Offered for four",
           "party": "Four priced · rooms unconfirmed",
           "fare": "Per adult · US$4,196 for four"
@@ -1659,15 +1659,15 @@
           "start": "2027-06-04",
           "end": "2027-06-10",
           "amount": 1049,
-          "partyEvidence": "The December 8 checkout priced four at US$4,196 including tax. It requested traveler names before assigning rooms. On December 4 the direct USD checkout priced four travelers together at US$3,567 including tax. Bedrooms are assigned after traveler details. On November 30 the Australian checkout quoted A$5,709 including tax for four, before room assignment.",
+          "partyEvidence": "On December 9 the dated checkout priced four travelers at US$4,196, including taxes. It did not assign bedrooms. The December 8 checkout priced four at US$4,196 including tax. It requested traveler names before assigning rooms. On December 4 the direct USD checkout priced four travelers together at US$3,567 including tax. Bedrooms are assigned after traveler details. On November 30 the Australian checkout quoted A$5,709 including tax for four, before room assignment.",
           "sources": [
             {
               "label": "Dated G Adventures checkout",
               "url": "https://www.gadventures.com/checkout/26380/overview/#date/2027-06-04"
             }
           ],
-          "checked": "2026-12-08",
-          "generalEvidence": "The December 8 dated checkout priced four adults.",
+          "checked": "2026-12-09",
+          "generalEvidence": "Four adults could select this departure on the December 9 US calendar.",
           "general": "Offered for four",
           "party": "Four priced · rooms unconfirmed",
           "fare": "Per adult · US$4,196 for four"
@@ -1676,15 +1676,15 @@
           "start": "2027-06-05",
           "end": "2027-06-11",
           "amount": 1049,
-          "partyEvidence": "The December 8 checkout priced four at US$4,196 including tax. It requested traveler names before assigning rooms. On December 4 the direct USD checkout priced four travelers together at US$3,567 including tax. Bedrooms are assigned after traveler details. On November 30 the Australian checkout quoted A$5,709 including tax for four, before room assignment.",
+          "partyEvidence": "On December 9 the dated checkout priced four travelers at US$4,196, including taxes. It did not assign bedrooms. The December 8 checkout priced four at US$4,196 including tax. It requested traveler names before assigning rooms. On December 4 the direct USD checkout priced four travelers together at US$3,567 including tax. Bedrooms are assigned after traveler details. On November 30 the Australian checkout quoted A$5,709 including tax for four, before room assignment.",
           "sources": [
             {
               "label": "Dated G Adventures checkout",
               "url": "https://www.gadventures.com/checkout/26380/overview/#date/2027-06-05"
             }
           ],
-          "checked": "2026-12-08",
-          "generalEvidence": "The December 8 dated checkout priced four adults.",
+          "checked": "2026-12-09",
+          "generalEvidence": "Four adults could select this departure on the December 9 US calendar.",
           "general": "Offered for four",
           "party": "Four priced · rooms unconfirmed",
           "fare": "Per adult · US$4,196 for four"
@@ -1695,14 +1695,14 @@
           "amount": 1049,
           "partyEvidence": "The operator would accept fewer than four on December 8. The December 4 operator calendar disabled this date for four. The dated November 30 summary priced four travelers at US$3,567 including tax. The operator requested traveler names before assigning bedrooms. On November 30 the Australian checkout quoted A$5,709 including tax for four, before room assignment.",
           "general": "1 place listed",
-          "generalEvidence": "The December 8 calendar offered US$1,049 for one adult with 1 remaining. The four-adult selector disabled this departure.",
+          "generalEvidence": "On December 9 the one-traveler calendar showed one place on June 7. The same date was disabled for four.",
           "sources": [
             {
               "label": "Dated G Adventures checkout",
               "url": "https://www.gadventures.com/checkout/26380/overview/#date/2027-06-07"
             }
           ],
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "party": "Unavailable for four in checkout",
           "fare": "Per adult · smaller-party calendar"
         },
@@ -1963,12 +1963,12 @@
           "end": "2027-06-02",
           "amount": 450,
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "fare": "Per adult, private service",
           "general": "Private service offered",
-          "generalEvidence": "The selected June date listed 24 seats for the private service at US$450 per adult.",
+          "generalEvidence": "The December 9 private-service selector listed 24 seats on this date at US$450 per adult.",
           "party": "Four selected · rooms unconfirmed",
-          "partyEvidence": "The dated booking form accepted four adults. US$1,800 for four is calculated before any payment-method fees. No hotel rooms were assigned.",
+          "partyEvidence": "Selected four adults in private service on this date. Four fares total US$1,800 before possible payment fees. The form did not assign the two bedrooms.",
           "sources": [
             {
               "label": "Peru Hike itinerary, USD fares and booking form",
@@ -1981,12 +1981,12 @@
           "end": "2027-06-03",
           "amount": 450,
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "fare": "Per adult, private service",
           "general": "Private service offered",
-          "generalEvidence": "The selected June date listed 24 seats for the private service at US$450 per adult.",
+          "generalEvidence": "The December 9 private-service selector listed 24 seats on this date at US$450 per adult.",
           "party": "Four selected · rooms unconfirmed",
-          "partyEvidence": "The dated booking form accepted four adults. US$1,800 for four is calculated before any payment-method fees. No hotel rooms were assigned.",
+          "partyEvidence": "Selected four adults in private service on this date. Four fares total US$1,800 before possible payment fees. The form did not assign the two bedrooms.",
           "sources": [
             {
               "label": "Peru Hike itinerary, USD fares and booking form",
@@ -1999,12 +1999,12 @@
           "end": "2027-06-04",
           "amount": 450,
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "fare": "Per adult, private service",
           "general": "Private service offered",
-          "generalEvidence": "The selected June date listed 24 seats for the private service at US$450 per adult.",
+          "generalEvidence": "The December 9 private-service selector listed 24 seats on this date at US$450 per adult.",
           "party": "Four selected · rooms unconfirmed",
-          "partyEvidence": "The dated booking form accepted four adults. US$1,800 for four is calculated before any payment-method fees. No hotel rooms were assigned.",
+          "partyEvidence": "Selected four adults in private service on this date. Four fares total US$1,800 before possible payment fees. The form did not assign the two bedrooms.",
           "sources": [
             {
               "label": "Peru Hike itinerary, USD fares and booking form",
@@ -2017,12 +2017,12 @@
           "end": "2027-06-05",
           "amount": 450,
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "fare": "Per adult, private service",
           "general": "Private service offered",
-          "generalEvidence": "The selected June date listed 24 seats for the private service at US$450 per adult.",
+          "generalEvidence": "The December 9 private-service selector listed 24 seats on this date at US$450 per adult.",
           "party": "Four selected · rooms unconfirmed",
-          "partyEvidence": "The dated booking form accepted four adults. US$1,800 for four is calculated before any payment-method fees. No hotel rooms were assigned.",
+          "partyEvidence": "Selected four adults in private service on this date. Four fares total US$1,800 before possible payment fees. The form did not assign the two bedrooms.",
           "sources": [
             {
               "label": "Peru Hike itinerary, USD fares and booking form",
@@ -2035,12 +2035,12 @@
           "end": "2027-06-06",
           "amount": 450,
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "fare": "Per adult, private service",
           "general": "Private service offered",
-          "generalEvidence": "The selected June date listed 24 seats for the private service at US$450 per adult.",
+          "generalEvidence": "The December 9 private-service selector listed 24 seats on this date at US$450 per adult.",
           "party": "Four selected · rooms unconfirmed",
-          "partyEvidence": "The dated booking form accepted four adults. US$1,800 for four is calculated before any payment-method fees. No hotel rooms were assigned.",
+          "partyEvidence": "Selected four adults in private service on this date. Four fares total US$1,800 before possible payment fees. The form did not assign the two bedrooms.",
           "sources": [
             {
               "label": "Peru Hike itinerary, USD fares and booking form",
@@ -2053,12 +2053,12 @@
           "end": "2027-06-07",
           "amount": 450,
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "fare": "Per adult, private service",
           "general": "Private service offered",
-          "generalEvidence": "The selected June date listed 24 seats for the private service at US$450 per adult.",
+          "generalEvidence": "The December 9 private-service selector listed 24 seats on this date at US$450 per adult.",
           "party": "Four selected · rooms unconfirmed",
-          "partyEvidence": "The dated booking form accepted four adults. US$1,800 for four is calculated before any payment-method fees. No hotel rooms were assigned.",
+          "partyEvidence": "Selected four adults in private service on this date. Four fares total US$1,800 before possible payment fees. The form did not assign the two bedrooms.",
           "sources": [
             {
               "label": "Peru Hike itinerary, USD fares and booking form",
@@ -2071,12 +2071,12 @@
           "end": "2027-06-08",
           "amount": 450,
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "fare": "Per adult, private service",
           "general": "Private service offered",
-          "generalEvidence": "The selected June date listed 24 seats for the private service at US$450 per adult.",
+          "generalEvidence": "The December 9 private-service selector listed 24 seats on this date at US$450 per adult.",
           "party": "Four selected · rooms unconfirmed",
-          "partyEvidence": "The dated booking form accepted four adults. US$1,800 for four is calculated before any payment-method fees. No hotel rooms were assigned.",
+          "partyEvidence": "Selected four adults in private service on this date. Four fares total US$1,800 before possible payment fees. The form did not assign the two bedrooms.",
           "sources": [
             {
               "label": "Peru Hike itinerary, USD fares and booking form",
@@ -2089,12 +2089,12 @@
           "end": "2027-06-09",
           "amount": 450,
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "fare": "Per adult, private service",
           "general": "Private service offered",
-          "generalEvidence": "The selected June date listed 24 seats for the private service at US$450 per adult.",
+          "generalEvidence": "The December 9 private-service selector listed 24 seats on this date at US$450 per adult.",
           "party": "Four selected · rooms unconfirmed",
-          "partyEvidence": "The dated booking form accepted four adults. US$1,800 for four is calculated before any payment-method fees. No hotel rooms were assigned.",
+          "partyEvidence": "Selected four adults in private service on this date. Four fares total US$1,800 before possible payment fees. The form did not assign the two bedrooms.",
           "sources": [
             {
               "label": "Peru Hike itinerary, USD fares and booking form",
@@ -2362,9 +2362,9 @@
               "url": "https://www.gadventures.com/checkout/22900/overview#date/2027-06-03"
             }
           ],
-          "partyEvidence": "The December 8 checkout priced four at US$7,196 including tax. It requested traveler names before assigning rooms. The December 7 checkout priced four at US$6,996 including tax. It requested traveler names before assigning rooms. On December 4 the direct USD checkout priced four travelers together at US$5,947 including tax. Bedrooms are assigned after traveler details.",
-          "checked": "2026-12-08",
-          "generalEvidence": "The December 8 dated checkout priced four adults.",
+          "partyEvidence": "On December 9 the dated checkout priced four travelers at US$7,196, including taxes. It did not assign bedrooms. The December 8 checkout priced four at US$7,196 including tax. It requested traveler names before assigning rooms. The December 7 checkout priced four at US$6,996 including tax. It requested traveler names before assigning rooms. On December 4 the direct USD checkout priced four travelers together at US$5,947 including tax. Bedrooms are assigned after traveler details.",
+          "checked": "2026-12-09",
+          "generalEvidence": "Four adults could select this departure on the December 9 US calendar.",
           "general": "5 places listed",
           "party": "Four priced · rooms unconfirmed",
           "fare": "Per adult · US$7,196 for four"
@@ -2379,9 +2379,9 @@
               "url": "https://www.gadventures.com/checkout/22900/overview#date/2027-06-06"
             }
           ],
-          "partyEvidence": "The December 8 checkout priced four at US$7,196 including tax. It requested traveler names before assigning rooms. The December 7 checkout priced four at US$6,996 including tax. It requested traveler names before assigning rooms. On December 4 the direct USD checkout priced four travelers together at US$5,947 including tax. Bedrooms are assigned after traveler details.",
-          "checked": "2026-12-08",
-          "generalEvidence": "The December 8 dated checkout priced four adults.",
+          "partyEvidence": "On December 9 the dated checkout priced four travelers at US$7,196, including taxes. It did not assign bedrooms. The December 8 checkout priced four at US$7,196 including tax. It requested traveler names before assigning rooms. The December 7 checkout priced four at US$6,996 including tax. It requested traveler names before assigning rooms. On December 4 the direct USD checkout priced four travelers together at US$5,947 including tax. Bedrooms are assigned after traveler details.",
+          "checked": "2026-12-09",
+          "generalEvidence": "Four adults could select this departure on the December 9 US calendar.",
           "general": "6 places listed",
           "party": "Four priced · rooms unconfirmed",
           "fare": "Per adult · US$7,196 for four"
@@ -2655,14 +2655,14 @@
           "currency": "USD",
           "fare": "Per adult in two private twins · early payment",
           "general": "Offered in checkout",
-          "generalEvidence": "The dated checkout offered two twin rooms for four adults and reached passenger details on December 8.",
+          "generalEvidence": "On December 9 the two-twin selection reached the passenger details screen.",
           "party": "Two twin rooms priced together",
-          "partyEvidence": "The December 8 checkout applied 26YEB21 to four adults in two twin rooms. The total fell from US$5,500 to US$4,900, payable in full by February 4, 2027. The deposit is US$350 per person. The December 7 promotion priced the same rooms at US$4,950.",
+          "partyEvidence": "On December 9 the four-adult checkout again quoted US$4,900 for two twin rooms after accepting the year-end offer. The base was US$5,500, with US$600 deducted and full payment due February 4. The December 8 checkout applied 26YEB21 to four adults in two twin rooms. The total fell from US$5,500 to US$4,900, payable in full by February 4, 2027. The deposit is US$350 per person. The December 7 promotion priced the same rooms at US$4,950.",
           "roomQuote": {
             "seller": "Trafalgar",
             "total": 4900
           },
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "sources": [
             {
               "label": "Four adults in two twin rooms",
@@ -2967,7 +2967,7 @@
           "general": "Offered in checkout",
           "generalEvidence": "The dated Standard inventory opened a checkout. The operator guarantees operation once two guests are booked.",
           "party": "Two double rooms priced together",
-          "partyEvidence": "On December 8 the Standard checkout selected four adults and two doubles for June 5–11. It itemized US$905 each, US$3,620 total, US$1,600 due at booking and US$2,020 remaining. The required Lima–Cusco flight costs extra. Final confirmation comes from the operator. The November 30 quote was US$3,258 on sale.",
+          "partyEvidence": "On December 8 the Standard checkout selected four adults and two doubles for June 5–11. It itemized US$905 each, US$3,620 total, US$1,600 due at booking and US$2,020 remaining. The required Lima–Cusco flight costs extra. Final confirmation comes from the operator. The November 30 quote was US$3,258 on sale. The December 9 recheck stopped at browser verification.",
           "roomQuote": {
             "seller": "On The Go Tours",
             "total": 3620
@@ -3354,11 +3354,11 @@
           "amount": 8019,
           "currency": "USD",
           "fare": "Per adult sharing incl. internal air",
-          "general": "Good availability",
-          "generalEvidence": "The December 8 calendar rated this departure Good. The room check below used four adults in two rooms.",
+          "general": "Available in checkout",
+          "generalEvidence": "The December 9 summary showed Available for four adults in two doubles.",
           "party": "Two double rooms priced together",
-          "partyEvidence": "Two one-bed doubles priced together at US$32,076, including US$2,496 internal air. The two-twin link opened with both twin choices marked sold out and both rooms reset to doubles. On December 3 two twins were on request.",
-          "checked": "2026-12-08",
+          "partyEvidence": "Both rooms had one bed for two. The combined price was US$32,076, including US$2,496 in internal air. The nonrefundable deposit was US$2,000. A separate two-twin link showed sold-out twin choices and defaulted to doubles.",
+          "checked": "2026-12-09",
           "sources": [
             {
               "label": "Exact party and bed selection",
@@ -3480,7 +3480,7 @@
           "currency": "USD",
           "fare": "Per adult sharing, double/triple",
           "general": "Open group · minimum six",
-          "generalEvidence": "The December 5 open-group schedule listed this start and sharing fare. Operation requires six confirmed guests and available site tickets.",
+          "generalEvidence": "The December 9 operator calendar listed the June 2 group as active at US$687 per adult. Remaining places were shown as “Ask us.” The operator requires six confirmed travelers for a scheduled departure.",
           "party": "Rooms unconfirmed",
           "partyEvidence": "November 26 enquiry check. The public calendar routes to a date enquiry. It gives no remaining room count and cannot allocate two bedrooms simultaneously.",
           "sources": [
@@ -3493,7 +3493,7 @@
               "url": "https://www.adiosadventuretravel.com/trips/small-group/"
             }
           ],
-          "checked": "2026-12-05"
+          "checked": "2026-12-09"
         }
       ]
     },
@@ -3866,15 +3866,15 @@
           "start": "2027-06-05",
           "end": "2027-06-12",
           "amount": 3249,
-          "partyEvidence": "The December 8 checkout quoted US$12,996 for four including tax. It asked for names before room assignments. On December 4 the checkout priced four adults at US$12,996 including taxes, before room assignment. On December 3 it quoted US$12,596. On November 30 the Australian checkout quoted A$17,876 including tax for four, before room assignment.",
+          "partyEvidence": "On December 9 the dated checkout priced four travelers at US$12,996, including taxes. It did not assign bedrooms. The December 8 checkout quoted US$12,996 for four including tax. It asked for names before room assignments. On December 4 the checkout priced four adults at US$12,996 including taxes, before room assignment. On December 3 it quoted US$12,596. On November 30 the Australian checkout quoted A$17,876 including tax for four, before room assignment.",
           "sources": [
             {
               "label": "Dated G Adventures checkout",
               "url": "https://www.gadventures.com/checkout/23763/overview/#date/2027-06-05"
             }
           ],
-          "checked": "2026-12-08",
-          "generalEvidence": "The December 8 dated checkout priced four adults.",
+          "checked": "2026-12-09",
+          "generalEvidence": "Four adults could select this departure on the December 9 US calendar.",
           "general": "Offered for four",
           "party": "Four priced · rooms unconfirmed",
           "fare": "Per adult · US$12,996 for four"
@@ -3987,7 +3987,7 @@
       "style": "Escorted rail tours",
       "itinerary": "Seven days from Lima back to Lima. Fly to Cusco, stay in the Sacred Valley and take the Voyager train for a guided visit to Machu Picchu. Spend two nights in Cusco before flying back to Lima.",
       "accommodation": "Both dated service summaries itemized two rooms at every stop. The itinerary uses Jose Antonio Executive Hotel in Lima on the first and last nights, Hotel Agusto’s in Urubamba for one night, El MaPi by Inkaterra in Aguas Calientes for one night, and Jose Antonio Cuzco Hotel for two nights. The seller treats bedding as a preference subject to each hotel.",
-      "costs": "June 15 cost US$6,796 for four. June 1 calculated the same amount, with four Voyager places and citadel tickets on request. June 8 calculated US$7,196 and flagged package inventory unavailable and the train on request. The price includes round-trip domestic flights, train, six nights, six breakfasts, three dinners, scheduled sightseeing and included entrance fees. International flights, airport transfers on land-only bookings, optional outings and unspecified gratuities are extra.",
+      "costs": "On December 9 two doubles for four calculated at US$6,996 for June 1 and US$7,196 for June 8. The train and Machu Picchu tickets were on request on both, with a separate package inventory warning on June 8. The price includes round-trip domestic flights, train, six nights, six breakfasts, three dinners, scheduled sightseeing and included entrance fees. International flights, airport transfers on land-only bookings, optional outings and unspecified gratuities are extra.",
       "terms": "US$300 nonrefundable deposit per person. Standard balance is due 90 days before departure. The cancellation fee is US$300 per traveler through 91 days before departure, 50% at 90–31 days, 90% at 30–2 days and 100% from one day before departure. Issued airline tickets can carry additional charges. For Machu Picchu the operator requires passport details 180 days before travel, or at booking inside that window.",
       "operatorReview": "Trustpilot displayed 4.6/5 across 942 Gate 1 reviews, including reports in November 2026. Travelers commonly praised guides and organization. Some found hotels, meals or long outings uneven. The sample covers several countries.",
       "operatorReviewShort": "4.6/5 · 942 operator reviews",
@@ -4023,21 +4023,40 @@
         {
           "start": "2027-06-01",
           "end": "2027-06-07",
-          "amount": 1699,
+          "amount": 1749,
           "currency": "USD",
-          "fare": "Per adult sharing, including domestic air",
+          "fare": "Per adult sharing · on-request package",
           "general": "Essential services on request",
-          "generalEvidence": "The June 1 service summary calculated US$6,796. Gate 1 flagged the train and citadel tickets for confirmation and could not guarantee the circuit.",
+          "generalEvidence": "The dated Gate 1 service summary marked both the four train seats and the Machu Picchu tickets on request.",
           "party": "Two rooms on request",
-          "partyEvidence": "The December 7 service summary priced two doubles for all six nights, with four train places on request. The December 2 Services screen priced four adults at US$6,796 in two double rooms on all six nights, with domestic flights and four Voyager train seats. Hotels confirm bedding. The two-twin quote dates to November 30.",
-          "checked": "2026-12-07",
+          "partyEvidence": "On December 9 the service list included two doubles at each hotel and priced four at US$6,996. The operator must confirm the train and admission. On December 2 the same party had priced at US$6,796 with availability.",
+          "checked": "2026-12-09",
           "sources": [
             {
               "label": "Gate 1 departure calendar and room search",
               "url": "https://www.gate1travel.com/Cms/Package/PE-7DPEMFT-PKG-27#prices"
             }
           ],
-          "holdingReason": "On December 7 the four Voyager train seats and Machu Picchu tickets were on request. Restore June 1 when Gate 1 again shows the train and site services available for four."
+          "holdingReason": "December 9 · June 1 stays in holding until Gate 1 confirms the Voyager train and Machu Picchu tickets."
+        },
+        {
+          "start": "2027-06-08",
+          "end": "2027-06-14",
+          "amount": 1799,
+          "currency": "USD",
+          "fare": "Per adult sharing · on-request package",
+          "general": "Operator inventory unavailable",
+          "generalEvidence": "The June 8 service summary flagged Peru package inventory unavailable. It also marked the four Voyager train seats and Machu Picchu admission on request.",
+          "party": "Two rooms on request",
+          "partyEvidence": "On December 9 the service list included two doubles at each hotel and priced four at US$7,196. The operator must confirm the train and admission. The total includes itinerary flights and excludes international air.",
+          "checked": "2026-12-09",
+          "sources": [
+            {
+              "label": "Gate 1 departure calendar and room search",
+              "url": "https://www.gate1travel.com/Cms/Package/PE-7DPEMFT-PKG-27#prices"
+            }
+          ],
+          "holdingReason": "December 9 · Gate 1 flagged June 8 inventory unavailable. Recheck package stock, the train and Machu Picchu admission before restoring this date."
         },
         {
           "start": "2027-06-15",
@@ -4337,7 +4356,7 @@
       "style": "Escorted rail tours",
       "itinerary": "Eight days from Lima. Fly to Cusco on day two. Visit Chinchero and take the train from Ollantaytambo to Aguas Calientes on day four. Tour Machu Picchu on day five, stay in the Sacred Valley, then fly back to Lima on day seven for an evening departure. Day eight is the scheduled arrival home.",
       "accommodation": "Six hotel nights across Lima (one), Cusco (two), Aguas Calientes (one) and Urubamba (two), plus a Lima dayroom before the overnight flight. EF lists Hilton Garden Inn Lima Miraflores, Hilton Garden Inn Cusco, El MaPi by Inkaterra and Sonesta Posadas del Inca Yucay as examples. Final hotels are usually supplied about 30 days before departure. The date selector did not show bedroom assignments.",
-      "costs": "The December 5 quote for four was US$13,156 on May 1 and US$13,756 on June 5 before international airfare. Includes two domestic flights, train, scheduled entrances, six hotel nights and selected meals. Allow extra for gateway transfers on independently booked air, other meals, tips and optional Maras and Moray sightseeing. The November 30 date grid waitlisted April 17 and showed only two places on May 15.",
+      "costs": "The June 5–12 base itinerary priced at US$13,756 for four on December 9 before international airfare. The May 1 quote was US$13,156 on December 5. Includes two domestic flights, train, scheduled entrances, six hotel nights and selected meals. Allow extra for gateway transfers on independently booked air, other meals, tips and optional Maras and Moray sightseeing. The November 30 date grid waitlisted April 17 and showed only two places on May 15.",
       "terms": "AutoPay showed US$396 due for four, with the balance due 30 days before departure. EF allows up to 30 days to cancel for a refund with AutoPay or full payment, and up to 72 hours on manual payments, subject to the tour finalization date. After that window, non-European land cancellation fees begin at US$450 per person and reach 100% in the last seven days.",
       "operatorReview": "EF displayed 4.8/5 from 111 traveler ratings on this itinerary. Travelers praised guide support and organization. The unclaimed goaheadtours.com Trustpilot profile averaged 2/5 from 20 reviews across tours, with complaints about flight assistance and substitutions. Those reviewers did not all travel on this route.",
       "accommodationReview": "Booking.com guest scores for the sample hotels were 8.8/10 from 508 for Lima, 9.1/10 from 495 for Cusco, 7.5/10 from 362 for El MaPi and 9.4/10 from 358 for Sonesta Yucay. El MaPi scored 9.2 for location. Sonesta scored 9.7 for comfort. Exact rooms and properties for the two departures remain unassigned.",
@@ -4422,10 +4441,10 @@
           "currency": "USD",
           "fare": "Per adult, own international flights",
           "general": "Places advertised",
-          "generalEvidence": "The December 7 land-only trip builder priced four travelers on this date.",
+          "generalEvidence": "The December 9 land-only builder priced four travelers for June 5–12.",
           "party": "Four priced · rooms unconfirmed",
-          "partyEvidence": "The December 7 quote for four was US$13,756, including the two domestic flights. AutoPay showed US$396 due. Room assignments require sign-in. The December 4 base-tour quote with independently arranged international flights was US$13,556 for four. AutoPay showed US$396 due. The builder priced travelers without assigning rooms. The November 30 tour quote was US$13,556 for four, with a US$396 AutoPay deposit. The amount excludes international airfare and the extension. Room assignment was still unverified. The November 29 four-person quote was US$12,156.",
-          "checked": "2026-12-07",
+          "partyEvidence": "The December 9 four-traveler builder quoted US$13,756 before international flights and US$396 due on AutoPay. No room assignment was shown. The December 7 quote for four was US$13,756, including the two domestic flights. AutoPay showed US$396 due. Room assignments require sign-in. The December 4 base-tour quote with independently arranged international flights was US$13,556 for four. AutoPay showed US$396 due. The builder priced travelers without assigning rooms. The November 30 tour quote was US$13,556 for four, with a US$396 AutoPay deposit. The amount excludes international airfare and the extension. Room assignment was still unverified. The November 29 four-person quote was US$12,156.",
+          "checked": "2026-12-09",
           "sources": [
             {
               "label": "Dated EF trip builder",
@@ -4512,10 +4531,10 @@
           "currency": "USD",
           "fare": "per adult, 4–6 group tier incl. permit",
           "general": "Places advertised",
-          "generalEvidence": "The operator listed June 5–12. Its booking portal showed a Book action for June 5 and a US$6,995 per-person base.",
+          "generalEvidence": "On December 9 the departure selector still offered June 5 at US$6,995 per adult after the two-room selection.",
           "party": "Two rooms selected · unconfirmed",
-          "partyEvidence": "On December 7 two double rooms, one bed per couple, carried through to the dated list for four guests. June 5 offered a US$6,995 fare per person. Four US$105 permits bring the estimate to US$28,400. A final group invoice and nightly room assignments remain unverified.",
-          "checked": "2026-12-07",
+          "partyEvidence": "The room configuration carried two rooms and four guests into the dated list. The base fares plus four US$105 permits imply US$28,400 before other expenses. A combined room invoice and named permits remain unverified.",
+          "checked": "2026-12-09",
           "sources": [
             {
               "label": "Room configuration and live departure selection",
@@ -4634,10 +4653,10 @@
           "currency": "USD",
           "fare": "Small group · per adult sharing",
           "general": "One double room offered",
-          "generalEvidence": "Road Scholar offered this small group departure for a pair in one double room.",
+          "generalEvidence": "The dated June 5 order showed one double for two travelers on December 9.",
           "party": "One room priced · second unconfirmed",
-          "partyEvidence": "The December 7 enrollment screen again priced one room for two. The order quoted US$6,898 for two. US$500 was due at enrollment and US$6,398 by Mar 22, 2027. The screen offered no second room in the same order. Two rooms would cost US$13,796 if the same fare and space are available.",
-          "checked": "2026-12-07",
+          "partyEvidence": "On December 9 the dated order quoted US$6,898 for two travelers in one double room. US$500 was due at enrollment and the balance of US$6,398 on March 22, 2027. There was no simultaneous second room in the order. The December 7 enrollment screen again priced one room for two. The order quoted US$6,898 for two. US$500 was due at enrollment and US$6,398 by Mar 22, 2027. The screen offered no second room in the same order. Two rooms would cost US$13,796 if the same fare and space are available.",
+          "checked": "2026-12-09",
           "sources": [
             {
               "label": "Dated one-room order",
@@ -4933,10 +4952,10 @@
           "currency": "USD",
           "fare": "Per adult, published double occupancy",
           "general": "Operator lists available",
-          "generalEvidence": "The December 6 double-occupancy grid listed this start as available at US$8,599 per adult. The operator takes room requests by enquiry.",
+          "generalEvidence": "On December 9 the Small Group Dates + Prices tab listed June 8–18 Available at US$8,599 per adult sharing. The operator accepts room requests separately.",
           "party": "Rooms unconfirmed",
           "partyEvidence": "The operator’s enquiry form asks for contact details and a travel date. Four sharing fares total an estimated US$34,396. The operator must confirm two private bedrooms for every night and the applicable saving.",
-          "checked": "2026-12-07",
+          "checked": "2026-12-09",
           "sources": [
             {
               "label": "Dated inventory and double-occupancy fare",
@@ -5128,10 +5147,10 @@
           "currency": "USD",
           "fare": "Itinerary starts at US$5,295 per adult sharing · dated fare unverified",
           "general": "Confirmed departure · space listed",
-          "generalEvidence": "The December 5 confirmed-departures list included this start. The product page specified double occupancy without showing a dated fare, space count or room selection.",
+          "generalEvidence": "The operator’s December 9 list of confirmed trips with space included June 6. It gave no count for four or dated hotel-room prices.",
           "party": "Rooms unconfirmed",
           "partyEvidence": "The trip’s Dates & Prices section gave the double-occupancy basis but did not display a dated price or a room selector in Chrome. Remaining group space does not establish four seats, two bedrooms throughout, or named Machu Picchu permits.",
-          "checked": "2026-12-05",
+          "checked": "2026-12-09",
           "sources": [
             {
               "label": "Day-by-day itinerary, hotels and permit conditions",
@@ -6932,10 +6951,10 @@
           "currency": "USD",
           "fare": "Per adult sharing · land only",
           "general": "Sponsor lists available",
-          "generalEvidence": "On December 8 Smithsonian marked this departure Available and published land-only and air-inclusive double-occupancy fares. The balance is due January 30, 2027.",
+          "generalEvidence": "The December 9 sponsor calendar marked June 4–20 Available at US$11,395 per adult sharing, land only, or US$12,093 including air from Miami.",
           "party": "Rooms unconfirmed",
-          "partyEvidence": "The December 8 four-traveler reservation page stopped at browser verification. The sponsor accepts reservation requests and confirms rooms separately. No combined room price was visible.",
-          "checked": "2026-12-08",
+          "partyEvidence": "The dated four-traveler request stopped at browser verification on December 9. Four land-only fares imply US$45,580. Airfare within the land itinerary and two private rooms ashore and afloat still need confirmation.",
+          "checked": "2026-12-09",
           "sources": [
             {
               "label": "Dated prices, daily itinerary and hotels",
@@ -7173,7 +7192,7 @@
           "start": "2027-06-04",
           "end": "2027-06-19",
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "sources": [
             {
               "label": "Dated sailing, live cabin categories and room selector",
@@ -7187,9 +7206,9 @@
           "amount": 16750,
           "fare": "Published starting fare · no double inventory",
           "general": "Double cabins sold out",
-          "generalEvidence": "On December 8 every double category was sold out in the search for two adults in one cabin.",
+          "generalEvidence": "On December 9 every double cabin category on the dated June 4 selector was sold out after adding a second cabin.",
           "party": "Unavailable for four in two cabins",
-          "partyEvidence": "The operator listed no bookable double cabin. A published starting price did not identify two cabins for the couples.",
+          "partyEvidence": "The four-person, two-cabin search exposed no available double category.",
           "holdingReason": "Restore if the dated ship selector reopens a double category. Recheck two distinct cabins and hotel rooms for four."
         },
         {
@@ -7437,7 +7456,7 @@
           "start": "2027-06-04",
           "end": "2027-06-19",
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "sources": [
             {
               "label": "Dated sailing, live cabin categories and room selector",
@@ -7451,9 +7470,9 @@
           "amount": 23750,
           "fare": "Published starting fare · no double inventory",
           "general": "Double cabins sold out",
-          "generalEvidence": "On December 8 every double category was sold out in the search for two adults in one cabin.",
+          "generalEvidence": "On December 9 every double cabin category on the dated June 4 selector was sold out after adding a second cabin.",
           "party": "Unavailable for four in two cabins",
-          "partyEvidence": "The operator listed no bookable double cabin. A published starting price did not identify two cabins for the couples.",
+          "partyEvidence": "The four-person, two-cabin search exposed no available double category.",
           "holdingReason": "Restore if the dated ship selector reopens a double category. Recheck two distinct cabins and hotel rooms for four."
         },
         {
@@ -7606,7 +7625,7 @@
           "start": "2027-06-03",
           "end": "2027-06-14",
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "sources": [
             {
               "label": "Dated sailing, live cabin categories and room selector",
@@ -7620,9 +7639,9 @@
           "amount": 23490,
           "fare": "Per adult in lowest listed double · group flights extra",
           "general": "Two or more numbered double cabins listed",
-          "generalEvidence": "The December 8 cabin lists showed 3 individually numbered double cabins. Category 05 was the lowest at US$23,490 per adult.",
+          "generalEvidence": "On December 9 three numbered doubles appeared in the four-adult search. Category 05 had the lowest price.",
           "party": "Four selected · rooms unconfirmed",
-          "partyEvidence": "With four adults in two cabins selected, the operator listed cabin 602 (category 05, US$23,490 per adult) and cabin 604 (category 06, US$24,760 per adult). The two fares imply US$96,500 for four. Group flights cost extra. The selector gave no combined invoice or allocation of hotel rooms."
+          "partyEvidence": "The June 3 Gemini selector listed cabins 602 (US$23,490 per person), 604 (US$24,760) and 601 (US$26,900). Cabins 602 and 604 imply US$96,500 for four, plus group flights. A combined invoice and paired hotel rooms on land remain unverified."
         }
       ]
     },
@@ -7845,12 +7864,12 @@
           "end": "2027-06-04",
           "amount": 650,
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "fare": "Per adult · US$2,600 for four",
           "general": "19 places listed",
-          "generalEvidence": "The operator’s June calendar displayed 19 open places for this departure. Machu Picchu admission, rail and overnight units require reconfirmation.",
+          "generalEvidence": "The December 9 route calendar listed 19 open traveler places. The operator rechecks admissions, rail and overnight units.",
           "party": "Four priced · rooms unconfirmed",
-          "partyEvidence": "The June 1–4 summary priced four travelers at US$2,600, with a minimum US$1,240 deposit. It did not allocate sleeping units.",
+          "partyEvidence": "On December 8 the June 1–4 summary priced four travelers at US$2,600, with a minimum US$1,240 deposit. It did not allocate sleeping units.",
           "sources": [
             {
               "label": "Open the route and choose June 2027",
@@ -7867,10 +7886,10 @@
           "end": "2027-06-05",
           "amount": 650,
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "fare": "Per adult · direct calendar from-price",
           "general": "25 places listed",
-          "generalEvidence": "The operator’s June calendar displayed 25 open places for this departure. Machu Picchu admission, rail and overnight units require reconfirmation.",
+          "generalEvidence": "The December 9 route calendar listed 25 open traveler places. The operator rechecks admissions, rail and overnight units.",
           "party": "Rooms unconfirmed",
           "partyEvidence": "The calendar lists enough traveler places. The supplier must still confirm two private units each night, including the final hotel, plus tickets.",
           "sources": [
@@ -7889,10 +7908,10 @@
           "end": "2027-06-06",
           "amount": 650,
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "fare": "Per adult · direct calendar from-price",
           "general": "23 places listed",
-          "generalEvidence": "The operator’s June calendar displayed 23 open places for this departure. Machu Picchu admission, rail and overnight units require reconfirmation.",
+          "generalEvidence": "The December 9 route calendar listed 23 open traveler places. The operator rechecks admissions, rail and overnight units.",
           "party": "Rooms unconfirmed",
           "partyEvidence": "The calendar lists enough traveler places. The supplier must still confirm two private units each night, including the final hotel, plus tickets.",
           "sources": [
@@ -7911,10 +7930,10 @@
           "end": "2027-06-07",
           "amount": 650,
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "fare": "Per adult · direct calendar from-price",
           "general": "30 places listed",
-          "generalEvidence": "The operator’s June calendar displayed 30 open places for this departure. Machu Picchu admission, rail and overnight units require reconfirmation.",
+          "generalEvidence": "The December 9 route calendar listed 30 open traveler places. The operator rechecks admissions, rail and overnight units.",
           "party": "Rooms unconfirmed",
           "partyEvidence": "The calendar lists enough traveler places. The supplier must still confirm two private units each night, including the final hotel, plus tickets.",
           "sources": [
@@ -7933,10 +7952,10 @@
           "end": "2027-06-08",
           "amount": 650,
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "fare": "Per adult · direct calendar from-price",
           "general": "28 places listed",
-          "generalEvidence": "The operator’s June calendar displayed 28 open places for this departure. Machu Picchu admission, rail and overnight units require reconfirmation.",
+          "generalEvidence": "The December 9 route calendar listed 28 open traveler places. The operator rechecks admissions, rail and overnight units.",
           "party": "Rooms unconfirmed",
           "partyEvidence": "The calendar lists enough traveler places. The supplier must still confirm two private units each night, including the final hotel, plus tickets.",
           "sources": [
@@ -7955,10 +7974,10 @@
           "end": "2027-06-09",
           "amount": 650,
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "fare": "Per adult · direct calendar from-price",
           "general": "29 places listed",
-          "generalEvidence": "The operator’s June calendar displayed 29 open places for this departure. Machu Picchu admission, rail and overnight units require reconfirmation.",
+          "generalEvidence": "The December 9 route calendar listed 29 open traveler places. The operator rechecks admissions, rail and overnight units.",
           "party": "Rooms unconfirmed",
           "partyEvidence": "The calendar lists enough traveler places. The supplier must still confirm two private units each night, including the final hotel, plus tickets.",
           "sources": [
@@ -7977,10 +7996,10 @@
           "end": "2027-06-10",
           "amount": 650,
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "fare": "Per adult · direct calendar from-price",
           "general": "21 places listed",
-          "generalEvidence": "The operator’s June calendar displayed 21 open places for this departure. Machu Picchu admission, rail and overnight units require reconfirmation.",
+          "generalEvidence": "The December 9 route calendar listed 21 open traveler places. The operator rechecks admissions, rail and overnight units.",
           "party": "Rooms unconfirmed",
           "partyEvidence": "The calendar lists enough traveler places. The supplier must still confirm two private units each night, including the final hotel, plus tickets.",
           "sources": [
@@ -7999,10 +8018,10 @@
           "end": "2027-06-11",
           "amount": 650,
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "fare": "Per adult · direct calendar from-price",
           "general": "28 places listed",
-          "generalEvidence": "The operator’s June calendar displayed 28 open places for this departure. Machu Picchu admission, rail and overnight units require reconfirmation.",
+          "generalEvidence": "The December 9 route calendar listed 28 open traveler places. The operator rechecks admissions, rail and overnight units.",
           "party": "Rooms unconfirmed",
           "partyEvidence": "The calendar lists enough traveler places. The supplier must still confirm two private units each night, including the final hotel, plus tickets.",
           "sources": [
@@ -8069,10 +8088,10 @@
           "end": "2027-06-05",
           "amount": 750,
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "fare": "Per adult · direct calendar from-price",
           "general": "1 place listed",
-          "generalEvidence": "The operator’s June calendar displayed 1 open place for this departure. Machu Picchu admission, rail and overnight units require reconfirmation.",
+          "generalEvidence": "The December 9 route calendar listed 1 open traveler place. The operator rechecks admissions, rail and overnight units.",
           "party": "Fewer than four places",
           "partyEvidence": "The dated group has too few places for four.",
           "sources": [
@@ -8091,10 +8110,10 @@
           "end": "2027-06-06",
           "amount": 750,
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "fare": "Per adult · direct calendar from-price",
           "general": "2 places listed",
-          "generalEvidence": "The operator’s June calendar displayed 2 open places for this departure. Machu Picchu admission, rail and overnight units require reconfirmation.",
+          "generalEvidence": "The December 9 route calendar listed 2 open traveler places. The operator rechecks admissions, rail and overnight units.",
           "party": "Fewer than four places",
           "partyEvidence": "The dated group has too few places for four.",
           "sources": [
@@ -8113,10 +8132,10 @@
           "end": "2027-06-07",
           "amount": 750,
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "fare": "Per adult · direct calendar from-price",
           "general": "6 places listed",
-          "generalEvidence": "The operator’s June calendar displayed 6 open places for this departure. Machu Picchu admission, rail and overnight units require reconfirmation.",
+          "generalEvidence": "The December 9 route calendar listed 6 open traveler places. The operator rechecks admissions, rail and overnight units.",
           "party": "Rooms unconfirmed",
           "partyEvidence": "The calendar lists enough traveler places. The supplier must still confirm two private units each night, including the final hotel, plus tickets.",
           "sources": [
@@ -8135,10 +8154,10 @@
           "end": "2027-06-08",
           "amount": 750,
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "fare": "Per adult · direct calendar from-price",
           "general": "26 places listed",
-          "generalEvidence": "The operator’s June calendar displayed 26 open places for this departure. Machu Picchu admission, rail and overnight units require reconfirmation.",
+          "generalEvidence": "The December 9 route calendar listed 26 open traveler places. The operator rechecks admissions, rail and overnight units.",
           "party": "Rooms unconfirmed",
           "partyEvidence": "The calendar lists enough traveler places. The supplier must still confirm two private units each night, including the final hotel, plus tickets.",
           "sources": [
@@ -8157,10 +8176,10 @@
           "end": "2027-06-09",
           "amount": 750,
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "fare": "Per adult · direct calendar from-price",
           "general": "22 places listed",
-          "generalEvidence": "The operator’s June calendar displayed 22 open places for this departure. Machu Picchu admission, rail and overnight units require reconfirmation.",
+          "generalEvidence": "The December 9 route calendar listed 22 open traveler places. The operator rechecks admissions, rail and overnight units.",
           "party": "Rooms unconfirmed",
           "partyEvidence": "The calendar lists enough traveler places. The supplier must still confirm two private units each night, including the final hotel, plus tickets.",
           "sources": [
@@ -8179,10 +8198,10 @@
           "end": "2027-06-10",
           "amount": 750,
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "fare": "Per adult · direct calendar from-price",
           "general": "1 place listed",
-          "generalEvidence": "The operator’s June calendar displayed 1 open place for this departure. Machu Picchu admission, rail and overnight units require reconfirmation.",
+          "generalEvidence": "The December 9 route calendar listed 1 open traveler place. The operator rechecks admissions, rail and overnight units.",
           "party": "Fewer than four places",
           "partyEvidence": "The dated group has too few places for four.",
           "sources": [
@@ -8201,10 +8220,10 @@
           "end": "2027-06-11",
           "amount": 750,
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "fare": "Per adult · direct calendar from-price",
           "general": "14 places listed",
-          "generalEvidence": "The operator’s June calendar displayed 14 open places for this departure. Machu Picchu admission, rail and overnight units require reconfirmation.",
+          "generalEvidence": "The December 9 route calendar listed 14 open traveler places. The operator rechecks admissions, rail and overnight units.",
           "party": "Rooms unconfirmed",
           "partyEvidence": "The calendar lists enough traveler places. The supplier must still confirm two private units each night, including the final hotel, plus tickets.",
           "sources": [
@@ -8223,10 +8242,10 @@
           "end": "2027-06-12",
           "amount": 750,
           "currency": "USD",
-          "checked": "2026-12-08",
+          "checked": "2026-12-09",
           "fare": "Per adult · direct calendar from-price",
           "general": "22 places listed",
-          "generalEvidence": "The operator’s June calendar displayed 22 open places for this departure. Machu Picchu admission, rail and overnight units require reconfirmation.",
+          "generalEvidence": "The December 9 route calendar listed 22 open traveler places. The operator rechecks admissions, rail and overnight units.",
           "party": "Rooms unconfirmed",
           "partyEvidence": "The calendar lists enough traveler places. The supplier must still confirm two private units each night, including the final hotel, plus tickets.",
           "sources": [
@@ -8241,6 +8260,183 @@
           ]
         }
       ]
+    },
+    {
+      "id": 712,
+      "name": "Express Peru with Machu Picchu by Train",
+      "operator": "G Adventures",
+      "style": "Escorted rail tours",
+      "itinerary": "Six days from Cusco back to Cusco. Visit the Sacred Valley and Ollantaytambo, take the train to Aguas Calientes, tour Machu Picchu and return to Cusco for a free day.",
+      "accommodation": "Five hotel nights. The trip notes name Hotel Prisma in Cusco, Hotel Inka Paradise in Ollantaytambo and Avraham in Aguas Calientes as examples. Substitutions are possible. The four-person summary did not specify rooms or beds.",
+      "costs": "US$4,916 including tax on each of three departures. Includes rail, surface transport, a guided citadel visit, five breakfasts and one lunch. Flights, other meals, tips and optional activities are extra. The one-day Inca Trail alternative starts at US$299 per person.",
+      "terms": "U.S. Classic terms list a US$350 standard deposit per traveler and a balance due 60 days before departure. Cancellations 60 or more days out preserve the deposit as credit. At 30–59 days the operator refunds half the amount above the deposit, and below 30 days it retains the fare. Machu Picchu circuit choice depends on ticket supply.",
+      "operatorReview": "The December 6 TourRadar review sample summarized by 18–35 Travel had six ratings of 5/5 for SPCZ. Reviewers praised the tour leader and pace. One found the lodging disappointing. The sample is small. G Adventures markets this as a Classic small-group trip for ages 12 and up.",
+      "operatorReviewShort": "5.0/5 · six syndicated trip reviews",
+      "accommodationReview": "KAYAK displayed a Booking.com score of 8.3/10 from 135 reviews for Hotel Prisma. Guests liked the central location and reported street noise and variable breakfast quality. The score applies only to the example Cusco hotel. The June assignments remain unconfirmed.",
+      "accommodationReviewShort": "Prisma 8.3/10 · 135 reviews · example hotel",
+      "reviewChecked": "2026-12-09",
+      "locations": [
+        "cusco",
+        "ccaccaccollo",
+        "parwa",
+        "ollantaytambo",
+        "pueblo",
+        "machupicchu",
+        "prisma-cusco",
+        "inka-paradise",
+        "avraham"
+      ],
+      "sources": [
+        {
+          "label": "Operator itinerary SPCZ",
+          "url": "https://www.gadventures.com/trips/express-peru-with-machu-picchu-by-train/SPCZ/"
+        },
+        {
+          "label": "Day-by-day sample hotels",
+          "url": "https://www.gadventures.com/trips/express-peru-with-machu-picchu-by-train/10388/details/download/?language=en"
+        },
+        {
+          "label": "G Adventures U.S. booking terms",
+          "url": "https://www.gadventures.com/terms-conditions/booking-terms/usa-booking-terms/"
+        },
+        {
+          "label": "Trip-specific review sample",
+          "url": "https://18-35.travel/trips/g-adventures-express-peru-with-machu-picchu-by-train"
+        },
+        {
+          "label": "Hotel Prisma independent guest evidence",
+          "url": "https://www.kayak.com/Cusco-Hotels-Hotel-Prisma-Cusco.641951.ksp"
+        }
+      ],
+      "departures": [
+        {
+          "start": "2027-06-04",
+          "end": "2027-06-09",
+          "amount": 1229,
+          "currency": "USD",
+          "fare": "Per adult · US$4,916 for four incl. tax",
+          "general": "Offered for four",
+          "generalEvidence": "The US calendar offered this exact date for both one and four travelers.",
+          "party": "Four priced · rooms unconfirmed",
+          "partyEvidence": "The dated US checkout showed four travelers at US$4,916 including taxes. The summary did not allocate hotel rooms or confirm bedding.",
+          "checked": "2026-12-09",
+          "sources": [
+            {
+              "label": "Four-adult date selector",
+              "url": "https://www.gadventures.com/checkout/26372/overview/#date/2027-06-04"
+            }
+          ]
+        },
+        {
+          "start": "2027-06-06",
+          "end": "2027-06-11",
+          "amount": 1229,
+          "currency": "USD",
+          "fare": "Per adult · US$4,916 for four incl. tax",
+          "general": "Offered for four",
+          "generalEvidence": "The US calendar offered this exact date for both one and four travelers.",
+          "party": "Four priced · rooms unconfirmed",
+          "partyEvidence": "The dated US checkout showed four travelers at US$4,916 including taxes. The summary did not allocate hotel rooms or confirm bedding.",
+          "checked": "2026-12-09",
+          "sources": [
+            {
+              "label": "Four-adult date selector",
+              "url": "https://www.gadventures.com/checkout/26372/overview/#date/2027-06-06"
+            }
+          ]
+        },
+        {
+          "start": "2027-06-07",
+          "end": "2027-06-12",
+          "amount": 1229,
+          "currency": "USD",
+          "fare": "Per adult · US$4,916 for four incl. tax",
+          "general": "Offered for four",
+          "generalEvidence": "The US calendar offered this exact date for both one and four travelers.",
+          "party": "Four priced · rooms unconfirmed",
+          "partyEvidence": "The dated US checkout showed four travelers at US$4,916 including taxes. The summary did not allocate hotel rooms or confirm bedding.",
+          "checked": "2026-12-09",
+          "sources": [
+            {
+              "label": "Four-adult date selector",
+              "url": "https://www.gadventures.com/checkout/26372/overview/#date/2027-06-07"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 804,
+      "name": "Ancient Peru & Machu Picchu",
+      "operator": "EF Go Ahead Tours",
+      "style": "Escorted rail tours",
+      "itinerary": "June 3–13, eleven days from Lima through Cusco, the Sacred Valley and Machu Picchu. The base itinerary returns to Lima for a dayroom before the overnight flight home. The Amazon extension is optional.",
+      "accommodation": "Nine hotel nights plus a Lima dayroom. Sample hotels are Casa Andina Premium Miraflores, Hilton Garden Inn Cusco, Casa Andina Sacred Valley and El MaPi by Inkaterra. Assignments may change.",
+      "costs": "US$14,476 for four with the December promotion, down US$800 from US$15,276. Includes two on-tour flights, two train rides, nine breakfasts, three lunches and three dinners. International air, independent airport transfers, tips and optional outings cost extra.",
+      "terms": "AutoPay showed US$396 due for four, with the balance due 30 days before departure. EF allows up to 30 days to cancel for a refund with AutoPay or full payment, and up to 72 hours on manual payments, subject to the tour finalization date. After that window, non-European land cancellation fees begin at US$450 per person and reach 100% in the last seven days.",
+      "operatorReview": "EF displayed 4.7/5 from 383 itinerary reviews, including an October 2026 traveler who praised the route and Machu Picchu. The independent Trustpilot profile for Go Ahead Tours showed 2.0/5 from 20 reviews across destinations, including complaints about booking support. The two samples cover different trips and channels.",
+      "operatorReviewShort": "EF 4.7/5 · 383 trip reviews. Trustpilot 2.0/5 · 20 company reviews",
+      "accommodationReview": "Booking.com showed Casa Andina Premium Miraflores at 8.6/10 from 1,434 reviews, with location at 9.3/10. Guests highlighted breakfast and comfort. These ratings describe the sample Lima hotel. Two rooms across all stops remain unverified.",
+      "accommodationReviewShort": "Sample Lima hotel 8.6/10 · 1,434 reviews",
+      "reviewChecked": "2026-12-09",
+      "locations": [
+        "lima",
+        "cusco",
+        "ollantaytambo",
+        "urubamba",
+        "machupicchu",
+        "pueblo",
+        "casa-premium-miraflores",
+        "hilton-cusco",
+        "casa-premium-valle",
+        "el-mapi"
+      ],
+      "sources": [
+        {
+          "label": "Itinerary, dates, sample hotels and guest reviews",
+          "url": "https://www.goaheadtours.com/guided-tours/ancient-peru-machu-picchu"
+        },
+        {
+          "label": "EF booking terms",
+          "url": "https://www.goaheadtours.com/about/terms"
+        },
+        {
+          "label": "Payment and cancellation schedules",
+          "url": "https://www.goaheadtours.com/about/payment-plans"
+        },
+        {
+          "label": "Independent operator reviews",
+          "url": "https://www.trustpilot.com/review/goaheadtours.com"
+        },
+        {
+          "label": "Casa Andina Premium Miraflores guest reviews",
+          "url": "https://www.booking.com/hotel/pe/casa-andina-private-collection-miraflores.html"
+        }
+      ],
+      "departures": [
+        {
+          "start": "2027-06-03",
+          "end": "2027-06-13",
+          "amount": 3619,
+          "currency": "USD",
+          "fare": "Per adult · US$14,476 for four, international air extra",
+          "general": "Offered for four",
+          "generalEvidence": "June 3–13 was selectable. The calendar showed two left at the sale price, while the dated builder applied the discount to all four travelers.",
+          "party": "Four priced · rooms unconfirmed",
+          "partyEvidence": "Selected four travelers, own international flights and no Amazon extension. The builder quoted US$14,476 and US$396 due today with AutoPay. It did not identify two rooms for the couples.",
+          "checked": "2026-12-09",
+          "sources": [
+            {
+              "label": "Dated EF trip builder",
+              "url": "https://www.goaheadtours.com/guided-tours/ancient-peru-machu-picchu?departure=679d4945cee0a9ad7f5ac9ad"
+            },
+            {
+              "label": "Departure calendar",
+              "url": "https://www.goaheadtours.com/guided-tours/ancient-peru-machu-picchu"
+            }
+          ]
+        }
+      ]
     }
   ],
   "holding": [
@@ -8249,9 +8445,9 @@
       "name": "Lares trek and Hiram Bingham train · June 4–11",
       "style": "Walking and rail",
       "status": "Trail accommodation unresolved",
-      "reason": "Beyond Adventures lists places for June 4–11, 2027. After three days in Cusco the group treks the Lares route, visits Machu Picchu and returns by luxury train. A past day-by-day itinerary uses camps. The current year’s flyer names the Cusco hotel but leaves the two trekking nights unspecified. The website quotes USD 6,795 per person (early fare USD 6,545), while its older flyer quotes less and names June 13–20, a date the current booking list omits. The November 28 operator grid still showed June 4 and omitted June 13. The November 30 June 4–11 listing still advertised places without identifying the trail accommodation. On December 1 the operator still advertised June 4–11 spaces. The early-booking rate applies up to six months before departure. The page does not establish bedrooms on the trek.",
+      "reason": "On December 9 the operator still listed June 4–11 with spots available. Its US$6,545 early price required booking six months ahead. That deadline has passed for June 4. The published regular price starts at US$6,795, before flights and tips. Beyond Adventures lists places for June 4–11, 2027. After three days in Cusco the group treks the Lares route, visits Machu Picchu and returns by luxury train. A past day-by-day itinerary uses camps. The current year’s flyer names the Cusco hotel but leaves the two trekking nights unspecified. An older flyer quoted less and named a second start on June 13, outside the current travel window. The November 28 operator grid still showed June 4 and omitted June 13. The November 30 June 4–11 listing still advertised places without identifying the trail accommodation. On December 1 the operator still advertised June 4–11 spaces. The early-booking rate applies up to six months before departure. The page does not establish bedrooms on the trek.",
       "next": "Verify the two trail nights, two private sleeping units, current price, start airport and any June 13 departure. The online enquiry gives no room inventory.",
-      "checked": "2026-12-01",
+      "checked": "2026-12-09",
       "sources": [
         {
           "label": "Beyond Adventures 2027 departure list",
@@ -8792,9 +8988,9 @@
       "name": "Tour with Train to Machu Picchu · May 1 and June 1",
       "style": "Escorted rail tours",
       "status": "Departures and four-person fare need confirmation",
-      "reason": "Peru Expeditions lists May 1–8 and June 1–8, 2027 at US$2,950 per person with a Join Now link. Its trip sheet also says no open group exists to join and quotes US$2,800 each at four participants (US$11,200 calculated). The enquiry did not establish which price applies, a running group or two private rooms. Published terms specify a balance 40 days before travel and no refund inside 30 days. On December 1 both dated rows still showed US$2,950 and Join Now, while the same page said there was no open group to join.",
+      "reason": "On December 9 the date grid again paired June 1–8 with US$2,950 and a Join Now link. The grid supplied no departure-specific seat count or room allocation. Peru Expeditions lists May 1–8 and June 1–8, 2027 at US$2,950 per person with a Join Now link. Its trip sheet also says no open group exists to join and quotes US$2,800 each at four participants (US$11,200 calculated). The enquiry did not establish which price applies, a running group or two private rooms. Published terms specify a balance 40 days before travel and no refund inside 30 days. On December 1 both dated rows still showed US$2,950 and Join Now, while the same page said there was no open group to join.",
       "next": "Check for a dated operator booking that confirms group status, rate and both rooms.",
-      "checked": "2026-12-05",
+      "checked": "2026-12-09",
       "sources": [
         {
           "label": "Departures and enquiry",
@@ -8841,9 +9037,9 @@
       "name": "Collette · Peru: Machu Picchu and Lake Titicaca",
       "style": "Escorted rail tours",
       "status": "Two seats on May 20 · June 2 call to book",
-      "reason": "On December 5 May 20 had two seats at US$4,399, up from one on December 3. June 2 required a call at US$4,299. May 27 and the eight other in-window starts were sold out. On December 2 May 27 had one seat at US$4,039 and June 2 cost US$3,949. The April 15 partner registration remains historical. The December 6 calendar listed two seats on May 20 at US$4,399 each. June 2 was call to book at US$4,299 and June 5 was sold out.",
+      "reason": "On December 9 Collette still displayed Call to Book for June 2–11 at US$4,299. The public calendar gave no simultaneous room allocation. On December 5 May 20 had two seats at US$4,399, up from one on December 3. June 2 required a call at US$4,299. May 27 and the eight other in-window starts were sold out. On December 2 May 27 had one seat at US$4,039 and June 2 cost US$3,949. The April 15 partner registration remains historical. The December 6 calendar listed two seats on May 20 at US$4,399 each. June 2 was call to book at US$4,299 and June 5 was sold out.",
       "next": "Recheck May 20 and June 2 for four seats and two private rooms, and watch May 27 for cancellations.",
-      "checked": "2026-12-06",
+      "checked": "2026-12-09",
       "sources": [
         {
           "label": "U.S. itinerary and 2027 dated prices and stock",
@@ -9381,6 +9577,82 @@
         {
           "label": "Viator product",
           "url": "https://www.viator.com/tours/Cusco/Short-Inca-Trail-to-Machu-Picchu-2-Days-1-Night/d937-441866P4"
+        }
+      ]
+    },
+    {
+      "id": 641,
+      "name": "Peru Panorama · Lake Titicaca & Machu Picchu by Train",
+      "style": "Escorted rail tours",
+      "status": "Amazon lodge rooming exception",
+      "reason": "G Adventures priced four at US$14,916 including tax (US$3,729 each) for June 7–21 from Lima back to Lima. Includes Machu Picchu by rail, a Lake Titicaca homestay and two nights at G Lodge Amazon. The operator lists nights 12–13 as exceptions to its rooming policy. The four-person quote did not allocate couples at either the lodge or homestay. June 5 was disabled for one and four despite a distributor listing.",
+      "next": "Recheck whether the lodge and host family can supply two private bedrooms for the same four guests throughout.",
+      "checked": "2026-12-09",
+      "sources": [
+        {
+          "label": "Direct itinerary and rooming exceptions",
+          "url": "https://www.gadventures.com/trips/peru-panorama-lake-titicaca-machu-picchu-by-train/SPPT/"
+        },
+        {
+          "label": "Direct June 7 checkout",
+          "url": "https://www.gadventures.com/checkout/26379/overview/#date/2027-06-07"
+        },
+        {
+          "label": "Distributor discovery listing",
+          "url": "https://www.wegoyonder.com/tours/peru-panorama-lake-titicaca-machu-picchu-by-train-sppt"
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "name": "Collective Heart · Willka T’ika and Machu Picchu",
+      "style": "Wellness retreat",
+      "status": "Solo-category inventory only",
+      "reason": "M3 Yoga and the venue list June 5–14, including six nights at Willka T’ika and hotel stays in Cusco and Aguas Calientes. The booking grid showed one shared place at US$4,480 and one solo-occupancy room at US$5,680, with a US$500 deposit. A separate pay-in-full shared category also displayed one place. The grid did not offer two whole rooms for two couples. Airfare, departure transfer, some meals and tips are extra.",
+      "next": "Check for a couple-occupancy category and two simultaneous private rooms at all three stops.",
+      "checked": "2026-12-09",
+      "sources": [
+        {
+          "label": "Retreat host",
+          "url": "https://www.m3yoga.com/retreat/"
+        },
+        {
+          "label": "Dated booking grid",
+          "url": "https://www.wetravel.com/trips/4042015250"
+        },
+        {
+          "label": "Venue date and itinerary",
+          "url": "https://willkatika.com/event/collective-heart-yoga-devotion-pilgrimage-in-perus-sacred-valley/"
+        }
+      ]
+    },
+    {
+      "id": 686,
+      "name": "Machu Picchu Team · two-day Short Inca Trail by rail",
+      "style": "Walking and rail",
+      "status": "Official permit and rooms unverified",
+      "reason": "The local operator lists US$510 per adult, including train, two Machu Picchu entries, guiding, three meals and an Aguas Calientes hotel night. Four base fares imply US$2,040. The operator directs travelers to contact it for a live government permit check. Its general 2027 availability guide gave no four dated permits or simultaneous room quote.",
+      "next": "Look for an exact June 1–8 date with four permits and two rooms.",
+      "checked": "2026-12-09",
+      "sources": [
+        {
+          "label": "Operator itinerary, price and permit policy",
+          "url": "https://www.machupicchuteam.com/tour/inca-trail-2-days"
+        }
+      ]
+    },
+    {
+      "id": 629,
+      "name": "Sisterhood Travels · Peru Uncovered",
+      "style": "Escorted rail tours",
+      "status": "Waitlist after November 1",
+      "reason": "The women-only Lima round trip runs June 1–11 and includes two visits to Machu Picchu. The operator’s deadline was November 1, 2026. Subsequent bookings are waitlist only. The advertised group limit of 20 gives no evidence of space for four or two rooms.",
+      "next": "Reassess only if the operator reopens general inventory and the travelers meet the published participation terms.",
+      "checked": "2026-12-09",
+      "sources": [
+        {
+          "label": "Operator dates, eligibility and booking deadline",
+          "url": "https://sisterhoodtravels.com/upcoming-tours/peru-uncovered-machu-picchu-lake-titicaca-2027/"
         }
       ]
     }
@@ -10305,6 +10577,38 @@
       "type": "Package hotel",
       "address": "Calle Ugarte 403, Arequipa",
       "source": "https://www.casa-andina.com/es/destinos/arequipa/hoteles/casa-andina-premium-arequipa"
+    },
+    "prisma-cusco": {
+      "name": "Hotel Prisma Cusco",
+      "lat": -13.52196,
+      "lng": -71.97838,
+      "type": "Package hotel",
+      "address": "Calle Matara 394, Cusco",
+      "source": "https://mapcarta.com/N9311190094"
+    },
+    "inka-paradise": {
+      "name": "Hotel Inka Paradise",
+      "lat": -13.256448,
+      "lng": -72.266038,
+      "type": "Package hotel",
+      "address": "Calle Mascabamba s/n, Ollantaytambo",
+      "source": "https://www.kayak.com/Ollantaytambo-Hotels-Inka-Paradise.378916.ksp"
+    },
+    "avraham": {
+      "name": "Avraham Hotels Machu Picchu",
+      "lat": -13.1535,
+      "lng": -72.5233,
+      "type": "Package hotel",
+      "address": "Av. Pachacutec 809, Aguas Calientes",
+      "source": "https://mytriv.com/en/hotel/machu-picchu-avraham-hotels"
+    },
+    "casa-premium-miraflores": {
+      "name": "Casa Andina Premium Miraflores",
+      "lat": -12.12204,
+      "lng": -77.02661,
+      "type": "Package hotel",
+      "address": "Av. La Paz 463, Miraflores, Lima",
+      "source": "https://mapcarta.com/W436425845"
     }
   }
 }
