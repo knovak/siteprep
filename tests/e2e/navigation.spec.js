@@ -198,6 +198,44 @@ test.describe('Navigation Tests', () => {
     expect(page.url()).toBe(deckUrl);
   });
 
+  test('NAV-13: Header history controls go back and forward through visited pages', async ({ page }) => {
+    await page.goto('/index.html');
+    const homeUrl = page.url();
+    const nav = page.locator('nav.tag-nav');
+    const back = nav.getByRole('button', { name: 'Back', exact: true });
+    const forward = nav.getByRole('button', { name: 'Forward', exact: true });
+
+    await expect(back).toHaveText('◀');
+    await expect(forward).toHaveText('▶');
+    await expect(nav.locator(':scope > :nth-last-child(3)')).toHaveText('🧭 Initiatives');
+    await expect(nav.locator(':scope > :nth-last-child(2)')).toHaveAccessibleName('Back');
+    await expect(nav.locator(':scope > :last-child')).toHaveAccessibleName('Forward');
+
+    await page.locator('a[href*="decks/india1"]').first().click();
+    await expect(page).toHaveURL(/\/decks\/india1\//);
+    const deckUrl = page.url();
+    await nav.getByRole('link', { name: /Demos/ }).click();
+    await expect(page).toHaveURL(/\/demos\/index\.html$/);
+    const demosUrl = page.url();
+
+    await back.click();
+    await expect(page).toHaveURL(deckUrl);
+    await back.click();
+    await expect(page).toHaveURL(homeUrl);
+
+    await forward.press('Enter');
+    await expect(page).toHaveURL(deckUrl);
+    await forward.click();
+    await expect(page).toHaveURL(demosUrl);
+
+    // The browser is at the end of its forward history. This must not create
+    // a new navigation or change the current page.
+    await forward.click();
+    await expect(page).toHaveURL(demosUrl);
+    await back.click();
+    await expect(page).toHaveURL(deckUrl);
+  });
+
   test('NAV-10: Category grouping in TOC', async ({ page }) => {
     await page.goto('/decks/india1/index.html');
 
