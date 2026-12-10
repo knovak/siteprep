@@ -182,3 +182,23 @@ conversion. Monserrat keys now use cruise plus park/TCT; the older fixed fuel
 allowance remains separately labeled planning history because the current
 operator leaves fuel unpriced. Existing browser expectations follow these
 current records and the 14 surviving O.A.T. starts.
+
+## December 10 inventory snapshot
+
+The refresh has 52 main / 87 holding / 139 permanent IDs. All 137 earlier IDs
+and surviving order remain. Six departures return from research holding; four
+move out after reduced party capacity or missing O.A.T. dates. New Natural
+Paradise June 1 {650} and Sea Star June 15 {855} use existing mapped islands.
+No application or map script changed.
+
+The quoted-room filter now has nine records: {138}, {404}, {511}, {582},
+{607}, {855}, {872}, {913}, {976}. These are simultaneous four-adult/two-room
+price selections requiring supplier confirmation, never reservations. Delfina
+{706} remains named-room evidence. Current fields feed the comparison, while
+superseded paragraphs remain class-free inside history disclosures.
+
+Grand Majestic June 3 {109} now uses a conditional mixed-category subtotal,
+US$5,515 per adult, because only two low-tier berths are shown. G Adventures
+May 1 and June 19 use current USD totals plus local fees; June 12 is disabled
+for four and in holding. Browser checks follow the new room-filter membership,
+12 surviving O.A.T. starts, price bases, restored pairs and moved records.
