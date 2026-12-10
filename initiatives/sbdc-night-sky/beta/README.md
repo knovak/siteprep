@@ -46,12 +46,12 @@ On the day it was created, the beta built a page byte-identical to the released
 | 2026-11-11 | Export and import of all settings as a text file, and presets | Settings files; Presets |
 | 2026-11-15 | Eight faults corrected; counts in view beside the whole-sky totals; the time relative to sunset or sunrise | The November 2026 upgrade, Unit 1 |
 | 2026-11-15 | Plane layout, plane spread, brightness scatter and phase law as settings; latitude to a tenth of a degree; three presets for the sdross0 setups; a link that carries the settings | The November 2026 upgrade, Unit 2 |
-
 | 2026-11-15 | The twilight sky corrected to measured values; ambient light by Bortle class; a choice of naked-eye threshold; the sky brightness and limit in the readout | The November 2026 upgrade, Unit 3 |
 | 2026-11-15 | The Moon, with its phase and place; moonlight in the sky; SBDC light compared with the Moon and with a natural night sky; the readout below the sky | The November 2026 upgrade, Unit 4 |
 | 2026-11-15 | Hours of significant SBDC light for a night and for a year; a perspective view; aiming at the densest sky | The November 2026 upgrade, Unit 5 |
 | 2026-11-26 | Each group shows up to three controls and keeps the rest under a Details section; presets have a description and a category, choose which controls each group shows, and are chosen in a preset browser; the Moon is as on the date by default | The control panel; Presets; Unit 4 |
 | 2026-11-26 | Documents for readers: README, tutorial, specification and report, with screenshots | Documents for readers |
+| 2026-12-09 | Cloud presets, read from a shared Google Drive folder while the page starts; settings files in JSON as well as YAML; a preset's author, date and source | Cloud presets; Settings files; Presets |
 
 `PLAN.md` in this folder is the plan for the November 2026 upgrade, in five
 units. All five are described below, after a short guide to what they added.
@@ -108,9 +108,23 @@ Rules of the format:
   the file is used.
 - **A value between two slider steps moves to the nearest step**, and the panel
   says which values moved. The plane spread is in quarter degrees, for example.
-- `name`, `category` and `description` are optional. A preset needs a name and
-  a description. An export writes all three only while a preset is loaded and
-  no setting has changed since.
+- `name`, `category`, `description`, `author`, `created` and `source` are
+  optional; they describe a preset and set nothing. A preset needs a name and
+  a description. An export writes them only while a preset is loaded and no
+  setting has changed since.
+- **JSON as well as YAML.** A file whose text starts with `{` is read as JSON,
+  by the same rules: one object, with the text fields and one object for each
+  section. A list is read as its items separated by commas, so a panel group
+  can be `["satellites", "brightness_mag"]`, and `[]` is none. Messages give
+  the line of each mistake, as for YAML. An export is always YAML.
+
+```json
+{
+  "name": "New York City, 30 minutes after sunset, October 20",
+  "description": "Evening twilight at New York's latitude, with the default constellation.",
+  "observer": { "latitude": 40.7, "date": "Oct 20", "time": "sunset +30" }
+}
+```
 
 What a settings file does not hold: the language (EN/FR), whether playback is
 running, and whether the Details section of "Presets & settings" is open.
@@ -133,12 +147,17 @@ Each file in `presets/` is one preset. The build embeds every `*.yaml` file in
 that folder, in the order of the number each file name starts with, so
 `100-…` follows `60-…`.
 
-A preset has three lines of text before its settings:
+Each file in `presets/` may be YAML (`.yaml`, `.yml`) or JSON (`.json`).
+
+A preset has up to six lines of text before its settings:
 
 ```yaml
 name: Taos, New Mexico, 30 minutes before sunrise, March 15
 category: Places
 description: Morning twilight at Taos's latitude, 36.4° N, ... still sunlit and visible.
+author: Ken Novak
+created: 2026-11-11
+source: github.com/sdross0/orbital-datacenter-brightness
 ```
 
 - **`name`** is its title in the preset browser and on the card in the
@@ -150,6 +169,14 @@ description: Morning twilight at Taos's latitude, 36.4° N, ... still sunlit and
 - **`category`** is the heading it is listed under. It is optional; presets
   without one are listed under "Other". Categories appear in the order of
   their first preset.
+- **`author`**, **`created`** and **`source`** say where a preset came from:
+  who made it (at most 100 characters), the date it was made, written
+  `2026-12-09`, and the paper, project or page it is based on (at most 240
+  characters). All three are optional. The card in the sidebar and the
+  preset browser show them on one line under the description: "by Ken Novak ·
+  2026-12-09 · source: …". A date written another way is shown as written,
+  with a note. The six built-in presets have a `created` date, and the three
+  sdross0 presets a `source`; none has an `author` yet.
 
 A preset may also have a `panel` section, which chooses the controls each group
 shows; see The control panel. None of the six presets has one, so all of them
@@ -167,9 +194,11 @@ To work with presets:
 
 Nothing else needs to change. `build.js` stops with an error if a preset file
 has a mistake, an unknown key, an out-of-range value, no `name`, a `name`
-another preset already uses, no `description`, or a description over the
-limit, so a broken preset fails the pull request's check and is not
-published. `test/settings.test.js` also names the presets of the current
+another preset already uses, no `description`, a text field over its limit,
+or a `created` date that is not written `2026-12-09`, so a broken preset fails
+the pull request's check and is not published. These are the rules of
+`settingsPresetCheck` in `src/settings.js`, which the page also applies to
+cloud presets. `test/settings.test.js` also names the presets of the current
 revision; update its list when presets are added or removed.
 
 ### The preset browser
@@ -196,6 +225,250 @@ from.
 
 On a phone the list fills the screen, and the filter box is not focused when it
 opens, so the keyboard does not cover the list.
+
+## Cloud presets
+
+The simulator can add presets read from shared folders to the ones built into
+the page. A few people with edit access to a folder can add, change and remove
+presets there, and every copy of the simulator that can reach the folder lists
+them the next time it is opened. Nobody has to change this repository or build
+anything for that.
+
+`cloud-presets.json` names the folders. Since 2026-12-10 it names one, the
+Google Drive folder
+[SBDC_simulator_presets](https://drive.google.com/drive/folders/1YJ1Z26vJcEiGT5FiWAdHtx-4sEtKbt-s),
+labeled "Shared presets", with a browser API key that works only from pages
+under `https://knovak.github.io/`. "Setting up a Google Drive folder" below
+says how it was set up and how to add another.
+
+### What a person sees
+
+- **Nothing waits for the folder.** The page starts reading the folders first
+  thing, while it builds the sky, and draws the sky without waiting for them.
+  The built-in presets are there from the start.
+- **The cloud presets join the list when they arrive**, under the categories
+  their files name, each marked "cloud", with a line saying who made it, when,
+  from what, and which folder it came from. "Browse presets (6)" becomes
+  "Browse presets (9)". If the preset browser is open when they arrive, it is
+  drawn again with the focus and the scroll position kept. The ‹ › buttons
+  step through them too, in the order of the list.
+- **The end of the preset list says how each folder stands**, under the
+  heading "Cloud presets":
+  - while it loads: "Loading cloud presets from Shared presets… The built-in
+    presets above can be used meanwhile."
+  - when it has loaded: "3 cloud presets from Shared presets", with a list of
+    any files that were not loaded and why, under "Files not loaded";
+  - when it cannot be read: "Cloud presets from Shared presets are
+    unavailable", with the reason, and the message the server gave, if any.
+- **A folder that cannot be reached interrupts nothing.** There is no error
+  banner, no message in the sidebar and no delay: the only sign is that entry
+  at the end of the list. The reasons it gives:
+
+  | Reason | When |
+  | --- | --- |
+  | the page could not reach it; it may be offline, or the network may not allow it | the request failed: no network, a blocked host, a page opened where fetching is not allowed |
+  | it did not answer within 10 seconds | a network that drops the request without refusing it. The page stops waiting after `timeout_seconds` |
+  | it refused the request | the server answered with an error, such as a key that does not allow this page (HTTP 403) |
+  | its answer was not a list of presets | a network that answers every request with its own sign-in page |
+
+- **A link to a cloud preset** carries its settings, as any link does. The
+  page opens with them at once, and when the cloud presets arrive the card
+  names the preset, as it does for a built-in one.
+- **Loading a cloud preset** is the same as loading a built-in one. An export
+  of it writes all six text fields, so it can be edited and put back.
+
+### Writing a cloud preset
+
+A cloud preset is a settings file, YAML or JSON, with a `name` and a
+`description`, the same as a file in `presets/`. Every key that is left out
+takes the simulator's default, so a preset lists only what it changes. This is
+a whole preset:
+
+```yaml
+name: Quito, an hour after sunset at the March equinox
+category: Places
+description: The equator at the equinox, an hour after sunset, with the default constellation.
+author: Ken Novak
+created: 2026-12-09
+
+observer:
+  latitude: -0.2
+  date: Mar 20
+  time: sunset +60
+```
+
+The same in JSON, as `20-quito.json`:
+
+```json
+{
+  "name": "Quito, an hour after sunset at the March equinox",
+  "category": "Places",
+  "description": "The equator at the equinox, an hour after sunset, with the default constellation.",
+  "author": "Ken Novak",
+  "created": "2026-12-09",
+  "observer": { "latitude": -0.2, "date": "Mar 20", "time": "sunset +60" }
+}
+```
+
+The quickest way to write one is to set the controls, "Export settings", and
+edit the exported file: add the `name`, `description` and other text lines,
+and delete the settings that are at their defaults (the comment on each line
+gives its range; `SETTINGS_FIELDS` in `src/settings.js` gives each default).
+
+How a folder is read:
+
+- **Files whose names end in `.yaml`, `.yml` or `.json`** are read. Other
+  files, such as a README or a picture, and sub-folders are left alone, so a
+  sub-folder can hold drafts.
+- **A Google Doc with such a name** is read as its plain text, with its curly
+  quotes made straight. Indentation matters in YAML and a Doc may not keep it,
+  so in a Doc JSON is the safer format.
+- **Order:** by the number each file name starts with, as in `presets/`.
+- **At most 100 files, each at most 64 KB.**
+- **A file with a mistake is not loaded**, and the entry at the end of the list
+  names it with its line and its mistake. So is a file with no name or no
+  description, or a name that a built-in preset or an earlier file already
+  has. The other files load.
+- **A file with a note still loads:** a value outside its range is moved into
+  it, and a key the simulator does not know is ignored. The notes are listed
+  under "Loaded, with notes".
+
+### Setting up a Google Drive folder
+
+The page reads the folder through the Google Drive API, from the visitor's
+browser. Google does not let a page list a folder without some form of
+identity, even when the folder is shared with anyone, so the page needs a
+browser API key. Such a key is not a secret: it is in the page for anyone to
+read, and it is limited to reading public files through the Drive API, from
+the addresses it names. Using the Drive API costs nothing, and a Google Cloud
+project for it needs no billing account.
+
+1. **The folder.** Create a folder in Google Drive. Under Share, set General
+   access to "Anyone with the link" as Viewer. Add the people who will keep it
+   up to date as Editors. Every file put in the folder is then readable by
+   anyone with the link, which is what the page needs.
+2. **The key.** In the Google Cloud console (console.cloud.google.com):
+   create a project; under APIs & Services, Library, enable the "Google Drive
+   API"; under Credentials, Create credentials, API key. Edit the key:
+   - Application restrictions: "Websites", with `https://knovak.github.io/*`.
+     That covers the released and beta pages and every branch preview. A copy
+     of the page opened from a file on a computer sends no website, so with
+     this restriction it shows "Cloud presets … are unavailable" and its
+     built-in presets. To let such copies read the folder too, choose "None";
+     then anyone can use the key, but only to read public Drive files, within
+     the project's free quota.
+   - API restrictions: "Restrict key", with only "Google Drive API".
+3. **The configuration.** Put the folder's link and the key in
+   `cloud-presets.json`:
+
+   ```json
+   {
+     "timeout_seconds": 10,
+     "sources": [
+       {
+         "kind": "google-drive",
+         "label": "Shared presets",
+         "folder": "https://drive.google.com/drive/folders/1AbC...",
+         "key": "AIza..."
+       }
+     ]
+   }
+   ```
+
+   `label` is the folder's name in the list ("from Shared presets"); it is
+   optional and defaults to "Google Drive". `folder` may be the folder's ID or
+   its link. `timeout_seconds` is how long the page waits, 1 to 60, 10 if
+   left out. Keys that start with `_` are comments. Up to five sources may be
+   listed, and they are read side by side.
+4. **Check it** in the pull request's branch preview: open the beta there and
+   look at the end of the preset list. `build.js` refuses a configuration with
+   a mistake in it.
+5. **Cap the quota** (optional). Under APIs & Services, Google Drive API,
+   Quotas, lower "Queries per day" to a few thousand. Anyone who copies the
+   key and sends the website it expects can spend the project's free quota,
+   and a cap keeps that small. It costs nothing either way.
+
+**The key is committed in plain text, on purpose.** Every visitor's browser
+sends it to Google in the address of each request, and it is in the published
+page, so hiding it in the repository would not keep it from anyone who looks.
+What protects it is the two restrictions in step 2. Because the repository is
+public, GitHub's secret scanning or Google may report the key as exposed; for
+a key with both restrictions that report can be closed as intended. If the
+key is ever misused, delete it in the console, create another with the same
+restrictions, and replace it in `cloud-presets.json`.
+
+The page asks Google for the folder's list of files, then for every file at
+once, so a folder takes about two round trips to Google however many files it
+has. Each file is read with `credentials: "omit"`: no Google sign-in cookie is
+sent, so the page reads the same folder whoever is signed in to Google.
+
+### Other places to keep presets
+
+A source of kind `index` reads presets from any https address that answers
+with a list:
+
+```json
+{ "presets": [
+    { "file": "10-quito.yaml", "text": "name: Quito\n..." },
+    { "file": "20-oslo.json", "url": "20-oslo.json" }
+] }
+```
+
+An entry holds its file's text, or its address, relative to the list. The
+list can be a file on any web host that allows a page on another site to read
+it (GitHub Pages and raw.githubusercontent.com do), or a small Google Apps
+Script, which can read a Drive folder that is not shared publicly, without an
+API key:
+
+```javascript
+// Deploy as a web app: Execute as "Me", Who has access "Anyone".
+const FOLDER_ID = "1AbC...";
+function doGet() {
+  const presets = [];
+  const files = DriveApp.getFolderById(FOLDER_ID).getFiles();
+  while (files.hasNext()) {
+    const f = files.next();
+    if (!/\.(ya?ml|json)$/i.test(f.getName())) continue;
+    const text = f.getMimeType() === MimeType.GOOGLE_DOCS
+      ? DocumentApp.openById(f.getId()).getBody().getText()
+      : f.getBlob().getDataAsString();
+    presets.push({ file: f.getName(), text });
+  }
+  presets.sort((a, b) => a.file.localeCompare(b.file, "en", { numeric: true }));
+  return ContentService.createTextOutput(JSON.stringify({ presets }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+```
+
+with `{ "kind": "index", "label": "Shared presets", "url":
+"https://script.google.com/macros/s/.../exec" }` in `cloud-presets.json`.
+This script has not been run against a live deployment; the page's side of
+it, a source of kind `index`, is tested.
+
+### How cloud presets are built
+
+- `src/cloud.js` is new. It has no DOM and reads no settings: it checks the
+  configuration (`cloudCheckConfig`, which `build.js` runs), and fetches each
+  source's files (`cloudLoadAll`). It never rejects: a source that cannot be
+  read is a result with an error code, `unreachable`, `timeout`, `refused` or
+  `unreadable`, and a detail in English. The timeout covers the whole source
+  and cancels its requests.
+- `src/settings.js` reads every file, built-in, imported or cloud, with
+  `settingsFromText`, which reads JSON or YAML, and `settingsPresetCheck`
+  decides what is a preset. `build.js` refuses a built-in preset with a note;
+  the page loads a cloud preset with one and lists the note.
+- `src/ui.js` calls `startCloudPresets()` first in `boot()`, and
+  `addCloudPresets()` when the results arrive. A preset keeps an `origin`:
+  null for a built-in one, `{ label, file }` for a cloud one.
+- `build.js` embeds the checked `cloud-presets.json` in a
+  `<script id="sbdc-cloud">` block. A page that embeds the simulator, or a
+  test, can replace it by setting `window.sbdcCloudPresets` before the
+  simulator's script runs. Every test in `tests/e2e/sbdc-beta.spec.js` does,
+  so no test depends on a real folder; the cloud tests answer the Drive API
+  with stand-ins.
+- The build's check for network references still finds none in the markup.
+  The page's one use of the network is `src/cloud.js`, and only for the
+  sources in `cloud-presets.json`.
 
 ## The control panel
 

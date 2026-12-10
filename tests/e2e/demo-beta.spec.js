@@ -17,6 +17,11 @@ const channels = JSON.parse(execFileSync(
 ));
 const LABELS = { released: 'Released', beta: 'Beta' };
 const urlPath = (...parts) => `/${parts.join('/').split('/').map(encodeURIComponent).join('/')}`;
+// Requests a demo makes by itself, which the label is not responsible for.
+// The SBDC beta reads cloud presets from the Google Drive folders named in
+// initiatives/sbdc-night-sky/beta/cloud-presets.json. They are answered with a
+// network error here, so no test reaches Google; the page carries on without them.
+const DEMO_OWN_REQUESTS = [/^https:\/\/www\.googleapis\.com\/drive\/v3\//];
 
 test.use({ serviceWorkers: 'block' });
 
@@ -30,8 +35,13 @@ test.describe('demo beta', () => {
       const errors = [];
       const offPage = [];
       page.on('pageerror', (error) => errors.push(String(error)));
+      for (const pattern of DEMO_OWN_REQUESTS) {
+        await page.route(pattern, (route) => route.abort('internetdisconnected'));
+      }
       page.on('request', (request) => {
-        if (!request.url().endsWith(urlPath(row.path, row.root_html))) offPage.push(request.url());
+        const url = request.url();
+        if (DEMO_OWN_REQUESTS.some((pattern) => pattern.test(url))) return;
+        if (!url.endsWith(urlPath(row.path, row.root_html))) offPage.push(url);
       });
 
       await page.goto(urlPath(row.path, row.root_html));

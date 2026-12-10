@@ -1,0 +1,19 @@
+{
+  "_about": "The shared folders the simulator reads more presets from while it starts. See \"Cloud presets\" in README.md. With no sources the page makes no network request.",
+  "_example": {
+    "kind": "google-drive",
+    "label": "Shared presets",
+    "folder": "the folder's ID, or its link: https://drive.google.com/drive/folders/...",
+    "key": "a browser API key for the Google Drive API, AIza..."
+  },
+  "timeout_seconds": 10,
+  "sources": [
+    {
+      "_key": "A browser API key, public by design: every visitor's browser sends it. Google accepts it only for the Drive API and only from pages under https://knovak.github.io/, and it reads only files shared with anyone who has the link. See \"Cloud presets\" in README.md.",
+      "kind": "google-drive",
+      "label": "Shared presets",
+      "folder": "https://drive.google.com/drive/folders/1YJ1Z26vJcEiGT5FiWAdHtx-4sEtKbt-s",
+      "key": "AIzaSyC2MZ4LHnEFgEyrsaDuo80NP8MecpJM-7Q"
+    }
+  ]
+}

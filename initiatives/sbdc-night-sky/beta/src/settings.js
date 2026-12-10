@@ -7,17 +7,25 @@
  *   SETTINGS_FIELDS       the schema: one row per setting
  *   defaultSettings()     the simulator's defaults as a settings object
  *   settingsToYaml(s)     settings object -> commented YAML text
- *   settingsFromYaml(t)   YAML text -> { name, category, description, settings, notes, errors }
+ *   settingsFromYaml(t)   YAML text -> { name, category, description, author, created, source,
+ *                         settings, notes, errors }
+ *   settingsFromJson(t)   the same from JSON text
+ *   settingsFromText(t)   either: JSON when the text starts with "{", otherwise YAML
+ *   settingsPresetCheck(got, names)  what stops a file being a preset; the
+ *                         rules build.js applies to presets/ and the page to cloud presets
  *   settingsToQuery(s)    settings object -> the part of a page address after "#"
  *   settingsFromQuery(t)  that text -> { name, settings, notes, errors }
  *   SETTINGS_PANEL        the groups of controls, and which each shows by default
  *
- * The same format serves an exported file, an imported file, and a preset
- * (presets/*.yaml, embedded by the build). A key left out of a file takes its
- * default, so a preset lists only what it changes.
+ * The same format serves an exported file, an imported file, a preset
+ * (presets/*.yaml or *.json, embedded by the build) and a cloud preset (read
+ * from a shared folder while the page starts; see cloud.js). A key left out
+ * of a file takes its default, so a preset lists only what it changes.
  *
  * The YAML read here is a small subset, enough for a file a person edits by
  * hand: comments, `key: value` lines, and one level of indented sections.
+ * The same settings can be written as JSON: one object, with the text fields
+ * and one object per section inside it.
  *
  * Every top-level name starts with "settings" or "SETTINGS" because the build
  * puts all source files in one scope.
@@ -258,12 +266,54 @@ export function settingsWithoutPanel(settings) {
 
 /**
  * A preset's text fields, which describe it and set nothing: its `name`, the
- * title in the preset list; a one- or two-sentence `description`; and an
- * optional `category`, the heading it is listed under.
+ * title in the preset list; a one- or two-sentence `description`; an
+ * optional `category`, the heading it is listed under; and three optional
+ * fields that say where it came from: its `author`, the date it was
+ * `created` (YYYY-MM-DD), and its `source`, the paper, project or page it is
+ * based on.
  */
-export const SETTINGS_PRESET_TEXT = ["name", "category", "description"];
+export const SETTINGS_PRESET_TEXT = ["name", "category", "description", "author", "created", "source"];
 /** The longest description a preset may have, in characters. */
 export const SETTINGS_DESCRIPTION_MAX = 320;
+/** The longest each text field may be, in characters. */
+export const SETTINGS_TEXT_MAX = {
+  name: 160, category: 60, description: SETTINGS_DESCRIPTION_MAX, author: 100, created: 10, source: 240,
+};
+
+/** "2026-12-09" is a date; "Dec 2026" and "2026-02-30" are not. */
+export function settingsIsIsoDate(text) {
+  const m = String(text).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return false;
+  const month = +m[2], day = +m[3], year = +m[1];
+  const leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+  const length = month === 2 && leap ? 29 : SETTINGS_MONTH_LENGTHS[month - 1];
+  return month >= 1 && month <= 12 && day >= 1 && day <= length;
+}
+
+/**
+ * What stops a read settings file from being a preset, and what is worth
+ * saying about one that can be. `got` is a result of settingsFromText;
+ * `names` holds the names other presets already have. Returns
+ * { errors, notes }: any error means it is not a preset. build.js refuses a
+ * preset with either; the page loads a cloud preset that has only notes.
+ */
+export function settingsPresetCheck(got, names = new Set()) {
+  const errors = [...got.errors], notes = [...got.notes];
+  if (!got.name) errors.push("it needs a name, which is its title in the preset list");
+  else if (names.has(got.name)) errors.push(`another preset is already named "${got.name}"`);
+  if (!got.description) errors.push("it needs a description, one or two sentences shown under its name");
+  else if (got.description.length > SETTINGS_DESCRIPTION_MAX) {
+    errors.push(`its description is ${got.description.length} characters; keep it to one or two sentences, ` +
+      `at most ${SETTINGS_DESCRIPTION_MAX}`);
+  }
+  for (const key of SETTINGS_PRESET_TEXT) {
+    if (key === "description" || key === "created" || !got[key]) continue;
+    if (got[key].length > SETTINGS_TEXT_MAX[key]) {
+      errors.push(`its ${key} is ${got[key].length} characters; at most ${SETTINGS_TEXT_MAX[key]}`);
+    }
+  }
+  return { errors, notes };
+}
 
 /* ------------------------- writing ------------------------- */
 
@@ -482,9 +532,11 @@ function settingsCoerce(field, raw) {
 }
 
 /**
- * YAML text -> { name, category, description, settings, notes, errors }.
+ * YAML text -> { name, category, description, author, created, source,
+ * settings, notes, errors }.
  *
- * `name`, `category` and `description` are a preset's text, or null.
+ * `name`, `category`, `description`, `author`, `created` and `source` are a
+ * preset's text (SETTINGS_PRESET_TEXT), or null.
  * `settings` is complete: every key the file leaves out has its default.
  * `errors` (strings) mean the file cannot be used and `settings` is null.
  * `notes` (strings) report what was read but changed or ignored: a value
@@ -504,16 +556,21 @@ export function settingsFromYaml(text) {
 function settingsFromValues(values, problems, where, emptyMessage) {
   const notes = [];
   const settings = defaultSettings();
-  const text = { name: null, category: null, description: null };
+  const text = Object.fromEntries(SETTINGS_PRESET_TEXT.map((key) => [key, null]));
+  const at = (line) => (line == null ? "" : `${where} ${line}: `);
 
   for (const [path, { value, line }] of values) {
     if (SETTINGS_PRESET_TEXT.includes(path)) {
       if (value != null) text[path] = String(value).trim() || null;
+      if (path === "created" && text.created && !settingsIsIsoDate(text.created)) {
+        notes.push(`${at(line)}created "${text.created}" is not a date written like 2026-12-09; ` +
+          "it is shown as written");
+      }
       continue;
     }
     const field = SETTINGS_BY_PATH.get(path);
     if (!field) {
-      notes.push(`${where} ${line}: "${path}" is not a setting and was ignored`);
+      notes.push(`${at(line)}"${path}" is not a setting and was ignored`);
       continue;
     }
     if (value == null) continue;                      // an explicit null is "use the default"
@@ -522,11 +579,11 @@ function settingsFromValues(values, problems, where, emptyMessage) {
       problems.push({ line, text: `${path}: ${got.error}` });
       continue;
     }
-    if (got.note) notes.push(`${where} ${line}: ${path} ${got.note}`);
+    if (got.note) notes.push(`${at(line)}${path} ${got.note}`);
     settings[field.section][field.key] = got.value;
   }
 
-  const errors = problems.sort((a, b) => a.line - b.line).map((e) => `${where} ${e.line}: ${e.text}`);
+  const errors = problems.sort((a, b) => (a.line || 0) - (b.line || 0)).map((e) => `${at(e.line)}${e.text}`);
   if (!errors.length && settings.constellation.shells === "custom" &&
       !parseShellSpec(settings.constellation.custom_shells)) {
     errors.push("constellation.shells is custom, so constellation.custom_shells needs " +
@@ -534,6 +591,110 @@ function settingsFromValues(values, problems, where, emptyMessage) {
   }
   if (!errors.length && values.size === 0) errors.push(emptyMessage);
   return { ...text, settings: errors.length ? null : settings, notes, errors };
+}
+
+/* ------------------------- JSON ------------------------- */
+
+/**
+ * Where each key of a JSON text is, as [{ path, line }] in document order:
+ * the keys of the outer object ("name", "observer") and of the objects inside
+ * it ("observer.latitude"). JSON.parse has already accepted the text; this
+ * only finds line numbers for messages, and repeated keys, which JSON.parse
+ * would quietly take the last of.
+ */
+function settingsJsonKeyLines(text) {
+  const out = [], stack = [];
+  let line = 1, section = null;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === "\n") line++;
+    else if (c === "{" || c === "[") stack.push(c);
+    else if (c === "}" || c === "]") stack.pop();
+    else if (c === '"') {
+      let j = i + 1;
+      while (j < text.length && text[j] !== '"') j += text[j] === "\\" ? 2 : 1;
+      let k = j + 1;
+      while (k < text.length && /\s/.test(text[k])) k++;
+      // a key is a string inside an object, followed by a colon
+      if (text[k] === ":" && stack[stack.length - 1] === "{" && stack.length <= 2) {
+        const key = String(JSON.parse(text.slice(i, j + 1))).toLowerCase();
+        if (stack.length === 1) section = key;
+        out.push({ path: stack.length === 1 ? key : `${section}.${key}`, line });
+      }
+      i = j;                                           // a JSON string holds no raw line break
+    }
+  }
+  return out;
+}
+
+/** The line a JSON.parse error points at, where the browser says. */
+function settingsJsonErrorLine(error, text) {
+  const message = String(error && error.message);
+  let m = message.match(/line (\d+)/);
+  if (m) return +m[1];
+  m = message.match(/position (\d+)/);
+  return m ? text.slice(0, +m[1]).split("\n").length : null;
+}
+
+/**
+ * JSON text -> the same result as settingsFromYaml. The file is one object:
+ *
+ *   { "name": "...", "description": "...",
+ *     "observer": { "latitude": 40.7, "date": "Oct 20", "time": "sunset +30" } }
+ *
+ * Values are written as in YAML: a date as "Oct 20", a time as "sunset +30"
+ * or "21:30". A list is read as its items separated by commas, so a panel
+ * group's controls can be ["satellites", "brightness_mag"], and [] is none.
+ */
+export function settingsFromJson(text) {
+  const source = String(text).replace(/^\uFEFF/, "");
+  const empty = "the file has no settings in it";
+  let data;
+  try {
+    data = JSON.parse(source);
+  } catch (e) {
+    return settingsFromValues(new Map(),
+      [{ line: settingsJsonErrorLine(e, source), text: `this is not readable as JSON (${e.message})` }], "line", empty);
+  }
+  if (data === null || typeof data !== "object" || Array.isArray(data)) {
+    return settingsFromValues(new Map(),
+      [{ line: 1, text: "a JSON settings file is one object, { ... }, with a section object for each group" }],
+      "line", empty);
+  }
+  const lines = new Map(), problems = [];
+  for (const { path, line } of settingsJsonKeyLines(source)) {
+    if (lines.has(path)) problems.push({ line, text: `"${path}" appears twice` });
+    else lines.set(path, line);
+  }
+  const values = new Map();
+  const put = (path, value) => values.set(path, { value, line: lines.has(path) ? lines.get(path) : null });
+  for (const [rawKey, value] of Object.entries(data)) {
+    const key = rawKey.toLowerCase();
+    if (Array.isArray(value)) {
+      problems.push({ line: lines.get(key), text: `"${key}" is a list; a section is an object, "${key}": { ... }` });
+    } else if (value === null || typeof value !== "object") {
+      put(key, value);
+    } else {
+      for (const [rawSub, sub] of Object.entries(value)) {
+        const path = `${key}.${rawSub.toLowerCase()}`;
+        if (Array.isArray(sub) && sub.every((item) => item === null || typeof item !== "object")) {
+          const field = SETTINGS_BY_PATH.get(path);
+          put(path, sub.length ? sub.join(", ") : field && field.type === "controls" ? "none" : "");
+        } else if (sub !== null && typeof sub === "object") {
+          problems.push({ line: lines.get(path), text: `${path}: only one level of sections is read` });
+        } else {
+          put(path, sub);
+        }
+      }
+    }
+  }
+  return settingsFromValues(values, problems, "line", empty);
+}
+
+/** A settings file in either format: JSON when its text starts with "{" (or
+ *  "["), otherwise YAML. A YAML settings file cannot start with either. */
+export function settingsFromText(text) {
+  return /^\uFEFF?\s*[{[]/.test(String(text)) ? settingsFromJson(text) : settingsFromYaml(text);
 }
 
 /* ------------------------- links ------------------------- */
@@ -592,7 +753,8 @@ export function settingsFromQuery(text) {
     // dates, times, names and free text are taken as written; everything
     // else is read as a number or true/false, as in a file
     const field = SETTINGS_BY_PATH.get(path);
-    const asWritten = path === "name" || (field && ["text", "date", "time", "controls"].includes(field.type));
+    const asWritten = SETTINGS_PRESET_TEXT.includes(path) ||
+      (field && ["text", "date", "time", "controls"].includes(field.type));
     values.set(path, { value: asWritten ? raw : settingsScalar(raw), line: item });
   });
   return settingsFromValues(values, problems, "item", "the link has no settings in it");

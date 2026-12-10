@@ -9,6 +9,8 @@
 name: sdross0 optimistic mitigation - 37.2 N, 92 minutes after sunset, December 21
 category: Compared with sdross0
 description: The optimistic-mitigation sdross0 setup near the December solstice, 92 minutes after sunset, where that project reports its largest count for this brightness model. Several times as many satellites are visible as in the September preset.
+created: 2026-11-15
+source: github.com/sdross0/orbital-datacenter-brightness, and pair 07-08 of the comparison document of 12 October 2026
 
 observer:
   latitude: 37.2

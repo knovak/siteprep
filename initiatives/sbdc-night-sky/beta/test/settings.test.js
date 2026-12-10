@@ -8,6 +8,7 @@ import {
   settingsParseYaml, settingsParseDate, settingsFormatDate,
   settingsParseTime, settingsFormatTime, settingsToQuery, settingsFromQuery,
   SETTINGS_PANEL, SETTINGS_PANEL_MAX, SETTINGS_DESCRIPTION_MAX, settingsWithoutPanel,
+  settingsFromJson, settingsFromText, settingsPresetCheck, settingsIsIsoDate, SETTINGS_PRESET_TEXT, SETTINGS_TEXT_MAX,
 } from "../src/settings.js";
 import { DEFAULT_VIEW } from "../src/render.js";
 
@@ -351,8 +352,8 @@ test("a link with a mistake is refused, with the item of each mistake", () => {
 /* ------------------------- the preset files ------------------------- */
 
 const presetFiles = readdirSync(new URL("../presets/", import.meta.url))
-  .filter((name) => /\.ya?ml$/.test(name)).sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
-const presets = presetFiles.map((file) => ({ file, ...settingsFromYaml(read(`../presets/${file}`)) }));
+  .filter((name) => /\.(ya?ml|json)$/.test(name)).sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+const presets = presetFiles.map((file) => ({ file, ...settingsFromText(read(`../presets/${file}`)) }));
 
 test("every preset file reads cleanly and has a name of its own", () => {
   assert.ok(presets.length > 0, "there is at least one preset");
@@ -364,6 +365,12 @@ test("every preset file reads cleanly and has a name of its own", () => {
     assert.ok(p.description.length <= SETTINGS_DESCRIPTION_MAX, `${p.file}: the description is one or two sentences`);
   }
   assert.equal(new Set(presets.map((p) => p.name)).size, presets.length, "preset names are unique");
+  // the build's own rule, which the page applies to cloud presets as well
+  const names = new Set();
+  for (const p of presets) {
+    assert.deepEqual(settingsPresetCheck(p, names), { errors: [], notes: [] }, p.file);
+    names.add(p.name);
+  }
 });
 
 test("the place presets: place, date and time, and nothing else", () => {
@@ -528,4 +535,115 @@ test("the presets: each arranges the panel as the defaults do, and the sdross0 p
     assert.equal(p.category, "Compared with sdross0", p.file);
   }
   assert.deepEqual([...new Set(presets.map((p) => p.category))], ["Places", "Compared with sdross0"]);
+});
+
+/* ------------------------- JSON, and where a preset came from ------------------------- */
+
+test("a JSON file reads as the same settings as the YAML file it matches", () => {
+  const yaml = [
+    "name: Quito", "category: Places", "description: The equator at the equinox.",
+    "author: Ken Novak", "created: 2026-12-09", "source: a test",
+    "observer:", "  latitude: -0.2", "  date: Mar 20", "  time: sunset +45",
+    "constellation:", "  satellites: 500000", "  shells: custom", '  custom_shells: "550:0.5, 1200:0.5"',
+    "display:", "  moon: off", "panel:", "  constellation: satellites, phase_law", "  night: none", "",
+  ].join("\n");
+  const json = JSON.stringify({
+    name: "Quito", category: "Places", description: "The equator at the equinox.",
+    author: "Ken Novak", created: "2026-12-09", source: "a test",
+    observer: { latitude: -0.2, date: "Mar 20", time: "sunset +45" },
+    constellation: { satellites: 500000, shells: "custom", custom_shells: ["550:0.5", "1200:0.5"] },
+    display: { moon: "off" },
+    panel: { constellation: ["satellites", "phase_law"], night: [] },
+  }, null, 2);
+  const a = settingsFromYaml(yaml), b = settingsFromText(json);
+  assert.deepEqual(a.errors, []);
+  assert.deepEqual(b.errors, []);
+  assert.deepEqual(b, a);
+  assert.deepEqual(settingsFromText("\uFEFF" + json), a, "a byte-order mark is allowed");
+  // an exported file read back as JSON gives the same settings too
+  assert.deepEqual(settingsFromJson(JSON.stringify({ observer: { latitude: 40 } })).settings, defaultSettings());
+});
+
+test("JSON: a key left out takes its default, as in YAML", () => {
+  const got = settingsFromJson('{ "name": "N", "description": "D", "observer": { "latitude": 12.3 } }');
+  const want = defaultSettings();
+  want.observer.latitude = 12.3;
+  assert.deepEqual(got.settings, want);
+});
+
+test("JSON: mistakes are refused with the line of each, and notes keep their lines", () => {
+  const bad = '{\n  "observer": {\n    "latitude": "north",\n    "date": "Feb 29"\n  }\n}\n';
+  assert.deepEqual(settingsFromJson(bad).errors, [
+    "line 3: observer.latitude: expected a number",
+    "line 4: observer.date: expected a month and day, such as Oct 20",
+  ]);
+  const noted = settingsFromJson('{\n  "observer": { "latitude": 120 },\n  "advanced": {\n    "colour": 3\n  }\n}');
+  assert.deepEqual(noted.errors, []);
+  assert.deepEqual(noted.notes, [
+    "line 2: observer.latitude is outside -90 to 90; using 90",
+    'line 4: "advanced.colour" is not a setting and was ignored',
+  ]);
+  // not JSON at all: the line where reading stopped, where the engine says
+  const broken = settingsFromJson('{\n  "observer": {\n    "latitude": 40,\n  }\n}');
+  assert.equal(broken.settings, null);
+  assert.match(broken.errors[0], /^line 4: this is not readable as JSON/);
+  assert.match(settingsFromJson('{ "observer": {}, "observer": {} }').errors[0], /"observer" appears twice/);
+  assert.match(settingsFromJson('{ "observer": { "latitude": 1, "latitude": 2 } }').errors[0],
+    /"observer.latitude" appears twice/);
+  assert.match(settingsFromJson('{ "observer": { "where": { "latitude": 1 } } }').errors[0], /only one level of sections/);
+  assert.match(settingsFromJson('{ "observer": [1, 2] }').errors[0], /is a list; a section is an object/);
+  assert.match(settingsFromText("[1, 2]").errors[0], /one object/);
+  assert.deepEqual(settingsFromJson("{}").errors, ["the file has no settings in it"]);
+  // a brace or bracket inside a string is not structure
+  assert.deepEqual(settingsFromJson('{ "name": "a { b ] c", "description": "x\\"y", "observer": { "latitude": 1 } }').errors, []);
+});
+
+test("JSON or YAML is chosen by the first character of the text", () => {
+  assert.equal(settingsFromText("  {\"observer\": {\"latitude\": 5}}").settings.observer.latitude, 5);
+  assert.equal(settingsFromText("observer:\n  latitude: 5\n").settings.observer.latitude, 5);
+  assert.match(settingsFromText("# a comment\n{ }").errors[0], /expected "key: value"/);
+});
+
+test("a preset's author, created date and source are read, written and checked", () => {
+  const options = {
+    name: "A place", category: "Places", description: "One sentence.",
+    author: "Ken Novak", created: "2026-12-09", source: "sdross0/orbital-datacenter-brightness: README",
+  };
+  const text = settingsToYaml(defaultSettings(), options);
+  assert.match(text, /^author: Ken Novak\ncreated: "2026-12-09"\nsource: "sdross0\/orbital-datacenter-brightness: README"$/m);
+  const back = settingsFromYaml(text);
+  for (const key of SETTINGS_PRESET_TEXT) assert.equal(back[key], options[key], key);
+  assert.deepEqual(back.notes, []);
+  // the unquoted date a person types reads the same
+  assert.equal(settingsFromYaml("created: 2026-12-09\nobserver:\n  latitude: 3\n").created, "2026-12-09");
+  // a date written another way is kept as written, with a note
+  const loose = settingsFromYaml("created: December 2026\nobserver:\n  latitude: 3\n");
+  assert.equal(loose.created, "December 2026");
+  assert.match(loose.notes[0], /^line 1: created "December 2026" is not a date written like 2026-12-09/);
+  assert.equal(settingsIsIsoDate("2026-12-09"), true);
+  assert.equal(settingsIsIsoDate("2028-02-29"), true);
+  assert.equal(settingsIsIsoDate("2026-02-29"), false);
+  assert.equal(settingsIsIsoDate("2026-13-01"), false);
+  // without these options nothing is written, so a picture's settings reference is unchanged
+  assert.doesNotMatch(settingsToYaml(defaultSettings()), /^(author|created|source):/m);
+});
+
+test("what makes a file a preset: a name of its own, a description, and text fields of a sensible length", () => {
+  const got = (text) => settingsFromText(text);
+  const ok = got("name: N\ndescription: D\nobserver:\n  latitude: 3\n");
+  assert.deepEqual(settingsPresetCheck(ok), { errors: [], notes: [] });
+  assert.deepEqual(settingsPresetCheck(ok, new Set(["N"])).errors, ['another preset is already named "N"']);
+  assert.deepEqual(settingsPresetCheck(got("observer:\n  latitude: 3\n")).errors, [
+    "it needs a name, which is its title in the preset list",
+    "it needs a description, one or two sentences shown under its name",
+  ]);
+  const long = got(`name: N\ndescription: ${"d".repeat(SETTINGS_DESCRIPTION_MAX + 1)}\n` +
+    `author: ${"a".repeat(SETTINGS_TEXT_MAX.author + 1)}\nobserver:\n  latitude: 3\n`);
+  assert.equal(settingsPresetCheck(long).errors.length, 2);
+  assert.match(settingsPresetCheck(long).errors[1], /its author is 101 characters; at most 100/);
+  // a file with a mistake is not a preset; a note does not stop one
+  assert.match(settingsPresetCheck(got("name: N\ndescription: D\nobserver:\n  latitude: x\n")).errors[0], /expected a number/);
+  const noted = settingsPresetCheck(got("name: N\ndescription: D\nobserver:\n  latitude: 100\n"));
+  assert.deepEqual(noted.errors, []);
+  assert.equal(noted.notes.length, 1);
 });

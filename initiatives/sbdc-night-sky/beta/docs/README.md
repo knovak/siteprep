@@ -24,6 +24,7 @@ This is the beta. It started on 2026-11-11 as a copy of the released simulator o
 | 2026-11-15 | The hours of a night and of a year in which SBDC light is significant; a perspective view; "Aim at densest sky" |
 | 2026-11-20 | An independent review, and its four packages of fixes: clustered satellites counted as objects, cancellable calculations, readable counts on a phone, saved images that record their settings |
 | 2026-11-26 | Each group shows a few controls and keeps the rest under "Details"; presets have descriptions and a preset browser; the Moon is "As on this date" by default |
+| 2026-12-09 | Cloud presets, read from a shared Google Drive folder while the page starts; settings files in JSON as well as YAML; a preset's author, date and source |
 
 The twilight correction changes the numbers most. At the end of civil twilight the released simulator's sky was about 19 times darker than the measurements it cites, so it counted fourth-magnitude satellites as visible when only first-magnitude ones are. In the opening view the beta counts 546 visible SBDCs against 2 visible stars; the released simulator counted 3,290 against 67. An hour after sunset the two agree within about 15%.
 
@@ -38,7 +39,7 @@ Open the beta page, or open **`sbdc-sky-simulator.html`** from this folder in an
 3. **Sky:** drag to look around, scroll or pinch to zoom, hover a bright point to identify it.
 4. **Readout:** the counts, the light of the constellation, and the sky's own brightness.
 
-**Presets.** "Browse presets" lists every preset with a one- or two-sentence description, under its category, with a filter. Choosing one sets every control. The ‹ and › buttons step through the list. Six presets ship with the beta: three places (New York City, Taos, Alice Springs) and three setups of the sdross0 simulator.
+**Presets.** "Browse presets" lists every preset with a one- or two-sentence description, under its category, with a filter. Choosing one sets every control. The ‹ and › buttons step through the list. Six presets ship with the beta: three places (New York City, Taos, Alice Springs) and three setups of the sdross0 simulator. More can be read from a shared folder while the page starts; they are marked "cloud", and if the folder cannot be reached the end of the list says so and nothing else changes.
 
 **Saving and sharing.** Under the Details of "Presets & settings": **Copy link** puts every setting that differs from the defaults in the page address; **Export settings** saves a commented text file; **Import settings** reads one back. **Save PNG** saves the picture with its numbers, a build identifier and a settings reference in the caption, and the full settings inside the file.
 
@@ -55,7 +56,7 @@ Simplifications: a spherical Earth, no refraction, circular orbits, local solar 
 The source is `sbdc-sim-beta-source.zip` here, or the `initiatives/sbdc-night-sky/beta/` folder of the siteprep repository. From that folder:
 
 ```
-node --test test/*.test.js     # 158 model, rendering, settings and preset tests
+node --test test/*.test.js     # 178 model, rendering, settings, preset and cloud preset tests
 node build.js                  # inline everything -> dist/sbdc-sky-simulator.html
 node build.js <directory>      # the same page as <directory>/index.html
 npm run validate               # checks against external anchors
@@ -65,7 +66,7 @@ node tools/make-golden.mjs     # refreeze the golden fixtures (intentional model
 
 The repository's browser tests drive the published page in Chromium: `npx playwright test tests/e2e/sbdc-beta.spec.js --project=chromium` from the repository root, after `npm ci` and `npm run build` (36 tests).
 
-Layout: `data/` (assumptions and the Yale Bright Star Catalog, 9,096 stars), `presets/` (one YAML settings file per preset), `src/model.js` (the physics, with no DOM), `src/render.js`, `src/settings.js` (the settings schema and file format), `src/format.js`, `src/ui.js`, `src/analysis-worker.js` (night and year calculations off the main thread), `build.js`. The build refuses a preset with a mistake or without a name and description.
+Layout: `data/` (assumptions and the Yale Bright Star Catalog, 9,096 stars), `presets/` (one YAML or JSON settings file per preset), `src/model.js` (the physics, with no DOM), `src/render.js`, `src/settings.js` (the settings schema and file format), `src/cloud.js` (cloud presets), `cloud-presets.json` (the shared folders they are read from), `src/format.js`, `src/ui.js`, `src/analysis-worker.js` (night and year calculations off the main thread), `build.js`. The build refuses a preset with a mistake or without a name and description.
 
 The beta is published from the repository on every merge to `main`, after its tests pass. The repository's `beta/README.md` is the developer reference for each change; `PLAN.md` is the plan for the November 2026 upgrade.
 

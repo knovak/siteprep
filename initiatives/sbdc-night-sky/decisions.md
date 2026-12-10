@@ -440,3 +440,108 @@ Moon's month coarsely.
 - The questions left open by the earlier entries stand: whether the opening
   view and the two 30-minute presets should move later in the evening, and the
   sticky sky on phones.
+
+## 2026-12-09 — Beta: presets read from a shared folder
+
+The user asked for entries in the preset list to be drawn from cloud storage,
+"pointing to a gdrive folder that is open for reading without authentication",
+so that a few people can keep presets up to date and every user of the
+simulator can read them, without a special-purpose website. The built-in
+presets stay; the cloud ones are a supplement. Each file carries its own name,
+description and source; the format gains fields for its author and date. A
+network that cannot reach the folder must not interrupt the user, startup must
+not wait for the folder, files may be JSON or YAML, and a file need not list
+every setting.
+
+**A Google Drive folder, read through the Drive API with a browser API key.**
+A page cannot list a Drive folder with no identity at all: the Drive API
+refuses a request without a key or a sign-in, and Drive's own folder pages
+cannot be read by another site. A browser API key is the smallest identity
+Google accepts. It sits in the page, is limited to the Drive API and to the
+site's address, and reads only files shared with anyone. It needs a Google
+Cloud project, which the user creates once; there is no cost. `cloud-presets.json`
+ships with no folder, so the published beta makes no request until the user
+adds one.
+
+**The spec's "no external network requests" gains one exception.** The page
+still needs no network: with no folder configured it makes no request, and
+when a folder cannot be reached the only sign is one entry at the end of the
+preset list. The build's check for references in the markup is unchanged.
+
+**Nothing waits.** The requests start first thing at boot and the sky is
+drawn without them. A folder that has not answered in `timeout_seconds` (10)
+is given up, and its requests cancelled.
+
+**The same rules as a built-in preset**, applied by one function,
+`settingsPresetCheck`, in the build and in the page. A cloud file with a
+mistake, or with a name another preset already has, is not loaded and is
+named in the list with its mistake; a note (a value moved into range, an
+unknown key) does not stop a cloud preset, as it does a built-in one, because
+a folder may hold files written for a later version.
+
+**The defaults already make files compact.** A key left out of a settings file
+takes the simulator's default, as it has since 2026-11-11, so a cloud preset
+lists only what it changes. No folder-wide defaults file was added: a preset
+would then mean different things in different folders.
+
+### Alternatives considered
+
+| Option | Consequence |
+| --- | --- |
+| Drive folder, Drive API, browser API key | Plain files in an ordinary Drive folder; one key to create once. Chosen. |
+| Drive folder behind a Google Apps Script web app | No key, and the folder need not be public; a script to deploy and keep. Supported as a source of kind `index`, untested against a live script. |
+| A GitHub repository or Pages folder | No key; every editor needs a GitHub account and a commit. Also possible with kind `index`. |
+| Read Drive's public folder page directly | Not possible: other sites cannot read it. |
+| Keep the last folder contents in the browser for offline use | Not built: a copy could be out of date without saying so. |
+
+### What this settles, and what it does not
+
+- The user still has to create the folder and the key, and put both in
+  `beta/cloud-presets.json`; `beta/README.md`, "Setting up a Google Drive
+  folder", has the steps.
+- With the key limited to the site's address, a copy of the page opened from a
+  file shows cloud presets as unavailable. Whether to drop that limit is the
+  user's choice when the key is made.
+- The built-in presets have `created` dates and, for the sdross0 ones, a
+  `source`; who to name as their `author` is left to the user.
+
+## 2026-12-10 — Beta: the cloud presets folder, and its key in plain text
+
+The user created the Google Drive folder `SBDC_simulator_presets`, shared with
+anyone who has the link, and a browser API key restricted to the Google Drive
+API and to `https://knovak.github.io/*`. Both are now in
+`beta/cloud-presets.json`, labeled "Shared presets", so the published beta and
+every branch preview read the folder.
+
+The user asked whether the key should be obscured in the repository. It is
+committed as written, with a `_key` note beside it saying what it is.
+
+**Hiding it would not keep it from anyone.** The page sends the key to Google
+in the address of every request it makes, so it is in each visitor's network
+log, and it is in the published page's source. Encoding or splitting the
+string in the repository would make the configuration harder to read and the
+build harder to follow, and the key would still be one "view source" away.
+
+**The restrictions are what protect it.** Google accepts the key only for the
+Drive API and only with a website under `knovak.github.io`. A script can send
+that website itself, so the most a copied key allows is reading files that
+are already public and spending the project's free Drive quota. The README
+suggests capping that quota.
+
+### Alternatives considered
+
+| Option | Consequence |
+| --- | --- |
+| Commit the key as written | Readable configuration; secret scanning may report it. Chosen. |
+| Encode or split the key in `cloud-presets.json` | No protection: the published page and its requests still carry it. Makes the file and `build.js` harder to read, and would hide the key from secret scanning, whose report is how a misused key would be noticed. |
+| Keep it in a GitHub Actions secret and add it at build time | The published page still carries it. Local builds and branch previews would need the secret, and a build without it would publish no folder. |
+
+### What this settles, and what it does not
+
+- Because the repository is public, GitHub or Google may report the key as
+  exposed. For a key with both restrictions the report can be closed as
+  intended. If the key is misused, it is replaced: delete it, create another
+  with the same restrictions, and change `cloud-presets.json`.
+- Copies of the page opened from a file still show cloud presets as
+  unavailable, because the key requires the site's address.
+- The folder starts empty; what goes in it is up to its editors.

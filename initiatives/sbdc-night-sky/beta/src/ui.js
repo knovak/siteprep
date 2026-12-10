@@ -282,6 +282,31 @@ const TR = {
   stNotLoaded: ["Not loaded:", "Non chargé :"],
   stUnreadable: ["the file could not be read as text", "le fichier n\u2019a pas pu être lu comme du texte"],
   stAdjusted: ["Set to the nearest value the controls allow:", "Ajusté à la valeur la plus proche permise par les commandes :"],
+  // cloud presets (beta): presets read from a shared folder while the page
+  // starts. {label} is the source's name from cloud-presets.json.
+  metaBy: ["by", "par"], metaSource: ["source:", "source :"], metaFrom: ["from", "depuis"],
+  cloudBadge: ["cloud", "en ligne"],
+  cloudTitle: ["Cloud presets", "Préréglages en ligne"],
+  cloudLoading: ["Loading cloud presets from {label}… The built-in presets above can be used meanwhile.",
+                 "Chargement des préréglages en ligne depuis {label}… Les préréglages intégrés ci-dessus restent utilisables."],
+  cloudLoadedOne: ["1 cloud preset from {label}, listed above with the mark “cloud”.",
+                   "1 préréglage en ligne depuis {label}, listé ci-dessus avec la mention « en ligne »."],
+  cloudLoaded: ["{n} cloud presets from {label}, listed above with the mark “cloud”.",
+                "{n} préréglages en ligne depuis {label}, listés ci-dessus avec la mention « en ligne »."],
+  cloudEmpty: ["{label} has no preset files. The folder may be empty, or not shared with “Anyone with the link”.",
+               "{label} ne contient aucun fichier de préréglage. Le dossier est peut-être vide, ou non partagé avec « Tous les utilisateurs disposant du lien »."],
+  cloudNoneRead: ["No cloud preset from {label} could be loaded.", "Aucun préréglage en ligne de {label} n’a pu être chargé."],
+  cloudUnavailable: ["Cloud presets from {label} are unavailable: {reason}. The built-in presets are all here.",
+                     "Les préréglages en ligne de {label} ne sont pas disponibles : {reason}. Tous les préréglages intégrés sont là."],
+  cloudSkipped: ["Files not loaded", "Fichiers non chargés"],
+  cloudWarned: ["Loaded, with notes", "Chargés, avec des remarques"],
+  cloudWhy: {
+    unreachable: ["the page could not reach it; it may be offline, or the network may not allow it",
+                  "la page n’a pas pu l’atteindre ; elle est peut-être hors ligne, ou le réseau ne le permet pas"],
+    timeout: ["it did not answer within {s} seconds", "il n’a pas répondu en {s} secondes"],
+    refused: ["it refused the request", "il a refusé la demande"],
+    unreadable: ["its answer was not a list of presets", "sa réponse n’était pas une liste de préréglages"],
+  },
 };
 const T = (k) => TR[k][LANG.cur === "fr" ? 1 : 0];
 const MONTHS = {
@@ -1322,7 +1347,14 @@ function updatePanelLists() {
    events, so the handlers above do the work exactly as they do for a person. */
 
 const Settings = {
-  presets: [],        // [{ name, category, description, settings }] from the embedded presets/*.yaml
+  // [{ name, category, description, author, created, source, settings, origin }]:
+  // the presets the build embeds, then the cloud presets as they arrive.
+  // `origin` is null for a built-in preset, { label, file } for a cloud one.
+  presets: [],
+  // cloud presets: the checked configuration, and one status per source;
+  // `results` is null while they are loading
+  cloud: { config: { sources: [] }, results: [] },
+  pendingLink: null,  // a link that named a preset this page did not have yet
   current: -1,        // the preset the settings are, or -1 once they have changed
   last: -1,           // the preset loaded last, which the card names after a change
   filter: { text: "", category: null },  // the preset browser's filter
@@ -1497,6 +1529,7 @@ function setSettingsStatus(kind, text) {
 /** The settings no longer match the preset shown, so stop showing it. */
 function settingsTouched() {
   if (Settings.applying) return;
+  Settings.pendingLink = null;
   setSettingsStatus("", "");
   if (Settings.current < 0) return;
   Settings.current = -1;
@@ -1509,15 +1542,29 @@ function loadPreset(index) {
   if (!preset) return;
   const changed = applySettings(preset.settings);
   Settings.current = Settings.last = index;
+  Settings.pendingLink = null;
   showPresetCard();
   setSettingsStatus(changed.length ? "ok" : "", changed.length ? `${T("stAdjusted")} ${changed.join(", ")}` : "");
 }
 
-/** The previous or next preset in the list, from the one loaded last. */
+/** The previous or next preset in the order of the preset browser, from
+ *  the one loaded last. */
 function stepPreset(step) {
-  const n = Settings.presets.length, from = Settings.current >= 0 ? Settings.current : Settings.last;
+  const order = presetOrder(), n = order.length;
+  const from = order.indexOf(Settings.current >= 0 ? Settings.current : Settings.last);
   if (!n) return;
-  loadPreset(from < 0 ? (step > 0 ? 0 : n - 1) : (from + step + n) % n);
+  loadPreset(order[from < 0 ? (step > 0 ? 0 : n - 1) : (from + step + n) % n]);
+}
+
+/** Who made a preset, when, from what, and where it was read from, as one
+ *  line: "by Ken Novak · 2026-12-09 · source: … · from Google Drive". */
+function presetMeta(preset) {
+  const parts = [];
+  if (preset.author) parts.push(`${T("metaBy")} ${preset.author}`);
+  if (preset.created) parts.push(preset.created);
+  if (preset.source) parts.push(`${T("metaSource")} ${preset.source}`);
+  if (preset.origin) parts.push(`${T("metaFrom")} ${preset.origin.label}`);
+  return parts.join(" · ");
 }
 
 /** The card above the preset buttons: the preset in use and its description. */
@@ -1528,6 +1575,8 @@ function showPresetCard() {
   $("preset-name").textContent = preset ? preset.name : T("presetNoneName");
   $("preset-desc").textContent = preset ? preset.description
     : last ? `${T("presetChanged")} ${last.name}` : T("presetNoneDesc");
+  $("preset-meta").textContent = preset ? presetMeta(preset) : "";
+  $("preset-card").classList.toggle("cloud", !!(preset && preset.origin));
   $("preset-browse").textContent = `${T("presetBrowse")} (${Settings.presets.length})`;
   // a long description shows three lines, and "more" shows the rest
   $("preset-card").classList.remove("expanded");
@@ -1551,10 +1600,18 @@ function presetCategories() {
   return [...new Set(Settings.presets.map((p) => p.category || ""))];
 }
 
+/** Every preset's place in the list, in the order the browser shows them:
+ *  by category, in the order of each category's first preset. */
+function presetOrder() {
+  return presetCategories().flatMap((category) => Settings.presets.map((p, index) => ({ p, index }))
+    .filter(({ p }) => (p.category || "") === category).map(({ index }) => index));
+}
+
 function presetMatches(preset) {
   const { text, category } = Settings.filter;
   if (category != null && (preset.category || "") !== category) return false;
-  const hay = `${preset.name} ${preset.description} ${preset.category || ""}`.toLowerCase();
+  const hay = [preset.name, preset.description, preset.category, preset.author, preset.created, preset.source,
+    preset.origin ? `${T("cloudBadge")} ${preset.origin.label}` : ""].filter(Boolean).join(" ").toLowerCase();
   return text.toLowerCase().split(/\s+/).filter(Boolean).every((word) => hay.includes(word));
 }
 
@@ -1569,6 +1626,11 @@ function renderPresetList() {
   };
   const focusedChip = document.activeElement && document.activeElement.parentNode === chips
     ? document.activeElement.dataset.category : undefined;
+  // the list is drawn again when cloud presets arrive, perhaps while it is
+  // open: the item that has the focus keeps it, and the list keeps its place
+  const focusedItem = document.activeElement && document.activeElement.parentNode === list
+    ? document.activeElement.dataset.index : undefined;
+  const scrolled = list.scrollTop;
   chips.textContent = "";
   if (categories.length > 1) {
     for (const category of [null, ...categories]) {
@@ -1593,20 +1655,153 @@ function renderPresetList() {
       item.type = "button";
       item.dataset.index = String(index);
       const name = make("span", "preset-item-name", p.name);
+      if (p.origin) name.appendChild(make("span", "preset-item-cloud", T("cloudBadge")));
       const tag = make("span", "preset-item-current", T("presetsCurrent"));
       tag.hidden = index !== Settings.current;
       name.appendChild(tag);
       item.append(name, make("span", "preset-item-desc", p.description));
+      const meta = presetMeta(p);
+      if (meta) item.appendChild(make("span", "preset-item-meta", meta));
+      if (p.origin) item.classList.add("cloud");
       if (index === Settings.current) item.setAttribute("aria-current", "true");
       item.addEventListener("click", () => choosePreset(index));
       list.appendChild(item);
+      if (focusedItem === item.dataset.index) item.focus();
     }
     shown += items.length;
   }
   if (!shown) list.appendChild(make("p", "preset-empty", T("presetsNone")));
+  renderCloudStatus(list, make);
+  list.scrollTop = scrolled;
   const word = total === 1 ? T("presetsOne") : T("presetsCount");
   $("preset-count").textContent = shown === total ? `${total} ${word}`
     : `${shown} ${T("presetsOf")} ${total} ${word} ${T("presetsMatch")}`;
+}
+
+/* ---- cloud presets: read from the shared folders in cloud-presets.json
+   while the page starts. Nothing waits for them: the built-in presets are
+   there from the start, the cloud ones join the list when they arrive, and a
+   folder that cannot be reached is one entry at the end of the list. ---- */
+
+/** The entry at the end of the preset list that says how each cloud source
+ *  stands: loading, how many presets it gave, or why it is unavailable. */
+function renderCloudStatus(list, make) {
+  const { config, results } = Settings.cloud;
+  if (!config.sources.length) return;
+  const box = make("div", "preset-cloud");
+  box.id = "preset-cloud";
+  box.setAttribute("role", "status");
+  box.appendChild(make("h3", "preset-cat", T("cloudTitle")));
+  const say = (key, source, extra = {}) => {
+    let text = T(key).replace("{label}", source.label);
+    for (const [k, v] of Object.entries(extra)) text = text.replace(`{${k}}`, v);
+    return text;
+  };
+  const listOf = (title, lines) => {
+    const more = make("details", "preset-cloud-list");
+    more.appendChild(make("summary", "", `${title} (${lines.length})`));
+    for (const line of lines.slice(0, 20)) more.appendChild(make("div", "", line));
+    if (lines.length > 20) more.appendChild(make("div", "", `… +${lines.length - 20}`));
+    return more;
+  };
+  if (results === null) {
+    box.dataset.state = "loading";
+    for (const source of config.sources) box.appendChild(make("p", "", say("cloudLoading", source)));
+  } else {
+    box.dataset.state = results.every((r) => r.ok) ? "loaded" : results.some((r) => r.ok) ? "partial" : "unavailable";
+    for (const r of results) {
+      const entry = make("div", "preset-cloud-source");
+      entry.dataset.state = r.ok ? "loaded" : "unavailable";
+      if (!r.ok) {
+        const why = TR.cloudWhy[r.error.code] ? TR.cloudWhy[r.error.code][LANG.cur === "fr" ? 1 : 0]
+          : TR.cloudWhy.unreachable[LANG.cur === "fr" ? 1 : 0];
+        const reason = why.replace("{s}", String(config.timeout_seconds));
+        entry.appendChild(make("p", "", say("cloudUnavailable", r.source, { reason })));
+        if (r.error.detail) entry.appendChild(make("p", "preset-cloud-detail", r.error.detail));
+      } else if (r.loaded) {
+        entry.appendChild(make("p", "", say(r.loaded === 1 ? "cloudLoadedOne" : "cloudLoaded", r.source,
+          { n: String(r.loaded) })));
+      } else {
+        entry.appendChild(make("p", "", say(r.problems.length ? "cloudNoneRead" : "cloudEmpty", r.source)));
+      }
+      if (r.problems.length) entry.appendChild(listOf(T("cloudSkipped"), r.problems));
+      if (r.warnings.length) entry.appendChild(listOf(T("cloudWarned"), r.warnings));
+      box.appendChild(entry);
+    }
+  }
+  list.appendChild(box);
+}
+
+/** The cloud configuration: the one the build embedded, or one a page that
+ *  embeds the simulator (or a test) set as window.sbdcCloudPresets before
+ *  the simulator's script ran. */
+function cloudConfig() {
+  let raw = typeof window !== "undefined" ? window.sbdcCloudPresets : undefined;
+  if (raw === undefined) {
+    try { raw = JSON.parse($("sbdc-cloud").textContent); } catch (e) { raw = { sources: [] }; }
+  }
+  const { config, errors } = CLOUD.cloudCheckConfig(raw);
+  if (errors.length) console.warn("SBDC cloud presets:", errors.join("; "));
+  return config;
+}
+
+/** Start reading the cloud presets. Called first thing at boot, so the
+ *  requests travel while the page builds the sky; it returns at once. */
+function startCloudPresets() {
+  const config = cloudConfig();
+  Settings.cloud = { config, results: config.sources.length ? null : [] };
+  if (!config.sources.length) return;                   // no source: no request at all
+  CLOUD.cloudLoadAll(config)
+    .then(addCloudPresets)
+    // cloudLoadAll never rejects; this keeps any fault here off the page's
+    // error banner, which is for faults in the sky
+    .catch((e) => console.error("SBDC cloud presets:", e));
+}
+
+/** The cloud presets have arrived: check each file by the rules of a
+ *  built-in preset, add those that pass, and say what happened. */
+function addCloudPresets(results) {
+  const names = new Set(Settings.presets.map((p) => p.name));
+  Settings.cloud.results = results.map((r) => {
+    const out = { source: r.source, ok: r.ok, error: r.error, loaded: 0, problems: [...r.skipped], warnings: [] };
+    for (const f of r.files) {
+      const got = SETTINGS.settingsFromText(f.text);
+      const { errors, notes } = SETTINGS.settingsPresetCheck(got, names);
+      if (errors.length) {
+        out.problems.push(`${f.file}: ${errors.slice(0, 3).join("; ")}${errors.length > 3 ? " …" : ""}`);
+        continue;
+      }
+      if (notes.length) out.warnings.push(`${f.file}: ${notes.join("; ")}`);
+      names.add(got.name);
+      Settings.presets.push(presetFrom(got, { label: r.source.label, file: f.file }));
+      out.loaded++;
+    }
+    return out;
+  });
+  // a link that named one of these presets now finds it
+  const link = Settings.pendingLink;
+  let found = false;
+  if (link && Settings.current < 0) {
+    const named = Settings.presets.findIndex((p) => p.name === link.name);
+    if (named >= 0 && SETTINGS.settingsToQuery(Settings.presets[named].settings, { panel: false }) === link.query) {
+      Settings.current = Settings.last = named;
+      Settings.pendingLink = null;
+      found = true;
+    }
+  }
+  renderPresetList();
+  // the card is drawn again only when it names another preset, so a
+  // description someone has opened with "more" stays open
+  if (found) showPresetCard();
+  else $("preset-browse").textContent = `${T("presetBrowse")} (${Settings.presets.length})`;
+}
+
+/** A preset as the page keeps it, from a read settings file. */
+function presetFrom(got, origin) {
+  return {
+    name: got.name, category: got.category, description: got.description || "",
+    author: got.author, created: got.created, source: got.source, settings: got.settings, origin,
+  };
 }
 
 function openPresetBrowser() {
@@ -1633,9 +1828,7 @@ function exportSettings() {
   const preset = Settings.presets[Settings.current];
   const d = new Date(), two = (n) => String(n).padStart(2, "0");
   const text = SETTINGS.settingsToYaml(s, {
-    name: preset ? preset.name : null,
-    category: preset ? preset.category : null,
-    description: preset ? preset.description : null,
+    ...Object.fromEntries(SETTINGS.SETTINGS_PRESET_TEXT.map((key) => [key, preset ? preset[key] : null])),
     date: `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`,
   });
   const file = `sbdc-settings_lat${s.observer.latitude}_` +
@@ -1661,7 +1854,7 @@ function importSettings(file) {
   const reader = new FileReader();
   reader.onerror = () => fail([T("stUnreadable")]);
   reader.onload = () => {
-    const got = SETTINGS.settingsFromYaml(String(reader.result));
+    const got = SETTINGS.settingsFromText(String(reader.result));
     if (got.errors.length) {
       const shown = got.errors.slice(0, 5);
       if (got.errors.length > shown.length) shown.push(`… +${got.errors.length - shown.length}`);
@@ -1670,6 +1863,7 @@ function importSettings(file) {
     }
     const changed = applySettings(got.settings);
     Settings.current = Settings.last = -1;
+    Settings.pendingLink = null;
     showPresetCard();
     const lines = [`${T("stLoaded")} ${got.name ? `${got.name} (${file.name})` : file.name}`, ...got.notes];
     if (changed.length) lines.push(`${T("stAdjusted")} ${changed.join(", ")}`);
@@ -1714,6 +1908,9 @@ function loadSettingsLink() {
   const same = named >= 0 && SETTINGS.settingsToQuery(Settings.presets[named].settings, { panel: false }) ===
     SETTINGS.settingsToQuery(got.settings, { panel: false });
   Settings.current = Settings.last = same ? named : -1;
+  // a cloud preset may not have arrived yet; when it does, it is matched then
+  Settings.pendingLink = !same && got.name && Settings.cloud.results === null
+    ? { name: got.name, query: SETTINGS.settingsToQuery(got.settings, { panel: false }) } : null;
   showPresetCard();
   const lines = [got.name ? `${T("stLinkLoaded")}: ${got.name}` : T("stLinkLoaded"), ...got.notes];
   if (changed.length) lines.push(`${T("stAdjusted")} ${changed.join(", ")}`);
@@ -1722,13 +1919,11 @@ function loadSettingsLink() {
 }
 
 function bindSettings() {
-  // presets: the build embeds each presets/*.yaml file as text
+  // presets: the build embeds each presets/*.yaml or *.json file as text
   for (const { text } of JSON.parse($("sbdc-presets").textContent)) {
-    const got = SETTINGS.settingsFromYaml(text);
+    const got = SETTINGS.settingsFromText(text);
     if (got.errors.length || !got.name) continue;      // the build refuses these; never show a broken one
-    Settings.presets.push({
-      name: got.name, category: got.category, description: got.description || "", settings: got.settings,
-    });
+    Settings.presets.push(presetFrom(got, null));
   }
   $("preset-browse").addEventListener("click", openPresetBrowser);
   $("preset-more").addEventListener("click", () => {
@@ -1827,6 +2022,8 @@ function resizeCanvas() {
 
 function boot() {
   installErrorBanner();
+  // first, so the cloud presets load while the sky is built; nothing waits
+  startCloudPresets();
   App.data = JSON.parse(document.getElementById("sbdc-data").textContent);
   App.catalog = JSON.parse(document.getElementById("bsc-catalog").textContent);
   App.renderer = new RENDER.SkyRenderer($("sky"), MODEL, App.data);
