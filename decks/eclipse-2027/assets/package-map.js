@@ -2,6 +2,34 @@
 (() => {
   const locations = [
   {
+    "name": "Torremolinos / BLUESEA Al Andalus",
+    "country": "Spain",
+    "lat": 36.6154502,
+    "lng": -4.5039499,
+    "description": "Candidate hotel for Wild Watching III; programme spelling/property assignment to confirm, not the eclipse site"
+  },
+  {
+    "name": "Fuengirola / Sohail Castle surroundings",
+    "country": "Spain",
+    "lat": 36.5253818,
+    "lng": -4.6287907,
+    "description": "Wild Watching photography excursion area; not an allocated entry or eclipse site"
+  },
+  {
+    "name": "Artola / Cabopino dunes",
+    "country": "Spain",
+    "lat": 36.48625,
+    "lng": -4.74747,
+    "description": "Coastal dune photo area, approximate orientation; not the eclipse site"
+  },
+  {
+    "name": "Sotogrande viewing region",
+    "country": "Spain",
+    "lat": 36.29436,
+    "lng": -5.32019,
+    "description": "Regional orientation only; Wild Watching's exact observing coordinates and duration require confirmation"
+  },
+  {
     "name": "Siwa Oasis / واحة سيوة",
     "country": "Egypt",
     "lat": 29.203171,

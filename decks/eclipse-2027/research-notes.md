@@ -1,11 +1,13 @@
 # Eclipse 2027 package research and upkeep
 
-Availability review: 3 December 2026 (America/Los_Angeles). All 38 prior offers
-were revisited or their exact sources attempted. Added one distinct Morocco
-route and moved one sold-out Egypt departure to holding, leaving 38 included.
-Current general stock remains unconfirmed for Mara Hathor; room limitations are
-explicit for every offer. Earlier reviews retain their dates; the new Eclipse
-Travel assessment has a separate 3 December source-snapshot check.
+Availability review: 10 December 2026 (America/Los_Angeles). All 38 prior offers
+were revisited on exact operator pages or public booking flows. Added Wild
+Watching Spain's Costa del Sol III photography workshop, leaving 39 included.
+General availability is provider-reported or a public priced selection; two
+simultaneous private rooms are still qualified separately in every description
+and generated table row. Mara Hathor's general status is reconfirmed. Older
+review assessments retain their dates; the new operator/hotel assessment is
+separately dated 10 December. No provider was contacted or reservation made.
 
 The deck compares packages that include viewing the 2 August 2027 total solar
 eclipse. The five topics are classified by the eclipse viewing country/region,
@@ -49,6 +51,265 @@ Every main-page description has `.package-availability` and
 The first records general stock; the second records the strongest evidence for
 the requested party. Unknown room stock is not sold out. See
 `../../ECLIPSE_PACKAGES_TECHDOC.md` for the extraction and validation contract.
+
+## 10 December 2026 refresh
+
+Research began at 09:50 UTC, 10 December (01:50 America/Los_Angeles). Verified
+[PR #710](https://github.com/knovak/siteprep/pull/710) merged on 3 December;
+fetched main `963ab1623` and used a clean isolated worktree. This refresh is
+research and a ready-for-review PR, without merge or production release.
+
+Revisited **all 38 prior main offers**, retained their IDs/order and added
+**Wild Watching Spain III {716}**. Current count **39**: Spain 6, Morocco 3,
+Algeria 2, Tunisia 1, Egypt 27. Nothing moved out of the main list. Each old
+3 December current availability/party paragraph remains verbatim in dated
+details with ordinary `note` classes; no older review was re-dated.
+
+### Material current findings
+
+- **New {716}:** Sat 31 July–Tue 3 August 2027, four days/three nights,
+  [Costa del Sol III photography workshop](https://wildwatchingspain.com/itinerary/eclipse-de-sol-estrecho-2027-y-paisajes-de-la-costa-del-sol-iii/),
+  €1,690 pp shared-double rate. Chrome displays **six places**. Selected General
+  and four travelers, obtaining **€6,760** before Book Now, then cleared the
+  selection. This is a priced traveler selection, not two assigned rooms.
+  Adults 18+, photography equipment/filters needed; confirm guiding language,
+  two private rooms, beds and the programme's misspelled hotel identity.
+- The likely hotel is [BLUESEA Al Andalus](https://www.blueseahotels.com/en/hotels/costa-del-sol/torremolinos/bluesea-al-andalus/location/),
+  C/ Al Andalus 3, Torremolinos. The programme describes its base as near
+  Fuengirola; these are different towns. Do not silently treat them as the
+  same address. It lists breakfasts/dinners in one section, but breakfast plus
+  one lunch **or** dinner in inclusions. Arrival transfers/travel and other
+  meals are extra; no separate mandatory surcharge was published. Obtain a
+  complete departure-specific quote.
+- The new workshop plans an early eclipse transfer near Sotogrande without
+  coordinates. Its **4m49s** claim conflicts with
+  [Timeanddate's Sotogrande locality](https://www.timeanddate.com/eclipse/in/@6324487?iso=20270802),
+  about **4m08s**. Both indicate totality; the precise site/duration remains
+  unverified. Spain's [IGN prediction](https://astronomia.ign.es/en/eclipses-de-sol-y-luna/eclipse-total-sol-de-2-de-agosto-2027)
+  is an additional path reference, not proof of the operator's undisclosed site.
+- [WWS general terms](https://wildwatchingspain.com/terminos-y-condiciones/)
+  specify 30% at reservation and balance 15 days before travel, with management
+  and time-dependent cancellation charges and separate conditions for special
+  arrangements. For four, 30%/balance arithmetic is €2,028/€4,732. Obtain the
+  applicable departure terms, including timing gaps in the generic penalty
+  schedule. No contractual acceptance was made.
+- **Dragoman {462}:** WeTravel 26 July–15 August now says **four** places,
+  previously five. Quantity four remains **£15,180**. The displayed £1,200
+  deposit, past-due £4,400 installment (23 November) and £9,580 final payment
+  (28 March) need an updated amount-now-due quote. Hotel/tent assignments are
+  still unconfirmed.
+- **Dabuka {936}:** Black and White Desert fell from eight to **seven** places.
+  {369} remains **one**, {575} **two**; those cannot take four. All 13 feasible
+  four-adult totals were reproduced; none allocates two private rooms/tents.
+- **Virgin {815}:** exact 28 July–8 August, two sailors, now **Central Sea
+  Terrace US$11,208**, taxes/fees included. The prior The Sea Terrace category
+  is unavailable; Central has reopened. Sea View, Insider, ordinary RockStar,
+  Limited View and XL are unavailable; Mega RockStar starts at US$27,478.
+  Two Central cabins = **US$22,416 arithmetic**, not a simultaneous quote;
+  the flow refers multiple cabins to Group Bookings. Stopped before Select.
+- **Al Wadi {240}:** four rooms, Double packages €6,800/€7,000; the two total
+  **€13,800**. Room-only rates are a different scope. **Villa Kamose {973}:**
+  still two suites for two guests each, **US$20,000** total, full payment and
+  100% non-refundable once confirmed. Both remain operator-reported room fit,
+  subject to reconfirming both rooms together and their beds. No holds.
+- **Mara Hathor {284}:** revised index in Chrome now explicitly calls all four
+  eclipse packages currently open for booking. This resolves the 3 December
+  general-stock gap; `data-status` returns to available. Junior Suites are
+  still sold; two other cabins remain unconfirmed. €25,000 pp / €100,000 for
+  four, or conditional €90,000 only if the 10% offer applies to all four with
+  50% paid within 48 hours of initial enquiry. No discount expiry published.
+- **SOAR {271}:** available early-bird tier is now the first **five** cabins
+  of a ten-cabin boat, formerly six. Tier capacity is not remaining inventory.
+  Two cabins remain unconfirmed at US$10,000 early-bird / US$12,000 standard.
+- **Encounters C {366}:** exact row still says two GEM Plaza rooms left and
+  £5,995 pp. Current public form data still has `maxTravellers:3`. Rendered
+  Book/Check availability controls did not expose a fresh priced form this
+  run. The 3 December £17,985/three-person capped result and older £23,980
+  four-person calculation stay historical. Do not imply a new four-person
+  quote or resolve the two-room/three-traveler conflict.
+
+### Other retained inventory and party tests
+
+Spice {691} still lists 4 own-flight / 2 double-room / 10 twin-share / 6 singles,
+with overlapping pools. Zero {323} still advertises four places, two rooms
+unconfirmed. Balmoral {559} still shows G £2,699 and E £2,899 pp with last few
+cabins; no simultaneous cabin pair. Hotel Valentin {519} still offers its four
+room categories; its 86 booked rooms are group size, not remaining stock.
+Royal {234} renders 20/20 but shared mountain gîtes fail the private-room brief;
+its separate scheduled/confirm-availability wording remains. Joe {592} still
+says five places; the earlier booking-link/widget mismatch remains unresolved.
+Eclipse Travel Tangier {488} remains Available on its status index and from
+US$4,440 pp on the exact dated route; five single supplements do not establish
+2 doubles. RJ Algeria {750} still has Available/16 and an enquiry allocation.
+Temple World {722} still has Good twin/double stock, very limited singles,
+£6,195 pp, and the incorrect past-year March 2026 installment. Its rooming,
+eligibility, exact ship/hotel and eclipse-morning transfer caveats remain.
+
+Reproduced these public calculations without personal data, terms acceptance,
+booking continuation, payments or deliberate inventory holds:
+
+| IDs | Tested selection and room limitation | Current result |
+| --- | --- | --- |
+| {403} | Four Classic Double Main Deck travelers; rooms/cabins and beds unassigned | US$63,996; US$25,600 deposit, US$19,200 15 January, US$19,196 15 April |
+| {270} | Two Land Packages / four guests; hotel rooms unassigned | US$9,476 base; US$2,928 initial card payment |
+| {214} | Two Nile Deck cabins / four guests; guesthouse and train rooming unconfirmed | US$27,960 base; US$8,640 initial card payment |
+| {555} | Two double-occupancy packages / four guests; hotel and train rooming unconfirmed | US$13,960 base; US$4,314 initial card payment |
+| {972} | One E ocean-view cabin / two; multiple cabins by enquiry, required extras unresolved | US$12,008 |
+| {891} | One Superior cabin / two; no second cabin, headline-fare conflict | US$9,200 |
+| {880} | One Classic cabin / two; no second cabin, fee and end-date conflicts | US$8,850 |
+
+Insight {972}'s calculator describes tour-leader gratuities and booking service
+fees, US$150 pp non-refundable booking fee and US$750 pp deposit. The two Egypt
+forms include their US$175 pp booking fee and show 25% / 65% cruise deposits.
+Optional conference/lecture selectors stayed at zero; an itemized quote is still
+needed. Doubling one cabin's result does not establish another cabin.
+
+Expanded Dabuka to **23/23 cards** (21 eclipse trips and two meteor departures).
+The dated source URLs remain in each description. Catalogue stock/calculator
+checks, 10 December:
+
+| ID | Places | Four-adult calculator |
+| --- | --- | --- |
+| {683} | 15 | €6,280 |
+| {546} | 14 | €8,240 |
+| {798} | 18 | €13,400 |
+| {974} | 14 | €11,580 |
+| {938} | 14 | €13,720 |
+| {161} | 8 | €17,880 |
+| {920} | 7 | €15,024; whole-charter scope unresolved |
+| {936} | 7 | €7,440 |
+| {789} | 9 | €14,260 |
+| {708} | 9 | €10,440 |
+| {369} | 1 | Cannot take four; not exercised |
+| {575} | 2 | Cannot take four; not exercised |
+| {413} | 10 | €19,620 |
+| {778} | 6 | €17,700 |
+| {127} | 9 | €18,440 |
+
+No calculator establishes two private rooms/cabins/tents. The one-day display
+versus product/ISO-date conflict persists. Written dates remain required. All
+five held closed tours are still Fully booked; held Desert in Style {922}
+still has 24 places but its viewing/transfer conflict is unresolved.
+
+### Discovery and holding reconciliation
+
+Searched beyond the old records across Spain/Morocco, Algeria/Tunisia and new
+Egypt cruise offers, using operator catalogues plus National Eclipse and a new
+Solar Eclipse Tours directory. Queries included `2027 solar eclipse tours
+available Spain Morocco remaining places`, `2027 eclipse Algeria Tunisia tour
+available rooms`, and `2027 Egypt eclipse new cruise packages available cabins`.
+The newer directory contains geographic and stock errors (for example it
+labels some Mosaic departures Available while the operator says fully booked).
+It is discovery only. Do not use its path summaries or stock as evidence.
+This was not an exhaustive fresh check of all historical holding records.
+
+Four new holding records bring the total from **263 to 267**:
+
+- **EF Go Ahead {517}:** exact 25 July–7 August departure has only three places
+  and selector maximum three. US$4,709 headline conflicts with US$6,461 pp /
+  US$12,922 for two after choosing own flights; the earlier US$1,752 flight
+  amount appears retained. No new land-only total or two-room allocation was
+  verified. Hold pending corrected costs and a released fourth place. Its
+  provider-page reviews concern 2026 travel; do not label them reviews of 2027.
+  Full independent assessments of the six substitute hotels remain incomplete.
+- **Wild Watching older variants {545}:** original Costa del Sol and II,
+  31 July–3 August from €1,450 pp, and Algeciras/cetacean from €1,490 pp,
+  explicitly full/waitlist. The old La Palma search URL now redirects to the
+  catalogue; its old €5,950 fare is not stock. III is separately included {716}.
+- **UNBOUND {316}:** 30 July–3 August Cádiz gathering opens registration in
+  early 2027. Its venue/€250 ticket/€125 meals/€75 beds are under **2026**
+  headings, not verified 2027 prices or two-room stock.
+- **Al Wadi variants {591}:** one three-bedroom/six-person Villa Sahra,
+  €20,000 package / €17,000 villa only; ten off-site two-person tents, six at
+  €3,500 and four deluxe €4,000. Tents explicitly exclude the full package;
+  complete inclusions, actual site, private rooming and reviews are unresolved.
+  These are not interchangeable hotel rooms or a quoted four-person villa rate.
+
+**32 old holding records revisited:** {984}, {422}, {242}, {942}, {911}, {897},
+{222}, {186}, {335}, {603}, {918}, {922}, {512}, {661}, {569}, {740}, {875},
+{706}, {301}, {291}, {197}, {388}, {775}, {376}, {574}, {909}, {675}, {531},
+{196}, {534}, {848}, {779}. The other **231** old records retain their previous
+content and check dates. Previous evidence is retained beneath dated additions.
+
+Untamed {984}'s original link now leads to the extra 31 July–6 August Timgad
+route, US$1,900 pp; its current exact table says Full, overriding the November
+newsletter announcing space. Mosaic Algeria/Tunisia are fully booked/waitlisted,
+including guides; META's closed pages and all six linked Astro Trails Egypt
+programmes remain closed. TravelQuest's 2027 index remains all full/waitlists.
+Didon {186}'s current general catalogue fare is €2,852.08, but the exact dated
+allocation is still missing and its nine-day lodging summary totals seven
+nights. Tarot {911} has no full fare or exact ship allocation; fleet capacity is
+not remaining stock. Nile Time {897}'s three double fares and Magic I schedule
+conflict persist. Encounters Morocco {512}'s old URL is 404; a newer search lead
+exists but its actual allocation was not verified, so it stays unconfirmed.
+
+Mara variants {422} now have an explicit open-booking index and updated exact
+programmes. Standard is 27 July–6 August / €8,000 pp; VIP is 27 July–7 August /
+€15,000 pp and says last remaining places. Architecting shares the latter dates
+and index fare. Assigned vessel/hotels, potential shared charter capacity, review
+assessments, complete costs and two simultaneous cabins remain unresolved;
+do not count generic group maximums as inventory or sum overlapping variants.
+
+NRIAG {242}'s rendered panels now permit selectable arrival/departure within
+31 July–3 August, up to three nights. Same US$750 double / US$1,000 twin pp/night
+with external/shared bathrooms; room quantities remain unpublished. **Payment
+instructions are now published** (bank transfer then send receipt), superseding
+the older to-be-announced note. Dendera courtyard observation can be combined
+with the guesthouse at US$300 pp plus temple ticket. Three nights/four people
+are US$10,200 (two doubles) or US$13,200 (two twins), before tickets and glasses,
+arithmetic only. Qena observation alone US$200 pp; it is included with the
+Qena guesthouse stay. Glasses extra US$4 paper/US$8 plastic pp. No registration
+or transfer was made; current two-room stock and refund terms are unconfirmed.
+
+### New reviews, map sources and retrieval limits
+
+Review check for {716} is **10 December**, separate from older entries:
+[ProvenExpert](https://www.provenexpert.com/es-es/wildwatching-spain-riano/)
+currently relays a Google 4.9/5 / 62-review snapshot dated 2 December, while the
+search extract still showed 5.0/52. It is one syndicated sample, not two
+independent datasets. The [2017 wildlife trip report](https://www.mammalwatching.com/wp-content/uploads/2017/09/MMS-Spain-2017.pdf)
+is substantive but old and about a different tour; guide knowledge/access and
+unreliable sightings/group disturbance do not establish 2027 workshop logistics.
+The review-evidence summary remains cautious because a dependable current
+operator narrative corpus was not inspected.
+
+For the candidate hotel, Booking extracts vary around 8.0/10 and 3,482–3,542
+reviews; direct full review retrieval required robot verification. Tripadvisor's
+retrieved listing has 3.3/5 / 1,795 reviews and late-2026 reports; its strengths,
+complaints and management response are summarized separately in the entry.
+Neither proves the programme's misspelled hotel match or assigned rooms.
+No CAPTCHA was solved and no review was transferred from a different hotel.
+
+Four new orientation markers, **60 per map**, with five country markers unchanged:
+
+| Point | Latitude, longitude | Coordinate source and limit |
+| --- | --- | --- |
+| Torremolinos / BLUESEA Al Andalus | 36.6154502, -4.5039499 | [Official hotel location page](https://www.blueseahotels.com/en/hotels/costa-del-sol/torremolinos/bluesea-al-andalus/location/) structured geo; candidate property only |
+| Fuengirola / Sohail surroundings | 36.5253818, -4.6287907 | [Andalusia cultural listing](https://www.juntadeandalucia.es/aaiicc/agendaculturaldeandalucia/espacios/castillo-sohail); photo surroundings, not a promised castle admission |
+| Artola/Cabopino dunes | 36.48625, -4.74747 | [Geographic coordinates](https://es.wikipedia.org/wiki/Dunas_de_Artola), identity checked against [IGME](https://info.igme.es/ielig/LIGInfo.aspx?codigo=AND623); broad dune area |
+| Sotogrande region | 36.29436, -5.32019 | [Official Sotogrande map](https://sotogrande.com/wp-content/sotogrande-map-030821-ES/index.html); regional orientation, not the undisclosed eclipse site |
+
+Chrome resolved JavaScript shells for Royal, WeTravel and public checkout flows.
+Eclipse Travel and Tarot direct HTTP 403 were recovered through web retrieval.
+WWS's old La Palma URL led to its current catalogue in Chrome; new itinerary
+links were followed from there. Chrome auto-translation changed control labels;
+the verified price was read only after selecting the visible General rate and
+four travelers. A failed fill did not change quantity; the later plus-button
+selection did. No Book Now was pressed. Encounters' fresh priced drawer was not
+recovered; record its current row/form cap and keep older prices dated.
+Failed retrievals are not treated as sold out.
+
+### Next checks
+
+- WWS III: confirm two private rooms/beds, exact hotel, guiding language, full
+   cost/inclusions, applicable terms and viewing coordinates/duration.
+- Al Wadi / Villa Kamose: written simultaneous allocation and bedding; do not
+   assume the public quantities remain available at payment time.
+- Scarce Zero/Dragoman/Dabuka stock; Encounters' two-room/three-traveler cap.
+- Mara exact cabin pair and discount scope; assess variants' actual ships and
+   shared allocations before expanding the main inventory.
+- NRIAG room stock/refund terms, Temple payment-year error/amount now due and
+   META hotel/train rooming. Obtain written Dabuka dates before booking.
 
 ## 3 December 2026 refresh
 
