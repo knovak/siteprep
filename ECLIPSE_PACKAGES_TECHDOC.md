@@ -149,3 +149,20 @@ the comparison; no second availability dataset or booking behavior was added.
 Newly archived availability paragraphs use the ordinary `note` class, preserving
 their text without presenting them as current table fields. This keeps a missing
 current room paragraph from falling back to the immediately preceding snapshot.
+
+## 10 December 2026 inventory refresh
+
+The inventory contains 39 offers, adding Wild Watching Spain's Costa del Sol III
+workshop {716}. All 38 retained records have fresh general and party evidence;
+their 3 December paragraphs remain in dated details using `note` classes.
+Mara Hathor's general status is reconfirmed. Traveler selections, including the
+new four-person workshop quote, remain separate from assigned private rooms.
+Holding contains 267 records: 32 existing records revisited and four new grouped
+or incomplete leads, with all other dates and prior evidence retained.
+
+`package-map.js` adds four sourced Spain orientation points: the candidate
+Torremolinos hotel, Fuengirola/Sohail, Artola dunes and the Sotogrande region.
+Both displays now have 60 markers; the five `countryMarker` entries are unchanged.
+Research notes retain coordinate sources and the unresolved programme/local
+totality-duration conflict. Source paragraphs still supply the table, sorts and
+filters; no separate inventory dataset or booking behavior was added.
