@@ -234,9 +234,12 @@ presets there, and every copy of the simulator that can reach the folder lists
 them the next time it is opened. Nobody has to change this repository or build
 anything for that.
 
-`cloud-presets.json` names the folders. It has no folder in it yet, so the
-published beta reads none and makes no network request. "Setting up a Google
-Drive folder" below says what to put there.
+`cloud-presets.json` names the folders. Since 2026-12-10 it names one, the
+Google Drive folder
+[SBDC_simulator_presets](https://drive.google.com/drive/folders/1YJ1Z26vJcEiGT5FiWAdHtx-4sEtKbt-s),
+labeled "Shared presets", with a browser API key that works only from pages
+under `https://knovak.github.io/`. "Setting up a Google Drive folder" below
+says how it was set up and how to add another.
 
 ### What a person sees
 
@@ -380,6 +383,19 @@ project for it needs no billing account.
 4. **Check it** in the pull request's branch preview: open the beta there and
    look at the end of the preset list. `build.js` refuses a configuration with
    a mistake in it.
+5. **Cap the quota** (optional). Under APIs & Services, Google Drive API,
+   Quotas, lower "Queries per day" to a few thousand. Anyone who copies the
+   key and sends the website it expects can spend the project's free quota,
+   and a cap keeps that small. It costs nothing either way.
+
+**The key is committed in plain text, on purpose.** Every visitor's browser
+sends it to Google in the address of each request, and it is in the published
+page, so hiding it in the repository would not keep it from anyone who looks.
+What protects it is the two restrictions in step 2. Because the repository is
+public, GitHub's secret scanning or Google may report the key as exposed; for
+a key with both restrictions that report can be closed as intended. If the
+key is ever misused, delete it in the console, create another with the same
+restrictions, and replace it in `cloud-presets.json`.
 
 The page asks Google for the folder's list of files, then for every file at
 once, so a folder takes about two round trips to Google however many files it

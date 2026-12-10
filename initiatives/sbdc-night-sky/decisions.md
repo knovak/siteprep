@@ -504,3 +504,44 @@ would then mean different things in different folders.
   user's choice when the key is made.
 - The built-in presets have `created` dates and, for the sdross0 ones, a
   `source`; who to name as their `author` is left to the user.
+
+## 2026-12-10 — Beta: the cloud presets folder, and its key in plain text
+
+The user created the Google Drive folder `SBDC_simulator_presets`, shared with
+anyone who has the link, and a browser API key restricted to the Google Drive
+API and to `https://knovak.github.io/*`. Both are now in
+`beta/cloud-presets.json`, labeled "Shared presets", so the published beta and
+every branch preview read the folder.
+
+The user asked whether the key should be obscured in the repository. It is
+committed as written, with a `_key` note beside it saying what it is.
+
+**Hiding it would not keep it from anyone.** The page sends the key to Google
+in the address of every request it makes, so it is in each visitor's network
+log, and it is in the published page's source. Encoding or splitting the
+string in the repository would make the configuration harder to read and the
+build harder to follow, and the key would still be one "view source" away.
+
+**The restrictions are what protect it.** Google accepts the key only for the
+Drive API and only with a website under `knovak.github.io`. A script can send
+that website itself, so the most a copied key allows is reading files that
+are already public and spending the project's free Drive quota. The README
+suggests capping that quota.
+
+### Alternatives considered
+
+| Option | Consequence |
+| --- | --- |
+| Commit the key as written | Readable configuration; secret scanning may report it. Chosen. |
+| Encode or split the key in `cloud-presets.json` | No protection: the published page and its requests still carry it. Makes the file and `build.js` harder to read, and would hide the key from secret scanning, whose report is how a misused key would be noticed. |
+| Keep it in a GitHub Actions secret and add it at build time | The published page still carries it. Local builds and branch previews would need the secret, and a build without it would publish no folder. |
+
+### What this settles, and what it does not
+
+- Because the repository is public, GitHub or Google may report the key as
+  exposed. For a key with both restrictions the report can be closed as
+  intended. If the key is misused, it is replaced: delete it, create another
+  with the same restrictions, and change `cloud-presets.json`.
+- Copies of the page opened from a file still show cloud presets as
+  unavailable, because the key requires the site's address.
+- The folder starts empty; what goes in it is up to its editors.

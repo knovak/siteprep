@@ -305,3 +305,14 @@ no folder yet, so the published beta makes no request until the user adds
 one; `beta/README.md`, "Cloud presets", has the setup. The simulator, the model
 and its fixtures are unchanged, as are `lib/`, `work/` and
 `demos/SBDC Night Sky/`. 178 Node tests and 41 browser tests pass.
+
+## 2026-12-10 — Beta: the shared presets folder is configured
+
+`beta/cloud-presets.json` now names the Google Drive folder
+`SBDC_simulator_presets` and the browser API key the user created for it,
+restricted to the Drive API and to `https://knovak.github.io/*`. The key is
+committed as written; `decisions.md` has why. A listing of the folder through
+the Drive API with the site's address returned 200 with an empty list, and
+without it Google refused the key. `tests/e2e/demo-beta.spec.js`, which fails
+on any request a published demo page makes beyond itself, now answers the
+beta's Drive requests with a network error and leaves them out of that count.

@@ -98,7 +98,7 @@ Source modules, kept separate until the build inlines them into one scope:
 - `src/ui.js` — controls, panel arrangement, preset browser, readouts, Night & year.
 - `src/analysis-worker.js` — the night and year calculations, run in a worker built from the same model code.
 - `presets/*.yaml`, `presets/*.json` — one settings file per preset, embedded by the build in the order of their leading numbers.
-- `cloud-presets.json` — the shared folders cloud presets are read from; none yet.
+- `cloud-presets.json` — the shared folders cloud presets are read from: one Google Drive folder, read with a browser API key limited to the Drive API and to pages under `https://knovak.github.io/`.
 
 **Reproducibility:** all random placement uses a seeded generator; the seed is a setting. A settings file or link reproduces a sky exactly, and a saved PNG records its settings.
 
