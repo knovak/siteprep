@@ -750,12 +750,20 @@ test('typing a manual place cancels pending location before submission', async (
 // Phase 15: particularly high and low tides.
 const YEAR_FIXTURE = /phase-15\/fixtures\/noaa-9447130-2026-hilo\.fixture\.json/;
 
-async function springTideWeek(page) {
+async function springTideWeek(page, heights = ['3.800', '-0.900', '3.600', '2.300', '3.400', '-0.300', '3.050']) {
   await page.route('**/phase-0/fixtures/noaa-seattle-hilo.json', async (route) => {
     const original = await (await route.fetch()).json();
-    const heights = ['3.800', '-0.900', '3.600', '2.300', '3.400', '-0.300', '3.050'];
     await route.fulfill({json: {...original, predictions: original.predictions.map((row, index) => ({...row, v: heights[index] ?? row.v}))}});
   });
+}
+
+async function expectMatchingArrowBar(frame, markedHeight, edge) {
+  const { color, width } = await markedHeight.evaluate(button => {
+    const style = getComputedStyle(button);
+    return { color: style.textDecorationColor, width: style.textDecorationThickness };
+  });
+  const offset = edge === 'top' ? `-${width}` : width;
+  expect(await frame.evaluate(svg => getComputedStyle(svg).boxShadow)).toContain(`${color} 0px ${offset} 0px 0px`);
 }
 
 function heightPositions(page) {
@@ -793,6 +801,8 @@ test('particularly high and low tides are underlined after the forecast without 
   const arrow = indicator.locator('.tide-arrow-outline');
   await expect(arrow).toBeVisible();
   await expect(indicator).toHaveAttribute('aria-label', /Arrow centered/);
+  await expect(frame).toHaveCSS('--high-bar-width', '');
+  await expect(frame).toHaveCSS('--low-bar-width', '');
   const frameBefore = await frame.boundingBox();
   const arrowBefore = await arrow.boundingBox();
   expect(arrowBefore.y + arrowBefore.height / 2).toBeCloseTo(frameBefore.y + frameBefore.height / 2, 1);
@@ -816,6 +826,8 @@ test('particularly high and low tides are underlined after the forecast without 
   const exceptional = page.locator('.height.extreme[data-level="exceptional"]');
   await expect(exceptional).toHaveCount(1);
   await expect(exceptional).toHaveText('-0.90 m, -3.0ft');
+  await expectMatchingArrowBar(frame, page.locator('.day-card.current .height.extreme[data-kind="high"]'), 'top');
+  await expectMatchingArrowBar(frame, exceptional, 'bottom');
   await expect(exceptional).toHaveCSS('font-weight', '800');
   await expect(page.locator('.height.extreme[data-level="notable"]').first()).toHaveCSS('font-weight', '400');
   await expect(page.locator('#extremity-legend')).toBeVisible();
@@ -839,6 +851,17 @@ test('particularly high and low tides are underlined after the forecast without 
   await expect(page.locator('.height.extreme')).toHaveCount(3);
   await expect(indicator).toHaveAttribute('aria-label', /top edge marks the highest 10% of high tides.*bottom edge marks the lowest 10% of low tides/);
   expect(yearRequests).toHaveLength(1);
+});
+
+test("the arrow uses today's strongest high and ignores a low on a later day", async ({ page }) => {
+  await springTideWeek(page, ['3.000', '0.291', '4.100', '2.300', '3.600', '-0.900', '3.050']);
+  await page.goto(pagePath);
+  const today = page.locator('.day-card.current');
+  const frame = today.locator('.tide-indicator svg');
+  await expect(today.locator('.height.extreme[data-kind="high"]')).toHaveCount(2);
+  await expect(page.locator('.height.extreme[data-kind="low"]')).toHaveCount(1);
+  await expectMatchingArrowBar(frame, today.locator('.height.extreme[data-level="exceptional"]'), 'top');
+  await expect(frame).toHaveCSS('--low-bar-width', '');
 });
 
 test('a failed year request leaves the forecast unmarked and says so', async ({ page }) => {
