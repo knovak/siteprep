@@ -1,7 +1,7 @@
 {
   "title": "Skills Library",
   "summary": "Publish my agent skills from a top-level skills/ area so anyone can install, test, and adapt them in the LLM they prefer.",
-  "stage": "specified",
+  "stage": "planned",
   "value": "high",
   "outputs": [],
   "todo": [
@@ -15,12 +15,21 @@
       "blocked_by": "cost:user authorization of the model/service and per-run spending ceiling before any paid skill evaluations; no paid evaluation is authorized by the sweep"
     },
     {
-      "id": "draft-plan",
-      "title": "Draft plan.md and test-plan.md for the Skills Library specification, separating initiative prototypes from repository integration and publication authorization",
+      "id": "critique-plan",
+      "title": "Critique the Skills Library plan and test plan before executable work, resolving implementation details and recording remaining blockers",
       "state": "actionable",
       "value": "high",
       "effort": "medium",
-      "advances_stage": true
+      "advances_stage": false
+    },
+    {
+      "id": "prototype-release-core",
+      "title": "Build the initiative-local registry, pinned-source packaging and publication-recovery simulator; pass tests R1–R5",
+      "state": "blocked",
+      "value": "high",
+      "effort": "large",
+      "advances_stage": true,
+      "blocked_by": "todo:critique-plan"
     }
   ]
 }
