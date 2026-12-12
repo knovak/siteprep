@@ -357,6 +357,11 @@ forecast shows a centered arrow. The existing background annual request supplies
 both bounds. A cached annual range sets the scale on the first render. The arrow
 stays centered when a high, a low or a usable annual range is unavailable.
 
+The frame repeats the strongest marked high and low on today's card. A blue
+bar runs across the top for a marked high and a brown bar across the bottom
+for a marked low. Each bar matches the corresponding height underline in
+thickness. Both can appear together, regardless of the arrow's direction.
+
 ## 10. Validation contract
 
 Implementation is not complete until fixtures and live smoke tests cover:

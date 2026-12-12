@@ -3,6 +3,18 @@
 Written by `initiatives.mjs deployments … record --env prod`.
 Newest first.
 
+## 2026-12-12 — ChatGPT Site — version 12
+
+<https://tide-here-five-coast-local-days.ken-novak.chatgpt.site>
+
+Released `1843f14` · 3 commit(s) since the previous release · test last deployed 2026-12-11 at `1843f14`.
+
+Changes since the previous release, in `initiatives/tide-here/work`:
+
+- Match Tide Here arrow frame bars to marked daily heights
+- Handle Australian tide forecasts across the local New Year (#736)
+- Scale today’s Tide Here arrow to the annual high and low tide decile cutoffs (#728)
+
 ## 2026-12-08 — ChatGPT Site — version 11
 
 <https://tide-here-five-coast-local-days.ken-novak.chatgpt.site>
