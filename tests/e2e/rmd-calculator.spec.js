@@ -16,8 +16,10 @@ test('both entry points open the extended calculator and its gross projection ma
   await page.getByRole('link', { name: 'Basic version' }).click();
   const basic = await page.locator('#tsv').inputValue();
   await page.getByRole('link', { name: 'Extended version' }).click();
-  await expect(page.getByLabel('Tax rate on withdrawals', { exact: true })).toHaveValue('25');
+  await expect(page.getByLabel('Tax rate on non-Roth withdrawals', { exact: true })).toHaveValue('25');
 
+  // $30k of spending at 25% tax plus a $20k conversion matches Basic's $60k target.
+  await page.locator('#expense').fill('30000');
   const projected = await page.locator('#rows tr').evaluateAll(rows =>
     rows.map(row => [...row.cells].map(cell => Number(cell.textContent.replace(/[$,]/g, ''))))
   );
@@ -72,29 +74,28 @@ test('Roth growth is available for expenses, and tax and RMD limits still apply'
 
 test('expenses use remaining non-Roth funds first, then draw down the Roth without converting', async ({ page }) => {
   await page.goto(demo + 'extended.html');
-  await page.locator('#years').fill('4');
-  await page.locator('#start').fill('130000');
+  await page.locator('#years').fill('6');
+  await page.locator('#start').fill('250000');
   await page.locator('#growth').fill('0');
   await page.locator('#expense').fill('40000');
-  await page.locator('#roth').fill('60000');
+  await page.locator('#roth').fill('20000');
   await page.locator('#tax').fill('25');
 
-  await expect(page.locator('#spendingTarget')).toHaveText('$30,000');
-  // A $10k gross shortfall needs only $7.5k of tax-free cash. The next year
-  // the Roth covers the full $30k budget, then only $7.5k remains.
+  await expect(page.locator('#expenseNote')).toContainText('$53,333');
+  // Three conversions leave $30k in non-Roth funds and $45k in the Roth.
   const rows = await page.locator('#rows tr').evaluateAll(rows =>
-    rows.slice(1).map(row => [...row.cells].slice(5).map(cell => Number(cell.textContent.replace(/[$,]/g, ''))))
+    rows.slice(3).map(row => [...row.cells].slice(5).map(cell => Number(cell.textContent.replace(/[$,]/g, ''))))
   );
   // Additional non-Roth, conversion, Roth expenses, total, tax, cash, non-Roth end, Roth end.
   expect(rows).toEqual([
-    [100000, 60000,     0, 100000, 25000, 30000, 30000, 45000],
-    [ 30000,     0,  7500,  37500,  7500, 30000,     0, 37500],
-    [     0,     0, 30000,  30000,     0, 30000,     0,  7500],
-    [     0,     0,  7500,   7500,     0,  7500,     0,     0]
+    [73333, 20000,     0, 73333, 18333, 40000, 30000, 45000],
+    [30000,     0, 17500, 47500,  7500, 40000,     0, 27500],
+    [    0,     0, 27500, 27500,     0, 27500,     0,     0],
+    [    0,     0,     0,     0,     0,     0,     0,     0]
   ]);
-  await expect(page.locator('#totalWithdrawStat')).toHaveText('$175,000');
+  await expect(page.locator('#totalWithdrawStat')).toHaveText('$295,000');
   const totals = await page.evaluate(() => Chart.getChart('chart').data.datasets
-    .find(dataset => dataset.label === 'Total withdrawal').data);
-  expect(totals).toEqual([0, 100000, 37500, 30000, 7500]);
-  await expect(page.locator('#roth')).toHaveValue('60000');
+    .find(dataset => dataset.label === 'Total withdrawal').data.map(Math.round));
+  expect(totals).toEqual([0, 73333, 73333, 73333, 47500, 27500, 0]);
+  await expect(page.locator('#roth')).toHaveValue('20000');
 });

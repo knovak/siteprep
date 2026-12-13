@@ -108,21 +108,23 @@ extended-version link in the generated demos index. The extended page runs
 graph also works offline. The included license accompanies the upstream UMD
 distribution.
 
-In the extended model the two gross withdrawal targets add up to the basic
-model's target. Both accounts grow before year-end withdrawals. Expenses take
-priority, and the gross conversion is capped by the Roth target, the amount
-left after expenses, and the withdrawal above the RMD. The flat tax rate applies
-only to non-Roth withdrawals. The conversion after withholding enters the Roth
-balance, and the rest of the after-tax distribution is cash.
+The extended model takes an after-tax spending budget and a gross Roth
+conversion target. It divides the budget by the fraction left after withholding
+to find the gross non-Roth amount needed for expenses. At 100% withholding a
+positive budget cannot be met from the non-Roth account, so the withdrawal
+is capped at the available balance and yields no cash. The model adds the
+gross conversion target to the gross expense amount and uses the basic
+calculator's RMD floor and balance cap. Both accounts grow before withdrawals.
 
-When the non-Roth withdrawal falls short of the gross expense target, the
-conversion is zero. The model draws only the missing after-tax cash from
-the Roth, capped at its balance after growth. With a tax rate of 25%, a
-$10,000 gross shortfall requires $7,500 from the Roth. The expense slider
-still sets a gross amount, with its after-tax equivalent shown below the
-inputs. The Roth draw adds to both total withdrawals and after-tax
-cash without further withholding. The gross conversion is already part of
-the additional non-Roth withdrawal and is counted only once. The summary, graph,
+Expenses take priority. Only amounts above both the RMD and the gross
+expense amount can fund a conversion. The conversion counts once in non-Roth
+withdrawals and enters the Roth after withholding. When the non-Roth funds
+fall short, the conversion is zero. The model subtracts spendable non-Roth
+cash from the budget and draws the difference from the Roth, capped at its
+balance after growth. For example, a $40,000 budget, $30,000 in non-Roth
+funds and a 25% tax rate require a $17,500 tax-free Roth draw.
+
+The Roth draw adds to total withdrawals and after-tax cash. The summary, graph,
 table and TSV export use the same annual records. The RMD browser tests compare
 the extended non-Roth projection with the basic calculator and check withholding,
 shortfalls, RMD limits, compounding and exported values.

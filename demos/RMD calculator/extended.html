@@ -35,25 +35,24 @@
       </div>
       <hr>
       <div class="slider">
-        <div><label for="expense">Target annual expense withdrawals</label><output id="expenseVal" for="expense"></output></div>
+        <div><label for="expense">Target annual expenses (after tax)</label><output id="expenseVal" for="expense"></output></div>
         <input type="range" id="expense" min="0" max="500000" step="1000" value="40000">
       </div>
       <div class="slider">
-        <div><label for="roth">Target annual Roth conversions</label><output id="rothVal" for="roth"></output></div>
+        <div><label for="roth">Target Roth conversions (before tax)</label><output id="rothVal" for="roth"></output></div>
         <input type="range" id="roth" min="0" max="500000" step="1000" value="20000">
       </div>
       <div class="slider">
-        <div><label for="tax">Tax rate on withdrawals</label><output id="taxVal" for="tax"></output></div>
+        <div><label for="tax">Tax rate on non-Roth withdrawals</label><output id="taxVal" for="tax"></output></div>
         <input type="range" id="tax" min="0" max="100" step="1" value="25">
       </div>
-      <p class="note">Both targets are before tax. Your expense target provides <strong id="spendingTarget"></strong> a year after tax. If non-Roth funds fall short, conversions stop and the Roth covers as much of the after-tax gap as it can.</p>
+      <p class="note"><span id="expenseNote"></span> If those funds fall short, conversions stop and the Roth covers as much of the gap as it can, tax-free.</p>
       <details>
         <summary>How withdrawals work</summary>
-        <p>Both balances grow at the selected rate before year-end withdrawals. The Roth account starts at $0.</p>
-        <p>The model takes the RMD first, then withdraws enough to reach the combined target, up to the balance available. Expenses take priority. Only withdrawals above the RMD can fund a Roth conversion.</p>
-        <p>The model withholds tax on non-Roth withdrawals, including conversions. The Roth receives the conversion after tax. Any excess RMD is paid out as cash.</p>
-        <p>The Roth conversion column shows the gross amount already included in additional non-Roth withdrawals.</p>
-        <p>The model treats Roth spending as tax-free. For example, at 25% tax, a $10,000 shortfall in non-Roth withdrawals leaves a $7,500 gap in spending money. The model draws up to $7,500 from the Roth and adds that amount to both total withdrawals and after-tax cash.</p>
+        <p>Both accounts grow at the selected rate before year-end withdrawals. The Roth starts at $0.</p>
+        <p>The model takes the RMD first and applies it to expenses. It then withdraws enough from the non-Roth account to cover the remaining spending budget and taxes, up to the available balance.</p>
+        <p>For example, if you need $40,000 to spend and only $30,000 remains in the non-Roth account, a 25% tax leaves $22,500. The model draws the remaining $17,500 from the Roth if available.</p>
+        <p>Once expenses are covered, only non-Roth withdrawals above the RMD can fund a conversion. The Roth conversion column shows the amount before tax, already included in additional non-Roth withdrawals. The Roth receives the amount after tax. Any excess RMD is paid out as cash.</p>
         <p>The basic and extended versions use the same 2026 age assumptions and Uniform Lifetime Table. <a href="https://www.irs.gov/taxtopics/tc413">IRS rollover rules</a></p>
       </details>
     </section>
