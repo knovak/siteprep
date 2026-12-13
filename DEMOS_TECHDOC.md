@@ -112,8 +112,14 @@ In the extended model the two gross withdrawal targets add up to the basic
 model's target. Both accounts grow before year-end withdrawals. Expenses take
 priority, and the gross conversion is capped by the Roth target, the amount
 left after expenses, and the withdrawal above the RMD. The flat tax rate applies
-to all actual withdrawals. The conversion after withholding enters the Roth
-balance, and the rest of the after-tax distribution is cash. The summary, graph,
+only to non-Roth withdrawals. The conversion after withholding enters the Roth
+balance, and the rest of the after-tax distribution is cash.
+
+When the non-Roth withdrawal falls short of the gross expense target, the
+conversion is zero. The model draws the difference from the Roth up to its
+balance after growth. This draw adds to both total withdrawals and after-tax
+cash without further withholding. The gross conversion is already part of
+the additional non-Roth withdrawal and is counted only once. The summary, graph,
 table and TSV export use the same annual records. The RMD browser tests compare
 the extended non-Roth projection with the basic calculator and check withholding,
 shortfalls, RMD limits, compounding and exported values.

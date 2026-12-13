@@ -29,9 +29,10 @@ function project({years, start, age, growth, expense, roth, tax}) {
   const startAge = rmdStartAge(age);
   const rate = growth / 100;
   const target = expense + roth;
+  const afterTax = 1 - tax / 100;
   const rows = [{
     year: 0, age, beginBal: start, growth: 0, rmd: 0, addl: 0,
-    totalW: 0, taxWithheld: 0, netCash: 0, endBal: start, rothTotal: 0
+    conversion: 0, rothExpense: 0, totalW: 0, taxWithheld: 0, netCash: 0, endBal: start, rothTotal: 0
   }];
   for (let year = 1; year <= years; year++) {
     const prior = rows[year - 1];
@@ -41,16 +42,19 @@ function project({years, start, age, growth, expense, roth, tax}) {
     const available = beginBal + gain;
     const rmd = currentAge >= startAge ? Math.min(available, beginBal / divisorForAge(currentAge)) : 0;
     const addl = Math.min(available - rmd, Math.max(0, target - rmd));
-    const totalW = rmd + addl;
+    const nonRoth = rmd + addl;
     const endBal = available - rmd - addl;
 
-    // Reserve expenses first. Only the portion above the RMD can be converted.
-    const conversion = Math.min(roth, addl, Math.max(0, totalW - expense));
-    const afterTax = 1 - tax / 100;
-    const rothTotal = prior.rothTotal * (1 + rate) + conversion * afterTax;
+    // A surplus can fund a conversion. A deficit draws on the existing Roth.
+    const surplus = nonRoth - expense;
+    const conversion = Math.min(roth, addl, Math.max(0, surplus));
+    const grownRoth = prior.rothTotal * (1 + rate);
+    const rothExpense = Math.min(grownRoth, Math.max(0, -surplus));
+    const rothTotal = grownRoth - rothExpense + conversion * afterTax;
     rows.push({
-      year, age: currentAge, beginBal, growth: gain, rmd, addl, totalW,
-      taxWithheld: totalW * tax / 100, netCash: (totalW - conversion) * afterTax,
+      year, age: currentAge, beginBal, growth: gain, rmd, addl, conversion, rothExpense,
+      totalW: nonRoth + rothExpense, taxWithheld: nonRoth * tax / 100,
+      netCash: (nonRoth - conversion) * afterTax + rothExpense,
       endBal, rothTotal
     });
   }
@@ -59,7 +63,8 @@ function project({years, start, age, growth, expense, roth, tax}) {
 
 const columns = [
   ['year', 'Year'], ['age', 'Age'], ['beginBal', 'Begin non-Roth balance'],
-  ['growth', 'Non-Roth growth'], ['rmd', 'RMD'], ['addl', 'Additional withdrawal'],
+  ['growth', 'Non-Roth growth'], ['rmd', 'RMD'], ['addl', 'Additional non-Roth'],
+  ['conversion', 'Roth conversion'], ['rothExpense', 'Roth for expenses'],
   ['totalW', 'Total withdrawal'], ['taxWithheld', 'Tax withheld'], ['netCash', 'After-tax cash'],
   ['endBal', 'End non-Roth balance'], ['rothTotal', 'Roth Total']
 ];
@@ -67,7 +72,7 @@ const series = [
   { key: 'endBal', label: 'Non-Roth balance', color: '#215fb2', axis: 'balance' },
   { key: 'rothTotal', label: 'Roth Total', color: '#7845a2', axis: 'balance' },
   { key: 'rmd', label: 'RMD', color: '#bc343e', axis: 'withdrawal' },
-  { key: 'addl', label: 'Additional withdrawal', color: '#a2600a', axis: 'withdrawal', dash: [4, 3] },
+  { key: 'addl', label: 'Additional non-Roth', color: '#a2600a', axis: 'withdrawal', dash: [4, 3] },
   { key: 'totalW', label: 'Total withdrawal', color: '#267458', axis: 'withdrawal' }
 ];
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });

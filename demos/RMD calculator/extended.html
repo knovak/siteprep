@@ -39,19 +39,20 @@
         <input type="range" id="expense" min="0" max="500000" step="1000" value="40000">
       </div>
       <div class="slider">
-        <div><label for="roth">Target annual Roth withdrawals</label><output id="rothVal" for="roth"></output></div>
+        <div><label for="roth">Target annual Roth conversions</label><output id="rothVal" for="roth"></output></div>
         <input type="range" id="roth" min="0" max="500000" step="1000" value="20000">
       </div>
       <div class="slider">
         <div><label for="tax">Tax rate on withdrawals</label><output id="taxVal" for="tax"></output></div>
         <input type="range" id="tax" min="0" max="100" step="1" value="25">
       </div>
-      <p class="note">Both targets are annual withdrawals from the non-Roth account, before tax.</p>
+      <p class="note">Both targets are before tax. If the non-Roth balance falls short of the expense target, the Roth covers the gap as far as it can. Conversions stop.</p>
       <details>
         <summary>How withdrawals work</summary>
         <p>Both balances grow at the selected rate before year-end withdrawals. The Roth account starts at $0.</p>
         <p>The model takes the RMD first, then withdraws enough to reach the combined target, up to the balance available. Expenses take priority. Only withdrawals above the RMD can fund a Roth conversion.</p>
-        <p>Tax is withheld from both portions. The after-tax conversion is added to the Roth account at year end. Any excess RMD is paid out as cash.</p>
+        <p>The model withholds tax on non-Roth withdrawals, including conversions. The Roth receives the conversion after tax. Any excess RMD is paid out as cash.</p>
+        <p>Roth withdrawals for expenses count toward total withdrawals and after-tax cash. The model assumes these withdrawals are tax-free. The Roth conversion column shows the gross amount already included in additional non-Roth withdrawals.</p>
         <p>The basic and extended versions use the same 2026 age assumptions and Uniform Lifetime Table. <a href="https://www.irs.gov/taxtopics/tc413">IRS rollover rules</a></p>
       </details>
     </section>
