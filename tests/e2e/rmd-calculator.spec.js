@@ -79,20 +79,22 @@ test('expenses use remaining non-Roth funds first, then draw down the Roth witho
   await page.locator('#roth').fill('60000');
   await page.locator('#tax').fill('25');
 
-  // After the $60k gross conversion, $45k is available in the Roth.
+  await expect(page.locator('#spendingTarget')).toHaveText('$30,000');
+  // A $10k gross shortfall needs only $7.5k of tax-free cash. The next year
+  // the Roth covers the full $30k budget, then only $7.5k remains.
   const rows = await page.locator('#rows tr').evaluateAll(rows =>
     rows.slice(1).map(row => [...row.cells].slice(5).map(cell => Number(cell.textContent.replace(/[$,]/g, ''))))
   );
   // Additional non-Roth, conversion, Roth expenses, total, tax, cash, non-Roth end, Roth end.
   expect(rows).toEqual([
     [100000, 60000,     0, 100000, 25000, 30000, 30000, 45000],
-    [ 30000,     0, 10000,  40000,  7500, 32500,     0, 35000],
-    [     0,     0, 35000,  35000,     0, 35000,     0,     0],
-    [     0,     0,     0,      0,     0,     0,     0,     0]
+    [ 30000,     0,  7500,  37500,  7500, 30000,     0, 37500],
+    [     0,     0, 30000,  30000,     0, 30000,     0,  7500],
+    [     0,     0,  7500,   7500,     0,  7500,     0,     0]
   ]);
   await expect(page.locator('#totalWithdrawStat')).toHaveText('$175,000');
   const totals = await page.evaluate(() => Chart.getChart('chart').data.datasets
     .find(dataset => dataset.label === 'Total withdrawal').data);
-  expect(totals).toEqual([0, 100000, 40000, 35000, 0]);
+  expect(totals).toEqual([0, 100000, 37500, 30000, 7500]);
   await expect(page.locator('#roth')).toHaveValue('60000');
 });

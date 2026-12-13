@@ -49,7 +49,8 @@ function project({years, start, age, growth, expense, roth, tax}) {
     const surplus = nonRoth - expense;
     const conversion = Math.min(roth, addl, Math.max(0, surplus));
     const grownRoth = prior.rothTotal * (1 + rate);
-    const rothExpense = Math.min(grownRoth, Math.max(0, -surplus));
+    // Replace the missing spendable cash. Roth spending has no withholding.
+    const rothExpense = Math.min(grownRoth, Math.max(0, -surplus) * afterTax);
     const rothTotal = grownRoth - rothExpense + conversion * afterTax;
     rows.push({
       year, age: currentAge, beginBal, growth: gain, rmd, addl, conversion, rothExpense,
@@ -58,7 +59,7 @@ function project({years, start, age, growth, expense, roth, tax}) {
       endBal, rothTotal
     });
   }
-  return { startAge, rows };
+  return { startAge, rows, spendingTarget: expense * afterTax };
 }
 
 const columns = [
@@ -130,7 +131,8 @@ function update() {
     byId(input.id + 'Val').value = formatted;
     input.setAttribute('aria-valuetext', formatted);
   }
-  const { rows, startAge } = project(values);
+  const { rows, startAge, spendingTarget } = project(values);
+  byId('spendingTarget').textContent = money.format(spendingTarget);
   const last = rows[rows.length - 1];
   byId('rmdStartStat').textContent = startAge;
   byId('finalBalStat').textContent = money.format(last.endBal);

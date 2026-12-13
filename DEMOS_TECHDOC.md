@@ -116,8 +116,11 @@ only to non-Roth withdrawals. The conversion after withholding enters the Roth
 balance, and the rest of the after-tax distribution is cash.
 
 When the non-Roth withdrawal falls short of the gross expense target, the
-conversion is zero. The model draws the difference from the Roth up to its
-balance after growth. This draw adds to both total withdrawals and after-tax
+conversion is zero. The model draws only the missing after-tax cash from
+the Roth, capped at its balance after growth. With a tax rate of 25%, a
+$10,000 gross shortfall requires $7,500 from the Roth. The expense slider
+still sets a gross amount, with its after-tax equivalent shown below the
+inputs. The Roth draw adds to both total withdrawals and after-tax
 cash without further withholding. The gross conversion is already part of
 the additional non-Roth withdrawal and is counted only once. The summary, graph,
 table and TSV export use the same annual records. The RMD browser tests compare
