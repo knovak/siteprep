@@ -1088,8 +1088,8 @@ the description paragraphs.
 | [{880}](sections/package-options/overview.html#package-880) | Classic pair still calculates US$8,850 | One form per cabin; existing fee/date conflict remains |
 | [{240}](sections/package-options/overview.html#package-240) | Four two-person rooms still listed | Two Doubles €12,500 special / €14,500 regular; reconfirm rates/allocation |
 | [{973}](sections/package-options/overview.html#package-973) | Two Pool View Suites listed | Published capacity US$20,000; reconfirm allocation/beds |
-| [{603}](sections/package-options/overview.html#package-603) | One Roof Terrace room, other floors sold | Cannot fit two couples in two rooms |
-| [{301}](sections/package-options/overview.html#package-301) | Exact status page still Last few spaces remaining | No remaining-room quantity |
+| [{603}](sections/package-options/overview-reject.html#package-603) | One Roof Terrace room, other floors sold | Cannot fit two couples in two rooms |
+| [{301}](sections/package-options/overview-reject.html#package-301) | Exact status page still Last few spaces remaining | No remaining-room quantity |
 | [{284}](sections/package-options/overview.html#package-284) | Own tours index still says available | No two-cabin quantity; Junior Suites taken |
 | [{403}](sections/package-options/overview.html#package-403) | WeTravel permits four at Classic Double Main Deck rate | Current total US$63,996; final beds/assignments unconfirmed |
 | [{366}](sections/package-options/overview.html#package-366) | Five rooms + female share; current four-traveler calculation | Capacity supports two couples, final hotel/ship assignments required |
