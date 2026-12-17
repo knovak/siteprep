@@ -157,6 +157,8 @@
 <p>Released to production — ChatGPT Site, version 11, <code>736591b</code>. 3 commit(s) since the previous release. <a href="https://tide-here-five-coast-local-days.ken-novak.chatgpt.site">https://tide-here-five-coast-local-days.ken-novak.chatgpt.site</a> See releases.md.</p>
 <h3>2026-12-12 — Release</h3>
 <p>Released to production — ChatGPT Site, version 12, <code>1843f14</code>. 3 commit(s) since the previous release. <a href="https://tide-here-five-coast-local-days.ken-novak.chatgpt.site">https://tide-here-five-coast-local-days.ken-novak.chatgpt.site</a> See releases.md.</p>
+<h3>2026-12-17 — Follow up on hosted extremity verification</h3>
+<p>Found that CHS rejects requests from browsers identifying as <code>HeadlessChrome</code> (HTTP 500, no CORS header) and serves ordinary browser and <code>curl</code> requests with <code>Access-Control-Allow-Origin: *</code>, so the CHS blocker recorded on 2026-11-25 is probably specific to automated checks. Made the NOAA and CHS station catalogues load independently, so one failing provider no longer sends searches for the other to FES, and a partial catalogue is not cached. Updated the Phase 15 status and the verification note, and changed <code>verify-extremity-on-test-site</code> to a <code>data:</code> blocker: one Seattle and Halifax check in an ordinary browser.</p>
     </div>
   </main>
   <footer class="site-footer" data-version="main" data-root="../../">
