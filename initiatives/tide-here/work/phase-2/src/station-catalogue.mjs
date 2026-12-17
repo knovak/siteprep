@@ -80,11 +80,21 @@ export async function fetchStationCatalogues({ config, fetchImpl = globalThis.fe
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const [noaa, chs] = await Promise.all([
+    // Each provider loads independently: one unavailable provider must not
+    // hide the other's stations. A partial result is marked so it is not
+    // cached as the complete catalogue.
+    const [noaa, chs] = await Promise.allSettled([
       fetchJson(fetchImpl, config.providers.noaa.catalogueUrl, controller.signal),
       fetchJson(fetchImpl, config.providers.chs.catalogueUrl, controller.signal)
     ]);
-    return normalizeStationCatalogues({ noaa, chs: { stations: chs, metadataById: {} } }, config);
+    if (noaa.status === 'rejected' && chs.status === 'rejected') throw noaa.reason;
+    const stations = [
+      ...(noaa.status === 'fulfilled' ? normalizeNoaaStations(noaa.value, config.providers.noaa) : []),
+      ...(chs.status === 'fulfilled' ? normalizeChsStations(chs.value, config.providers.chs, {}) : [])
+    ];
+    const missing = [noaa.status === 'rejected' ? 'noaa' : null, chs.status === 'rejected' ? 'chs' : null].filter(Boolean);
+    if (missing.length) Object.defineProperty(stations, 'missingProviders', { value: Object.freeze(missing) });
+    return stations;
   } finally {
     clearTimeout(timeout);
   }
@@ -117,6 +127,9 @@ export async function readThroughStationCatalogue({
 
   const stations = await fetchCatalogue();
   if (!Array.isArray(stations)) throw new TypeError('fetchCatalogue must return an array');
+  // A catalogue missing a provider is used for this search but not cached, so
+  // the next search retries the provider that failed.
+  if (stations.missingProviders?.length) return { stations, source: 'provider-partial', savedAt: now };
   await storage.setItem(cacheKey, JSON.stringify({ savedAt: now, stations }));
   return { stations, source: 'provider', savedAt: now };
 }

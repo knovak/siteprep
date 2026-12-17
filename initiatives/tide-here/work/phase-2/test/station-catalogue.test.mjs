@@ -136,6 +136,25 @@ test('normal mode fetches and normalizes the complete provider catalogue shapes'
   assert.equal(fetched.find((station) => station.code === '07735').kind, 'unknown');
 });
 
+test('an unavailable provider catalogue does not hide the other provider and is not cached', async () => {
+  const fetchImpl = async (url) => {
+    if (url === config.providers.chs.catalogueUrl) throw new TypeError('Failed to fetch');
+    return { ok: true, json: async () => structuredClone(fixture.noaa) };
+  };
+  const fetched = await fetchStationCatalogues({ config, fetchImpl });
+  assert.ok(fetched.length > 0);
+  assert.ok(fetched.every((station) => station.provider === 'noaa'));
+  assert.deepEqual(fetched.missingProviders, ['chs']);
+
+  const values = new Map();
+  const storage = { getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };
+  const partial = await readThroughStationCatalogue({ storage, now: 0, ttlMs: config.catalogueCacheTtlMs, fetchCatalogue: () => fetchStationCatalogues({ config, fetchImpl }) });
+  assert.equal(partial.source, 'provider-partial');
+  assert.equal(values.size, 0);
+
+  await assert.rejects(fetchStationCatalogues({ config, fetchImpl: async () => { throw new TypeError('offline'); } }));
+});
+
 test('chosen station metadata supplies coast time zone and CHS reference details', async () => {
   const halfMoonBay = {
     provider: 'noaa', country: 'US', id: '9414131', code: '9414131', name: 'Pillar Point Harbor, Half Moon Bay',
