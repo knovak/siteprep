@@ -1,13 +1,14 @@
 # Eclipse 2027 package research and upkeep
 
-Availability review: 10 December 2026 (America/Los_Angeles). All 38 prior offers
-were revisited on exact operator pages or public booking flows. Added Wild
-Watching Spain's Costa del Sol III photography workshop, leaving 39 included.
-General availability is provider-reported or a public priced selection; two
-simultaneous private rooms are still qualified separately in every description
-and generated table row. Mara Hathor's general status is reconfirmed. Older
-review assessments retain their dates; the new operator/hotel assessment is
-separately dated 10 December. No provider was contacted or reservation made.
+Availability review: 17 December 2026 (America/Los_Angeles). All 39 prior
+included offers were revisited through exact operator sources or rendered public
+booking flows. Dabuka Luxury Desert Expedition {369} is now fully booked and
+moved to holding, leaving 38 included offers. General stock is not fully
+reconfirmed for Virgin {815}, Insight Hamees {891} or Encounters C {366}; their
+older prices and allocations remain historical. Every current description and
+generated table row separates general stock from four adults in two private
+rooms/cabins. Older review assessments retain their dates. No provider was
+contacted and no booking, payment or deliberate hold was made.
 
 The deck compares packages that include viewing the 2 August 2027 total solar
 eclipse. The five topics are classified by the eclipse viewing country/region,
@@ -51,6 +52,189 @@ Every main-page description has `.package-availability` and
 The first records general stock; the second records the strongest evidence for
 the requested party. Unknown room stock is not sold out. See
 `../../ECLIPSE_PACKAGES_TECHDOC.md` for the extraction and validation contract.
+
+## 17 December 2026 refresh
+
+Research performed 17 December 2026 (America/Los_Angeles). Verified
+[PR #737](https://github.com/knovak/siteprep/pull/737) merged on 10 December;
+fetched current main `da2d7dd2f` and used a clean isolated worktree. This is a
+research refresh and ready-for-review PR; no merge or production deployment.
+
+All **39 prior included offers** were revisited. **38 remain**: Spain 6,
+Morocco 3, Algeria 2, Tunisia 1, Egypt 26. Retained IDs and relative order are
+unchanged. All previous current paragraphs are preserved in dated details;
+older reviews were not re-dated. **27 old holding records** were revisited,
+one included closure moved to holding, and three newly found leads added;
+holding now has **271 records**. The other **240** old holding entries retain
+their previous content and dates. This was not a fresh audit of all old leads.
+
+### Material current findings and retrieval gaps
+
+- **Dabuka Luxury Desert {369}:** the fully expanded
+  [23-trip catalogue](https://eclipse-2027.com/trips) now explicitly marks it
+  **Fully booked**, replacing one place on 10 December. Moved its complete
+  previous record to holding under the existing policy. Four adults cannot
+  join this allocation. Its broad desert orientation points are shared with
+  other included offers; no unique map point required removal.
+- **Zero Spain {323}:** the [exact homepage](https://spainsolareclipse2027.com/)
+  now says **ONLY 3 SPOTS LEFT**, down from four. Full fare stays €4,799
+  (€1,000 reservation plus €3,799 on arrival). General stock remains, but the
+  published allocation **cannot take four**; the description and table say so.
+- **Spice {691}:** [current option table](https://www.spice-escapes.co.uk/holidays/chasing-the-eclipse/)
+  now has **3 own-flight places**, **5 singles**, **2 double-room places**
+  and **10 twin-share places**, versus four own-flight/six singles previously.
+  UK flight pools remain separate and overlap; do not add counts. Three
+  own-flight places cannot fit four on that allocation, while two private
+  twin rooms across compatible flight allocations are still unconfirmed.
+  Base £2,899 pp / four £11,596 arithmetic; old calculator remains 12 November.
+  The programme now names host **Jonathan Banks**, replacing Pam Harte.
+- **Dabuka Black & White Desert {936}:** stock fell from seven to **five**;
+  its four-adult total remains **€7,440**, without room/tent allocation.
+- **Virgin {815}:** the [saved exact two-sailor link](https://www.virginvoyages.com/book/voyage-planner/pre-checkout?currencyCode=USD&fromDate=2027-07-28&packageCode=11NBSE&priceType=perCabin&sailors=2&selectedPackages=11NBSE&toDate=2027-08-08&voyageId=RS27072811NBSE)
+  initially loads, then redirects to a zero-match search with a cabin-sailed-away
+  alert and unrelated suggested voyages. No current eclipse cabin quote was
+  obtained. This does not prove all categories sold out. The 10 December
+  US$11,208 pair quote and US$22,416 two-cabin arithmetic are historical;
+  current general stock and two cabins need confirmation.
+- **Insight Hamees {891}:** the [exact dated calculator](https://secure.insightcruises.com/cgi-bin/index.pl?step=the_cabins&cruise_id=439)
+  now exposes **no cabin rows**, so no fresh quote. Keep the US$9,200 pair
+  result dated 10 December. No visible new closure statement was established.
+  Source HTML also contains a commented-out sold-out paragraph: it is not
+  rendered inventory and must not be used as a closure finding.
+- **Encounters C {366}:** [exact departure](https://www.encounterstravel.com/uk/tour/egypt-eclipse-adventure-c-2027-tour)
+  now says **No departure dates currently available** in both direct retrieval
+  and rendered Chrome. The previous two-room row is absent; no fresh price or
+  traveler cap was obtained. General stock is not fully reconfirmed; older
+  three-person/four-person prices remain historical. Do not infer sold out.
+- **Al Wadi {240}:** [four rooms](https://alwadiluxor.com/eclipse-2027-event/)
+  still advertised; two Double packages €6,800/€7,000, **€13,800 for two**.
+  **Villa Kamose {973}:** [two Pool View Suites](https://inluxor.com/eclipse)
+  still US$10,000 each, **US$20,000 for two**. Both are operator-reported fit
+  for four, subject to simultaneous stock, bed and full-inclusion confirmation.
+- **Mara Hathor {284}:** [index](https://marahouseluxor.com/egypt-tours-with-mara-house-luxor/)
+  still explicitly lists four open packages. Junior Suites remain sold;
+  two cabins unconfirmed. Conditional discount/deposit evidence unchanged.
+- **NRIAG {242}, correction:** the [current guesthouse panel](https://www.nriag.sci.eg/luxoreclipse/observation/)
+  now includes free observation at **Qena University OR Dendera Temple**, with
+  the Dendera ticket included. This supersedes the previous added US$300 pp
+  plus temple-ticket interpretation. For four/three nights, **US$9,000 two
+  doubles** or **US$12,000 two twins**, arithmetic only, before glasses and
+  unquoted extras. Rates still US$750 / US$1,000 pp/night with external/shared
+  bathrooms. No dated two-room stock/refunds. The distinct Luxor Library
+  observation-only site is now fully booked; more places are being arranged.
+
+### Public booking selections and unchanged stock
+
+Checked exact dated sources without personal details, agreements or payment.
+Stopped before booking/confirm/payment actions. Calculator totals establish
+priced selections only, not assigned beds or guaranteed simultaneous rooms.
+
+| ID | Selection/result on 17 December | Private-room limit |
+| --- | --- | --- |
+| {462} | WeTravel 26 July–15 August: four places; quantity four £15,180 | Two hotel rooms/tents unassigned; £4,400 installment still past due |
+| {716} | Six advertised places; General/four travelers €6,760; cleared afterwards | Two rooms/beds, hotel identity, language and viewing duration/site unresolved |
+| {270} | Two Land Packages/four guests US$9,476; initial card amount US$2,928 | Hotel rooms and assignments unconfirmed |
+| {214} | Two Nile Deck cabins/four guests US$27,960; initial card amount US$8,640 | Guesthouse/train rooms and assignments unconfirmed |
+| {555} | Two double packages/four guests US$13,960; initial card amount US$4,314 | Hotel/train rooms and assignments unconfirmed |
+| {403} | Four Classic Double Main Deck travelers US$63,996; deposit US$25,600 | Two private room/cabin assignments unconfirmed |
+| {972} | One E ocean-view cabin/two travelers US$12,008 | Second cabin not selected together; mandatory extras still unresolved |
+| {880} | One Classic cabin/two travelers US$8,850 | Second cabin not selected together; date/fee conflict remains |
+
+META schedules still show 30% deposit, 30% on 5 February and 40% on 5 March;
+card processing adds 3%. Adonis retains US$19,200 on 15 January and US$19,196
+on 15 April. Insight optional participation selectors stayed at zero. No
+agreement boxes were checked and no personal information entered.
+
+Expanded all **23/23 Dabuka cards** (21 eclipse tours, two meteor trips).
+Reproduced all **13 feasible four-adult calculators**, with unchanged totals:
+
+| ID | Current places | Four-adult total |
+| --- | --- | --- |
+| {683} | 15 | €6,280 |
+| {546} | 14 | €8,240 |
+| {798} | 18 | €13,400 |
+| {974} | 14 | €11,580 |
+| {938} | 14 | €13,720 |
+| {161} | 8 | €17,880 |
+| {920} | 7 | €15,024; whole-charter scope unresolved |
+| {936} | 5 | €7,440 |
+| {789} | 9 | €14,260 |
+| {708} | 9 | €10,440 |
+| {575} | 2 | Cannot take four; not exercised |
+| {413} | 10 | €19,620 |
+| {778} | 6 | €17,700 |
+| {127} | 9 | €18,440 |
+| {369} | Fully booked | Moved to holding |
+
+None allocates two private rooms/cabins/tents. The one-day rendered-date versus
+product/ISO conflict persists; obtain written dates. Five previously closed
+catalogue offers remain Fully booked; held Desert in Style {922} still lists
+24 but its viewing/transfer conflict is unresolved.
+
+Other current source checks: Royal Morocco {234} still 20/20 places and shared
+gîtes (fails two-private-room brief); Joe {592} five spots with prior wrong-link
+conflicts; Eclipse Travel Tangier {488} Available / US$4,440 pp, no two-room
+allocation; RJ Oran {750} exact row Available / 16 / US$2,490; Fred Olsen {559}
+G £2,699 and E £2,899 pp / last few cabins, no simultaneous pair; New Scientist
+Valentin {519} exact programme categories and fares unchanged, no room count;
+SOAR {271} Available Now early-bird pricing for first five cabins, not five
+verified remaining cabins; Temple {722} Good twin/double stock, no allocated
+pair, with old erroneous payment year still present. All current description
+paragraphs are the generated table's sole availability source.
+
+### Discovery, holding reconciliation and next checks
+
+Searched beyond both inventories across Spain/Morocco, Algeria/Tunisia and Egypt
+boats/hotel packages. Revisited the National Eclipse
+[tours](https://nationaleclipse.com/events/2027-total-solar-eclipse-tours.html)
+and [cruises](https://nationaleclipse.com/events/2027-total-solar-eclipse-cruises.html)
+directories and screened the broader Solar Eclipse Tours directory; directory
+claims were not accepted as operator stock. Example queries: `2027 eclipse tours
+Spain Morocco available places 2027 new tour`, `2027 total eclipse Algeria
+Tunisia package availability tour`, `2027 Egypt solar eclipse new cruise
+packages cabins available`. No new lead qualified for the main comparison.
+
+New holding records:
+
+- **{354} California Academy / Royal Adventures Spain–Morocco:** 27 July–8
+  August, from US$9,995 pp sharing; exact source **WAITLIST ONLY**, with
+  member/donor eligibility. No four-adult/two-room release.
+- **{983} Open Sky Tunisia:** 27 July–4 August; interest list while complete
+  itinerary, rates and booking details are pending. No stock/two rooms.
+- **{377} Lumina Nile:** eclipse-voyage announcement; dates/rates unconfirmed,
+  register-interest route, 64-cabin vessel capacity is not stock. No two cabins.
+
+The exact links and remaining cost/review/room/site checks are retained with
+each holding entry. No new independent operator/property assessment was
+completed for these unqualified announcements; existing review dates remain.
+
+**27 previous holdings revisited:** {301}, {603}, {918}, {847}, {509}, {242},
+{517}, {545}, {316}, {591}, {942}, {911}, {897}, {984}, {252}, {714}, {866},
+{922}, {122}, {595}, {651}, {901}, {197}, {388}, {291}, {775}, {376}.
+Untamed, Kingfisher, Sirius, earlier Wild Watching workshops, original New
+Scientist Spain and RJ Tunisia remain closed/waitlisted. VENT, Bestway,
+Trèfle, Nordnile, iEgypt and Nile Time retain their documented allocation or
+scope gaps. META's nine old source links were revisited: Signature sold out,
+Ultimate limited, Siwa limited contracted space; unresolved viewing/room
+conflicts prevent a new fully assessed restoration. EF's live traveler flow
+was not re-exercised, so its three-place and fare findings remain 10 December.
+
+Retrieval limits: Dabuka direct HTTP failed TLS; Chrome catalogue and
+calculators worked without changing security settings. Tarot direct HTTP 403
+was recovered in Chrome, but its revised nine-day page now leaves complete
+departure dates, rates and specific ship/stock unpublished. NRIAG public HTML
+panel used for the revised inclusion; the browser language/layout extraction
+did not expose the guesthouse panel cleanly. Hidden comments and old templates
+were excluded as evidence of current stock. Virgin, Hamees and Encounters gaps
+remain explicit, not treated as closures.
+
+Priority next checks: new exact Virgin sailing stock; Hamees cabin release;
+Encounters dated row and four-person allocation; Zero fourth place; Spice
+four own-flight places or compatible allocation; simultaneous Al Wadi/Villa
+rooms and beds; NRIAG two rooms, chosen nights, Dendera inclusion and refund
+terms; WWS property/language/viewing-duration conflict; Dabuka written dates;
+META final room/train assignments. No new map points: main maps retain **60**
+shared orientation markers each and five country markers. Holding has no map.
 
 ## 10 December 2026 refresh
 
