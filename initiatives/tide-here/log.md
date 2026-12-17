@@ -406,3 +406,14 @@ Released to production — ChatGPT Site, version 11, `736591b`. 3 commit(s) sinc
 ## 2026-12-12 — Release
 
 Released to production — ChatGPT Site, version 12, `1843f14`. 3 commit(s) since the previous release. <https://tide-here-five-coast-local-days.ken-novak.chatgpt.site> See releases.md.
+
+## 2026-12-17 — Follow up on hosted extremity verification
+
+Found that CHS rejects requests from browsers identifying as `HeadlessChrome`
+(HTTP 500, no CORS header) and serves ordinary browser and `curl` requests with
+`Access-Control-Allow-Origin: *`, so the CHS blocker recorded on 2026-11-25 is
+probably specific to automated checks. Made the NOAA and CHS station catalogues
+load independently, so one failing provider no longer sends searches for the
+other to FES, and a partial catalogue is not cached. Updated the Phase 15 status
+and the verification note, and changed `verify-extremity-on-test-site` to a
+`data:` blocker: one Seattle and Halifax check in an ordinary browser.

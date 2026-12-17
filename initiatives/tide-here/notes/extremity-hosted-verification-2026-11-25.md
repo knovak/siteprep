@@ -88,3 +88,24 @@ working explanation controls on the hosted page.
 The live browser checks and HTTP probes were temporary verification scripts;
 no application code changed. These results supersede the Phase 15 handoff's
 unverified FES-runtime concern, but do not close full hosted acceptance.
+
+## Update — 2026-12-17
+
+The CHS blocker above is probably an artifact of the automated browser. From
+this container, CHS answered the catalogue request with HTTP 500 and no
+`Access-Control-Allow-Origin` header when the user agent contained
+`HeadlessChrome`, and with HTTP 200 and `Access-Control-Allow-Origin: *` when
+it was an ordinary Chrome user agent or `curl` sent an `Origin` header. The
+full-year Halifax request also returned `Access-Control-Allow-Origin: *` to
+`curl`. The check above used headless Chromium.
+
+Overriding the automated browser's user agent to get past that filter was not
+done. Acceptance for NOAA and CHS therefore still needs one check in an
+ordinary browser: on the test or production Site, search Seattle and Halifax,
+confirm the result names the NOAA or CHS station (not FES2022), and confirm
+that marks appear where the week has extreme tides and that the explanation
+opens.
+
+The catalogue masking is fixed in the same change: `fetchStationCatalogues`
+now loads NOAA and CHS independently and does not cache a catalogue that is
+missing a provider.

@@ -1,7 +1,10 @@
 # Phase 15: particularly high and low tide indicators
 
-Status: **built, not deployed.** This document specifies the feature, records
-the measurements behind it, and describes how it was built (§11). The user chose
+Status: **built and deployed.** In Test from version 19 (2026-11-25) and in
+production by version 11 (2026-12-08); production is now at version 12. This document
+specifies the feature, records the measurements behind it, and describes how it
+was built (§11). Hosted verification is in
+`../../notes/extremity-hosted-verification-2026-11-25.md` and §11 below. The user chose
 the presentation, levels, thresholds and colours on 2026-11-24 (§8, and
 `../../decisions.md`): Option B, two levels at 20% and 5%, blue and amber.
 
@@ -388,12 +391,30 @@ highest 11% by count and is described as 12%). The levels use the quantile
 heights directly, and *N* is capped at the level's limit, so a mark and its
 sentence never disagree.
 
-### Not yet verified on a deployed Site
+### Hosted verification
 
-The FES route runs a year of harmonic prediction (40–80 ms in Node) in the Sites
-worker. Whether that fits the worker's CPU limit has not been checked on a
-deployed Site. If it does not, the request fails, the page shows no FES marks
-and says so in source details, and increment 3 (sidecars) becomes necessary.
+On 2026-11-25 the Bureau (Brisbane Bar) and FES (Galway) paths passed on the
+test Site, including both mark levels, the explanation box and narrow layout.
+Three full-year FES `/extremity` requests completed on the worker without a
+CPU-limit failure, so the on-demand FES route is feasible; sidecars
+(increment 3) remain optional. Details are in
+`../../notes/extremity-hosted-verification-2026-11-25.md`.
+
+NOAA and CHS were not accepted on the hosted page. That check ran in headless
+Chromium, and on 2026-12-17 the CHS service answered a request whose user agent
+contains `HeadlessChrome` with HTTP 500 and no `Access-Control-Allow-Origin`
+header, while the same request with an ordinary Chrome user agent, or from
+`curl` with an `Origin` header, returned HTTP 200 with
+`Access-Control-Allow-Origin: *`, for both the catalogue and a full-year
+Halifax request. The CHS failure seen in that check is therefore probably
+specific to automated browsers rather than to visitors. It has not been
+confirmed in an ordinary browser.
+
+That check also found that one failed provider catalogue discarded the other:
+`fetchStationCatalogues` (`../phase-2/src/station-catalogue.mjs`) combined NOAA
+and CHS with `Promise.all`, so a CHS failure sent a Seattle search to FES. It
+now loads each catalogue independently, uses whichever succeeds, and does not
+cache a catalogue that is missing a provider, so the next search retries it.
 
 ## Files
 
