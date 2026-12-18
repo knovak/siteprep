@@ -2,8 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RMD calculator</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="parameters.css">
+<script src="vendor/chart.umd.js"></script>
+<script src="vendor/js-yaml.min.js"></script>
+<script src="parameters.js"></script>
 <style>
   :root {
     --bg: #f7f8fa;
@@ -30,7 +34,11 @@
     gap: 20px;
   }
   @media (max-width: 900px) {
-    .grid { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 480px) {
+    body { padding: 12px; }
+    .actions { flex-wrap: wrap; }
   }
   .card {
     background: var(--card);
@@ -170,6 +178,13 @@
       </div>
       <input type="range" id="target" min="0" max="500000" value="60000" step="1000">
     </div>
+
+    <div class="parameter-actions">
+      <button type="button" id="export-parameters">Export parameters</button>
+      <button type="button" id="import-parameters">Import parameters</button>
+      <input type="file" id="parameter-file" accept=".yaml,.yml,application/yaml,text/yaml" hidden>
+    </div>
+    <p id="parameter-status" role="status"></p>
 
     <div class="note">
       RMDs follow the IRS Uniform Lifetime Table. RMD start age depends on birth year:
@@ -433,9 +448,9 @@ function update() {
   els.tsv.value = [header, ...lines].join("\n");
 }
 
-['years','start','age','growth','target'].forEach(id => {
-  document.getElementById(id).addEventListener('input', update);
-});
+const inputs = [...document.querySelectorAll('input[type="range"]')];
+for (const input of inputs) input.addEventListener('input', update);
+setupParameterFiles('basic', inputs, update);
 
 document.getElementById('copyBtn').addEventListener('click', () => {
   els.tsv.select();
