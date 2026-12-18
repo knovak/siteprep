@@ -417,3 +417,7 @@ load independently, so one failing provider no longer sends searches for the
 other to FES, and a partial catalogue is not cached. Updated the Phase 15 status
 and the verification note, and changed `verify-extremity-on-test-site` to a
 `data:` blocker: one Seattle and Halifax check in an ordinary browser.
+
+## 2026-12-18 — Check the extremity marks for NOAA and CHS in an ordinary browser on the deployed Site
+
+The user checked Seattle (NOAA) and Halifax (CHS) on the deployed Site in an ordinary browser and reported that both work well. With the Bureau and FES checks of 2026-11-25, all four sources have passed on a deployed Site. Recorded in decisions.md.
