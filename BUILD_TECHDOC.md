@@ -175,3 +175,11 @@ cd gh-pages && python3 -m http.server 8000
 
 and then screenshot `http://localhost:8000/...`. That is the same server the
 Playwright suite uses, configured in `playwright.config.js`.
+
+`npm run screenshot` can fail with "Executable doesn't exist at
+.../chromium_headless_shell-NNNN/...". The machine has a Chromium build that
+differs from the one the project's Playwright expects, because the image
+installed its own browser for a different Playwright version. Either install the
+matching build with `npm run setup:browsers`, where downloads are allowed, or
+take the screenshot from a short Playwright script that launches the installed
+browser by passing its path as `executablePath` to `chromium.launch()`.
