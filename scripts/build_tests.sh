@@ -84,9 +84,28 @@ if [ -d "$ROOT_DIR/pwa" ]; then
 fi
 
 
-# The released entry page of a demo that has a beta is published with a channel
-# stamp (BUILD-22). It is the one demo file the build adds anything to, so
-# BUILD-13 compares it with the stamp removed rather than exempting it.
+# BUILD-23: Both deployment workflows replace the built versions index.
+if ! cmp -s "$OUTPUT_DIR/robots.txt" <(printf 'User-agent: *\nDisallow: /siteprep$\nDisallow: /siteprep/\n'); then
+  fail "BUILD-23 missing or incorrect robots.txt"
+fi
+find "$OUTPUT_DIR" -type f \( -iname '*.html' -o -iname '*.htm' \) -exec node "$ROOT_DIR/scripts/robots.mjs" check {} + || fail "BUILD-23 missing robots metadata"
+for workflow in gh-pages cleanup-pr-preview; do
+  if ! grep -Fq '<meta name="robots" content="noindex, nofollow">' "$ROOT_DIR/.github/workflows/$workflow.yml"; then
+    fail "BUILD-23 $workflow versions index missing robots metadata"
+  fi
+done
+pass "BUILD-23 robots.txt and HTML crawler directives verified"
+
+# Compare every byte except the build's robots tag and, on labeled releases
+# only, the channel stamp. Non-HTML assets pass directly to cmp.
+matches_source() {
+  local source="$1" output="$2" mode="${3:-strip}"
+  case "${output,,}" in
+    *.html|*.htm) node "$ROOT_DIR/scripts/robots.mjs" "$mode" "$output" | cmp -s "$source" - ;;
+    *) cmp -s "$source" "$output" ;;
+  esac
+}
+
 declare -A LABELED_DEMO_PAGES
 if [ -d "$ROOT_DIR/initiatives" ]; then
   while IFS=$'\t' read -r channel_slug channel_name channel_destination channel_path channel_root channel_build channel_anchor channel_changed; do
@@ -122,14 +141,14 @@ if [ -d "$ROOT_DIR/demos" ]; then
         fail "BUILD-13 demo file missing: ${rel_file}"
       fi
       if [ -n "${LABELED_DEMO_PAGES[demos/$rel_file]:-}" ]; then
-        if ! node "$ROOT_DIR/scripts/channel_stamp.mjs" strip "$output_file" | cmp -s "$source_file" -; then
-          fail "BUILD-13 demo page differs from its source by more than the channel stamp: ${rel_file}"
+        if ! matches_source "$source_file" "$output_file" strip-stamped; then
+          fail "BUILD-13 demo page differs from its source beyond the channel stamp and robots tag: ${rel_file}"
         fi
-      elif ! cmp -s "$source_file" "$output_file"; then
+      elif ! matches_source "$source_file" "$output_file"; then
         fail "BUILD-13 demo file was modified instead of copied: ${rel_file}"
       fi
     done < <(find "$ROOT_DIR/demos/${demo}" -type f -print0)
-    pass "BUILD-13 demo files copied without modification for ${demo}"
+    pass "BUILD-13 demo files match source after removing build metadata for ${demo}"
 
     if [ -f "$ROOT_DIR/demos/${demo}/demo.json" ]; then
       if ! node "$DEMO_METADATA_SCRIPT" validate "$ROOT_DIR/demos/${demo}" "$demo" > /dev/null; then
@@ -222,12 +241,10 @@ pass "BUILD-16 shared nav bar library published"
 missing_root=0
 while IFS= read -r -d '' html_file; do
   file_rel="${html_file#$OUTPUT_DIR/}"
-  # Demo content is copied byte-for-byte and is deliberately left untouched.
+  # Standalone demos and previews do not use the site navigation.
   if [[ "$file_rel" == demos/* && "$file_rel" != "demos/index.html" ]]; then
     continue
   fi
-  # A test preview is the same bytes the release will be, and is exempt for the
-  # same reason: injecting anything here would make it preview something else.
   if [[ "$file_rel" == preview/* ]]; then
     continue
   fi
@@ -313,16 +330,14 @@ if [ -d "$ROOT_DIR/initiatives" ]; then
       fail "BUILD-21 no test preview published for ${preview_slug}"
     fi
 
-    # Published verbatim: a preview that differs from its source is previewing
-    # something other than what a release would ship.
     while IFS= read -r -d '' source_file; do
       rel_file="${source_file#$ROOT_DIR/$preview_source/}"
-      if ! cmp -s "$source_file" "$OUTPUT_DIR/$preview_path/$rel_file"; then
+      if ! matches_source "$source_file" "$OUTPUT_DIR/$preview_path/$rel_file"; then
         fail "BUILD-21 preview file differs from its source: ${preview_slug}/${rel_file}"
       fi
     done < <(find "$ROOT_DIR/$preview_source" -type f -print0)
 
-    pass "BUILD-21 test preview published unmodified for ${preview_slug}"
+    pass "BUILD-21 test preview matches source after removing build metadata for ${preview_slug}"
   done < <(node "$ROOT_DIR/scripts/initiatives.mjs" previews)
 
   # BUILD-22: A demo's beta is published beside its release, each copy says
@@ -373,9 +388,8 @@ if [ -d "$ROOT_DIR/initiatives" ]; then
         fail "BUILD-22 initiative page does not link the beta of ${channel_slug}"
       fi
     else
-      # The release is published as committed, plus the stamp and nothing else.
-      if ! node "$ROOT_DIR/scripts/channel_stamp.mjs" strip "$channel_page" | cmp -s "$ROOT_DIR/$channel_path/$channel_root" -; then
-        fail "BUILD-22 released page differs from its source by more than the channel stamp: ${channel_path}/${channel_root}"
+      if ! matches_source "$ROOT_DIR/$channel_path/$channel_root" "$channel_page" strip-stamped; then
+        fail "BUILD-22 released page differs from its source beyond the channel stamp and robots tag: ${channel_path}/${channel_root}"
       fi
     fi
 
