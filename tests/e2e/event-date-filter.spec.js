@@ -11,7 +11,9 @@ const EVENT_PAGES = [
   ['/decks/australia-october-2026/sections/sunshine-coast/overview.html', 1],
   [SYDNEY, 1],
   ['/decks/rockies/sections/aspen/overview.html', 1],
-  ['/decks/rockies/sections/boulder/overview.html', 1],
+  ['/decks/rockies/sections/sundance-in-boulder/overview.html', 1],
+  ['/decks/ecuador/sections/chosen-galapagos-tour/overview.html', 1],
+  ['/decks/eclipse-2027/sections/costa-del-sol/overview.html', 1],
   ['/decks/rockies/sections/carbondale/overview.html', 1],
   ['/decks/rockies/sections/snowmass/overview.html', 1],
   ['/decks/eclipse-2027/sections/luxor-eclipse/overview.html', 1],
@@ -289,7 +291,7 @@ test('Current Rockies events use their December dates and inclusive range ending
   await expect(counterpoints).toBeVisible();
   await mode(page, 'Today only').click();
   await expect(ullrNight).toBeHidden();
-  await expect(counterpoints).toBeVisible();
+  await expect(counterpoints).toBeHidden();
   await page.clock.setFixedTime(new Date('2026-12-23T01:00:00Z'));
   await page.evaluate(() => window.dispatchEvent(new Event('focus')));
   await expect(ullrNight).toBeVisible();
@@ -300,7 +302,7 @@ test('Current Rockies events use their December dates and inclusive range ending
   await expect(counterpoints).toBeVisible();
   for (const [date, visible] of [
     ['2026-12-25', false], ['2026-12-26', false], ['2026-12-27', false],
-    ['2026-12-28', true], ['2026-12-29', true], ['2026-12-30', false],
+    ['2026-12-28', true], ['2026-12-29', true], ['2026-12-30', true], ['2026-12-31', false],
   ]) {
     await page.clock.setFixedTime(new Date(`${date}T01:00:00Z`));
     await page.evaluate(() => window.dispatchEvent(new Event('focus')));
@@ -355,11 +357,12 @@ test('Option Vancouver filters its music schedule and Events lists independently
 });
 
 for (const path of [
+  '/decks/rockies/sections/boulder/overview.html',
   '/decks/aus2503/sections/sydney/overview.html',
   '/decks/australia-october-2026/sections/sydney/overview-reject.html',
   '/decks/australia-october-2026/sections/sunshine-coast/overview-reject.html',
 ]) {
-  test(`Past and rejected pages keep their existing behavior: ${path}`, async ({ page }) => {
+  test(`Undated, past and rejected pages have no date filter: ${path}`, async ({ page }) => {
     await page.clock.setFixedTime(OCTOBER_16);
     await page.route(/^https:\/\//, (route) => route.abort());
     await page.goto(path);
