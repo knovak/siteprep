@@ -20,6 +20,22 @@ workflow also removes a preview immediately when GitHub emits a branch deletion
 event; deployment-time reconciliation covers deletions whose events were missed
 or which predate that workflow.
 
+## Crawler access
+
+Crawlers following the Robots Exclusion Protocol read
+[`https://knovak.github.io/robots.txt`](https://knovak.github.io/robots.txt).
+Publish the rules in [robots.txt](robots.txt) from the separate
+`knovak/knovak.github.io` user site. They cover the project and all branches
+under `/siteprep/` while leaving other projects alone. A SitePrep deployment
+cannot update the host root. The build includes a copy at `/siteprep/robots.txt`
+for reference.
+
+Every generated HTML page carries `noindex, nofollow`. The deploy and branch
+cleanup workflows also include it when they rewrite `index-versions.html`.
+A crawler blocked from fetching a page cannot see that tag, so a URL may
+still appear in search results. These are voluntary rules. Protect private
+material with access controls and keep it out of the public repository.
+
 ## Publishing and deployment recovery
 
 The workflow itself only commits the built site to `gh-pages`. Publishing that

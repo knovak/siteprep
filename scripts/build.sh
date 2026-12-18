@@ -671,6 +671,10 @@ while IFS= read -r -d '' html_file; do
   inject_version_footer "$html_file"
 done < <(find "$OUTPUT_DIR" -name "*.html" -type f -print0)
 
+# Include standalone demos and previews, which skip the version footer.
+cp "$ROOT_DIR/robots.txt" "$OUTPUT_DIR/robots.txt"
+find "$OUTPUT_DIR" -type f \( -iname '*.html' -o -iname '*.htm' \) -exec node "$ROOT_DIR/scripts/robots.mjs" apply {} +
+
 "$ROOT_DIR/scripts/build_tests.sh"
 
 # Informational only - reports on shared-library adoption and page navigation

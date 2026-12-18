@@ -64,6 +64,18 @@ coordinates; using the unadjusted point taps below the route. The tests still
 use real mouse/touch input and assert selection, deselection, highlight and
 the cumulative travel time.
 
+## Crawler directives
+
+Every build copies `robots.txt` to the output and runs `scripts/robots.mjs`
+after assembling the pages. It adds `<meta name="robots" content="noindex, nofollow">`
+inside the head of every HTML page, including standalone demos, betas and
+previews. The tag asks search engines that read the page to exclude it from
+their index and skip its links.
+
+`BUILD-23` checks the output file, every HTML page and both workflows that
+regenerate the versions index. See [GitHub Pages deployment](GITHUB_PAGES_DEPLOYMENT.md#crawler-access)
+for the separate host-level rule required to discourage fetching.
+
 ## What the build publishes beyond `decks/` and `demos/`
 
 Three directories in `gh-pages/` have no counterpart in the repository:
@@ -71,7 +83,7 @@ Three directories in `gh-pages/` have no counterpart in the repository:
 - `initiatives/` - the Initiative TOC, one overview page per initiative, and a
   rendered page per initiative document, all from `scripts/initiatives.mjs`.
 - `preview/initiatives/<slug>/` - the source of each demo-kind deployment,
-  copied verbatim, which is that initiative's **test** environment. The list
+  copied into that initiative's **test** environment. The list
   comes from `initiatives.mjs previews`, so the path is defined in one place;
   the build fails if a deployment's entry page is missing from the copy.
   `INITIATIVES_TECHDOC.md` has the reasoning, and `BUILD-21` checks it.
@@ -82,17 +94,13 @@ Three directories in `gh-pages/` have no counterpart in the repository:
   A script that exits non-zero, or builds no entry page, fails the build.
   `INITIATIVES_TECHDOC.md` has the reasoning, and `BUILD-22` checks it.
 
-Preview pages are exempt from the footer injection and from `BUILD-17`'s
-version-root check, for the same reason demo pages are: they are the bytes a
-release will ship, and a preview that differs from its source is previewing
-something else. A beta page is under `demos/` and is exempt the same way.
+Standalone demos, betas and previews skip footer injection and `BUILD-17`'s
+version-root check. The release and beta entry pages of a demo with a beta
+also get a channel stamp showing "Released" or "Beta" and the change date.
 
-The one thing the build adds to a demo page is the channel stamp: for a demo
-that has a beta, `scripts/channel_stamp.mjs` inserts a marked block before the
-last `</body>` of the released entry page and of the beta entry page, reading
-"Released" or "Beta" and the date that copy last changed. `channel_stamp.mjs
-strip` removes it exactly, and `BUILD-13` compares the stripped released page
-with its source, so the stamp is known to be the only difference.
+`BUILD-13`, `BUILD-21` and `BUILD-22` compare copied files with their sources
+byte for byte after removing the robots tag from HTML and the channel stamp
+from labeled releases. Non-HTML files are compared directly.
 
 ## Browser provisioning
 
