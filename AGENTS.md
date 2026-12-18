@@ -171,7 +171,7 @@ Attractions and events are numbered items: each one carries a three-digit number
 - **Number every item you add** to an Attractions or Events topic, and to any other topic whose entries the user is likely to reorder or discard - excursions, restaurants, performances, day trips. Basic Info, Neighborhoods, and narrative topics are not numbered.
 - **Three digits, 100-999, picked at random** rather than in sequence. A number identifies an item, it does not rank it.
 - **Unique within the page, and never reused.** Check the page and its reject page before assigning, including numbers on items that have since been removed - a retired number stays retired.
-- **A number belongs to its item for life.** It survives rewording, added detail, promotion, rejection, and restoration from the reject page. Never renumber items to tidy a list up.
+- **A number belongs to its item for life.** It survives rewording, added detail, promotion, rejection, and restoration from the reject page. Never renumber items to tidy a list up. Tip sheets have one exception, for an item that moves to another page; see Tip sheets below.
 - **Show it at the end of the item's bold label**, before the colon, wrapped in `<span class="item-id">`:
 
 ```html
@@ -193,6 +193,41 @@ If a promoted number is on the reject page, restore that item to the page verbat
 - Move the item's markup unchanged, number included, under an `<h2>` naming the topic it came from, so it can be restored verbatim later.
 - Remove the item from the edited page, and remove its marker from that page's map. Leave the address, hours, and links in the item text on the reject page so restoring it does not mean looking them all up again.
 - Rejected items accumulate. Never delete one, never renumber one, and never re-add one to the page on your own initiative - the reject page is the record of what the user has already turned down, and `update-deck-events` reads it to avoid offering the same event twice.
+
+### Tip sheets
+The Tip Sheets deck (`decks/tip-sheets/`) keeps ideas for future travel, organized by region. Its pages have no dates. When an idea becomes a trip, the trip gets its own dated deck, which imports the matching tip sheet items as described under New decks and sections. `update-deck-events` skips the deck, since its pages have no date range.
+
+**Layout**
+- The deck index (`decks/tip-sheets/index.html`) has one card per region, such as US and Canada, Latin America and Asia, with Across regions last. Each card lists its region's pages. A map below the cards has one marker per page about a place. Regions exist only as these cards, so regrouping or renaming a region means editing the index and moving no files.
+- Each subregion is a folder under `sections/` with a permanent slug, such as `sections/california/`, and its `overview.html` is the subregion's page. A destination with enough items gets its own page in that folder, such as `sections/california/bay-area.html`. A slug never changes when the title or region does.
+- Each region has a general page named for the region, such as `sections/latin-america/overview.html`, for region-wide items and for places that have no page of their own yet.
+- Across regions holds pages about no single place, such as `sections/travel-tools/overview.html`. They have no Basic Info, and a map only when their items have locations.
+- To start a page, copy an existing one, such as `sections/panama/overview.html`, and replace its content. Keep the header card's `← Tip Sheets` link and the `Tip sheet · <region>` meta line. Then add the page's card and map marker to the index, and add it to the "Nearby tip sheets" line of the pages next to it.
+
+**Topics on a place page**, in this order, leaving out any that would be empty:
+1. **Basic Info**, not numbered: what the page covers; nearby tip sheets and any trip decks for the same area; the population in one sentence; altitude and climate; a brief history with a Wikipedia link; safety; air and water. Leave out the date-range parts of the usual Basic Info list.
+2. **Places to go**: towns, parks, sights, day trips. A page with lodging items adds **Places to stay** after it.
+3. **Food and drink**.
+4. **Tips**: advice not tied to one location, such as booking lead times, routes, passes, apps, guides and drivers.
+5. **Recurring events**, by their usual time of year ("usually late October"), with the next known dates if there are any.
+6. **Map**: a `StandardMap` with every item that has a location. Marker colors: places `#2471a3`, food `#b9770e`, recurring events `#7d3c98`, tips `#1e8449`.
+
+**Items**
+- Number every item in every topic except Basic Info, following Item numbers above, with one exception: an item that moves to another tip sheet page gets a new number there. Its old number stays retired on the old page, and the old page's reject page records the move under a `Moved to other pages` heading. See `DECK_ITEMS_TECHDOC.md`.
+- One location's details run together in one paragraph: summary, details, Hours, Phone, Address with its Google Maps link, other links, then the source. A list of several places, or a day-by-day itinerary, is a nested bulleted list inside the item.
+- End each item with its source and the month and year it was noted, inside `<span class="item-source">`: `(from Bea, 3/2024)`, `(own notes, 2024)`, `(New York Times, 3/2025)`, `(coworkers, 10/2023)`. When you looked up or wrote some of the details, add `AI` and the month you checked them: `(own notes, 2023; AI, 12/2026)`. An undated note is `(own notes, 2024)`. In the user's notes, a date alone on a line dates every note below it up to the next date; a date in front of one note dates only that note.
+- Keep a detail you could not confirm against a current source, after an italic `<em>Possibly:</em>` prefix. Keep a link that no longer loads, and say so in the item, such as "(page gone, 12/2026)".
+- Give phone numbers for businesses, guides and drivers, in international form. A business email such as `info@...` is fine; a personal email is not.
+- When about 30 items on a page are about one area within it, propose a page for that area in your reply. Do not split a page without asking, because the items that move get new numbers.
+
+**The site is public.** The repository and the published site can be read by anyone, and anything committed stays in git history after it is deleted. Tip sheets are usually built from the user's private notes, so check every note before it goes on a page:
+- Never publish access codes, Wi-Fi passwords, account, booking or ticket numbers, loyalty balances, card details, home addresses, private people's phone numbers or email addresses, notes about the user's properties, finances or health, or personal schedules and visiting plans.
+- Name a private person by first name, or first name and last initial ("Bea", "Barbara S"), and never next to private details such as where they live or how to reach them.
+- Clean links before publishing them. Replace a tracking redirect with its destination, and drop `gclid`, `utm_*`, `fbclid` and similar parameters. Replace a search link that carries dates, guest counts or session IDs with the plain listing or site. Do not link to other people's private documents, or to a single review that would identify the user.
+- Summarize other people's writing in your own words, with credit, instead of copying it at length. Do not republish third-party images; link to the source. Rewrite a contested or possibly offensive claim neutrally from a reliable source, or leave it out.
+- **Hold back notes with personal details.** When a note carries something personal, such as a friend, a house, a contact or a plan, leave it off the page. In the reply, quote the note in full, say what is personal, and suggest a public version. Nothing from that note goes on a page until the user writes or approves the public text.
+
+**Images** go in `decks/tip-sheets/assets/images/`, with the item number as the start of the file name (`218-big-sur-1.jpg`). Resize each to at most 1600 px on the long edge, remove EXIF and GPS data, give it alt text, and add a credit line when the photo is not the user's.
 
 ### Refreshing events
 `update-deck-events` (`.claude/skills/update-deck-events/SKILL.md`) refreshes the Events topic of every current or future deck page that has a date range: it searches for festivals, fairs, religious celebrations, concerts, and theater in that place during that window, checks the calendar of every venue listed for that place in the skill's `venues.json`, then reconciles what it finds against the events already on the page and on its reject page. Use it rather than sweeping the decks by hand, and follow it as the pattern when refreshing a single page.
