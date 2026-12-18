@@ -209,6 +209,25 @@ a.tag:focus {
   margin-bottom: 0.75rem;
 }
 
+/* Tip sheets: an image inside an item, with its credit line below it. */
+.item-image {
+  margin: 0.6rem 0 0.4rem;
+}
+
+.item-image img {
+  display: block;
+  max-width: min(100%, 560px);
+  height: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.item-image figcaption {
+  color: var(--muted);
+  font-size: 0.85em;
+  margin-top: 0.3rem;
+}
+
 .site-footer {
   text-align: center;
   padding: 1.5rem 1rem;
