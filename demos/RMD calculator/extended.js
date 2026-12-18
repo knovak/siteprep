@@ -167,6 +167,7 @@ function update() {
 }
 
 for (const input of inputs) input.addEventListener('input', update);
+setupParameterFiles('extended', inputs, update);
 byId('copyBtn').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(tsv);

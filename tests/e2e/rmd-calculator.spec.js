@@ -1,18 +1,12 @@
 const { test, expect } = require('@playwright/test');
-const path = require('node:path');
 const fs = require('node:fs/promises');
 
 const demo = '/demos/RMD%20calculator/';
-const chartFile = path.resolve(__dirname, '../../demos/RMD calculator/vendor/chart.umd.js');
 
 test('both entry points open the extended calculator and its gross projection matches basic', async ({ page }) => {
   await page.goto('/demos/index.html');
   await page.getByRole('link', { name: 'Extended version', exact: true }).click();
   await expect(page).toHaveURL(/RMD%20calculator\/extended\.html$/);
-  // Supply the basic page's existing CDN dependency offline for this comparison.
-  await page.route('https://cdnjs.cloudflare.com/ajax/libs/Chart.js/**', route => route.fulfill({
-    path: chartFile, contentType: 'application/javascript'
-  }));
   await page.getByRole('link', { name: 'Basic version' }).click();
   const basic = await page.locator('#tsv').inputValue();
   await page.getByRole('link', { name: 'Extended version' }).click();
@@ -98,4 +92,70 @@ test('expenses use remaining non-Roth funds first, then draw down the Roth witho
     .find(dataset => dataset.label === 'Total withdrawal').data.map(Math.round));
   expect(totals).toEqual([0, 73333, 73333, 73333, 47500, 27500, 0]);
   await expect(page.locator('#roth')).toHaveValue('20000');
+});
+
+test.describe('RMD parameter files', () => {
+  test.use({ timezoneId: 'America/Los_Angeles' });
+
+  async function importYaml(page, yaml) {
+    const choosing = page.waitForEvent('filechooser');
+    await page.getByRole('button', { name: 'Import parameters' }).click();
+    await (await choosing).setFiles({
+      name: 'settings.yaml', mimeType: 'application/yaml', buffer: Buffer.from(yaml)
+    });
+  }
+
+  for (const version of ['basic', 'extended']) {
+    test(`${version} exports the local date and restores every slider and the projection`, async ({ page }) => {
+      await page.clock.setFixedTime(new Date('2027-01-01T03:00:00Z'));
+      await page.goto(demo + (version === 'basic' ? 'index.html' : 'extended.html'));
+      const settings = {
+        years: 5, start: 250000, age: 71, growth: -1.2,
+        ...(version === 'basic' ? { target: 31000 } : { expense: 28000, roth: 9000, tax: 0 })
+      };
+      for (const [id, value] of Object.entries(settings)) {
+        await page.locator('#' + id).fill(String(value));
+      }
+      const projection = () => page.evaluate(() => ({
+        balance: document.querySelector('#finalBalStat').textContent,
+        chart: Chart.getChart('chart').data.datasets.map(series => series.data),
+        table: document.querySelector('#tsv')?.value ?? document.querySelector('#rows').innerText
+      }));
+      const expected = await projection();
+      const downloading = page.waitForEvent('download');
+      await page.getByRole('button', { name: 'Export parameters' }).click();
+      const download = await downloading;
+      expect(download.suggestedFilename()).toBe('RMD_parameters_20261231.yaml');
+      const yaml = await fs.readFile(await download.path(), 'utf8');
+      expect(yaml).toContain('calculator: ' + version);
+      expect(yaml).toContain('growth: -1.2');
+
+      await page.reload();
+      expect(await projection()).not.toEqual(expected);
+      await importYaml(page, yaml);
+      for (const [id, value] of Object.entries(settings)) {
+        await expect(page.locator('#' + id)).toHaveValue(String(value));
+      }
+      expect(await projection()).toEqual(expected);
+    });
+  }
+
+  const extended = 'calculator: extended\nyears: 8\nstart: 500000\nage: 72\ngrowth: 4.2\nexpense: 50000\nroth: 10000\ntax: 20\n';
+  for (const [reason, yaml] of Object.entries({
+    'missing slider': extended.replace('tax: 20', ''),
+    'out-of-range value': extended.replace('age: 72', 'age: 99'),
+    'duplicate key': extended + 'age: 71\n',
+    'off-step value': extended.replace('roth: 10000', 'roth: 10001'),
+    'malformed YAML': extended.replace('tax: 20', 'tax: [20'),
+    'basic file': 'calculator: basic\nyears: 8\nstart: 500000\nage: 72\ngrowth: 4.2\ntarget: 70000\n'
+  })) {
+    test(`extended rejects ${reason} without changing any sliders`, async ({ page }) => {
+      await page.goto(demo + 'extended.html');
+      const values = () => page.getByRole('slider').evaluateAll(inputs => inputs.map(input => input.value));
+      const original = await values();
+      await importYaml(page, yaml);
+      await expect(page.locator('#parameter-status')).toHaveText(/^Could not import/);
+      expect(await values()).toEqual(original);
+    });
+  }
 });
