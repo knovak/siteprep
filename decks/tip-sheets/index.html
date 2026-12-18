@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Tip Sheets | Overview</title><link rel="stylesheet" href="./assets/styles.css"><link rel="manifest" href="../../manifest.webmanifest"><script src="./assets/scripts.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><link rel="stylesheet" href="../../shared/standard_map/standard_map.css"></head>
+  <meta name="siteprep-version-root" content="../../">
+<body><header class="card"><div class="card-header"><a href="index.html" class="tag">Option Deck</a><h1>Tip Sheets</h1></div><div class="card-content">
+<p>Ideas for future travel, kept by region. Each page collects places to go, food, tips, and events that come back every year, with where and when each tip was noted.</p>
+<ul>
+<li>Pages are not tied to a trip or a date range.</li>
+<li>Each numbered item keeps its number on its page, so it can be promoted or rejected by number.</li>
+<li>Regions are headings on this page, and will be regrouped as the collection grows.</li>
+</ul>
+</div></header>
+
+<main class="card" aria-labelledby="us-canada-title"><div class="card-header"><h2 id="us-canada-title">US and Canada</h2><p class="meta">California, the Pacific Northwest, the Rockies, and beyond.</p></div><div class="card-content"><ul class="toc-grid">
+<li class="toc-item"><a href="./sections/us-and-canada/overview.html" class="toc-link"><h3>US and Canada</h3><p>Crater Lake stargazing, Ashland and the Oregon coast, Moapa Valley, Meow Wolf, the Met Cloisters, the Bob Dylan Center, the Agawa Canyon train, Churchill polar bears, Kona snorkeling, and RV relocation deals.</p></a></li>
+<li class="toc-item"><a href="./sections/california/overview.html" class="toc-link"><h3>California</h3><p>Sierra passes and lakes, Big Sur glamping, Paso Robles, Santa Barbara, Los Angeles and Palm Springs, and where to see spring wildflowers.</p></a></li>
+<li class="toc-item"><a href="./sections/california/bay-area.html" class="toc-link"><h3>San Francisco Bay Area</h3><p>Coastal and ridge-top walks, meditation centers, a Bay Area restaurant list, Fleet Week viewing spots, and fall chestnut gathering.</p></a></li>
+<li class="toc-item"><a href="./sections/california/point-reyes-and-sonoma-coast.html" class="toc-link"><h3>Point Reyes and the Sonoma Coast</h3><p>Point Reyes trails, Tomales Bay kayaking and oysters, Freestone and Valley Ford food stops, Sea Ranch, and open studio weekends.</p></a></li>
+</ul></div></main>
+
+<section class="card" aria-labelledby="latam-title"><div class="card-header"><h2 id="latam-title">Latin America</h2><p class="meta">Mexico, Central and South America, and the Caribbean.</p></div><div class="card-content"><ul class="toc-grid">
+<li class="toc-item"><a href="./sections/latin-america/overview.html" class="toc-link"><h3>Latin America and the Caribbean</h3><p>Saint Lucia in January, king penguins in Tierra del Fuego, the Salinas Grandes salt flat, whales at Península Valdés, jaguars in the Pantanal, and Rainbow Mountain.</p></a></li>
+<li class="toc-item"><a href="./sections/mexico/overview.html" class="toc-link"><h3>Mexico</h3><p>Festivals worth a trip: Cervantino in Guanajuato, the San Miguel writers' conference, Independence Day and La Alborada in San Miguel, and Day of the Dead and the Night of the Radishes in Oaxaca.</p></a></li>
+<li class="toc-item"><a href="./sections/panama/overview.html" class="toc-link"><h3>Panama</h3><p>A chocolate tour and a seafront loft in Bocas del Toro, coffee farms and forest hikes around Boquete, and Casco Antiguo and the canal in Panama City.</p></a></li>
+</ul></div></section>
+
+<section class="card" aria-labelledby="asia-title"><div class="card-header"><h2 id="asia-title">Asia</h2><p class="meta">East, Southeast and Central Asia.</p></div><div class="card-content"><ul class="toc-grid">
+<li class="toc-item"><a href="./sections/japan/overview.html" class="toc-link"><h3>Japan</h3><p>The Kumano Kodo walk, the Shimanami Kaido bike route, Himeji, Kurashiki, Onomichi and Tokushima, from a friend's spring trip, plus the Shikoku pilgrimage.</p></a></li>
+</ul></div></section>
+
+<section class="card" aria-labelledby="across-title"><div class="card-header"><h2 id="across-title">Across regions</h2><p class="meta">Tools and rules of thumb that apply wherever the trip is.</p></div><div class="card-content"><ul class="toc-grid">
+<li class="toc-item"><a href="./sections/travel-tools/overview.html" class="toc-link"><h3>Travel tools</h3><p>Guide and tour sites, lodging and ticket sites, airline alliances and award bookings, seat maps, eSIMs and water filters.</p></a></li>
+</ul></div></section>
+
+<section class="card" aria-labelledby="map-title"><div class="card-header"><h2 id="map-title">Map</h2><p class="meta">One marker per tip sheet page about a place. Travel tools has no marker.</p></div><div class="card-content"><h3>OpenStreetMap</h3><div id="tips-map-osm" class="map-container"></div><div id="tips-legend-osm" class="map-legend"></div><h3>OpenTopoMap</h3><div id="tips-map-topo" class="map-container"></div><div id="tips-legend-topo" class="map-legend"></div></div></section>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script src="../../shared/standard_map/standard_map.js"></script>
+<script>
+const locations = [
+  { name: "US and Canada", lat: 45.0, lng: -100.0, color: "#2471a3", icon: "🧭", zoom: 3 },
+  { name: "California", lat: 36.7783, lng: -119.4179, color: "#2471a3", icon: "🐻", zoom: 6 },
+  { name: "San Francisco Bay Area", lat: 37.7749, lng: -122.4194, color: "#2471a3", icon: "🌉", zoom: 9 },
+  { name: "Point Reyes and the Sonoma Coast", lat: 38.07, lng: -122.81, color: "#2471a3", icon: "🌊", zoom: 9 },
+  { name: "Latin America and the Caribbean", lat: -15.0, lng: -60.0, color: "#b9770e", icon: "🌎", zoom: 3 },
+  { name: "Mexico", lat: 20.0, lng: -100.0, color: "#b9770e", icon: "🇲🇽", zoom: 6 },
+  { name: "Panama", lat: 8.6, lng: -80.8, color: "#b9770e", icon: "🇵🇦", zoom: 7 },
+  { name: "Japan", lat: 34.5, lng: 135.0, color: "#c0392b", icon: "🇯🇵", zoom: 6 }
+];
+StandardMap.render({ locations, osmMapId: 'tips-map-osm', osmLegendId: 'tips-legend-osm', topoMapId: 'tips-map-topo', topoLegendId: 'tips-legend-topo', center: [25, 0], zoom: 2 });
+</script>
+  <footer class="site-footer" data-version="main" data-root="../../" data-deck="index.html">
+    <script src="../../shared/site_footer/site_footer.js"></script>
+  </footer>
+</body></html>
