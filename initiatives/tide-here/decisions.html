@@ -99,6 +99,11 @@
 <p>The proposal had been 10% and 2%. At 20% and 5% about one tide in five is marked over a year, concentrated around spring tides: in the 24–28 November 2026 Seattle example, 7 of 10 high tides and all 4 nighttime low tides are marked, 8 of them at the 5% level. Neap weeks still show no marks.</p>
 <h4>What this settles, and what it does not</h4>
 <ul><li>Settles the presentation, the two levels, the thresholds and the colours. The specification and the Option B mockups are updated to 20% and 5%.</li><li>Unblocks <code>extremity-indicators</code>; the indicator still has to be built.</li><li>Does not authorize building it in this pull request, a test deployment, or a production release.</li><li>The provider work in the specification is unchanged: NOAA and CHS in the browser, Bureau records at import, FES records on demand or precomputed. The on-demand-versus-sidecar choice for FES is an implementation detail recorded in the specification, not a question for the user.</li></ul>
+<h3>2026-12-18 — Do the NOAA and CHS extremity marks work for visitors?</h3>
+<p><strong>Yes.</strong> After searching on the deployed Site in an ordinary browser, the user reported: “Seattle and Halifax Canada work well.”</p>
+<p>This was the one acceptance check automated tests could not make: CHS rejects requests from headless browsers (HTTP 500, no CORS header), so the 2026-11-25 hosted verification could not reach the CHS station from its test browser. The Bureau (Brisbane Bar) and FES (Galway) paths had already passed on the test Site. With this report, all four sources have been checked on a deployed Site.</p>
+<h4>What this settles, and what it does not</h4>
+<ul><li>Settles hosted acceptance of the particularly high and low tide marks for NOAA, CHS, the Bureau and FES, and completes <code>verify-extremity-on-test-site</code>.</li><li>The check was made on the Site as deployed before #754. That change (NOAA and CHS catalogues loading independently) is on <code>main</code> and reaches the Sites with the next test deployment and production release; it changes behaviour only when one provider&#39;s catalogue fails.</li><li>Automated browser checks of CHS remain impossible while CHS rejects headless browsers. Nothing here changes that.</li></ul>
     </div>
   </main>
   <footer class="site-footer" data-version="main" data-root="../../">
