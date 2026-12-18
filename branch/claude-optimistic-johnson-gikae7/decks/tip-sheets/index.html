@@ -49,6 +49,16 @@
 <li class="toc-item"><a href="./sections/japan/overview.html" class="toc-link"><h3>Japan</h3><p>The Kumano Kodo walk, the Shimanami Kaido bike route, Himeji, Kurashiki, Onomichi and Tokushima, from a friend's spring trip, plus the Shikoku pilgrimage.</p></a></li>
 </ul></div></section>
 
+<section class="card" aria-labelledby="australia-title"><div class="card-header"><h2 id="australia-title">Australia and the Pacific</h2><p class="meta">Australia, New Zealand and the Pacific islands.</p></div><div class="card-content"><ul class="toc-grid">
+<li class="toc-item"><a href="./sections/australia-and-pacific/overview.html" class="toc-link"><h3>Australia and the Pacific</h3><p>Two long walks in Victoria, wildflowers in Western Australia, Vanuatu's Mount Yasur, a Fiji resort, three wineries, and WOMAD in Adelaide and New Zealand.</p></a></li>
+<li class="toc-item"><a href="./sections/queensland/overview.html" class="toc-link"><h3>Queensland</h3><p>Bea and Gavin's trip up the coast from the Gold Coast to the Whitsundays and Townsville, Porcupine Gorge, a rail trail, budget stays, and an outback music trail.</p></a></li>
+<li class="toc-item"><a href="./sections/queensland/brisbane.html" class="toc-link"><h3>Brisbane</h3><p>Free galleries and museums, the Sky Deck, parks and lookouts, koalas, river ferries and 50-cent fares, the jazz club, and free jazz in the parks.</p></a></li>
+<li class="toc-item"><a href="./sections/queensland/sunshine-coast.html" class="toc-link"><h3>Sunshine Coast</h3><p>Noosa, Australia Zoo, the Everglades, the river ferry, markets, and places to eat from Mooloolaba to Peregian, plus a transfer service and a dentist.</p></a></li>
+<li class="toc-item"><a href="./sections/queensland/tropical-north.html" class="toc-link"><h3>Tropical North Queensland</h3><p>Cairns and its reef islands, Kuranda, the Low Isles, Cape Tribulation, the Tablelands' lakes, waterfalls and platypus, and the Yungaburra folk festival.</p></a></li>
+<li class="toc-item"><a href="./sections/new-south-wales/overview.html" class="toc-link"><h3>New South Wales</h3><p>Sydney's ferries, the Opera House backstage tour, free galleries and museums, Darling Harbour, a pub hotel and a cellar door, plus Woolgoolga.</p></a></li>
+<li class="toc-item"><a href="./sections/tasmania/overview.html" class="toc-link"><h3>Tasmania</h3><p>When to go, a circuit of the island, and its festivals, from Dark Mofo in June to the food, wine, folk and craft festivals of October and November.</p></a></li>
+</ul></div></section>
+
 <section class="card" aria-labelledby="across-title"><div class="card-header"><h2 id="across-title">Across regions</h2><p class="meta">Tools and rules of thumb that apply wherever the trip is.</p></div><div class="card-content"><ul class="toc-grid">
 <li class="toc-item"><a href="./sections/travel-tools/overview.html" class="toc-link"><h3>Travel tools</h3><p>Guide and tour sites, lodging and ticket sites, airline alliances and award bookings, seat maps, eSIMs, water filters, and people to look up.</p></a></li>
 </ul></div></section>
@@ -77,9 +87,16 @@ const locations = [
   { name: "North India", lat: 27.5, lng: 76.5, color: "#ca6f1e", icon: "🕌", zoom: 6 },
   { name: "Himalaya", lat: 30.5, lng: 83.0, color: "#ca6f1e", icon: "🏔️", zoom: 5 },
   { name: "Asia", lat: 34.0, lng: 95.0, color: "#c0392b", icon: "🌏", zoom: 3 },
-  { name: "Japan", lat: 34.5, lng: 135.0, color: "#c0392b", icon: "🇯🇵", zoom: 6 }
+  { name: "Japan", lat: 34.5, lng: 135.0, color: "#c0392b", icon: "🇯🇵", zoom: 6 },
+  { name: "Australia and the Pacific", lat: -25.0, lng: 134.0, color: "#34495e", icon: "🦘", zoom: 3 },
+  { name: "Queensland", lat: -22.5, lng: 145.0, color: "#34495e", icon: "🐨", zoom: 5 },
+  { name: "Brisbane", lat: -27.4698, lng: 153.0251, color: "#34495e", icon: "🌉", zoom: 10 },
+  { name: "Sunshine Coast", lat: -26.65, lng: 153.07, color: "#34495e", icon: "🏖️", zoom: 9 },
+  { name: "Tropical North Queensland", lat: -16.92, lng: 145.77, color: "#34495e", icon: "🐠", zoom: 8 },
+  { name: "New South Wales", lat: -33.87, lng: 151.21, color: "#34495e", icon: "🎭", zoom: 6 },
+  { name: "Tasmania", lat: -42.0, lng: 146.6, color: "#34495e", icon: "🍷", zoom: 7 }
 ];
-StandardMap.render({ locations, osmMapId: 'tips-map-osm', osmLegendId: 'tips-legend-osm', topoMapId: 'tips-map-topo', topoLegendId: 'tips-legend-topo', center: [25, 0], zoom: 2 });
+StandardMap.render({ locations, osmMapId: 'tips-map-osm', osmLegendId: 'tips-legend-osm', topoMapId: 'tips-map-topo', topoLegendId: 'tips-legend-topo', center: [9, 12], zoom: 2 });
 </script>
   <footer class="site-footer" data-version="claude/optimistic-johnson-gikae7" data-root="../../" data-deck="index.html">
     <script src="../../shared/site_footer/site_footer.js"></script>
