@@ -10,9 +10,37 @@ adds spending, tax withholding and Roth conversions. See the
 
 The basic calculator is the demo’s main page. [demo.json](demo.json) supplies
 the links to the instructions and extended version in the generated demos index.
-The extended page runs [extended.js](extended.js) and uses a local copy of
-Chart.js 4.4.1 under `vendor/` so the graph also works offline. The
-[license](vendor/Chart-LICENSE.txt) accompanies the upstream UMD distribution.
+The extended page runs [extended.js](extended.js). Both versions use the
+local copy of Chart.js 4.4.1 under `vendor/` so the graph works offline.
+The [Chart.js license](vendor/Chart-LICENSE.txt) accompanies the distribution.
+
+## Parameter files
+
+[parameters.js](parameters.js) reads and writes YAML in the browser. Export
+uses the local calendar date for `RMD_parameters_yyyymmdd.yaml`. The file
+contains a single mapping with the calculator version and one number per
+slider. Amounts are dollars and rates are percentages, so `6` means 6%.
+
+```yaml
+calculator: extended
+years: 30
+start: 1000000
+age: 65
+growth: 6
+expense: 40000
+roth: 20000
+tax: 25
+```
+
+For `calculator: basic`, use `target` for total annual withdrawals in place
+of `expense`, `roth` and `tax`. In the extended version, `expense` is the
+after-tax budget and `roth` is the before-tax conversion target.
+
+Import checks the version, keys, and each slider’s minimum, maximum and step
+before changing any input. A successful import refreshes the projection once.
+The file stays on the device. The YAML parser is the browser distribution
+of [js-yaml](https://github.com/nodeca/js-yaml) 4.3.2, stored locally in
+`vendor/js-yaml.min.js` with its [MIT license](vendor/js-yaml-LICENSE.txt).
 
 ## Extended model
 

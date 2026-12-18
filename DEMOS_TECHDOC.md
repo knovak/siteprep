@@ -102,6 +102,6 @@ browser setup, and screenshot workflow.
 
 ## RMD calculator versions
 
-See the [RMD calculator README](demos/RMD%20calculator/README.md) for the model
-and implementation, and the [instructions](demos/RMD%20calculator/instructions.html)
+See the [RMD calculator README](demos/RMD%20calculator/README.md) for the model,
+parameter file format and implementation. See the [instructions](demos/RMD%20calculator/instructions.html)
 for how to use both versions.
