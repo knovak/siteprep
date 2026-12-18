@@ -42,7 +42,7 @@ Rules that make the number usable by both a reader and an agent:
 | Drawn at random, not in sequence | Sequential numbers read as a ranking, and `promote` breaks that ranking on the first edit |
 | Unique within the page, counting its reject page and any number that has been retired | A stale reference from the user should fail loudly, not silently match a different item |
 | Braces around the digits | Distinguishes an item number from a date, a price, or a street number in the same sentence |
-| The number never changes | It is the item's identity across rewording, promotion, rejection, and restoration |
+| The number never changes, except when a tip sheet item moves to another page (below) | It is the item's identity across rewording, promotion, rejection, and restoration |
 
 Braces are literal text, so a screen reader announces "brace 361 brace". That is
 correct: the number is content the user is meant to perceive and quote, not
@@ -132,6 +132,28 @@ sections, and not validated by `scripts/build_tests.sh`.
 Published but unlinked is deliberate. Rejected content is content the user chose
 not to show, so the edited page does not link to it; the file stays in the deck
 folder because that is where the next edit will look for it.
+
+## Tip sheets: an item that moves to another page
+
+Tip sheet pages (`decks/tip-sheets/`) are undated, and as the deck grows an item
+can belong on a better page: a California item moves to a new Big Sur page, or
+an item on the general Latin America page moves to its country's page. Numbers
+are unique per page and not coordinated across pages, so the item's number may
+already be taken on its new page. For tip sheets only:
+
+- The item gets a new number on its new page, drawn as usual for that page.
+- Its old number is retired on the old page and never reused there.
+- The old page's reject page records the move under
+  `<h2>Moved to other pages</h2>`, one line per item:
+
+```html
+<li>{475} Big Sur coast drive: moved to <a href="big-sur.html">Big Sur</a>, where it is item 218.</li>
+```
+
+A later "promote 475" on the old page then finds where the item went instead
+of reporting it as not found. The new number is written without braces so the
+duplicate check below does not count it against the old page. On trip decks a
+number never changes.
 
 ## How this is used by `update-deck-events`
 

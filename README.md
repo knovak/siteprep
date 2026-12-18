@@ -20,6 +20,7 @@ This repository holds experimental deck content and a simple static build pipeli
 - **ecuador** – Future planning for Ecuador, beginning with boat-based exploration of the Galápagos Islands.
 - **peru** – June 2027 planning for Lima, Cuzco, Machu Picchu and Puno on Lake Titicaca.
 - **chile** – Option deck for Santiago, May 15–21, 2027. Its deck assets use the standard blue stylesheet and the same service-worker, SiteNav and CollapsibleTopics loader as Peru. Both decks use StandardMap for location maps and EventDateFilter on their dated city pages.
+- **tip-sheets** – Option deck of travel ideas kept by region rather than by trip: places to go, food, tips and recurring events, each item numbered and credited to its source.
 
 
 The US West, Rockies 2026, and Eclipse 2028 decks use the existing deck asset
