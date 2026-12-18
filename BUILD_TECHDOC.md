@@ -141,8 +141,8 @@ rather than a stale one.
 npm run screenshot -- \
   --device="Desktop Chrome" \
   --full-page \
-  "file://$PWD/gh-pages/demos/RMD%20calculator/prompts.html" \
-  screenshots/rmd-prompts.png
+  "file://$PWD/gh-pages/demos/RMD%20calculator/instructions.html" \
+  screenshots/rmd-instructions.png
 ```
 
 Replace the input URL and output filename as appropriate. Notes on that command:
