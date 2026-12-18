@@ -592,10 +592,9 @@ When a demo has a beta, the build labels the entry page of each copy -
   its type and color. Without it, or when the element is not on the page, the
   label is a small fixed line in the bottom-right corner that takes no pointer
   events.
-- **Removing the block gives back the source bytes.** `channel_stamp.mjs strip`
-  is the exact inverse of `apply`, which is how `BUILD-13` and `BUILD-22` show
-  that the stamp is the only thing the build changed in a released page. The
-  file under `demos/` is never edited.
+- **Source comparison.** `BUILD-13` and `BUILD-22` remove the channel stamp
+  and the site-wide robots meta tag before comparing a released page byte
+  for byte with its source. The file under `demos/` stays unchanged.
 
 The demos index adds a "Beta version" link, with both dates, to the entry of a
 demo that has a beta; the title link still opens the release. The overview
