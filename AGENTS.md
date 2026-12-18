@@ -156,6 +156,15 @@ When a deck or section is given a specific date range:
 
 Every new deck or section should have a map with all the locations on the page included.
 
+Before writing a new deck or section page, check the Tip Sheets deck (`decks/tip-sheets/`) for the same place: the page for its region and any subregion or destination page under it (for a Kyoto section, `sections/japan/` and anything below it). Import every tip sheet item that applies to the new page's location. When the page has a date range, import the recurring events whose dates fall within it or within a week either side, and leave out the ones that do not.
+- Copy the item's text, links, address and hours, and keep its source exactly as written, such as `<span class="item-source">(from Bea, 3/2024)</span>`. Keep any *Possibly:* qualifier.
+- Put it in the matching topic: places to go under Attractions, recurring events under Events, food under the page's restaurant topic if it has one, and tips under Basic Info or a Tips topic.
+- Give it a new item number on the new page. The tip sheet keeps its own copy and its own number.
+- Add its location to the new page's map.
+- If the deck's `assets/styles.css` has no `.item-source` rule, copy the rule from `decks/tip-sheets/assets/styles.css`.
+- Before copying hours, prices or dates, check that they are still current.
+- In the reply, list the imported items by their numbers on the tip sheet and on the new page.
+
 ### Item numbers
 Attractions and events are numbered items: each one carries a three-digit number that the user quotes back when asking for a later edit ("promote 121, 980", "reject 475"). Give every attraction and every event a number as you add it. See `DECK_ITEMS_TECHDOC.md`.
 
