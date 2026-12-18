@@ -26,12 +26,23 @@
     a { color: #1d4ed8; }
     h2 { border-top: 1px solid #e5e7eb; margin-top: 2rem; padding-top: 1.5rem; }
     li + li { margin-top: 0.35rem; }
-    .example { background: #eff6ff; border-left: 4px solid #2563eb; padding: 1rem 1.25rem; }
-    .example h3 { margin-top: 0; }
-    .example p:last-child { margin-bottom: 0; }
+    .flows { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1rem; }
+    figure { margin: 0; border: 1px solid #d1d5db; padding: 1rem; border-radius: 12px; }
+    figcaption { font-weight: 700; text-align: center; margin-bottom: 1rem; }
+    figure p { margin: 1rem 0 0; }
+    .flow { display: block; width: 100%; max-width: 400px; margin: auto; }
+    .flow text { text-anchor: middle; font-size: 15px; fill: #1f2937; }
+    .flow .amount { font-size: 18px; font-weight: 700; }
+    .flow rect { fill: #edf2f9; }
+    .flow .source { fill: #dbeafe; }
+    .flow .tax { fill: #ffedd5; }
+    .flow .cash { fill: #d1fae5; }
+    .flow .roth { fill: #ede5ff; }
+    .flow .arrow { fill: none; stroke: #475569; stroke-width: 2; marker-end: url(#arrow); }
     @media (max-width: 600px) {
       body { padding: 0.5rem; }
       main { padding: 1rem; }
+      figure { padding: 0.875rem 0.5rem; }
       ol, ul { padding-left: 1.25rem; }
       code { overflow-wrap: anywhere; }
     }
@@ -131,13 +142,79 @@
     <li>If the non-Roth account cannot cover expenses, conversions stop. The model draws the shortfall from the Roth, up to its available balance.</li>
   </ol>
 
-  <div class="example">
-    <h3>Try it with a $40,000 annual budget</h3>
-    <p>Start at age 65 with $250,000 in the non-Roth account. Set the projection to five years, growth to 0%, expenses to $40,000, conversions to $20,000 and tax to 25%.</p>
-    <p><strong>Years 1–3.</strong> Each year, the model withdraws about $73,333. Of that, $53,333 covers the $40,000 budget and its tax. The other $20,000 funds the conversion, so $15,000 reaches the Roth after tax. After three years, the non-Roth account holds $30,000 and the Roth holds $45,000.</p>
-    <p><strong>Year 4.</strong> Withdrawing the remaining $30,000 leaves $22,500 after tax. The Roth supplies the missing $17,500, leaving $27,500 in the Roth.</p>
-    <p><strong>Year 5.</strong> The Roth supplies its remaining $27,500. That leaves $12,500 of the budget uncovered.</p>
+  <h3 id="flows">Where the money goes with a $40,000 annual budget</h3>
+
+  <p>Try this five-year example in the <a href="./extended.html">extended calculator</a>. Start at age 65 with $250,000 in the non-Roth account. Set growth to 0%, annual expenses to $40,000, Roth conversions to $20,000 and tax to 25%. Amounts are rounded to the nearest dollar.</p>
+
+  <div class="flows">
+    <figure>
+      <figcaption>Years 1–3 · Annual Roth conversion</figcaption>
+      <svg class="flow" viewBox="0 0 344 288" role="img" aria-labelledby="funding">
+        <title id="funding">Each year, $73,333 leaves the non-Roth account. Of the $53,333 for expenses, $40,000 goes to spending and $13,333 to tax. Of the $20,000 conversion, $15,000 goes into the Roth and $5,000 to tax.</title>
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#475569"/>
+          </marker>
+        </defs>
+        <rect class="source" x="62" width="220" height="58" rx="9"/>
+        <text x="172" y="22">Non-Roth withdrawal</text>
+        <text class="amount" x="172" y="45">$73,333</text>
+        <path class="arrow" d="M172 58 V76 H80 V96"/>
+        <path class="arrow" d="M172 76 H264 V96"/>
+        <rect y="100" width="160" height="58" rx="9"/>
+        <text x="80" y="122">For expenses</text>
+        <text class="amount" x="80" y="145">$53,333</text>
+        <rect x="184" y="100" width="160" height="58" rx="9"/>
+        <text x="264" y="122">For conversion</text>
+        <text class="amount" x="264" y="145">$20,000</text>
+        <path class="arrow" d="M54 158 V226"/>
+        <path class="arrow" d="M122 158 V171 M122 198 V207 H157 V226"/>
+        <path class="arrow" d="M222 158 V171 M222 198 V207 H187 V226"/>
+        <path class="arrow" d="M290 158 V226"/>
+        <text x="122" y="190">$13,333</text>
+        <text x="222" y="190">$5,000</text>
+        <rect class="cash" y="230" width="108" height="58" rx="9"/>
+        <text x="54" y="252">Spending</text>
+        <text class="amount" x="54" y="275">$40,000</text>
+        <rect class="tax" x="118" y="230" width="108" height="58" rx="9"/>
+        <text x="172" y="252">Tax withheld</text>
+        <text class="amount" x="172" y="275">$18,333</text>
+        <rect class="roth" x="236" y="230" width="108" height="58" rx="9"/>
+        <text x="290" y="252">Into Roth</text>
+        <text class="amount" x="290" y="275">$15,000</text>
+      </svg>
+      <p>Each year, $15,000 reaches the Roth after tax. After three years, the non-Roth account holds $30,000 and the Roth holds $45,000.</p>
+    </figure>
+
+    <figure>
+      <figcaption>Year 4 · Roth withdrawal</figcaption>
+      <svg class="flow" viewBox="0 0 344 288" role="img" aria-labelledby="shortfall">
+        <title id="shortfall">The last $30,000 in the non-Roth account pays $7,500 in tax and leaves $22,500 to spend. A $17,500 Roth withdrawal brings spending to $40,000.</title>
+        <rect class="source" x="62" width="220" height="58" rx="9"/>
+        <text x="172" y="22">Non-Roth withdrawal</text>
+        <text class="amount" x="172" y="45">$30,000</text>
+        <path class="arrow" d="M172 58 V76 H80 V96"/>
+        <path class="arrow" d="M172 76 H264 V96"/>
+        <rect y="100" width="160" height="58" rx="9"/>
+        <text x="80" y="122">Cash after tax</text>
+        <text class="amount" x="80" y="145">$22,500</text>
+        <rect class="tax" x="184" y="100" width="160" height="58" rx="9"/>
+        <text x="264" y="122">Tax withheld</text>
+        <text class="amount" x="264" y="145">$7,500</text>
+        <path class="arrow" d="M80 158 V226"/>
+        <rect class="cash" y="230" width="160" height="58" rx="9"/>
+        <text x="80" y="252">Spending</text>
+        <text class="amount" x="80" y="275">$40,000</text>
+        <path class="arrow" d="M204 259 H164"/>
+        <rect class="roth" x="204" y="230" width="140" height="58" rx="9"/>
+        <text x="274" y="252">From Roth</text>
+        <text class="amount" x="274" y="275">$17,500</text>
+      </svg>
+      <p>Conversions stop. The Roth supplies the missing $17,500, leaving $27,500 in the Roth and nothing in the non-Roth account.</p>
+    </figure>
   </div>
+
+  <p><strong>Year 5.</strong> The Roth supplies its remaining $27,500. That leaves $12,500 of the budget uncovered.</p>
 
   <h3>Read the results</h3>
 
