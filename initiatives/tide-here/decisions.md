@@ -322,3 +322,26 @@ marked, 8 of them at the 5% level. Neap weeks still show no marks.
   browser, Bureau records at import, FES records on demand or precomputed. The
   on-demand-versus-sidecar choice for FES is an implementation detail recorded in
   the specification, not a question for the user.
+
+## 2026-12-18 — Do the NOAA and CHS extremity marks work for visitors?
+
+**Yes.** After searching on the deployed Site in an ordinary browser, the user
+reported: “Seattle and Halifax Canada work well.”
+
+This was the one acceptance check automated tests could not make: CHS rejects
+requests from headless browsers (HTTP 500, no CORS header), so the 2026-11-25
+hosted verification could not reach the CHS station from its test browser. The
+Bureau (Brisbane Bar) and FES (Galway) paths had already passed on the test
+Site. With this report, all four sources have been checked on a deployed Site.
+
+### What this settles, and what it does not
+
+- Settles hosted acceptance of the particularly high and low tide marks for
+  NOAA, CHS, the Bureau and FES, and completes
+  `verify-extremity-on-test-site`.
+- The check was made on the Site as deployed before #754. That change (NOAA and
+  CHS catalogues loading independently) is on `main` and reaches the Sites with
+  the next test deployment and production release; it changes behaviour only
+  when one provider's catalogue fails.
+- Automated browser checks of CHS remain impossible while CHS rejects headless
+  browsers. Nothing here changes that.

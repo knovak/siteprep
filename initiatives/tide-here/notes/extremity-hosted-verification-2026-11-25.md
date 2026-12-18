@@ -109,3 +109,9 @@ opens.
 The catalogue masking is fixed in the same change: `fetchStationCatalogues`
 now loads NOAA and CHS independently and does not cache a catalogue that is
 missing a provider.
+
+## Update — 2026-12-18
+
+The user checked Seattle and Halifax on the deployed Site in an ordinary
+browser and reported that both work well. This completes hosted acceptance for
+NOAA and CHS; see `decisions.md` (2026-12-18).

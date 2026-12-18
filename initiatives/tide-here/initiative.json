@@ -29,15 +29,5 @@
       }
     }
   ],
-  "todo": [
-    {
-      "id": "verify-extremity-on-test-site",
-      "title": "Check the extremity marks for NOAA and CHS in an ordinary browser on the deployed Site",
-      "state": "blocked",
-      "value": "medium",
-      "effort": "small",
-      "advances_stage": false,
-      "blocked_by": "data:open the test or production Site in an ordinary (non-automated) browser, search Seattle and Halifax, and report whether each result names the NOAA or CHS station rather than FES2022 and shows marks and the explanation where the week has extreme tides; automated checks cannot do this because CHS rejects headless browsers. See notes/extremity-hosted-verification-2026-11-25.md."
-    }
-  ]
+  "todo": []
 }
