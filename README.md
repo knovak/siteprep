@@ -14,7 +14,6 @@ This repository holds experimental deck content and a simple static build pipeli
 - **british-columbia** – Option deck for Vancouver, October 1–15, 2026, with VIFF film and music planning.
 - **eclipse-2027** – Future deck with Luxor eclipse planning and available land and boat packages for August 2, 2027.
 - **rockies** – Current December 2026 planning for Boulder, Aspen, Carbondale, and Snowmass.
-- **us-west** – Option deck for western U.S. travel, beginning with Jackson Hole.
 - **rockies-2026** – Past deck for Westcliffe, Santa Fe, and Taos in September 2026.
 - **eclipse-2028** – Future deck for the July 22, 2028 eclipse across Australia and New Zealand, with local timings and path maps.
 - **ecuador** – Future planning for Ecuador, beginning with boat-based exploration of the Galápagos Islands.
