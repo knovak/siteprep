@@ -322,3 +322,9 @@ a.tag:focus {
 .eclipse-reference { margin: 1rem 0 1.5rem; }
 .eclipse-reference img { display: block; width: 100%; height: auto; border-radius: 8px; }
 .eclipse-reference figcaption { margin-top: .5rem; font-size: .9rem; color: var(--muted); }
+
+.item-source {
+  color: var(--muted);
+  font-size: 0.9em;
+  white-space: normal;
+}

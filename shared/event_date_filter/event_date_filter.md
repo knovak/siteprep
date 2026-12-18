@@ -5,8 +5,8 @@ Future, and Option decks use it; Past decks and reject pages retain their
 unfiltered lists. Adoption is explicit in each page's markup, including
 Vancouver's separate VIFF Live music schedule.
 
-The enabled pages are Sydney, Brisbane, Cairns, Sunshine Coast, Stradbroke
-Island, Boulder, Aspen, Carbondale, Snowmass, Vancouver, and Luxor. Pages without
+Examples include Sydney, Vancouver, Sundance in Boulder, Aspen, Carbondale,
+Snowmass, the chosen Galápagos tour, the Costa del Sol and Luxor. Pages without
 event lists do not load the component. When adding a new event page in a
 non-Past deck, use the markup below; when moving a deck to Past, remove its
 selector asset tags and heading opt-ins so archived events stay visible.

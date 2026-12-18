@@ -384,3 +384,49 @@ a.tag:focus {
 .card-content code {
   overflow-wrap: anywhere;
 }
+
+.item-source {
+  color: var(--muted);
+  font-size: 0.9em;
+  white-space: normal;
+}
+
+#beatriz-photos {
+  grid-template-columns: minmax(0, 16fr) minmax(0, 11fr);
+  gap: 1rem;
+  margin: 0 0 1rem;
+}
+
+#beatriz-photos .gallery-item img {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+#beatriz-photos .gallery-item + .gallery-item img {
+  aspect-ratio: 11 / 9;
+}
+
+.beatriz-plan {
+  max-width: 640px;
+  margin: 1rem auto;
+}
+
+.beatriz-plan img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.beatriz-plan figcaption {
+  font-size: 0.93rem;
+}
+
+.beatriz-days li {
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 640px) {
+  #beatriz-photos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
