@@ -16,6 +16,14 @@
 <li class="toc-item"><a href="./sections/california/point-reyes-and-sonoma-coast.html" class="toc-link"><h3>Point Reyes and the Sonoma Coast</h3><p>Point Reyes trails, Tomales Bay kayaking and oysters, Freestone and Valley Ford food stops, Sea Ranch, and open studio weekends.</p></a></li>
 </ul></div></main>
 
+<section class="card" aria-labelledby="latam-title"><div class="card-header"><h2 id="latam-title">Latin America</h2><p class="meta">Mexico, Central and South America, and the Caribbean.</p></div><div class="card-content"><ul class="toc-grid">
+<li class="toc-item"><a href="./sections/mexico/overview.html" class="toc-link"><h3>Mexico</h3><p>Festivals worth a trip: Cervantino in Guanajuato, the San Miguel writers' conference, Independence Day and La Alborada in San Miguel, and Day of the Dead and the Night of the Radishes in Oaxaca.</p></a></li>
+</ul></div></section>
+
+<section class="card" aria-labelledby="asia-title"><div class="card-header"><h2 id="asia-title">Asia</h2><p class="meta">East, Southeast and Central Asia.</p></div><div class="card-content"><ul class="toc-grid">
+<li class="toc-item"><a href="./sections/japan/overview.html" class="toc-link"><h3>Japan</h3><p>The Kumano Kodo walk, the Shimanami Kaido bike route, Himeji, Kurashiki, Onomichi and Tokushima, from a friend's spring trip, plus the Shikoku pilgrimage.</p></a></li>
+</ul></div></section>
+
 <section class="card" aria-labelledby="across-title"><div class="card-header"><h2 id="across-title">Across regions</h2><p class="meta">Tools and rules of thumb that apply wherever the trip is.</p></div><div class="card-content"><ul class="toc-grid">
 <li class="toc-item"><a href="./sections/travel-tools/overview.html" class="toc-link"><h3>Travel tools</h3><p>Guide and tour sites, lodging and ticket sites, airline alliances and award bookings, seat maps, eSIMs and water filters.</p></a></li>
 </ul></div></section>
@@ -26,7 +34,9 @@
 const locations = [
   { name: "California", lat: 36.7783, lng: -119.4179, color: "#2471a3", icon: "🐻", zoom: 6 },
   { name: "San Francisco Bay Area", lat: 37.7749, lng: -122.4194, color: "#2471a3", icon: "🌉", zoom: 9 },
-  { name: "Point Reyes and the Sonoma Coast", lat: 38.07, lng: -122.81, color: "#2471a3", icon: "🌊", zoom: 9 }
+  { name: "Point Reyes and the Sonoma Coast", lat: 38.07, lng: -122.81, color: "#2471a3", icon: "🌊", zoom: 9 },
+  { name: "Mexico", lat: 20.0, lng: -100.0, color: "#b9770e", icon: "🇲🇽", zoom: 6 },
+  { name: "Japan", lat: 34.5, lng: 135.0, color: "#c0392b", icon: "🇯🇵", zoom: 6 }
 ];
 StandardMap.render({ locations, osmMapId: 'tips-map-osm', osmLegendId: 'tips-legend-osm', topoMapId: 'tips-map-topo', topoLegendId: 'tips-legend-topo', center: [25, 0], zoom: 2 });
 </script>
