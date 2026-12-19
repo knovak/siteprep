@@ -1,7 +1,7 @@
 {
   "title": "Skills Library",
-  "summary": "Publish my agent skills from a top-level skills/ area so anyone can install, test, and adapt them in the LLM they prefer.",
-  "stage": "specified",
+  "summary": "Help people preview, download, test and adapt a skill in their preferred assistant. Start with one portable bookmark example.",
+  "stage": "planned",
   "value": "high",
   "outputs": [],
   "todo": [
@@ -15,12 +15,48 @@
       "blocked_by": "cost:user authorization of the model/service and per-run spending ceiling before any paid skill evaluations; no paid evaluation is authorized by the sweep"
     },
     {
-      "id": "draft-plan",
-      "title": "Draft plan.md and test-plan.md for the Skills Library specification, separating initiative prototypes from repository integration and publication authorization",
+      "id": "critique-plan",
+      "title": "Critique the portable bookmark example and resolve licensing, packaging and test questions before implementation",
       "state": "actionable",
       "value": "high",
+      "effort": "small",
+      "advances_stage": false
+    },
+    {
+      "id": "prepare-portable-pilot",
+      "title": "Prepare a standalone tag-bookmarks ZIP in the initiative and verify the offline example with checks P1–P3",
+      "state": "blocked",
+      "value": "high",
       "effort": "medium",
-      "advances_stage": true
+      "advances_stage": true,
+      "blocked_by": "todo:critique-plan"
+    },
+    {
+      "id": "test-chatgpt",
+      "title": "Test the temporary skill in ChatGPT web and verify cleanup (P4a)",
+      "state": "blocked",
+      "value": "high",
+      "effort": "medium",
+      "advances_stage": false,
+      "blocked_by": "todo:prepare-portable-pilot"
+    },
+    {
+      "id": "test-claude",
+      "title": "After ChatGPT passes, test Claude web and verify cleanup (P4b)",
+      "state": "blocked",
+      "value": "high",
+      "effort": "medium",
+      "advances_stage": false,
+      "blocked_by": "todo:test-chatgpt"
+    },
+    {
+      "id": "try-gemini",
+      "title": "Only after Claude passes, try Gemini web and record a pass or reason for omission (P4c)",
+      "state": "blocked",
+      "value": "low",
+      "effort": "medium",
+      "advances_stage": false,
+      "blocked_by": "todo:test-claude"
     }
   ]
 }
