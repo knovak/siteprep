@@ -30,3 +30,7 @@ Recorded Ken's decision and added ordered tasks after the offline pilot.
 Documented the upload controls observed in three web apps, Google's file
 requirements, temporary skill cleanup and the conditions for skipping Gemini.
 No assistant installation, model trial or release took place.
+
+## 2026-12-19 — Critique the portable bookmark example and resolve licensing, packaging and test questions before implementation
+
+Reviewed the seven tracked files, MIT notice and standalone commands. Verified 26 existing tests, the default and replacement vocabularies, and rejection of unknown tags and stale assignments. Updated packaging and web checks. The ZIP and assistant trials remain untested.

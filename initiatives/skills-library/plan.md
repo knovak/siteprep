@@ -2,17 +2,19 @@
 
 The first deliverable is a ZIP that another person can try. Use the
 [specification](spec.html) and [test plan](test-plan.html) for acceptance.
-These steps describe future work.
+The first review is complete. Packaging and web tests follow.
 
 ## 1. Prove the example locally
 
-1. **Review the pilot** (`critique-plan`). Check the source license, the
-   example and the commands a new reader will follow. Resolve any remaining
-   packaging questions. Record findings before writing tools.
+1. **Review the pilot** (`critique-plan`). The [December 19 review](https://github.com/knovak/siteprep/blob/9afc904f5f53f88ea934cf34e4b307a0d155841c/initiatives/skills-library/notes/pilot-review-20261219.md)
+   identifies the seven source files and the repository MIT notice. It also
+   records the fixes needed for paths, titles and the example's period tag.
 2. **Prepare the ZIP** (`prepare-portable-pilot`). Take the tracked
-   `tag-bookmarks` folder from a recorded commit. Stage a temporary candidate
-   under `work/`, correct checkout-specific paths, supply the example and
-   complete the README and release files. Run P1–P3 outside siteprep. Move
+   `tag-bookmarks` folder and root `LICENSE` from the reviewed revision.
+   Copy the license unchanged into the candidate under `work/`. Correct the
+   instructions, link to the existing input fixture and add the prompt,
+   assignments, reviewed output, version and changelog. If the source has
+   changed, review its differences first. Run P1–P3 outside siteprep. Move
    to `building` with this first implementation.
 
 Keep prototype work within `initiatives/skills-library/` and put dated
