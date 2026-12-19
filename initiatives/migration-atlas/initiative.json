@@ -2,6 +2,8 @@
   "title": "World Migration Atlas",
   "summary": "An interactive, offline-capable map of historical migrations and diasporas from 1000 AD onward.",
   "stage": "dormant",
+  "display_group": "stable",
+  "display_order": 20,
   "value": "medium",
   "outputs": [
     {

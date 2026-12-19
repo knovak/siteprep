@@ -68,12 +68,30 @@ gh-pages/initiatives/<slug>/README.html      # rendered when README.md is presen
 gh-pages/initiatives/<slug>/wish.html        # one page per source .md
 ```
 
-The TOC opens with what an initiative is, then lists the initiatives in two
-sections: **Active Initiatives**, and **Dormant Initiatives** for the resting
-stages, `dormant` and `archived`. A section with no initiatives in it is not
-rendered, so a collection that is entirely active shows one section. An
-initiative whose `initiative.json` cannot be read has no stage to sort on and is
-listed with the active ones, where the error is visible.
+The TOC explains what an initiative is, then shows these groups in order.
+Each initiative appears once. Empty groups are omitted.
+
+| Display group | Entries |
+|---|---|
+| **Stable Initiatives** | Dormant initiatives the user has selected because their production versions are ready to use |
+| **Active Initiatives** | Working stages, plus unreadable records so the error stays visible |
+| **Dormant Initiatives** | All other dormant initiatives and all archived initiatives |
+
+To list a dormant initiative under Stable, add `"display_group": "stable"`
+to its `initiative.json` only when the user asks. Its stage badge still
+reads `dormant`. Neither a release nor a change of stage selects Stable.
+Remove the field to return the entry to Dormant. When changing the stage
+away from `dormant`, remove the field in the same edit. The `complete`
+command does that automatically.
+
+In any group, set the optional `display_order` in `initiative.json` to a
+non-negative integer. Numbered entries appear first, in ascending order.
+For example, `"display_order": 15` puts an entry between 10 and 20 in its
+group. Ties and unnumbered entries use the original alphabetical order by
+folder name (slug), which can differ from the displayed title. The number
+stays with the initiative if it moves groups. Remove it to restore the
+default order. Both fields affect only the TOC. The sweep continues to use
+the existing stages and work priorities.
 
 Each entry keeps its blocked count and label together with a nonbreaking space
 (for example, `1&nbsp;blocked`), even when the status line wraps.
@@ -156,6 +174,9 @@ unrelated deck from publishing.
 
 - `initiative.json` missing or unparseable
 - unknown `stage`
+- a `display_group` other than `"stable"`, or a display group on any stage
+  other than `dormant`
+- a `display_order` that is not a non-negative safe integer
 - an `outputs[].path` that does not exist, or contains `..`
 - two initiatives declaring the same `outputs[].path`
 - a file under a declared output referencing a path under `initiatives/`
@@ -232,15 +253,11 @@ has to be exact.
 }
 ```
 
-`digest` is a SHA-1 over `git ls-tree -r HEAD` for the initiative directory,
-with **two** things held out so that writing the brief cannot invalidate the
-stamp it is about to be given:
-
-- **`brief.md`**, whose tree line is dropped.
-- **the stamp itself**, which lives in `initiative.json`. That file's tree line
-  is dropped too, and its committed *content* with the `brief` key stripped is
-  hashed in its place - so a changed stage or todo list still moves the digest
-  while the stamp does not.
+`digest` is a SHA-1 over `git ls-tree -r HEAD` for the initiative directory.
+The calculation skips `brief.md` and replaces the tree line for
+`initiative.json` with its committed content after removing `brief`,
+`display_group` and `display_order`. Writing the brief or rearranging the
+TOC leaves the digest unchanged. A new stage or todo item changes it.
 
 Hashing `initiative.json` by its blob was a real defect rather than a nicety:
 `recordBrief` writes the stamp into that file, so committing the stamp changed
@@ -1002,8 +1019,9 @@ beta's own Node suites cover its model and do not load the page. It is where a
 change to that beta adds the check for a new control;
 `initiatives/sbdc-night-sky/beta/README.md` says how to run it.
 
-`tests/initiatives-rendering.test.mjs` covers wrapped and nested lists, code
-blocks, and URL autolinks. `tests/initiatives-digest.test.mjs` covers the survey, and
+`tests/initiatives-rendering.test.mjs` covers TOC grouping and ordering,
+wrapped and nested lists, code blocks, and URL autolinks.
+`tests/initiatives-digest.test.mjs` covers the survey, and
 `tests/initiatives-sweep.test.mjs` covers selection, proposal selection,
 completion, and the scope check - the latter two against fixtures in
 `tests/fixtures/initiatives/`, using `node:test`. The completion tests copy the
@@ -1017,8 +1035,8 @@ proposal branch cannot collide with the work branch for the same item.
 scheduler has to provide.
 
 `tests/e2e/initiatives.spec.js` covers the rendered result: the TOC explains
-what an initiative is, entries link to overview pages, the active and dormant
-sections hold the right stages, the nav bar carries the Initiatives button, and
+what an initiative is, entries link to overview pages, the Stable, Active and
+Dormant groups show the correct stages, the nav bar carries the Initiatives button, and
 document links never point at raw markdown.
 
 

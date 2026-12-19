@@ -2,6 +2,8 @@
   "title": "Repo Guide",
   "summary": "A web guide, slide deck, and simulator explaining how people and agents work in this repository.",
   "stage": "dormant",
+  "display_group": "stable",
+  "display_order": 10,
   "value": "high",
   "outputs": [],
   "deployments": [

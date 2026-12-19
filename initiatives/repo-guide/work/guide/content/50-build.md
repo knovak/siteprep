@@ -30,6 +30,12 @@ declare an initiative dormant. If it runs out of work it says so and leaves
 the last item open, because running out of work and being finished are
 different things, and only you can say which one applies.
 
+If a dormant initiative has a production version ready for people to use,
+ask to show it under **Stable**. It stays dormant. The index lists Stable
+first, then Active, then Dormant. You can set the order within each group.
+The index shows numbered entries in ascending order, followed by the rest.
+It uses alphabetical order by folder name for ties and unnumbered entries.
+
 **Archived** is the one terminal stage. Everything stays readable.
 
 Movement runs both ways. If an assumption breaks, the stage is set back
@@ -59,3 +65,6 @@ Graduation moves the output to its published home and seeds two items: a
 user-facing README, and a standing pull request of optional improvements.
 Dormant is your call and never an agent's. Archived is the only terminal
 stage. A working stage with an empty todo list is refused.
+
+You can feature a dormant initiative under Stable when its production
+version is ready to use. Its stage stays the same.

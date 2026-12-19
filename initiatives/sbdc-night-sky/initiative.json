@@ -2,6 +2,8 @@
   "title": "SBDC Night-Sky Simulator",
   "summary": "An offline, single-file simulator showing how large constellations of space-based data centers would appear in the sky.",
   "stage": "dormant",
+  "display_group": "stable",
+  "display_order": 30,
   "value": "medium",
   "outputs": [
     {
