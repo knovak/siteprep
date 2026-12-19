@@ -176,3 +176,12 @@ automated exports and an independent download test. The [delivery guide](https:/
 describes how to run the desktop matrix without user input. Keep desktop
 keyboard, zoom, screen-reader and process memory evidence separate from
 successful file checks.
+
+## December 19 keyboard and retry regression checks
+
+For T8 and T9, repeat the [four-row Chrome test](https://github.com/knovak/siteprep/blob/31aed7e15b2533ed755b7405c5a329187f60631e/initiatives/photo-markers/notes/keyboard-recovery-20261219.md). Interrupt
+the batch, deselect one retry and discard the completed JPEG. Check that
+the skipped row stays unchecked and the ZIP contains only the two selected
+records. Verify that **Review this setting** distinguishes **Outline color**
+from **Outline width** and that a late result leaves focus in the field
+being edited. These checks cover part of the desktop keyboard workflow.

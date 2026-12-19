@@ -52,6 +52,17 @@ invalid records. Subsequent review changes label the old run as previous
 settings. Retry selected failed/cancelled records reuses the original jobs.
 Successful rows are not rerendered. New runs require releasing old output.
 
+An unchecked retry stays unchecked across downloads, release, edits and
+other retries. The UI tracks each skipped row by its object in the frozen run.
+A new run makes new objects even when it reuses the same record numbers.
+Retry controls are disabled during processing.
+
+Keyboard focus follows Generate, Resume or Package to Cancel, then returns
+to Resume when Cancel disappears. Download keeps the same button in place.
+Release moves focus to the updated availability after all redraws finish.
+Each download, release and retry control names its row or part summary via
+`aria-describedby`.
+
 ## Output ownership and accounting
 
 `batch.mjs` owns run states, JPEG bytes, download Blob URLs, ZIP parts and the

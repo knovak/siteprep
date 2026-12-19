@@ -15,12 +15,12 @@
       "sha256": "f594e035f41d49951f9d3b3556bc64423eed9e335baf7269be9b514204c77539"
     },
     "editor.js": {
-      "bytes": 263913,
-      "sha256": "9d88e079db49f7d8ef7e31becba7c6cc6f9680b64c747f61bd32463311400ed6"
+      "bytes": 264243,
+      "sha256": "0d75db1e8b00a04154cf1e04592116338248f58ff5c17ec0bdff04759df9bac4"
     },
     "batch-ui.js": {
-      "bytes": 300632,
-      "sha256": "dc7a8a07f87d319b554a8f769e2dd3750b71c900434d4c05917b2745ac92d630"
+      "bytes": 301636,
+      "sha256": "98eb038bc3275410ad84cccdde571f7b34230f40e4f3fda5e0740de8c73df31f"
     },
     "batch.html": {
       "bytes": 5316,

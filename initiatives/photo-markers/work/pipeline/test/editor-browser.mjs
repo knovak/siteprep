@@ -47,6 +47,12 @@ try {
       await page.clock.setFixedTime(new Date("2026-10-21T13:59:59Z"));
       await page.goto(url); await waitDraft();
       assert.match(await page.locator("#timezone").inputValue(), /New_York/);
+      await page.locator("#outline_color").fill("bogus");
+      await page.locator("#generate").press("Enter");
+      await page.locator("#error-action").press("Enter");
+      assert.equal(await page.locator(":focus").getAttribute("id"), "outline_color");
+      await page.locator("#outline_color").fill("#ffffff");
+      row.cases.push("Invalid outline color links to its own field");
       // Keyboard focus/type/Generate; native select values use the semantic API.
       await page.locator("#title").focus(); await page.keyboard.type("A new chapter"); await page.keyboard.press("Tab");
       assert.equal(await page.locator(":focus").getAttribute("id"), "shape");
@@ -56,6 +62,7 @@ try {
       await page.locator("#date").fill("2026-10-22"); await page.locator("#timezone").fill("Australia/Brisbane"); await waitDraft();
       await page.locator("#generate").focus(); await page.keyboard.press("Enter");
       await page.locator("#download").waitFor(); assert.equal(downloads, 0);
+      assert.equal(await page.locator(":focus").getAttribute("id"), "download");
       const initial = await download("date", "2026:10:22 00:00:00", "+10:00");
       assert.match(receipt.files.at(-1).filename, /^a-new-chapter-20261022-000000-0001.jpg$/);
       row.cases.push("Keyboard controls and deliberate verified download; decoded preview samples retained for native comparison");

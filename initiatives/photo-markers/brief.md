@@ -6,10 +6,13 @@
 
 ## Done
 
-The editor and CSV batch tool generate three marker designs with verified
-JPEG timestamps. The unattended Safari, Chromium and WebKit tests passed
-in GitHub Actions. Desktop Safari also produced 14 verified images locally,
-including 11 saved after the local server stopped.
+- The editor and CSV batch tool generate three marker designs with verified
+  JPEG timestamps.
+- Unattended Safari, Chromium and WebKit tests passed in GitHub Actions.
+  Desktop Safari also produced 14 verified images locally, including 11
+  saved after the local server stopped.
+- Chrome kept keyboard focus and preserved skipped retries after a discard.
+  Only the two selected records appeared in the downloaded ZIP.
 
 ## Remaining work
 
