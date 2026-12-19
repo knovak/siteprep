@@ -264,6 +264,18 @@ test('committing the stamp does not make the brief it stamps stale', () => {
   assert.equal(stamped, unstamped, 'the stamp is not part of what it stamps');
 });
 
+test('TOC group and order do not make a brief stale', () => {
+  const plain = committedDigest((data) => {
+    delete data.display_group;
+    delete data.display_order;
+  });
+  const ranked = committedDigest((data) => {
+    data.display_group = 'stable';
+    data.display_order = 10;
+  });
+  assert.equal(ranked, plain);
+});
+
 test('the digest still moves when the record itself changes', () => {
   // Holding the stamp out must not hold the rest of initiative.json out with
   // it: a new todo item or a stage change is exactly what a brief is for.

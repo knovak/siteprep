@@ -1175,8 +1175,15 @@ they produce decks, demos, code that runs elsewhere, or reusable capability; and
 carry a todo list that an agent sweeps several times a day. Roughly a short paragraph and the
 lifecycle sequence, in a collapsible topic so it stays out of the way once it's familiar.
 
-Then one entry per initiative, each with a brief description, a brief status, and a link
-to `initiatives/<NAME>/index.html`:
+The TOC groups entries under **Stable**, **Active**, then **Dormant**.
+Stable highlights dormant initiatives whose production versions are ready
+for users. The user chooses which ones to feature. The lifecycle stage stays
+dormant. Each group lists entries with an explicit display order first, then
+the rest in folder-name order. See [the publishing techdoc](INITIATIVES_TECHDOC.md#generated-output)
+for the two optional fields.
+
+Each entry gives a brief description, its status and a link to
+`initiatives/<NAME>/index.html`.
 
 | Initiative | Stage | Status | Outputs |
 |---|---|---|---|

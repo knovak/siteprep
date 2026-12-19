@@ -392,6 +392,14 @@ Only `initiative.json` and `wish.md` exist when an initiative is created. The ov
 
 Stages may regress; `archived` may not.
 
+**Stable** is a display group on the Initiative TOC. Only at the user's
+request, add `"display_group": "stable"` to a dormant initiative's
+`initiative.json` when its production release is ready for users. Keep
+`"stage": "dormant"`. Remove the display group when work resumes or the
+initiative is archived. In any group, optional `display_order` numbers
+sort lowest first, followed by unnumbered entries. Ties and unnumbered
+entries use folder-name order.
+
 `brief.md` appears from `building` on, once there is a body of work nobody
 should have to read to find out where it stands. The sweep's `brief` phase
 writes it, so a missing one is a warning addressed to the sweep rather than a
