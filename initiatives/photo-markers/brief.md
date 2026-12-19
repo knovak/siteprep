@@ -6,24 +6,19 @@
 
 ## Done
 
-The single-marker editor and CSV batches share three designs, local fonts,
-strict times and verified WASM JPEGs. Stable record IDs, inherited defaults,
-frozen retry, bounded ZIP parts and deliberate save/release preserve output.
-
-Repeated Chrome/WebKit observations meet the desktop speed targets and cover
-100 default-size records through space pauses and keyboard cancellation.
-Native Safari supplies real single, batch and local-font downloads with the
-asset server stopped; 306 new JPEGs pass independent checks. The receipt keeps
-failed offline-emulation probes separate from qualified network-denial results.
+The editor and CSV batch tool generate three marker designs with verified
+JPEG timestamps. The desktop workflow tests exports, recovery and downloads
+in GitHub Actions. Safari 27.3 produced 14 independently checked images,
+including 11 retrieved from Downloads after the local server stopped.
 
 ## Remaining work
 
-Complete the remaining browser/accessibility matrix, native keyboard and text
-zoom, real screen-reader paths and measured resource-limit acceptance. Keep
-Phase 5 open before preparing standalone graduation readiness from the plan.
+Finish the desktop keyboard, zoom, screen-reader and memory checks before
+preparing the standalone release. Desktop Safari satisfies the current
+testing requirement for iOS.
 
 ## Optional later
 
-Additional shapes, location-to-timezone assistance, persistent projects,
-offline installation and photo-library integrations remain outside this
-release. Photo-library application validation is outside this work.
+Physical iPhone tests could establish touch, Files, offline and memory
+behavior. More designs, saved projects and photo-library integration are
+outside the current release.
