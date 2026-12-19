@@ -11,8 +11,9 @@
 - A local backup restore preserved the invitation order, responses and
   deadline. Two local database restarts preserved the original and the
   separate copy. A failed upgrade rolled back and a clean retry succeeded.
-- All 191 application tests passed. The restored participation form fit
-  desktop and phone widths in the local browser.
+- All 191 application tests passed. One organizer signed in with ChatGPT.
+  The local and hosted forms accepted two backups and rejected three bad
+  edits. Both participation forms fit desktop and phone widths.
 
 ## Remaining work
 
