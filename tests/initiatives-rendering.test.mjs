@@ -9,14 +9,20 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { renderMarkdown, renderToc } from '../scripts/initiatives.mjs';
 
-test('each TOC group puts ranked entries first and keeps folder order for ties', () => {
+test('each TOC group puts ranked entries first, then newest activity, keeping folder order for ties', () => {
+  const older = '2026-12-19T11:00:00+02:00'; // 09:00 UTC
+  const newer = '2026-12-19T10:00:00Z';
+  const entries = [
+    [undefined, older], [10, older], [2, older], [10, newer],
+    [undefined, null], [0, null], [undefined, newer], [undefined, '2026-12-19T11:00:00+01:00']
+  ];
   const records = [
     ['active', { stage: 'building' }],
     ['resting', { stage: 'dormant' }],
     ['selected', { stage: 'dormant', display_group: 'stable' }]
   ].flatMap(([prefix, fields]) =>
-    [undefined, 10, 2, 10, undefined, 0].map((display_order, i) => ({
-      slug: `${prefix}-${i}`, data: { ...fields, display_order }
+    entries.map(([display_order, lastActivity], i) => ({
+      slug: `${prefix}-${i}`, lastActivity, data: { ...fields, display_order }
     }))
   );
   const html = renderToc(records);
@@ -24,7 +30,7 @@ test('each TOC group puts ranked entries first and keeps folder order for ties',
   assert.deepEqual(groups.map(m => m[1]), ['about', 'stable', 'active', 'dormant']);
   for (const [index, prefix] of ['selected', 'active', 'resting'].entries()) {
     const links = [...groups[index + 1][2].matchAll(/href="\.\/([^/]+)\/index.html"/g)];
-    assert.deepEqual(links.map(m => m[1]), [5, 2, 1, 3, 0, 4].map(i => `${prefix}-${i}`));
+    assert.deepEqual(links.map(m => m[1]), [5, 2, 1, 3, 6, 7, 0, 4].map(i => `${prefix}-${i}`));
   }
 });
 
