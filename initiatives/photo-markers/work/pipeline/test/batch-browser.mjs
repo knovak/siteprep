@@ -1,3 +1,4 @@
+import checkBrowserLaunch from '../../../../../scripts/check_browser_launch.cjs';
 import {chromium,webkit} from '../../../../../node_modules/playwright/index.mjs';
 import AxeBuilder from '../../../../../node_modules/@axe-core/playwright/dist/index.mjs';
 import {unzipSync,strFromU8} from 'fflate';
@@ -6,6 +7,7 @@ import {createServer} from 'node:http';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve,extname} from 'node:path';
 import {createHash} from 'node:crypto';
+checkBrowserLaunch();
 const root=resolve(import.meta.dirname,'..'),out=resolve(root,'evidence/batch');await mkdir(out,{recursive:true});
 const types={'.js':'text/javascript','.html':'text/html','.css':'text/css','.wasm':'application/wasm'};
 const server=createServer(async(req,res)=>{try{const path=new URL(req.url,'http://localhost').pathname;const prefix='/nested/markers/';if(!path.startsWith(prefix))throw Error();const file=resolve(root,'dist',path.slice(prefix.length)||'batch.html');if(!file.startsWith(root+'/dist/'))throw Error();res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream','Cache-Control':'no-store'});res.end(await readFile(file));}catch{res.writeHead(404);res.end();}});

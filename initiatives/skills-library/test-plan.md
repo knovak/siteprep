@@ -21,7 +21,18 @@ assign only `california` to `b0001`. Run `apply` twice with
 `--run-tag 2026-09-07T20:55:59`. Verify six matching URLs, a run tag on
 each, `california` and `usa` on the first, and no notes or verdicts.
 Validate `exported_at` and `tagged_by.at` as timestamps and compare all
-other output fields exactly. Review model-chosen tags separately.
+other output fields exactly. The first item gains three tags including the
+run tag, the other five gain one each. Use a fresh output path for each
+failure case. Expect exit status 2 for `unknown_tag` and for the original
+assignments applied to the reversed input. Compare the input bytes before
+and after. Review model-chosen tags separately.
+
+For P3, write `custom.txt` outside the extracted folder with two lines,
+`dimension: topic` and `water_policy`. Pass `--vocabulary custom.txt` to
+both `prepare` and `apply`. Assign only `water_policy` to `b0001`.
+Expect that tag and the run tag on the first item, and just the run tag on
+each other item. Repeat P2 with the defaults and compare the package files
+with their original bytes.
 
 ## P4. Test the web apps in order
 
@@ -38,7 +49,9 @@ the supported clients. The [plan](plan.html) covers retries and who acts.
    Check it is free. Never replace, disable or delete an existing skill.
 2. Copy the candidate outside the repository. Match the folder name,
    `SKILL.md` name, display label and explicit invocation references to
-   the new name. Compare with the original. Only those identifiers should
+   the new name. Include `display_name` and the invocation in `default_prompt`
+   in `agents/openai.yaml`. Keep the script filename unchanged. Compare
+   with the original. Only those identifiers should
    change. Keep the scripts, sample, vocabulary and description identical.
 3. Upload via the [recipient's menu](background.html). Record the installed
    identifier and confirm that the correct copy is active. Keep the ZIP
@@ -69,6 +82,12 @@ notes or verdicts. Verify the source fingerprint against the input.
 Review whether each choice follows the evidence. An assistant may make
 different valid choices from the fixed offline replay. A chat response
 alone cannot demonstrate script execution or file delivery.
+
+Repeat the explicit request with the same six rows in a new order chosen
+after packaging. Prepare the expected fingerprint locally from that input.
+Require the new fingerprint and the corresponding URL and title order.
+This distinguishes a fresh result from a copy of the bundled example.
+The fingerprint covers normalized URLs in order, so it cannot verify titles.
 
 ### Clean up every attempt
 

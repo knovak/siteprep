@@ -47,10 +47,11 @@ reproduction techdoc. Phase 5 stays actionable; physical-iOS data and other
 explicit acceptance gaps remain open. No application runtime, deployment,
 graduation, stage or production release changed.
 
-## 2026-12-19 — Keyboard recovery and selective retry
+## 2026-12-19 — Retire the physical iOS prerequisite
 
-[Chrome verification](https://github.com/knovak/siteprep/blob/49fe1cfaba10247baa8b3c4cfdb581c717ed5c34/initiatives/photo-markers/notes/keyboard-recovery-20261219.md) reproduced and
-corrected misdirected color errors, lost focus and cancelled rows returning
-to the retry list after a discard. The downloaded ZIP contained only the
-two selected records. Both passed independent JPEG and EXIF checks. Phase 5
-remains open, including the separate physical iOS evidence request.
+Retired the physical iOS prerequisite by the December 19 decision. No iPhone tests ran. Use desktop Safari alongside desktop Chrome for the remaining browser checks.
+
+Added unattended browser checks and independent verification in GitHub
+Actions. Verified three generated images in desktop Safari 27.3 and 11 more
+from native downloads after stopping the local server. The
+[December receipt](notes.html) records coverage and limits.

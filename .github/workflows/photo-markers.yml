@@ -1,0 +1,79 @@
+name: Photo markers
+
+on:
+  push:
+    paths:
+      - 'initiatives/photo-markers/work/pipeline/**'
+      - '!initiatives/photo-markers/work/pipeline/evidence/**'
+      - '.github/workflows/photo-markers.yml'
+      - 'package-lock.json'
+      - 'scripts/check_browser_launch.cjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: photo-markers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Photo markers / ${{ matrix.suite }}
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [browser, editor, batch, delivery, safari]
+    runs-on: ${{ matrix.suite == 'safari' && 'macos-15' || 'ubuntu-24.04' }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: initiatives/photo-markers/work/pipeline
+    env:
+      PHOTO_SOURCE_COMMIT: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Isolate new results from archived downloads
+        id: isolate
+        run: |
+          if [ -d evidence ]; then mv evidence "$RUNNER_TEMP/previous-evidence"; fi
+          mkdir evidence
+          git rev-parse HEAD > evidence/commit.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build the locked application and prepare the independent decoder
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+          cp build-inputs.json evidence/
+          python3 -m pip install --only-binary=:all: Pillow==13.0.0
+      - name: Run settings and batch tests
+        if: matrix.suite == 'browser'
+        run: npm test
+      - name: Install the repository's Playwright browsers
+        if: matrix.suite != 'safari'
+        working-directory: .
+        run: |
+          npm ci
+          ./node_modules/.bin/playwright install --with-deps chromium webkit
+      - name: Exercise the browser and verify the resulting files
+        if: matrix.suite != 'safari'
+        run: |
+          npm run test:${{ matrix.suite }}
+          python3 test/verify-ci.py ${{ matrix.suite }}
+      - name: Exercise desktop Safari on the hosted Mac
+        if: matrix.suite == 'safari'
+        run: python3 test/safari.py --ci
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.isolate.outcome == 'success'
+        with:
+          name: photo-markers-${{ matrix.suite }}-${{ github.run_attempt }}
+          path: initiatives/photo-markers/work/pipeline/evidence/
+          retention-days: 14
+          if-no-files-found: error

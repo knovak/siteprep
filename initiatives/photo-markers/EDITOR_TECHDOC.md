@@ -75,5 +75,6 @@ Tab focus, typing and Generate activation use keyboard input. This is not a
 complete native keyboard or screen-reader acceptance claim.
 
 The dated receipt identifies exact source hashes, tools and remaining browser,
-device, zoom, performance and batch coverage. Physical iOS evidence remains a
-separate blocked item.
+device, zoom, performance and batch coverage. The [December 19 decision](decisions.md)
+makes physical iOS checks optional. See the [delivery guide](DELIVERY_TECHDOC.md)
+for the automated desktop checks.

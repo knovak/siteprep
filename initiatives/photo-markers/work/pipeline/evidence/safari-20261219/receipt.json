@@ -1,0 +1,13 @@
+{
+  "mode": "managed-browser",
+  "source": "0399cc57a16b17ccfabeca99119a9eb6d76040b3",
+  "started": "2026-12-19T23:18:22.558565+00:00",
+  "pillow": "13.0.0",
+  "files": {
+    "single.jpg": "cbff24967a9717d3d9045f74d4d56d96d8f77b5d239a95eeb4ef3acac19627e9",
+    "batch.zip": "3bc909715bca25a8379b2f78294685ad5d4610e69dc10d8f3498906958c65640"
+  },
+  "scope": "Synthetic UI events and Blob bytes only. No OS downloads.",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3 Safari/605.1.15",
+  "passed": true
+}

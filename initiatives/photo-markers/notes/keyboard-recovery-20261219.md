@@ -67,6 +67,8 @@ browser suites but did not launch Playwright on macOS. I did not repeat the
 October offline or speed measurements. One editor status wait expired before
 the verified result appeared, so this run makes no latency claim.
 
-Phase 5 remains open for the native keyboard and zoom matrix, a real
-screen reader, disconnected operation, resource limits and physical iOS
-retrieval. See the [earlier acceptance matrix](desktop-delivery-20261022.md).
+Phase 5 remains open for desktop keyboard and zoom tests, a real screen
+reader, disconnected operation and resource measurements. Under the
+[December 19 decision](../decisions.md), desktop Safari satisfies the iOS
+testing requirement. Physical iPhone testing is optional. See the
+[Safari results](../notes.md) and the [earlier acceptance matrix](desktop-delivery-20261022.md).

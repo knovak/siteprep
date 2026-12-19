@@ -6,20 +6,19 @@
 
 ## Done
 
-The editor and CSV batches produce verified JPEGs in three designs. Desktop
-checks cover 100 records, ZIP parts and native Safari downloads after the
-asset server stopped. Chrome now keeps keyboard focus during recovery and
-respects skipped retries after files are discarded. An independent check
-confirmed that only the two selected records entered the test ZIP.
+The editor and CSV batch tool generate three marker designs with verified
+JPEG timestamps. The unattended Safari, Chromium and WebKit tests passed
+in GitHub Actions. Desktop Safari also produced 14 verified images locally,
+including 11 saved after the local server stopped.
 
 ## Remaining work
 
-Complete the native keyboard and zoom checks, screen-reader tests,
-disconnected operation and memory measurements before preparing
-the standalone demo for graduation.
+Finish the desktop keyboard, zoom, screen-reader and memory checks before
+preparing the standalone release. Desktop Safari satisfies the current
+testing requirement for iOS.
 
 ## Optional later
 
-Additional shapes, location-to-timezone assistance, persistent projects,
-offline installation and photo-library integrations remain outside this
-release. Photo-library application validation is outside this work.
+Physical iPhone tests could establish touch, Files, offline and memory
+behavior. More designs, saved projects and photo-library integration are
+outside the current release.

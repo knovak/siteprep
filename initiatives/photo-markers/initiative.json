@@ -6,15 +6,6 @@
   "outputs": [],
   "todo": [
     {
-      "id": "verify-physical-ios",
-      "title": "Record physical iOS export, offline and Files retrieval acceptance",
-      "state": "blocked",
-      "value": "high",
-      "effort": "large",
-      "advances_stage": false,
-      "blocked_by": "data:physical Safari and Chrome on iOS findings for JPEG and ZIP retrieval in Files, disconnected exports, memory limits and timing; desktop engine comparison is provisional"
-    },
-    {
       "id": "verify-browser-delivery",
       "title": "Verify browser delivery, offline operation, performance and accessibility",
       "state": "actionable",
@@ -24,8 +15,8 @@
     }
   ],
   "brief": {
-    "generated_at": "2026-12-19T23:17:39Z",
-    "commit": "689936edaf7248411129a8d1a234001a3fe7937a",
-    "digest": "bcaedbec5822162eef95c772806c5af334f12014"
+    "generated_at": "2026-12-19T23:29:45Z",
+    "commit": "4853adf65a2be11d6214f96209be285b057b5195",
+    "digest": "2d340f2fa980625cb1c6c935d340d797fc7bf6a2"
   }
 }

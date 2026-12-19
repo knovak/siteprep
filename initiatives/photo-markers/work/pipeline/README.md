@@ -2,11 +2,15 @@
 
 The browser export core and single-image editor provide frozen settings/time,
 serial WASM JPEG exports, independent final-byte verification and deliberate
-downloads. CSV/ZIP management and production deployment remain later phases.
+downloads. The batch editor adds CSV import and ZIP delivery.
 
 ## Reproduce
 
-Install the repository browser tools with `npm ci` at the repository root.
+Use the Photo markers workflow in GitHub Actions for unattended tests.
+In Codex on macOS, run only installation, build and browser-free checks in
+the shell. See [desktop delivery](../../DELIVERY_TECHDOC.md) for a managed
+Safari run. For Playwright in an environment that supports local launches,
+install the repository browser tools with `npm ci` at the repository root.
 From this directory, using the already provisioned Playwright browsers:
 
 ```sh
@@ -123,7 +127,7 @@ offline state rejects Blob workers. Hosts using CSP need to permit `data:` in
 `worker-src` and self-hosted initial asset reads. No SharedArrayBuffer or
 cross-origin-isolation headers are required. Both engines pass offline single
 export, default-size worker restart and local-font export with zero later HTTP
-attempts. This supplements, rather than replaces, physical-device testing.
+attempts. These observations apply to the tested desktop engines.
 
 ## Evidence and limits
 
@@ -145,10 +149,8 @@ At 4096 pixels, the decoder's approximate accounting exceeded 256 MiB; its
 explicit ceiling is now 512 MiB. That is an internal decoder limit, not a
 measurement or cap of total browser/process memory. One full-resolution render
 runs at a time and its source raster is released before decoding. The 4096
-desktop functional result does not establish physical-iOS capacity; keep that
-acceptance item open. Branded desktop browsers, physical iOS/Files, screen
-readers, CSV/ZIP behavior and final performance/memory acceptance remain. The
-Phase 3 editor receipt adds the local UI, offline and downloaded-file checks.
+desktop test leaves physical iOS capacity unverified. The
+Phase 3 editor receipt adds UI, offline and downloaded-file checks.
 
 Pinned runtime inputs/licenses: Temporal 0.5.1 (ISC), JSBI (Apache-2.0), jSquash
 JPEG 1.6.0 (Apache-2.0 wrapper plus codec notices), exifr 7.1.3 (MIT), OpenType.js
@@ -163,16 +165,16 @@ from authored triangle geometry, without modifying or copying the Noto font.
 
 Open `batch.html` for import/review, inherited defaults and row edits, frozen
 generation/retry, deliberate ZIP parts, individual downloads and final reports.
-See [BATCH_TECHDOC](../../BATCH_TECHDOC.html) for schema, ownership, accounting
+See [BATCH_TECHDOC](../../BATCH_TECHDOC.md) for schema, ownership, accounting
 and the reproduction/evidence contract. `npm test` includes CSV/batch faults;
 `npm run test:batch` exercises real exports and retrieval. The independent
-`test/verify-batch.py` requires native Pillow. Physical iOS acceptance remains
-open; save output/settings before navigating between the two editor pages.
+`test/verify-batch.py` requires native Pillow. Save output and settings before
+navigating between the two editor pages.
 
 ## Desktop delivery checks
 
 `npm run test:delivery` records repeated installed-Chrome and WebKit exports,
 real default-size 100-row parts, responsiveness and qualified network denial.
 `python3 test/verify-delivery.py` uses native Pillow and reads actual ZIP
-members directly. [DELIVERY_TECHDOC](../../DELIVERY_TECHDOC.html) and the dated
+members directly. [DELIVERY_TECHDOC](../../DELIVERY_TECHDOC.md) and the dated
 receipt describe native Safari evidence and remaining acceptance gaps.
