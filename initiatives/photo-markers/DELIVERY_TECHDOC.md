@@ -4,7 +4,7 @@
 `/nested/photo-markers/` with no-store responses. It launches the installed
 Google Chrome binary with an isolated headless profile and the repository's
 Playwright WebKit. Desktop Safari runs separately. The [December 19
-decision](decisions.html) allows work to proceed without physical iOS results.
+decision](decisions.md) allows work to proceed without physical iOS results.
 
 ## Unattended checks
 
@@ -42,7 +42,7 @@ download and captures the batch link before saving. Only the test wrapper
 posts those synthetic bytes to the loopback verifier. It checks JPEG
 dimensions, Software, all six EXIF date and offset fields, filenames, ZIP
 contents and hashes. It does not exercise native Downloads or prove offline
-behavior. The [December receipt](notes/safari-delivery-20261219.html) covers
+behavior. The [December receipt](notes.md) covers
 a separate test of both with the asset server stopped.
 
 ## Reproduce the Playwright delivery run
@@ -98,7 +98,7 @@ values. Redundant extracted JPEG copies are not retained. Individual downloads
 remain separate files. `safari-native.json` records native-window observations
 and real Downloads files; no entered personal photos or account data are used.
 
-The [dated acceptance receipt](notes/desktop-delivery-20261022.html) maps
+The [dated acceptance receipt](notes/desktop-delivery-20261022.md) maps
 T1–T12 to passed, partial and unrun evidence. It preserves physical iOS/Files,
 400-percent/native text zoom, real screen-reader, total process memory and
 remaining acceptance gaps. It does not complete the parent delivery milestone,

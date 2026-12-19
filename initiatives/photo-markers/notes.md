@@ -3,11 +3,11 @@
 Safari 27.3 on macOS 27.3 (26C62) produced 14 verified JPEGs. These tests
 used the application from `0399cc57a16b17ccfabeca99119a9eb6d76040b3`.
 The locked build reproduced `build-inputs.json`. All 64 settings and batch
-tests passed. The [delivery guide](../DELIVERY_TECHDOC.html) describes the
-automated tests. The [decision](../decisions.html) makes iPhone testing
+tests passed. The [delivery guide](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/DELIVERY_TECHDOC.md) describes the
+automated tests. The [decision](decisions.html) makes iPhone testing
 optional. No physical iOS tests ran.
 
-## Two separate checks
+## Two local Safari checks
 
 1. Opened the loopback test in desktop Safari. It generated a 2000-pixel
    star at Brisbane midnight and a ZIP containing a 512-pixel donut at
@@ -33,6 +33,17 @@ The ten named ZIP members also matched their manifest IDs and byte counts.
 The samples and results are under `work/pipeline/evidence/safari-20261219/`.
 `receipt.json` records the automated check and `downloads.json` records
 the downloaded files. The workflow keeps future runs in separate artifacts.
+
+## Unattended browser tests
+
+The [first Actions run](https://github.com/knovak/siteprep/actions/runs/50553562498)
+tested `545d1ed72587499bca7e7c60d945d84f7db59296`. Safari 27.2 on the
+hosted Mac (macOS 15.8.3, arm64) passed the three-image check. Chromium
+143.0.7499.4 and WebKit 26.0 on Ubuntu produced 52 images in the core tests,
+16 in the editor and 220 in the CSV tests. The retrieved samples passed a
+second independent verification with Pillow 13.0.0. All four jobs built the
+same application bytes as the local test. The separate delivery job records
+Google Chrome and WebKit timings and the full-size 100-row downloads.
 
 ## Acceptance status
 

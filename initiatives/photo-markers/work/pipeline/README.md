@@ -8,7 +8,7 @@ downloads. The batch editor adds CSV import and ZIP delivery.
 
 Use the Photo markers workflow in GitHub Actions for unattended tests.
 In Codex on macOS, run only installation, build and browser-free checks in
-the shell. See [desktop delivery](../../DELIVERY_TECHDOC.html) for a managed
+the shell. See [desktop delivery](../../DELIVERY_TECHDOC.md) for a managed
 Safari run. For Playwright in an environment that supports local launches,
 install the repository browser tools with `npm ci` at the repository root.
 From this directory, using the already provisioned Playwright browsers:
@@ -165,7 +165,7 @@ from authored triangle geometry, without modifying or copying the Noto font.
 
 Open `batch.html` for import/review, inherited defaults and row edits, frozen
 generation/retry, deliberate ZIP parts, individual downloads and final reports.
-See [BATCH_TECHDOC](../../BATCH_TECHDOC.html) for schema, ownership, accounting
+See [BATCH_TECHDOC](../../BATCH_TECHDOC.md) for schema, ownership, accounting
 and the reproduction/evidence contract. `npm test` includes CSV/batch faults;
 `npm run test:batch` exercises real exports and retrieval. The independent
 `test/verify-batch.py` requires native Pillow. Save output and settings before
@@ -176,5 +176,5 @@ navigating between the two editor pages.
 `npm run test:delivery` records repeated installed-Chrome and WebKit exports,
 real default-size 100-row parts, responsiveness and qualified network denial.
 `python3 test/verify-delivery.py` uses native Pillow and reads actual ZIP
-members directly. [DELIVERY_TECHDOC](../../DELIVERY_TECHDOC.html) and the dated
+members directly. [DELIVERY_TECHDOC](../../DELIVERY_TECHDOC.md) and the dated
 receipt describe native Safari evidence and remaining acceptance gaps.

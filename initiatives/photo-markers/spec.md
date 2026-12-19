@@ -121,7 +121,7 @@ The next item is **draft-plan**: write `plan.md` and `test-plan.md` with the com
 
 ## Implementation clarification — October 21, 2026
 
-The [verified export receipt](notes/verified-export-20261021.html) records the
+The [verified export receipt](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/verified-export-20261021.md) records the
 selected pipeline and local T2–T4 evidence. The 1900–2099 range is conditional
 on exact EXIF representation: a historical zone/date offset containing seconds
 is rejected with an explanation rather than rounded to `HH:MM`. Paris at

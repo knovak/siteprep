@@ -5,7 +5,7 @@ requirements in the October records. T9 defines the required desktop checks.
 
 ## October 21 measured prototype receipt
 
-[The Phase 1 receipt](notes/wasm-comparison-20261021.html) maps the prototype
+[The Phase 1 receipt](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/wasm-comparison-20261021.md) maps the prototype
 evidence to T1–T12 without claiming later acceptance. The independent native
 reader passes 40 archived JPEGs; both desktop engines pass the precisely
 recorded final comparison. Chromium context-offline exports pass. WebKit
@@ -79,7 +79,7 @@ Keyboard-complete the workflow: select a shape, change its colors/title/font, se
 
 Delay font loading, fail initialization, Retry, and simulate a validation error. Focus reaches the first actionable error and returns sensibly. A draft is labeled; authoritative preview comes from the verified file. Reload honestly loses session-only state as documented. Batch settings export/reimport explains missing local font files rather than fetching font keys.
 
-Phase 3 evidence is in [the October 22 editor receipt](notes/marker-editor-20261022.html).
+Phase 3 evidence is in [the October 22 editor receipt](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/marker-editor-20261022.md).
 It records local T5 journeys, two-engine automated T9 checks and independently
 decoded downloads, including the WebKit offline-preview correction. Full native
 keyboard, screen-reader, zoom and physical-device coverage remain unrun.
@@ -134,7 +134,7 @@ Check instructions for one marker, CSV schema/defaults, timezone/occurrence mean
 
 ## October 21 verified pipeline receipt
 
-[The Phase 2 receipt](notes/verified-export-20261021.html) adds 45 settings/time
+[The Phase 2 receipt](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/verified-export-20261021.md) adds 45 settings/time
 tests, a Chromium/WebKit pipeline suite and 52 exported JPEGs independently
 decoded with exact metadata, dimensions, sampling and representative pixels.
 Local T2–T4 cases include valid TTF/OTF, glyph/fit/outline errors, six-tag and
@@ -150,7 +150,7 @@ these local checks left physical iOS and T5–T12 open in October.
 
 ## October 22 CSV batch receipt
 
-[The Phase 4 receipt](notes/csv-batches-20261022.html) links 64 pure tests, nine
+[The Phase 4 receipt](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/csv-batches-20261022.md) links 64 pure tests, nine
 scenario groups per desktop engine, 220 independently decoded JPEGs and the
 exact tested source. Local T6–T8 checks include parser bounds, stable identity,
 inheritance, frozen retry/cancellation, multi-part byte preservation, injected
@@ -161,7 +161,7 @@ unrun. No deployment or graduation is claimed.
 
 ## October 22 desktop delivery receipt
 
-[The Phase 5 receipt](notes/desktop-delivery-20261022.html) maps T1–T12 to
+[The Phase 5 receipt](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/desktop-delivery-20261022.md) maps T1–T12 to
 October evidence, including exact timing samples, native Safari retrieval and
 306 independent JPEG checks. Desktop targets pass; automated axe/reflow covers
 1280×900, 430×932, 932×430 and 320×900. Failed focus/offline-emulation probes
@@ -171,8 +171,8 @@ unrun. This partial receipt does not close the parent milestone.
 
 ## December 19 desktop Safari checks
 
-The [Safari receipt](notes/safari-delivery-20261219.html) covers the three
-automated exports and an independent download test. The [delivery guide](DELIVERY_TECHDOC.html)
+The [Safari receipt](notes.html) covers the three
+automated exports and an independent download test. The [delivery guide](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/DELIVERY_TECHDOC.md)
 describes how to run the desktop matrix without user input. Keep desktop
 keyboard, zoom, screen-reader and process memory evidence separate from
 successful file checks.

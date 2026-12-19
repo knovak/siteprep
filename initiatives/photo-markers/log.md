@@ -53,5 +53,5 @@ Retired the physical iOS prerequisite by the December 19 decision. No iPhone tes
 
 Added unattended browser checks and independent verification in GitHub
 Actions. Verified three generated images in desktop Safari 27.3 and 11 more
-from native downloads after stopping the local server. The [December
-receipt](notes/safari-delivery-20261219.html) records coverage and limits.
+from native downloads after stopping the local server. The
+[December receipt](notes.html) records coverage and limits.

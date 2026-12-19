@@ -72,7 +72,7 @@ The user does not need to select a library or runtime now. The browser-only WASM
 This records an implementation choice under the user's instruction that the
 approach is “for the implementation to discover,” not a new preference
 attributed to the user. Evidence is in
-[the measured receipt](notes/wasm-comparison-20261021.html).
+[the measured receipt](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/wasm-comparison-20261021.md).
 
 ### Alternatives considered
 

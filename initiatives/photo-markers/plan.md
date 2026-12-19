@@ -27,7 +27,7 @@ Add the next table item with `scripts/initiatives.mjs add` before completing the
 
 ## Plan critique — October 21, 2026
 
-The [dated critique](notes/plan-critique-20261021.html) closes Phase 0. It clarifies prototype scope, timestamp freezing, stable row identity and bounded download ownership below. The critique identified historical offsets and physical-device testing as open issues at the time.
+The [dated critique](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/plan-critique-20261021.md) closes Phase 0. It clarifies prototype scope, timestamp freezing, stable row identity and bounded download ownership below. The critique identified historical offsets and physical-device testing as open issues at the time.
 
 ## Compare the WASM approaches first
 
@@ -55,7 +55,7 @@ Record the evidence-backed implementation choice in a dated `decisions.md` entry
 
 ### Phase 1 receipt — October 21, 2026
 
-The [measured comparison](notes/wasm-comparison-20261021.html) establishes B,
+The [measured comparison](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/wasm-comparison-20261021.md) establishes B,
 browser drawing plus MozJPEG WASM, as the provisional desktop path. Both
 prototypes pass the final engine comparison with the receipt's explicit
 network-mode limitation; native Pillow independently verifies all 40 archived
@@ -107,7 +107,7 @@ Prepare production graduation only when the required evidence is complete and a 
 
 ## Phase 2 receipt — October 21, 2026
 
-[The verified export core](notes/verified-export-20261021.html) completes the
+[The verified export core](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/verified-export-20261021.md) completes the
 local pipeline increment: strict frozen settings/time, all three designs,
 font/glyph/fit validation, serial WASM encoding, explicit metadata and two
 independent final-file verification layers. Forty-five settings tests, two
@@ -122,7 +122,7 @@ resource/batch/CSV and graduation acceptance remain as listed above.
 
 ## Phase 3 receipt — October 22, 2026
 
-[The single-image editor](notes/marker-editor-20261022.html) adds the three
+[The single-image editor](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/marker-editor-20261022.md) adds the three
 designs, colors/fonts, effective time and repeated-hour choices, labeled drafts,
 frozen generation, decoded-JPEG previews and deliberate downloads. Both desktop
 engine journeys and all 16 native downloaded-file checks pass, including offline
@@ -133,7 +133,7 @@ delivery next. The October prerequisites still applied at this point.
 
 ## Phase 4 receipt — October 22, 2026
 
-[The CSV batch receipt](notes/csv-batches-20261022.html) records local T6–T8
+[The CSV batch receipt](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/csv-batches-20261022.md) records local T6–T8
 coverage: stable import IDs, review/overrides, frozen retries, bounded deliberate
 ZIP/JPEG retrieval and immutable manifests/reports. Both desktop engines pass
 the ten-marker and 100-record journeys; native Pillow checks 220 retrieved
@@ -142,7 +142,7 @@ allocation faults and desktop engines do not close physical-iOS evidence.
 
 ## Phase 5 desktop evidence — October 22, 2026
 
-[The desktop delivery receipt](notes/desktop-delivery-20261022.html) records
+[The desktop delivery receipt](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/desktop-delivery-20261022.md) records
 repeated installed-Chrome/WebKit timing, actual default-size 100-row parts and
 space pauses, native Safari single/batch/local-font retrieval, and 306 native-
 decoded files. It keeps WebKit offline-emulated file I/O distinct from HTTP
