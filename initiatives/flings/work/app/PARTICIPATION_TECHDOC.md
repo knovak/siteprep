@@ -98,3 +98,17 @@ WebKit pass all four desktop/phone journeys, including preservation of an
 unsaved profile through an availability poll. Firefox cannot launch on this
 machine (headless compositor/sandbox startup failure), so its participation UI
 coverage remains unverified and is recorded as unavailable in the receipt.
+
+## Keyboard focus
+
+Opening the editor focuses **Limit participation**. Moving a member keeps
+focus on that member's move button. When the member reaches the first or
+last position, the button becomes disabled, so the editor focuses the
+opposite direction in the same row. A one-time focus request runs after
+React updates the ordered list. Typing and background refreshes do not
+request focus. Cancel and a successful save return focus to **Manage
+participation** for that activity.
+
+The participation browser test checks both ends and the middle of a
+three-member list. Set `FLINGS_EVIDENCE` to a new file to retain a run.
+The historical November receipt stays unchanged by default.

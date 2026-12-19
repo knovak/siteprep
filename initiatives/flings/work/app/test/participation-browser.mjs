@@ -79,9 +79,15 @@ for (const [engine, launcher] of Object.entries({
       await expect(page.getByRole('heading', { level: 1 })).toContainText(
         'Participation',
       );
-      await page
-        .getByRole('button', { name: 'Manage participation', exact: true })
-        .click();
+      const button = (name) => page.getByRole('button', { name, exact: true });
+      const manage = button('Manage participation');
+      await manage.press('Enter');
+      await expect(
+        page.getByLabel('Limit participation', { exact: true }),
+      ).toBeFocused();
+      await button('Cancel participation edit').press('Enter');
+      await expect(manage).toBeFocused();
+      await manage.press('Enter');
       await page.getByLabel('Limit participation', { exact: true }).check();
       await page.getByLabel('Maximum confirmed members').fill('1');
       await page.getByLabel('Cascading invitations', { exact: true }).check();
@@ -93,12 +99,21 @@ for (const [engine, launcher] of Object.entries({
         .check();
       for (const name of ['Alex', 'Blair', 'Casey'])
         await page.getByLabel(name, { exact: true }).check();
-      await page
-        .getByRole('button', { name: 'Move Casey earlier', exact: true })
-        .click();
-      await page
-        .getByRole('button', { name: 'Save participation', exact: true })
-        .click();
+      const earlier = button('Move Casey earlier');
+      const later = button('Move Casey later');
+      await earlier.press('Enter');
+      await expect(earlier).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(earlier).toBeDisabled();
+      await expect(later).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(later).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(later).toBeDisabled();
+      await expect(earlier).toBeFocused();
+      await page.keyboard.press('Enter');
+      await button('Save participation').press('Enter');
+      await expect(manage).toBeFocused();
       await expect(
         page.getByRole('button', { name: 'Cancel participation edit' }),
       ).toHaveCount(0);
@@ -224,6 +239,7 @@ for (const [engine, launcher] of Object.entries({
           'subset',
           'limit',
           'cascade order',
+          'keyboard focus on entry, reorder, cancel and save',
           'timeout configuration',
           'late policy',
           'decline advances',
@@ -241,16 +257,17 @@ for (const [engine, launcher] of Object.entries({
     await browser.close();
   }
 }
-await writeFile(
-  new URL('./evidence/participation-20261112.json', import.meta.url),
-  JSON.stringify(
-    {
-      date: '2026-11-12',
-      scope: 'local fictional browser and D1 journeys',
-      receipts,
-    },
-    null,
-    2,
-  ) + '\n',
-);
+if (process.env.FLINGS_EVIDENCE)
+  await writeFile(
+    process.env.FLINGS_EVIDENCE,
+    JSON.stringify(
+      {
+        date: new Date().toISOString().slice(0, 10),
+        scope: 'local fictional browser and D1 journeys',
+        receipts,
+      },
+      null,
+      2,
+    ) + '\n',
+  );
 console.log(JSON.stringify(receipts, null, 2));

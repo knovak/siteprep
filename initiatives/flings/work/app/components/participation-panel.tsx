@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 
 export type ParticipationActivity = {
@@ -41,6 +41,27 @@ export default function ParticipationPanel({
     ids: string[];
     revision: number;
   } | null>(null);
+  const manage = useRef<HTMLButtonElement>(null);
+  const focusAfterEdit = useRef<HTMLButtonElement | 'manage' | null>(null);
+  useLayoutEffect(() => {
+    const target = focusAfterEdit.current;
+    if (!target || disabled) return;
+    focusAfterEdit.current = null;
+    if (target === 'manage') {
+      manage.current?.focus();
+    } else if (target.disabled) {
+      // At either end, only the opposite move is available on this row.
+      target.parentElement
+        ?.querySelector<HTMLButtonElement>('button:enabled')
+        ?.focus();
+    } else {
+      target.focus();
+    }
+  }, [draft, disabled]);
+  function closeEditor() {
+    focusAfterEdit.current = 'manage';
+    setDraft(null);
+  }
   const answers = invitations.filter(
     (i) => i.activity === a.id && members.some((m) => m.id === i.member),
   );
@@ -65,9 +86,10 @@ export default function ParticipationPanel({
       revision,
     });
   }
-  function move(index: number, direction: number) {
+  function move(index: number, direction: number, button: HTMLButtonElement) {
     const ids = [...draft!.ids];
     [ids[index], ids[index + direction]] = [ids[index + direction], ids[index]];
+    focusAfterEdit.current = button;
     setDraft({ ...draft!, ids });
   }
   return (
@@ -90,6 +112,7 @@ export default function ParticipationPanel({
       )}
       {!draft ? (
         <Button
+          ref={manage}
           type="button"
           variant="outline"
           disabled={disabled}
@@ -114,7 +137,7 @@ export default function ParticipationPanel({
               allow_late: draft.limited && draft.late,
               member_ids: draft.ids,
             })
-              .then(() => setDraft(null))
+              .then(closeEditor)
               .catch(() => {});
           }}
         >
@@ -122,6 +145,7 @@ export default function ParticipationPanel({
             <legend>Participation for {a.title}</legend>
             <label className="choice">
               <input
+                autoFocus
                 type="checkbox"
                 checked={draft.limited}
                 onChange={(e) =>
@@ -242,7 +266,7 @@ export default function ParticipationPanel({
                             variant="outline"
                             disabled={index === 0}
                             aria-label={'Move ' + name + ' earlier'}
-                            onClick={() => move(index, -1)}
+                            onClick={(e) => move(index, -1, e.currentTarget)}
                           >
                             Earlier
                           </Button>
@@ -251,7 +275,7 @@ export default function ParticipationPanel({
                             variant="outline"
                             disabled={index === draft.ids.length - 1}
                             aria-label={'Move ' + name + ' later'}
-                            onClick={() => move(index, 1)}
+                            onClick={(e) => move(index, 1, e.currentTarget)}
                           >
                             Later
                           </Button>
@@ -268,11 +292,7 @@ export default function ParticipationPanel({
             )}
             <div className="actions">
               <Button type="submit">Save participation</Button>
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => setDraft(null)}
-              >
+              <Button type="button" variant="outline" onClick={closeEditor}>
                 Cancel participation edit
               </Button>
             </div>
