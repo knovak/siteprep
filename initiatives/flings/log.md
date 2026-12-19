@@ -520,3 +520,13 @@ the local browser scripts pass on Chromium only. This change is not on the
 Test site: the Sites hosting workflow was not available where it was made, so
 Test stays at version 21. No schema, access rule, stored data or production
 release changed. The other suggestions remain open.
+
+## 2026-12-19 — Test recovery across local restarts
+
+[Local recovery checks](notes/restart-20261219.html) passed for two D1
+runtime restarts, a separate JSON restore, rollback and retry of migration
+0011, and five backup variants in the organizer form. The restored
+participation settings survived reload at phone width. TypeScript and 191
+application tests passed. The hosted organizer route required sign-in.
+No hosted restore, message, deployment or audience change took place.
+Phase 6 and `verify-hosted-test` remain open.
