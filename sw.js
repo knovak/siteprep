@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v1797695736';
+const CACHE_VERSION = 'v1797697245';
 const ROOT_PATH = (() => {
   const { pathname } = new URL(self.registration.scope);
   return pathname.endsWith('/') ? pathname : `${pathname}/`;
