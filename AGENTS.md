@@ -134,6 +134,14 @@ following elements:
 - a distance visualization (`shared/distance_viz/distance_visualizer.md`)
 - a photo gallery (`shared/photo_gallery/photo_gallery.md`)
 
+### HTML lists
+
+Start every `<li>` on a new line in the HTML source so each item is easy to
+review in a diff. When adding or editing a list, apply this to all its items,
+including the first item and any nested items. This applies to every topic.
+Keep `<ul>` and `<ol>` opening and closing tags on separate lines from the
+items. Use source newlines only and preserve the rendered layout.
+
 ## Decks and sections
 
 ### New decks and sections
