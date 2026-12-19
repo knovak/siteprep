@@ -1,5 +1,6 @@
 """Native image/EXIF checks of the actual desktop-delivery downloads."""
 import json,hashlib,pathlib,zipfile,io
+import argparse
 import PIL
 from PIL import Image
 root=pathlib.Path(__file__).resolve().parent.parent/'evidence/delivery'
@@ -7,7 +8,11 @@ receipt=json.loads((root/'browser.json').read_text())
 assert all(r['pass'] for r in receipt['engines'])
 results=[]
 files=list(receipt['files'])
-if (root/'safari-native.json').exists():files += json.loads((root/'safari-native.json').read_text())['files']
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--include-archived-safari', action='store_true',
+                    help='Also decode the separate October 2026 native Safari sample')
+if parser.parse_args().include_archived_safari:
+    files += json.loads((root/'safari-native.json').read_text())['files']
 for row in files:
     if 'archive' in row:
         with zipfile.ZipFile(root/row['archive']) as archive:data=archive.read(row['member'])

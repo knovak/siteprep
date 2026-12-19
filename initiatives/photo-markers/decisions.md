@@ -72,7 +72,7 @@ The user does not need to select a library or runtime now. The browser-only WASM
 This records an implementation choice under the user's instruction that the
 approach is “for the implementation to discover,” not a new preference
 attributed to the user. Evidence is in
-[the measured receipt](notes/wasm-comparison-20261021.html).
+[the measured receipt](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/wasm-comparison-20261021.md).
 
 ### Alternatives considered
 
@@ -98,3 +98,22 @@ selected pipeline cannot meet font, offline-decoding, physical-device memory
 or export targets, or if the pinned codec's build/license maintenance becomes
 unsuitable. No reviewed functional requirement or supported-browser family
 has been removed.
+
+## 2026-12-19 — Do we need to wait for iPhone testing?
+
+**Desktop Safari is sufficient to keep the initiative moving.** The user
+asked for unattended tests and clarified that “testing on desktop safari
+would probably be all i need in terms of ios testing, to keep the initiative
+going”.
+
+Keep desktop Chrome and desktop Safari in the acceptance matrix. Use the
+Safari application for Safari results. Playwright WebKit remains useful
+for regression tests. Retire the physical-device prerequisite from Phase 5
+and graduation preparation. Requiring a separate iPhone run would provide
+direct evidence of device behavior but would hold up work for access to
+hardware.
+
+Chrome and Safari on iOS remain intended targets. We have no results for
+Files retrieval, touch, disconnection, timing or memory on a physical iPhone.
+Report those limits when describing compatibility. Desktop accessibility,
+performance, file checks and release authorization remain separate.

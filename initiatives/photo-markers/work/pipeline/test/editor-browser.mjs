@@ -1,3 +1,4 @@
+import checkBrowserLaunch from '../../../../../scripts/check_browser_launch.cjs';
 import { chromium, webkit } from "../../../../../node_modules/playwright/index.mjs";
 import AxeBuilder from "../../../../../node_modules/@axe-core/playwright/dist/index.mjs";
 import assert from "node:assert/strict";
@@ -5,6 +6,7 @@ import { createServer } from "node:http";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { resolve, extname } from "node:path";
 import { createHash } from "node:crypto";
+checkBrowserLaunch();
 const root = resolve(import.meta.dirname, "..");
 const evidence = resolve(root, "evidence/editor"); await mkdir(evidence, { recursive: true });
 const types = { ".js": "text/javascript", ".html": "text/html", ".css": "text/css", ".wasm": "application/wasm" };

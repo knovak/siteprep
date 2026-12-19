@@ -1,9 +1,11 @@
+import checkBrowserLaunch from '../../../../../scripts/check_browser_launch.cjs';
 import { chromium, webkit } from "../../../../../node_modules/playwright/index.mjs";
 import { createServer } from "node:http";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { resolve, extname } from "node:path";
 import { execFileSync } from "node:child_process";
 import opentype from "opentype.js";
+checkBrowserLaunch();
 const root = resolve(import.meta.dirname, "..");
 const path = new opentype.Path();
 path.moveTo(0, 0);
