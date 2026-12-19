@@ -11,14 +11,15 @@
 - Unattended Safari, Chromium and WebKit tests passed in GitHub Actions.
   Desktop Safari also produced 14 verified images locally, including 11
   saved after the local server stopped.
-- Chrome kept keyboard focus and preserved skipped retries after a discard.
-  Only the two selected records appeared in the downloaded ZIP.
+- At 200% in Safari and 400% in Chrome, activating an invalid CSV record
+  now focuses its correction field. Both browsers cleared download prompts
+  after discard. All 69 local tests passed.
 
 ## Remaining work
 
-Finish the desktop keyboard, zoom, screen-reader and memory checks before
-preparing the standalone release. Desktop Safari satisfies the current
-testing requirement for iOS.
+Review the Linux browser memory samples. Finish the desktop keyboard,
+zoom and screen-reader checks before preparing the standalone release.
+Desktop Safari satisfies the current testing requirement for iOS.
 
 ## Optional later
 
