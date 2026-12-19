@@ -30,6 +30,21 @@ try{for(const[engine,launcher]of[['chromium',chromium],['webkit',webkit]]){
     await page.locator('#inherit').click();assert.match(await page.locator('[data-record="0002"]').textContent(),/donut/);
     await page.locator('[data-record="0001"]').click();await page.locator('#edit-field').selectOption('shape_color');await page.locator('#edit-value').fill('red');await page.locator('#apply-edit').click();await page.locator('#exclude').click();assert.equal(await page.locator('[data-record="0003"]').count(),1);
     row.cases.push('Invalid CSV values block; explicit exclusion/correction/restoration preserves IDs; row override inheritance; imported HTML stays text');
+    // Start with a valid preview. Removing it used to scroll the focused
+    // record offscreen in the single-column layout.
+    await page.setViewportSize({width:430,height:900});
+    await paste('title,date\nWinter,2026-11-01\nAutumn,2026-11-31');
+    await page.locator('#row-preview').waitFor();
+    await page.locator('[data-record="0002"]').press('Enter');
+    assert.equal(await page.locator(':focus').getAttribute('id'),'edit-field');
+    assert.match(await page.locator('#detail-summary').textContent(),/calendar date/);
+    assert(await page.locator('#edit-field').evaluate(field => {
+      const rect = field.getBoundingClientRect();
+      return rect.top >= 0 && rect.bottom <= innerHeight;
+    }));
+    await page.locator('#row-detail').screenshot({path:resolve(out,engine+'-row-correction.png')});
+    await page.setViewportSize({width:1280,height:900});
+    row.cases.push('Keyboard activation of an invalid record focuses the visible correction field at 430px');
     await paste(fixture);assert.match(await page.locator('#review-summary').textContent(),/10 valid/);assert.equal(await page.locator('#review-list button').count(),10);
     const start=performance.now();await page.locator('#batch-generate').click();await idle();row.tenRowMs=performance.now()-start;assert.match(await page.locator('#batch-progress').textContent(),/^Finished/);assert.equal(downloads,0);
     const zip=await download(page.getByRole('button',{name:'Download ZIP',exact:true}).first(),`${engine}-ten.zip`);const entries=unzipSync(zip.bytes),manifest=JSON.parse(strFromU8(entries['manifest.json']));assert.equal(manifest.files.length,10);
@@ -43,6 +58,7 @@ try{for(const[engine,launcher]of[['chromium',chromium],['webkit',webkit]]){
     await page.locator('[data-part="1"]').getByRole('button',{name:'I saved this part',exact:false}).press('Enter');
     assert.equal(await page.locator(':focus').getAttribute('id'),'part-summary-1');
     assert.equal(await page.locator('[data-part="1"]').getByRole('button',{name:'Download ZIP',exact:true}).isDisabled(),true);assert.equal(await page.locator('[data-output="0001"]').getByRole('button',{name:'Download JPEG',exact:true}).isDisabled(),true);
+    assert.match(await page.locator('#batch-progress').textContent(),/^No JPEGs or ZIPs remain/);
     const report=await download(page.locator('#run-report'),`${engine}-report.json`);const final=JSON.parse(report.bytes);assert.equal(final.rows.length,10);assert(final.rows.every(r=>r.availability==='user reported saving'));assert.equal(final.retainedBytes,0);assert.equal(final.parts[0].number,1);assert(final.peakAccountedBytes<=50*1024*1024);
     row.cases.push('Shared edits retain old-run label; explicit save acknowledgement releases part and individual URLs; lightweight report retains outcomes and original part assignment');
     // Start with known cached assets, then block all network while importing and generating.

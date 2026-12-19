@@ -155,7 +155,7 @@ async function generate(retry = false) {
     $("download").href = url; $("download").download = snapshot.filename;
     currentLabel(); $("progress").textContent = snapshot.revision === revision ? "Verified. Your JPEG is ready to download." : "Verified previous settings. Current edits are shown in the draft.";
   } catch (e) {
-    if (attempt === generation) { snapshot.failed = true; showError(e, true); $("progress").textContent = "Generation did not finish. Previous results remain available."; }
+    if (attempt === generation) { snapshot.failed = true; showError(e, true); $("progress").textContent = result ? "Generation did not finish. The previous JPEG is still available." : "Generation did not finish. Retry the frozen settings or edit them and generate again."; }
   } finally {
     if (attempt === generation) { busy = false; controls(); scheduleDraft(); }
   }
@@ -168,7 +168,19 @@ $("cancel").addEventListener("click", () => {
 });
 $("retry").addEventListener("click", () => generate(true));
 $("prepare").addEventListener("click", prepare);
-$("discard").addEventListener("click", () => { discard(); $("generate").focus(); });
+$("discard").addEventListener("click", () => {
+  discard();
+  if (busy) {
+    $("cancel").focus();
+  } else if (frozen?.failed) {
+    $("progress").textContent = "Previous JPEG discarded. Retry keeps the frozen settings and timestamp.";
+    $("retry").focus();
+  } else {
+    $("progress").textContent = "JPEG discarded. Generate a new one to download it.";
+    $("frozen").textContent = "";
+    $("generate").focus();
+  }
+});
 $("local-font").addEventListener("change", async (event) => {
   const file = event.target.files[0]; if (!file) return;
   clearError(); ready = false; controls(); $("runtime").textContent = "Checking local font…";

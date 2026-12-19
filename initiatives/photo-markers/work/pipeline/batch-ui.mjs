@@ -68,7 +68,12 @@ function review(){
   view=reviewRows(imported.rows,shared(),{fonts});
   $('review-summary').textContent=`${view.filter(r=>!r.excluded&&!r.error).length} valid · ${view.filter(r=>!r.excluded&&r.error).length} need correction · ${view.filter(r=>r.excluded).length} excluded`;
   const nodes=view.map(row=>{
-    const b=button(`${row.id} · ${row.input.title||'Untitled'} · ${row.excluded?'Excluded':row.error?'Needs correction':row.settings.shape}` ,()=>select(row.id));
+    const b=button(`${row.id} · ${row.input.title||'Untitled'} · ${row.excluded?'Excluded':row.error?'Needs correction':row.settings.shape}`, () => {
+      // The preview disappears on invalid rows. Its removal can move the
+      // focused row offscreen, especially when the two columns stack.
+      select(row.id);
+      if (row.error) $('edit-field').focus();
+    });
     b.dataset.record=row.id;b.classList.toggle('selected',row.id===selected);b.setAttribute('aria-pressed',String(row.id===selected));
     const detail=document.createElement('span');detail.className='hint';detail.textContent=row.error||`${row.filename} · ${row.settings.timestamp.local} ${row.settings.timestamp.offset} · ${row.settings.timestamp.timezone}`;b.append(document.createElement('br'),detail);return b;
   });$('review-list').replaceChildren(...nodes);
@@ -82,7 +87,7 @@ async function select(id){
   $('exclude').textContent=row.excluded?'Restore record':'Exclude record';
   $('row-settings').textContent=JSON.stringify({effective:row.settings||row.input,CSV:row.values,edits:row.edits,unused:row.unused||[]},null,2);editValue();
   const seq=++previewSequence;$('row-preview').hidden=true;
-  if(!ready||batch.active||row.error){$('row-preview-status').textContent=row.error||'Preview available when generation is idle.';return;}
+  if(!ready||batch.active||row.error){$('row-preview-status').textContent=row.error?'Correct the record to see a draft.':'Preview available when generation is idle.';return;}
   $('row-preview-status').textContent='Preparing draft…';
   try{const {image}=await pipeline.preview(row.settings);if(seq!==previewSequence||batch.active)return;$('row-preview').getContext('2d').putImageData(image,0,0);$('row-preview').hidden=false;$('row-preview-status').textContent='Draft · provisional time and settings, not a verified JPEG.';}
   catch(e){if(seq===previewSequence)$('row-preview-status').textContent=e.message;}

@@ -126,7 +126,10 @@ try {
         row.cases.push(`No horizontal overflow or detected axe violation at ${width}px`);
       }
       await page.locator("#discard").click(); assert.equal(await page.locator("#result").isVisible(), false); assert.equal(await page.locator("#download").getAttribute("href"), null);
-      row.cases.push("Explicit discard removes the result and download URL");
+      assert.match(await page.locator("#progress").textContent(), /^JPEG discarded/);
+      assert.equal(await page.locator("#frozen").textContent(), "");
+      assert.equal(await page.locator(":focus").getAttribute("id"), "generate");
+      row.cases.push("Explicit discard clears the result, URL and download prompt and returns focus to Generate");
       assert.deepEqual(row.pageErrors, []);
       await context.close();
       const recovery = await browser.newContext(); const rp = await recovery.newPage();

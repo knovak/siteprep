@@ -29,6 +29,29 @@ with the final report by run, part, row ID, filename, size and SHA-256.
 The ordinary delivery verifier excludes October's Safari files by default.
 Use `--include-archived-safari` only to reproduce that historical total.
 
+## Keyboard and memory evidence
+
+The batch job saves a screenshot of the correction panel for each engine
+under `batch/<engine>-row-correction.png`. With a 430-pixel viewport,
+Enter on an invalid date must move focus to the visible field selector.
+The editor and batch jobs also check the status after releasing output.
+
+On Linux, `test/process-memory.mjs` samples resident memory during the
+delivery job. Each engine in `delivery/browser.json` records
+`memory.samples` and `memory.peak`. Samples include elapsed milliseconds,
+process count and the sum of resident memory in KiB. The sampler uses
+`ps` every 250 ms and at labeled checkpoints for the 4096-pixel export,
+three ten-row batches, the 100-row batch and cancellation. The initial
+sample follows the warm-up exports.
+
+Playwright starts one browser process group at a time. The sampler counts
+that child and its descendants, excluding Node and the process listing.
+Missing or ambiguous roots fail the Linux run. Other platforms record a
+skip. Shared pages may count more than once, short peaks can fall between
+samples and processes with a new parent may drop out. Compare the samples
+after each discard separately from the application's 50 MiB limit on
+retained compressed output. An RSS reading alone cannot prove a leak.
+
 ## Desktop Safari
 
 After the pipeline build, `python3 test/safari.py --serve` prints a one-time
