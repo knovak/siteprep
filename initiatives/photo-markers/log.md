@@ -63,3 +63,13 @@ outline color errors to the correct field. The batch page kept keyboard
 focus and preserved skipped retries after a discard. The downloaded ZIP
 contained only the two selected records. Both passed independent JPEG and
 EXIF checks. Phase 5 remains open for the remaining desktop checks.
+
+## 2026-12-19 — Desktop zoom and output availability
+
+[Keyboard checks](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/desktop-zoom-20261219.md)
+passed for the revised correction and discard paths in Safari at 200% and
+Chrome at 400%. The editor preserves a pending retry when an older result
+is discarded. The batch report preserves prior save acknowledgements.
+All 69 local tests passed. Added process memory sampling to the Linux
+delivery job. Phase 5 remains open for a real screen reader, the remaining
+desktop coverage and review of memory measurements.
