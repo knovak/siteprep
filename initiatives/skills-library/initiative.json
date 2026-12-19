@@ -30,6 +30,33 @@
       "effort": "medium",
       "advances_stage": true,
       "blocked_by": "todo:critique-plan"
+    },
+    {
+      "id": "test-chatgpt",
+      "title": "Test the temporary skill in ChatGPT web and verify cleanup (P4a)",
+      "state": "blocked",
+      "value": "high",
+      "effort": "medium",
+      "advances_stage": false,
+      "blocked_by": "todo:prepare-portable-pilot"
+    },
+    {
+      "id": "test-claude",
+      "title": "After ChatGPT passes, test Claude web and verify cleanup (P4b)",
+      "state": "blocked",
+      "value": "high",
+      "effort": "medium",
+      "advances_stage": false,
+      "blocked_by": "todo:test-chatgpt"
+    },
+    {
+      "id": "try-gemini",
+      "title": "Only after Claude passes, try Gemini web and record a pass or reason for omission (P4c)",
+      "state": "blocked",
+      "value": "low",
+      "effort": "medium",
+      "advances_stage": false,
+      "blocked_by": "todo:test-claude"
     }
   ]
 }

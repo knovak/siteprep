@@ -143,3 +143,34 @@ is enough to redirect this proposal; no justification is required.
 - Private backup and cross-device synchronization are outside the initial
   library. Revisit B if those become requirements; creating that repository
   and choosing its access would need a separate user instruction.
+
+## 2026-12-19 — Which installations should the pilot test, and in what order?
+
+**Test ChatGPT first, Claude second and Gemini only after Claude works.**
+Ken chose ChatGPT first “since I have the most usage available there.”
+The intended recipient uses the web or desktop app. Start on the web and
+record desktop results separately.
+
+Use the existing accounts. Ken wants the agent to handle setup, run the
+tests and remove its temporary skill after each run. Give each copy a fresh
+name. Keep the original description for the first trial so we can tell
+whether the released wording helps the assistant select the skill.
+
+### Alternatives considered
+
+| Approach | What it tells us | Limit |
+|---|---|---|
+| Temporary copy in an existing account | Tests upload, selection, file handling and removal alongside other skills | Existing skills or account settings can affect selection |
+| Separate accounts | Would reproduce a new user's starting point | No spare accounts are available |
+| Fresh CLI projects | Useful for repeating local checks | They skip the recipient's upload and download steps |
+
+### What remains open
+
+- ChatGPT and Claude must each pass. If Claude stalls, leave its result
+  open and skip Gemini. Major Gemini errors can end the Gemini trial
+  without delaying the other two. Record any omission and its reason.
+- Test a different description separately if selection is ambiguous.
+  A renamed copy alone cannot prove the exact release works.
+- CLI installs and Antigravity are optional. The [test plan](test-plan.html)
+  defines success for each product. Paid evaluations and publication
+  still require separate authorization.

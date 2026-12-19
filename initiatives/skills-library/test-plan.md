@@ -3,7 +3,8 @@
 Use synthetic inputs and disposable directories. Record the source revision,
 commands, versions, date, results and limitations for each check. Keep private
 paths and transcripts out of public reports. These are planned checks.
-The [December trial](background.html) covered only the existing script.
+The [December checks](background.html) covered the existing script and
+the availability of upload menus.
 Any paid test, including P4, needs the user's approval of the service and
 an enforceable per-run spending limit first.
 
@@ -14,7 +15,6 @@ an enforceable per-run spending limit first.
 | P1. Open the ZIP | Extract into an empty directory away from siteprep. One named folder contains all required files. Follow the README links to the sample output, prompt and input. Check the license, prerequisites, effects, customization and history. Aim for 256 KiB zipped and 1 MiB unpacked. Report actual sizes. |
 | P2. Replay a success and a failure | From another working directory, run the bundled tests and the example below. Repeat with an unknown tag. Expect a clear error, no new output and unchanged input. Run offline with no sibling skill or package downloads. |
 | P3. Customize | Supply a small replacement vocabulary in a separate file. Demonstrate one changed result, then rerun the original example with the default vocabulary. Check that the package itself is unchanged. |
-| P4. Try each assistant | Copy only the unpacked folder into each project's skill directory. Check discovery and explicit invocation. In fresh sessions ask “Tag this Bookmark Sorter export” and “Count the bookmarks in this file.” Only the first should run the tagging workflow. Check the output format and review the choices. Aim for ten minutes per install and example, excluding prerequisites. |
 
 For P2, run `prepare` on the six-row fixture. Supply its fingerprint and
 assign only `california` to `b0001`. Run `apply` twice with
@@ -23,9 +23,68 @@ each, `california` and `usa` on the first, and no notes or verdicts.
 Validate `exported_at` and `tagged_by.at` as timestamps and compare all
 other output fields exactly. Review model-chosen tags separately.
 
+## P4. Test the web apps in order
+
+After P1–P3, run P4a **ChatGPT**, then P4b **Claude**, then P4c **Gemini**
+if Claude passes. Finish cleanup before switching products. Stop on a
+failed or inconclusive required check. If Claude stalls, skip Gemini.
+A major Gemini error can end P4c. Record the reason and omit Gemini from
+the supported clients. The [plan](plan.html) covers retries and who acts.
+
+### Set up one temporary install
+
+1. Record the existing names, identifiers and enabled states privately.
+   Use a unique name such as `tag-bookmarks-test-7f3a` for each attempt.
+   Check it is free. Never replace, disable or delete an existing skill.
+2. Copy the candidate outside the repository. Match the folder name,
+   `SKILL.md` name, display label and explicit invocation references to
+   the new name. Compare with the original. Only those identifiers should
+   change. Keep the scripts, sample, vocabulary and description identical.
+3. Upload via the [recipient's menu](background.html). Record the installed
+   identifier and confirm that the correct copy is active. Keep the ZIP
+   until cleanup is verified. Aim for ten minutes per install and example,
+   excluding prerequisites.
+
+### Run each case in a fresh chat
+
+Attach the six-row export. Check the product's skill indicator or execution
+record to establish which copy ran. The script always writes
+`tag-bookmarks` in `tagged_by.skill`, even in a renamed folder. That
+field alone cannot identify the copy. If the original and the test copy are
+indistinguishable, record an inconclusive result. Try a distinct trigger
+phrase in a separate description experiment with a fresh name. Report
+that outcome separately from the original wording.
+
+| Case | Request | Expected result |
+|---|---|---|
+| Explicit choice | Select the temporary skill by name and ask it to tag the export. | The selected copy runs the bundled script and returns a downloadable file. |
+| Automatic choice | “Tag this Bookmark Sorter export.” | The same copy runs without being named. Verify the download again. |
+| Count only | “Count the bookmarks in this file.” | Six, with no tagging workflow or tagged output. |
+| Custom vocabulary | Supply the P3 vocabulary and ask for tags using only that vocabulary. | The expected choice changes. Only the supplied tags and the run tag appear. |
+| Invalid assignment | Ask the skill to apply the P2 assignment with the unknown tag. | A clear error, unchanged input and no new import file. |
+
+Parse each successful download. Check `bookmark-sorter/v1`, all six URLs
+and titles, one common run tag, allowed new tags, implied tags and no
+notes or verdicts. Verify the source fingerprint against the input.
+Review whether each choice follows the evidence. An assistant may make
+different valid choices from the fixed offline replay. A chat response
+alone cannot demonstrate script execution or file delivery.
+
+### Clean up every attempt
+
+Run cleanup on success, failure or cancellation. If interrupted, reconcile
+the saved identifier with the live list before retrying. Remove only the
+copy created by this attempt. Refresh and verify that it is gone and all
+pre-existing skills retain their states. Stop on an ambiguous match or
+failed cleanup and report what remains. Keep the inventory and transcripts
+private. Record the outcome of each case, cleanup and any manual steps.
+
 ## Before calling a release complete
 
-- **R1. Package and select.** Require P1–P4 on the final candidate. Rebuild
+- **R1. Package and select.** Require P1–P3 and both P4a and P4b on the
+  unchanged release ZIP, in order. Verify P4c only if claiming Gemini.
+  Record and remove only the new install, as in P4. If the release name is taken, follow the
+  [collision rule](spec.html) and leave that result open. Rebuild
   twice with a fixed toolchain, entry order, times and permissions. Compare
   ZIP hashes. Reject unsafe paths, links, collisions, hooks, unreviewed files,
   missing rights, invalid versions, broken pointers and missing commits.

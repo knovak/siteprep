@@ -14,9 +14,12 @@ and Node.js, without a mailbox, a paid model call or access to siteprep.
   its input and the prompt. It explains what the skill reads, writes and needs.
 - **Try it independently.** Unzip one folder, replay the example with supplied
   tag choices, reject a bad tag and rerun the tests after a customization.
-- **Check it in two assistants.** In fresh Codex and Claude Code projects,
-  ask each to tag the sample. Record what it actually did, including whether
-  it avoided tagging when asked only for a count.
+- **Test the web experience.** Try ChatGPT first and Claude second. Require
+  both to select the skill for tagging, leave a count request alone and
+  return an importable file for the tagging request. Remove each temporary
+  install and verify existing skills are unchanged.
+- **Try Gemini only after Claude passes.** Omit Gemini if Claude stalls
+  or Gemini has major errors. List support only for clients that passed.
 
 ## First public release
 

@@ -23,3 +23,10 @@ after critique now packages tag-bookmarks. The background records an isolated
 script trial and distinguishes personal imports, plugin uploads and managed
 distribution. Deferred shared code, optional installers and comparative model
 runs. Kept the release decisions, planned stage and paid evaluation blocker.
+
+## 2026-12-19 — Sequence the web tests in PR #739
+
+Recorded Ken's decision and added ordered tasks after the offline pilot.
+Documented the upload controls observed in three web apps, Google's file
+requirements, temporary skill cleanup and the conditions for skipping Gemini.
+No assistant installation, model trial or release took place.

@@ -38,12 +38,22 @@ needs Node.js and local files. Someone working in a text-only chat can read
 the tagging rules, but generating and checking the import file requires the
 script.
 
-Install the same unpacked folder under `.agents/skills/` for Codex and
-`.claude/skills/` for Claude Code in separate, empty projects. Test each
-with a fresh session. Record product, version, date, install method, required
-permissions, outcome and limitations. Advertise only routes that pass.
-The [compatibility research](background.html) explains why desktop import,
-web uploads and managed workspaces each need their own trial.
+### What counts as support
+
+Start with one ZIP. Use the [ordered web tests](test-plan.html) on ChatGPT,
+then Claude, then optionally Gemini. Test the actual upload, selection,
+script execution, download and removal in each client. Record the date,
+product, version if visible, install method, permissions and limitations.
+Use a separate package only if a reproducible incompatibility requires it.
+Generate it from the same source and identify exactly which file passed.
+
+Use temporary names for repeat trials. Keep scripts, vocabulary and the
+default description unchanged. Test other descriptions separately.
+Before advertising a release, verify its unchanged ZIP on each claimed
+route when the original name is free. If an existing installation would
+be replaced, leave it alone and report the exact install as unverified.
+The [compatibility review](background.html) distinguishes app uploads,
+desktop clients, project folders and managed workspaces.
 
 ## Where changes go
 
@@ -84,7 +94,8 @@ a release, tag a version or publish to the mirror.
 1. On Ken's request, choose a reviewed source commit with the version and
    dated changelog already set. Use `major.minor.patch` for breaking changes,
    compatible additions and fixes. Build the ZIP from that commit and verify
-   the unpacked example, license, permissions and both local installs.
+   the unpacked example, license, permissions and required ChatGPT and
+   Claude web results. Include Gemini only if it passed.
 2. Update only the chosen skill in `knovak/skills`. Tag the mirror commit
    `skill-<name>-v<version>` and attach `<name>-<version>.zip` to that release.
    Fetch the files and compare them to the tested folder and ZIP hash.

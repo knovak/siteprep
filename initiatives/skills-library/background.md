@@ -1,5 +1,32 @@
 # Background
 
+## Web upload findings, 19 December 2026
+
+The signed-in web interfaces offered all three upload options below.
+We inspected the menus only. No file was submitted. These observations
+do not establish which ZIPs load, whether the included script runs or
+whether a recipient can retrieve a valid file.
+
+| Product | Observed route | What to verify with the pilot |
+|---|---|---|
+| [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) | Plugins → Skills → Add → Upload from your computer | Check the scan result and the installed skill. Availability depends on the account and client. Test the skill upload separately from plugin import. |
+| [Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | Customize → Add → Upload plugin | The dialog also accepts a skill ZIP. Check code execution and file creation, then verify the [named folder layout](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills). Disable the test copy before deleting it. |
+| [Gemini](https://support.google.com/gemini/answer/17094296) | Customize → Skills → Create → Upload | Google accepts a ZIP or folder with a root `SKILL.md` on web and Mac. Check that the upload preserves the helper and vocabulary. |
+
+Gemini limits skill files to 100 MB and disallows external web requests
+from scripts. The bookmark helper works offline. Google lists `.js` and
+`.json` as supported and leaves `.mjs` unspecified. Check that the client
+can run the bundled Node.js module and return its output. Try the common
+archive first. A major failure can end the optional Gemini trial.
+
+### Other Google installation routes
+
+The [Antigravity app](https://antigravity.google/docs/skills/) discovers
+unpacked folders under `.agents/skills/` in a project. Use a disposable
+project for isolation. [Remote agents](https://antigravity.google/docs/remote-agents/)
+also support personal skill folder uploads (up to 2 MiB and 100 files).
+These are documented options only. Neither establishes Gemini web support.
+
 ## What carries across products, 16 December 2026
 
 **Share a self-contained skill first.** Many products read the same skill

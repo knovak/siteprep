@@ -14,15 +14,48 @@ These steps describe future work.
    under `work/`, correct checkout-specific paths, supply the example and
    complete the README and release files. Run P1–P3 outside siteprep. Move
    to `building` with this first implementation.
-3. **Try both installs** (P4). Use fresh Codex and Claude Code projects.
-   A missing runtime leaves that result open. Fix packaging issues before
-   investing in an installer.
 
 Keep prototype work within `initiatives/skills-library/` and put dated
 results in `notes/`. The candidate is disposable. No registry, publication
 simulator or paid comparison is needed to try it.
 
-## 2. Share one version and improve it
+## 2. Test the recipient's workflow
+
+Use the web apps in order, one at a time. Start each row only when the
+previous required check has passed, including cleanup. The [test plan](test-plan.html)
+defines each check. Use the same candidate and six synthetic bookmarks.
+
+| Order | Task | When to run |
+|---|---|---|
+| 1. ChatGPT web | P4a · `test-chatgpt` | Start after P1–P3. Ken has the most usage available here. Fix packaging and instructions before trying Claude. |
+| 2. Claude web | P4b · `test-claude` | Start after ChatGPT passes. If Claude stalls, record the obstacle. Gemini can be dropped entirely, even if Claude later recovers. |
+| 3. Gemini web | P4c · `try-gemini` | Start only after Claude passes. If the ZIP, script or output has major problems, document the failure and drop Gemini from this release. |
+
+Keep a failed required task open. If Gemini is dropped, record why
+and retire the optional task without marking the product as supported.
+If the candidate changes, repeat affected
+checks in order, starting with the offline tests and ChatGPT for any
+shared change. Never carry a pass across an untested package change.
+
+### Who does the work
+
+The agent prepares the examples, inventories existing skills, uploads a
+uniquely named copy, runs fresh chats, checks the downloaded files and
+removes the copy. Repeat with the existing accounts. No extra accounts,
+real bookmarks, assistant CLIs or publishing credentials are needed.
+Keep account tests out of routine builds. If a scheduled run lacks access
+to a signed-in app, record the pending step for an interactive session.
+
+Involve Ken only for a sign-in or account action the agent cannot complete,
+a permission only he can grant, or a separately billed test. Before spending
+anything extra, obtain approval of the service and an enforceable per-run
+limit. An unavailable optional product can be omitted.
+
+Check desktop apps separately before claiming desktop support. Defer
+Antigravity and developer CLIs until there is demand for those routes.
+See the [upload findings](background.html) and [decision](decisions.html).
+
+## 3. Share one version and improve it
 
 Prepare a separate, authorized integration PR. Transfer the reviewed changes
 to the canonical skill and remove the temporary copy. Add the initially empty
@@ -37,7 +70,7 @@ separate authorization. Release only on request and check actual delivery
 with R3. Then reproduce one problem with fake data, improve the skill through
 a PR and verify the original download stays unchanged.
 
-## 3. Expand when an example needs it
+## 4. Expand when an example needs it
 
 | When | Next experiment | What to learn |
 |---|---|---|
