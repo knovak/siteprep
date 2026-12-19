@@ -54,7 +54,13 @@ load. Preparation failure offers Retry. Local TTF/OTF loading is bounded before
 reading the file and retains earlier immutable font keys. Errors are announced
 and focus goes to a correction button for the affected setting, or to the
 summary for runtime errors. The correction button opens hidden advanced fields
-when needed. Fields remain editable and previous results stay available.
+when needed. A color error targets the exact color field, including Outline
+color, which has a separate Outline width control. Fields remain editable
+and previous results stay available.
+
+Keyboard focus follows Generate or Retry to Cancel and, on success, to
+Download JPEG. If the user moves to another field while rendering, a
+successful export leaves focus there.
 Cancel terminates the worker; retry restores it from retained
 assets and the frozen job. Status and controls stay available while encoding.
 

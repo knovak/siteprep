@@ -8,6 +8,8 @@ let imported=null,selected=null,ready=false,revision=0,frozenRevision=0,fontSequ
 const fonts=['noto-bold'];let auxiliaryURL=null;
 const pipeline=new ExportPipeline({onProgress:({stage,rowId})=>{if(batch.active)$('batch-progress').textContent=`Record ${rowId}: ${stage}…`;}});
 const batch=new BatchRun(pipeline,{onChange:renderOutput});
+// A new run creates new row objects even when it reuses the same record numbers.
+const skippedRetries = new WeakSet();
 const labels={shape:'Shape',size:'Image side (256–4096)',timezone:'Timezone',font:'Font key',outline_width:'Outline width (auto / 0–64)',background_color:'Background',shape_color:'Ring / star',center_color:'Center',text_color:'Title color',outline_color:'Outline color'};
 for(const key of [...Object.keys(defaults).filter(k=>k!=='title'),'timezone']){
   const wrap=document.createElement('div'),label=document.createElement('label');label.htmlFor=`batch-${key}`;label.textContent=labels[key];
@@ -28,14 +30,37 @@ function downloadText(name,text,type='application/json'){
   if(auxiliaryURL)URL.revokeObjectURL(auxiliaryURL);
   auxiliaryURL=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=auxiliaryURL;a.download=name;a.click();
 }
-function button(label,handler,disabled=false){const b=document.createElement('button');b.type='button';b.textContent=label;b.className='secondary';b.disabled=disabled;b.addEventListener('click',()=>{clearError();Promise.resolve().then(handler).catch(error);});return b;}
+function button(label, handler, disabled = false) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = label;
+  b.className = 'secondary';
+  b.disabled = disabled;
+  b.addEventListener('click', async () => {
+    clearError();
+    const summary = document.activeElement === b && b.getAttribute('aria-describedby');
+    try {
+      await handler();
+      // Releasing a ZIP may redraw the list once for each member. Focus its
+      // final status after the original action disappears, not between redraws.
+      if (summary && !b.isConnected) $(summary)?.focus();
+    } catch (e) { error(e); }
+  });
+  return b;
+}
 function controls(){
+  const focused = document.activeElement;
   $('batch-generate').disabled=!ready||batch.active||!imported||!view.some(r=>!r.excluded)||view.some(r=>!r.excluded&&r.error);
   $('batch-cancel').hidden=!batch.active;
   for(const id of ['batch-resume','batch-package','discard-all','run-report'])$(id).disabled=batch.active||!batch.id;
   $('export-settings').disabled=!imported;
   $('batch-local-font').disabled=!ready||batch.active;
   for(const id of ['csv-file','import-text'])$(id).disabled=batch.active||!!batch.retained;
+  // Follow the initiating button as it becomes unavailable. Leave other edits alone.
+  if (batch.active && ['batch-generate', 'batch-resume', 'batch-package'].includes(focused.id))
+    $('batch-cancel').focus();
+  else if (!batch.active && focused === $('batch-cancel'))
+    $('batch-resume').focus();
 }
 function review(){
   revision++;previewSequence++;
@@ -68,6 +93,11 @@ function importSource(source){
   const next=parseCSV(source);imported=next;selected=next.rows[0].id;
   $('import-summary').textContent=`${next.rows.length} records imported · ${next.ignored} physical empty lines ignored. Record IDs stay fixed.`;review();
 }
+function describeOutput(wrap, text, id) {
+  text.id = id;
+  text.tabIndex = -1;
+  for (const control of wrap.querySelectorAll('button, input')) control.setAttribute('aria-describedby', id);
+}
 function renderOutput(){
   controls();if(!batch.id)return;
   $('batch-progress').textContent=batch.active?`Record ${batch.current||'…'} · ${batch.rows.filter(r=>r.status==='verified').length}/${batch.rows.filter(r=>r.status!=='excluded').length} verified`:batch.message;
@@ -76,20 +106,35 @@ function renderOutput(){
   $('part-list').replaceChildren(...batch.parts.map(part=>{
     const wrap=document.createElement('div');wrap.className='inset part';const text=document.createElement('p');text.textContent=`Part ${part.number} · ${part.rows.length} JPEGs · ${(part.size/1024).toFixed(1)} KiB · ${part.availability}`;wrap.append(text);
     for(const [label,action]of [['Download ZIP',()=>fileDownload(part,'application/zip')],['I saved this part — release copies',()=>batch.releasePart(part.number,'user reported saving')],['Discard part',()=>batch.releasePart(part.number,'discarded')]])wrap.append(button(label,action,batch.active||!part.bytes));
+    describeOutput(wrap, text, 'part-summary-' + part.number);
     wrap.dataset.part=part.number;return wrap;
   }));
   $('output-list').replaceChildren(...batch.rows.map(row=>{
     const wrap=document.createElement('div');wrap.className='output-row';wrap.dataset.output=row.id;
     const text=document.createElement('p');text.textContent=`${row.id} · ${row.filename||'Excluded invalid record'} · ${row.status} · ${row.availability}${row.part?' · part '+row.part:''}${row.error?' · '+row.error:''}`;wrap.append(text);
-    if(['failed','cancelled'].includes(row.status)){const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.value=row.id;check.checked=true;check.name='retry-row';label.append(check,document.createTextNode(' Retry this frozen record'));wrap.append(label);}
+    if (['failed', 'cancelled'].includes(row.status)) {
+      const label = document.createElement('label'), check = document.createElement('input');
+      check.type = 'checkbox';
+      check.name = 'retry-row';
+      check.value = row.id;
+      check.checked = !skippedRetries.has(row);
+      check.disabled = batch.active;
+      check.addEventListener('change', () => {
+        if (check.checked) skippedRetries.delete(row);
+        else skippedRetries.add(row);
+      });
+      label.append(check, document.createTextNode(' Retry this frozen record'));
+      wrap.append(label);
+    }
     if(row.status==='verified'){
       wrap.append(button('Download JPEG',()=>fileDownload(row,'image/jpeg'),batch.active||!row.bytes));
       if(row.bytes)wrap.append(button('I saved this JPEG — release copy',()=>batch.releaseRow(row.id,'user reported saving'),batch.active),button('Discard JPEG',()=>batch.releaseRow(row.id,'discarded'),batch.active));
     }
+    describeOutput(wrap, text, 'record-summary-' + row.id);
     return wrap;
   }));
 }
-function fileDownload(item,type){const a=document.createElement('a');a.href=batch.downloadURL(item,type);a.download=item.filename;a.click();renderOutput();}
+function fileDownload(item,type){const a=document.createElement('a');a.href=batch.downloadURL(item,type);a.download=item.filename;a.click();}
 async function prepare(){
   $('batch-prepare').hidden=true;clearError();
   try{await pipeline.ready();ready=true;$('batch-runtime').textContent='Ready · local image tools and bundled font loaded';review();}

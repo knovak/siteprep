@@ -30,11 +30,13 @@ function currentLabel() { if (result) $("result-state").textContent = result.rev
 function showError(error, focus = false) {
   $("error").textContent = `${error.stage ? error.stage + ": " : ""}${error.message}`; $("error").hidden = false;
   const message = error.message.toLowerCase();
-  const field = error.details?.choices ? "occurrence" : /font|glyph/.test(message) ? "font"
+  // Match the exact color key before the general outline-width message.
+  const colorField = colors.find(([key]) => message.startsWith(key + " "))?.[0];
+  const field = colorField ?? (error.details?.choices ? "occurrence" : /font|glyph/.test(message) ? "font"
     : /outline/.test(message) ? "outline_width" : /title/.test(message) ? "title"
     : /size/.test(message) ? "size" : /timezone|offset/.test(message) ? "timezone"
     : /enter a date or clear/.test(message) ? "time" : /date|calendar|years/.test(message) ? "date"
-    : /time/.test(message) ? "time" : colors.find(([key]) => message.includes(key))?.[0];
+    : /time/.test(message) ? "time" : undefined);
   if (field) {
     const action = document.createElement("button"); action.id = "error-action"; action.type = "button";
     action.className = "secondary"; action.textContent = "Review this setting";
@@ -98,9 +100,15 @@ async function drawDraft() {
   finally { draftBusy = false; if (version !== revision && !busy) scheduleDraft(); }
 }
 function controls() {
+  const focused = document.activeElement;
   $("generate").disabled = !ready || busy; $("cancel").hidden = !busy;
   $("retry").hidden = busy || !frozen || !frozen.failed;
   $("local-font").disabled = busy || !ready;
+  if (busy && (focused === $("generate") || focused === $("retry"))) $("cancel").focus();
+  else if (!busy && focused === $("cancel")) {
+    if (frozen?.failed) $("retry").focus();
+    else if (result) $("download").focus();
+  }
 }
 async function prepare() {
   $("prepare").hidden = true; $("runtime").textContent = "Preparing the local image tools…"; clearError();
