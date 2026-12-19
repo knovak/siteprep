@@ -1,5 +1,80 @@
 # Background
 
+## What carries across products, 16 December 2026
+
+**Share a self-contained skill first.** Many products read the same skill
+files. Each has its own rules for installing, authorizing and updating them.
+The comparison describes documented options. The local trial below tested
+only the bookmark script.
+
+### One skill, several installation routes
+
+The [Agent Skills standard](https://agentskills.io/specification) defines a
+folder with `SKILL.md`, a matching name and a description of up to 1,024
+characters. A short description helps distinguish tasks. Clients choose when
+to load it. Test both activation and nonactivation.
+
+| Destination | What the documentation establishes |
+|---|---|
+| [Codex](https://learn.chatgpt.com/docs/build-skills) and [Claude Code](https://code.claude.com/docs/en/skills) | Project skills use `.agents/skills/` and `.claude/skills/` respectively. Both can follow local folder links. Test a real copy to catch missing files. |
+| [Claude skill upload](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) | A skill ZIP contains one named folder with `SKILL.md` inside. Code execution must be enabled. |
+| [ChatGPT desktop import](https://learn.chatgpt.com/docs/import) | On the same Mac, Settings → Import can bring over selected supported items from Claude Code or Cowork. Optional automatic updates follow the original. Recheck permissions. This is separate from distributing a release to someone else. |
+| [ChatGPT Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) | Account, workspace and client affect availability. Check the actual upload option before offering a personal web install. |
+
+### What plugin compatibility means
+
+- **Claude.** [Plugin ZIPs](https://claude.com/docs/plugins/build) can put
+  `.claude-plugin/plugin.json` and `skills/` at the archive root or inside
+  one enclosing directory. [Account installs](https://claude.com/docs/plugins/platform-support)
+  can reach Claude Code at session start. A local Code install does not flow
+  back to the account. Components such as hooks vary by app.
+  [Direct sharing](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
+  within Team or Enterprise depends on organization policy. Recipients
+  get the creator's current version.
+- **ChatGPT personal copies.** Where available, web users can exchange
+  [personal plugin ZIPs](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)
+  through Add ZIP file. Recipients get independent copies and authorize
+  their own apps. Copies receive no creator updates. The guide does not
+  guarantee that an arbitrary Claude archive will upload.
+- **Managed workspaces.** [OpenAI's GitHub import](https://learn.chatgpt.com/docs/enterprise/plugin-management)
+  requires a workspace admin with read access. It accepts public or private
+  repositories, including `.claude-plugin/marketplace.json` or a single
+  `.claude-plugin/plugin.json` when no marketplace is present. A branch can
+  track changes. A commit pins the selection.
+- **Public directory.** OpenAI's
+  [submission portal](https://developers.openai.com/plugins/guides/submit-claude-plugin)
+  can convert qualifying Claude archives. Some components need changes,
+  including Claude-specific configuration prompts.
+- **New OpenAI packages.** [OpenAI's guide](https://developers.openai.com/plugins/build/plugins)
+  recommends root `plugin.json` plus `skills/`. It retains
+  `.codex-plugin/plugin.json` for compatibility and documents local
+  marketplaces with cached installs. Its example uses schema 1.0.0 while
+  the [Agent Plugins specification](https://agent-plugins.org/specification)
+  describes 1.1.0. Record the version that passes on each target.
+
+[Claude Code](https://code.claude.com/docs/en/plugins/loading) can load a
+local plugin in place. A marketplace install can run from a cached copy.
+Testing only in the original folder can hide a dependency on a nearby file.
+Extracting a single skill also leaves any plugin-level library behind.
+
+### Why start with bookmarks?
+
+A trial ZIP of the [seven tracked files](https://github.com/knovak/siteprep/tree/963ab162325a9b250d9774ae39d4f886169fffd3/.claude/skills/tag-bookmarks)
+was 22,365 bytes (66,697 unpacked). On Node.js 23.11.0 all 26 existing tests
+passed outside the repository. Two runs with the same tag choices produced
+matching items. Fixing the run tag still left two changing timestamps.
+An invalid tag returned exit code 2 without writing output. The instructions
+still use checkout paths. No assistant, account import or release was tested.
+
+The proposed Newsletter Reader tests a different question about connectors.
+The existing siteprep newsletter harvester relies on the initiative's code
+and store. Treat a portable reader as a separate candidate.
+
+## Original survey, 4 December 2026
+
+The survey below records what was found then. Use the comparison above for
+current packaging and upload options.
+
 Researched 2026-12-04, before objectives were drafted. Findings only. Several
 figures come from secondary reporting, and sources sometimes disagree on counts
 and dates; each claim links to where it was read.
@@ -153,8 +228,8 @@ take at most 2% of the context window, or 8,000 characters when the window size
 is unknown. ([build skills](https://learn.chatgpt.com/docs/build-skills))
 
 For distribution OpenAI says to prefer plugins, which go through a plugin
-directory shared by ChatGPT and Codex. The page documents no ZIP upload for
-ChatGPT. ([build skills](https://learn.chatgpt.com/docs/build-skills),
+directory shared by ChatGPT and Codex. See the December 16 update above for
+personal plugin ZIP uploads. ([build skills](https://learn.chatgpt.com/docs/build-skills),
 [plugins](https://developers.openai.com/plugins/build/plugins)) The plugin
 manifest location is changing: `.codex-plugin/plugin.json` remains supported,
 while newer documentation describes a root `plugin.json` with OpenAI settings in

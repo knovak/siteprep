@@ -1,0 +1,54 @@
+# Skills Library implementation plan
+
+The first deliverable is a ZIP that another person can try. Use the
+[specification](spec.html) and [test plan](test-plan.html) for acceptance.
+These steps describe future work.
+
+## 1. Prove the example locally
+
+1. **Review the pilot** (`critique-plan`). Check the source license, the
+   example and the commands a new reader will follow. Resolve any remaining
+   packaging questions. Record findings before writing tools.
+2. **Prepare the ZIP** (`prepare-portable-pilot`). Take the tracked
+   `tag-bookmarks` folder from a recorded commit. Stage a temporary candidate
+   under `work/`, correct checkout-specific paths, supply the example and
+   complete the README and release files. Run P1–P3 outside siteprep. Move
+   to `building` with this first implementation.
+3. **Try both installs** (P4). Use fresh Codex and Claude Code projects.
+   A missing runtime leaves that result open. Fix packaging issues before
+   investing in an installer.
+
+Keep prototype work within `initiatives/skills-library/` and put dated
+results in `notes/`. The candidate is disposable. No registry, publication
+simulator or paid comparison is needed to try it.
+
+## 2. Share one version and improve it
+
+Prepare a separate, authorized integration PR. Transfer the reviewed changes
+to the canonical skill and remove the temporary copy. Add the initially empty
+release list and catalog, required history fetching, indexes and technical
+documentation. Identify protected build and CI changes explicitly. The sweep
+cannot make those changes or expand its own scope. Published pages must work
+without anything under `initiatives/`.
+
+Rebuild and retest the exact candidate from the final source commit. Rehearse
+R1–R2 locally. Setting up `knovak/skills` and publication credentials needs
+separate authorization. Release only on request and check actual delivery
+with R3. Then reproduce one problem with fake data, improve the skill through
+a PR and verify the original download stays unchanged.
+
+## 3. Expand when an example needs it
+
+| When | Next experiment | What to learn |
+|---|---|---|
+| A second shareable skill is available | Try Newsletter Reader with exported synthetic messages first. Rehearse import and reimport (I1). Then test optional Gmail access with the recipient's own authorization. | Can a reader get useful output offline and a clear explanation when access is missing? |
+| Two related skills work independently | Try Calendar Maker with weekly and yearly planners. Package the same tested folders together (G1). Keep scheduled jobs separate. | Does one install simplify setup while both requests still select the right skill? |
+| Several workflows need the same code | Try rental accounting with fictional properties and statements (G2). | Do separate importers use identical workbook rules and replace rows by `SourceRef` without duplicating them? |
+| An actual recipient wants another route | Try the built-in Mac import, a product-specific plugin upload, or a pinned `skills` CLI install from the mirror. Test one route at a time (G1). | Which steps transfer, which need sign-in, and how do updates arrive? |
+| Repeated work or model changes warrant automation | Automate proven release and recovery steps. Compare results with and without the skill (E1). | Which manual steps fail repeatedly, and does the skill still help? |
+
+For future [skills.sh discovery](https://www.skills.sh/docs/faq), check the
+installer against an actual mirror commit before documenting the command.
+Leave siteprep-specific workflows here. Defer signing, a custom domain and
+broad migration. A new distribution format needs a working example before
+it becomes a dependency.

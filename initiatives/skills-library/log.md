@@ -11,3 +11,15 @@ Drafted objectives.md with observable acceptance evidence for portable downloads
 ## 2026-12-09 — Draft spec.md with alternatives for the Skills Library objectives and recorded decisions
 
 Drafted the Skills Library specification: canonical discovery paths, pinned release registry and recovery, complete packages, import and reimport review, runtime and evaluation acceptance, and explicit integration boundaries. Rechecked primary format and installer documentation; the standalone tag-bookmarks script suite passed 26 tests. Seeded draft-plan and retained the paid-evaluation cost blocker.
+
+## 2026-12-10 — Draft plan.md and test-plan.md for the Skills Library specification, separating initiative prototypes from repository integration and publication authorization
+
+Drafted plan.md and test-plan.md with an offline release-core prototype, portable pilot, synthetic import and evaluation rehearsals, repository integration handoff, runtime acceptance and user-requested publication. Added critique-plan and dependent prototype-release-core; preserved paid-evaluation authorization and all integration, mirror and release boundaries.
+
+## 2026-12-16 — Revise PR #739 around a working example
+
+Simplified the objectives, specification and plans. The first implementation
+after critique now packages tag-bookmarks. The background records an isolated
+script trial and distinguishes personal imports, plugin uploads and managed
+distribution. Deferred shared code, optional installers and comparative model
+runs. Kept the release decisions, planned stage and paid evaluation blocker.
