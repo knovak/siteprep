@@ -521,12 +521,17 @@ Test site: the Sites hosting workflow was not available where it was made, so
 Test stays at version 21. No schema, access rule, stored data or production
 release changed. The other suggestions remain open.
 
-## 2026-12-19 — Test recovery across local restarts
+## 2026-12-19 — Test local recovery and hosted backup validation
 
-[Local recovery checks](https://github.com/knovak/siteprep/blob/9ff83937d071a1fc206be8c67c2a328f619fc810/initiatives/flings/notes/restart-20261219.md) passed for two D1
+[Recovery checks](https://github.com/knovak/siteprep/blob/ec52f3314524879d55c891c18d99cf5168540b17/initiatives/flings/notes/restart-20261219.md) passed for two D1
 runtime restarts, a separate JSON restore, rollback and retry of migration
 0011, and five backup variants in the organizer form. The restored
 participation settings survived reload at phone width. TypeScript and 191
-application tests passed. The hosted organizer route required sign-in.
+application tests passed.
+
+One organizer signed in to Flings Test with ChatGPT. The same five files
+gave the same results there. The organizer preview kept both historical
+organizers out of the access list. Canceling the participation changes
+left the existing fictional gathering unlimited after reload.
 No hosted restore, message, deployment or audience change took place.
 Phase 6 and `verify-hosted-test` remain open.

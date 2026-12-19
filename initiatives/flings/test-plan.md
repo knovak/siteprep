@@ -707,12 +707,16 @@ See `work/app/test/participation.test.ts` and
 `work/app/test/participation-browser.mjs` and its dated receipt. Hosted deployment
 is an additional test surface and does not settle the remaining Phase 6 work.
 
-## December 19 local recovery and restart checks
+## December 19 local recovery and hosted backup checks
 
-[The T11 and T12 checks](https://github.com/knovak/siteprep/blob/9ff83937d071a1fc206be8c67c2a328f619fc810/initiatives/flings/notes/restart-20261219.md) cover a local browser
+[The T11 and T12 checks](https://github.com/knovak/siteprep/blob/ec52f3314524879d55c891c18d99cf5168540b17/initiatives/flings/notes/restart-20261219.md) cover a local browser
 restore with participation limits, rejection of three invalid edits, two
 Miniflare restarts with persistent D1 storage, and a failed migration 0011
 followed by a clean retry. Repeat the database checks with
 `node --experimental-strip-types initiatives/flings/notes/verify-restart-20261219.mjs`
 from the repository root after installing the app's locked dependencies.
+On Flings Test, sign in as an organizer and repeat the five validation
+cases. Verify that the preview requires both organizer choices, then clear
+it without confirming. Cancel a participation edit and reload at the
+original settings. These checks passed for one organizer in Chrome.
 Hosted restart, managed recovery and independent organizer access remain open.
