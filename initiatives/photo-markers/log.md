@@ -46,3 +46,11 @@ HTTP-denial/native stopped-origin checks. Added a T1–T12 acceptance map and
 reproduction techdoc. Phase 5 stays actionable; physical-iOS data and other
 explicit acceptance gaps remain open. No application runtime, deployment,
 graduation, stage or production release changed.
+
+## 2026-12-19 — Keyboard recovery and selective retry
+
+[Chrome verification](notes/keyboard-recovery-20261219.html) reproduced and
+corrected misdirected color errors, lost focus and cancelled rows returning
+to the retry list after a discard. The downloaded ZIP contained only the
+two selected records. Both passed independent JPEG and EXIF checks. Phase 5
+remains open, including the separate physical iOS evidence request.

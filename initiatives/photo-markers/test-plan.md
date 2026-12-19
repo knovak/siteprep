@@ -163,3 +163,11 @@ current evidence, including exact timing samples, native Safari retrieval and
 remain visible and qualified. Physical-iOS/Files, real screen-reader, full
 native keyboard/text/400% zoom and total process-memory acceptance remain
 unrun. This partial receipt does not close the parent milestone.
+
+## December 19 keyboard and retry regression checks
+
+[The Chrome receipt](notes/keyboard-recovery-20261219.html) records the
+four-row interrupt, discard and selective retry sequence. Include it in
+T8 and T9. Also verify that Review this setting distinguishes Outline color
+from Outline width, and that a late result leaves focus in a field being
+edited. The full browser, assistive technology and device matrix remains open.
