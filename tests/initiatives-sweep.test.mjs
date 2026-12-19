@@ -272,7 +272,41 @@ test('declaring it dormant is how an initiative is allowed to run out', () => {
 
   const after = JSON.parse(readFileSync(join(dir, 'healthy', 'initiative.json'), 'utf8'));
   assert.equal(after.stage, 'dormant');
+  assert.equal(after.display_group, undefined, 'going dormant does not opt in to Stable');
   assert.equal(after.todo.length, 0, 'a dormant initiative may have nothing to do');
+});
+
+test('a manual Stable selection lasts only while the initiative is dormant', () => {
+  const dir = scratch();
+  const path = join(dir, 'healthy', 'initiative.json');
+  const data = JSON.parse(readFileSync(path, 'utf8'));
+  writeFileSync(path, JSON.stringify({ ...data, stage: 'dormant', display_group: 'stable' }));
+  run(['validate'], dir);
+
+  run(['complete', 'healthy', 'obj', '--stage', 'refining'], dir);
+  const after = JSON.parse(readFileSync(path, 'utf8'));
+  assert.equal(after.stage, 'refining');
+  assert.equal(after.display_group, undefined);
+});
+
+test('only dormant initiatives can opt in to the Stable display group', () => {
+  const dir = scratch();
+  const path = join(dir, 'healthy', 'initiative.json');
+  const data = JSON.parse(readFileSync(path, 'utf8'));
+  for (const [stage, display_group] of [['dormant', 'typo'], ['wish', 'stable'], ['archived', 'stable']]) {
+    writeFileSync(path, JSON.stringify({ ...data, stage, display_group }));
+    assert.throws(() => run(['validate'], dir), /display_group/, `${stage} with ${display_group}`);
+  }
+});
+
+test('display order must be a non-negative integer', () => {
+  const dir = scratch();
+  const path = join(dir, 'healthy', 'initiative.json');
+  const data = JSON.parse(readFileSync(path, 'utf8'));
+  for (const display_order of ['2', -1, 1.5, null]) {
+    writeFileSync(path, JSON.stringify({ ...data, display_order }));
+    assert.throws(() => run(['validate'], dir), /display_order/);
+  }
 });
 
 test('entering refining seeds the readme and the improvements item', () => {
