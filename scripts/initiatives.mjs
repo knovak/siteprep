@@ -3224,12 +3224,23 @@ export function renderToc(records) {
     }
   }
 
-  // listSlugs() already provides folder-name order. A stable sort keeps it
-  // for tied ranks and for the unranked entries at the end of each group.
-  const displayOrder = (record) => record.data?.display_order ?? Number.MAX_VALUE;
+  // Only unnumbered entries use recency. The stable sort preserves the
+  // folder order from listSlugs() for tied ranks, equal times and missing dates.
+  const compareEntries = (a, b) => {
+    const aOrder = a.data?.display_order;
+    const bOrder = b.data?.display_order;
+    if (aOrder != null || bOrder != null) {
+      return (aOrder ?? Infinity) - (bOrder ?? Infinity);
+    }
+    const aTime = Date.parse(a.lastActivity);
+    const bTime = Date.parse(b.lastActivity);
+    if (Number.isNaN(aTime)) return Number.isNaN(bTime) ? 0 : 1;
+    if (Number.isNaN(bTime)) return -1;
+    return bTime - aTime;
+  };
   const section = (title, id, blurb, group) => {
     if (!group.length) return;
-    group.sort((a, b) => displayOrder(a) - displayOrder(b));
+    group.sort(compareEntries);
     parts.push(card(title, id,
       `      <p>${blurb}</p>\n      <ul class="toc-grid">\n${group.map(row).join('\n')}\n      </ul>`));
   };

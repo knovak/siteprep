@@ -397,8 +397,9 @@ request, add `"display_group": "stable"` to a dormant initiative's
 `initiative.json` when its production release is ready for users. Keep
 `"stage": "dormant"`. Remove the display group when work resumes or the
 initiative is archived. In any group, optional `display_order` numbers
-sort lowest first, followed by unnumbered entries. Ties and unnumbered
-entries use folder-name order.
+sort lowest first. Unnumbered entries follow, most recently updated first,
+using the latest Git commit in each initiative's folder. Entries without
+history come last. Equal numbers or timestamps keep folder-name order.
 
 `brief.md` appears from `building` on, once there is a body of work nobody
 should have to read to find out where it stands. The sweep's `brief` phase

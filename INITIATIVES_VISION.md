@@ -1178,8 +1178,10 @@ lifecycle sequence, in a collapsible topic so it stays out of the way once it's 
 The TOC groups entries under **Stable**, **Active**, then **Dormant**.
 Stable highlights dormant initiatives whose production versions are ready
 for users. The user chooses which ones to feature. The lifecycle stage stays
-dormant. Each group lists entries with an explicit display order first, then
-the rest in folder-name order. See [the publishing techdoc](INITIATIVES_TECHDOC.md#generated-output)
+dormant. Each group lists entries with an explicit display order first,
+then the others from most to least recently updated. The latest Git commit
+in each initiative's folder determines its update time.
+See [the publishing techdoc](INITIATIVES_TECHDOC.md#generated-output)
 for the two optional fields.
 
 Each entry gives a brief description, its status and a link to

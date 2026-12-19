@@ -87,11 +87,16 @@ command does that automatically.
 In any group, set the optional `display_order` in `initiative.json` to a
 non-negative integer. Numbered entries appear first, in ascending order.
 For example, `"display_order": 15` puts an entry between 10 and 20 in its
-group. Ties and unnumbered entries use the original alphabetical order by
-folder name (slug), which can differ from the displayed title. The number
-stays with the initiative if it moves groups. Remove it to restore the
-default order. Both fields affect only the TOC. The sweep continues to use
-the existing stages and work priorities.
+group. The number stays with the initiative if it moves groups. Remove it
+to restore the default order.
+
+Unnumbered entries follow the numbered ones, most recently updated first.
+The TOC compares the full timestamp of the latest Git commit touching each
+initiative's folder, even when both cards say “today”. Entries without a
+known timestamp come last. Equal display numbers, identical timestamps
+and missing timestamps retain alphabetical order by folder name (slug).
+Both display fields affect only the TOC. The sweep continues to use the
+existing stages and work priorities.
 
 Each entry keeps its blocked count and label together with a nonbreaking space
 (for example, `1&nbsp;blocked`), even when the status line wraps.

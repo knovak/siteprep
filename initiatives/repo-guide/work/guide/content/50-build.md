@@ -33,8 +33,9 @@ different things, and only you can say which one applies.
 If a dormant initiative has a production version ready for people to use,
 ask to show it under **Stable**. It stays dormant. The index lists Stable
 first, then Active, then Dormant. You can set the order within each group.
-The index shows numbered entries in ascending order, followed by the rest.
-It uses alphabetical order by folder name for ties and unnumbered entries.
+The index shows numbered entries in ascending order, then the rest with
+the most recently updated first. It uses the latest Git commit in each
+initiative's folder and breaks ties alphabetically by folder name.
 
 **Archived** is the one terminal stage. Everything stays readable.
 
