@@ -322,3 +322,20 @@ metadata are outside this active-record deletion. Provider-specific retention,
 backup recovery/deletion procedures and audit retention must be recorded and
 rehearsed before real personal data; local success makes no claim of backup
 erasure. Closed gatherings remain stored until this explicit action.
+
+## Local restart and migration checks
+
+After `npm ci` in `work/app`, run the following from the repository root
+with Node 22.13 or later.
+
+```sh
+node --experimental-strip-types initiatives/flings/notes/verify-restart-20261219.mjs
+```
+
+The script creates two disposable, disk-backed Miniflare D1 databases.
+One holds an accepted invitation across two runtime restarts and a version-1
+JSON restore. The other checks rollback of migration 0011 by adding a failing
+statement to the same batch, reopening the database and retrying the original
+migration. The script deletes its temporary directory on exit. It makes no
+requests to Sites. See the [December 19 results](notes/restart-20261219.md)
+for the tested cases and limits.

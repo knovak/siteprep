@@ -15,9 +15,9 @@
     }
   ],
   "brief": {
-    "generated_at": "2026-11-12T13:04:49Z",
-    "commit": "12bb26a8203c8fb33aecdd8d027382bb6589c042",
-    "digest": "cbd2aeef1be513e9c9cbd00786963a8155aa5eb3"
+    "generated_at": "2026-12-19T23:28:40Z",
+    "commit": "0eff13994c16624123168c127eb597d84878c970",
+    "digest": "8f86a0f89e96bf13a36a5858b697c3f520ba14ac"
   },
   "deployments": [
     {

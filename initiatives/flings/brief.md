@@ -6,25 +6,22 @@
 
 ## Done
 
-- Organizers manage events, discussions, polls and payment records. They can
-  cap attendance, invite members in order, set a response deadline and allow
-  late acceptance while space remains. Restoring a backup creates a separate
-  gathering with fresh member identities and preserves the invitation order.
-- The organizer page puts activities and members first. A section bar provides
-  shortcuts, and automatic refresh keeps keyboard focus in the field being
-  edited. Members see their invitations first. Buttons and form fields now
-  have clearer visual boundaries.
-- All 191 application tests passed. Local Chromium checks covered the revised
-  layout. Earlier Chromium and WebKit checks covered invitations at desktop
-  and phone widths.
+- Organizers manage events, discussions, polls and payments. They can limit
+  attendance, invite members in order, set deadlines and allow late replies.
+- A local backup restore preserved the invitation order, responses and
+  deadline. Two local database restarts preserved the original and the
+  separate copy. A failed upgrade rolled back and a clean retry succeeded.
+- All 191 application tests passed. One organizer signed in with ChatGPT.
+  The local and hosted forms accepted two backups and rejected three bad
+  edits. Both participation forms fit desktop and phone widths.
 
 ## Remaining work
 
-The revised layout still needs hosted checks, and invitation testing in Firefox
-remains open. Hosted tests also need to cover a second organizer, multiple
-memberships, link expiry and revocation, and signed-out changes to discussions,
-polls and payments. Before the pilot, verify signed-in accessibility, screen
-reader use, text-only zoom, restart and managed-backup recovery.
+Verify the revised layout on the host and invitation handling in Firefox.
+Hosted checks still include independent organizers, multiple memberships,
+link expiry and revocation, and signed-out discussion, poll and payment
+changes. Complete screen-reader and text zoom checks, hosted restart,
+migration and managed backup recovery before the pilot.
 
 ## Optional later
 
