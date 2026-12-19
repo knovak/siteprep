@@ -1,3 +1,4 @@
+import checkBrowserLaunch from '../../../../../scripts/check_browser_launch.cjs';
 import { chromium, webkit } from '../../../../../node_modules/playwright/index.mjs';
 import AxeBuilder from '../../../../../node_modules/@axe-core/playwright/dist/index.mjs';
 import { unzipSync, strFromU8 } from 'fflate';
@@ -7,6 +8,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
 import { createHash } from 'node:crypto';
 import os from 'node:os';
+checkBrowserLaunch();
 const root = resolve(import.meta.dirname, '..'), evidence = resolve(root, 'evidence/delivery');
 await mkdir(evidence, { recursive: true });
 const prefix = '/nested/photo-markers/';

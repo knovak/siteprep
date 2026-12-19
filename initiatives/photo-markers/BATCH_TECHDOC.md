@@ -112,5 +112,5 @@ Browser journeys generate and retrieve actual 2000-pixel mixed batches and
 retry, offline operation and multiple obtained parts. Native Pillow checks
 retrieved JPEG dimensions and all six EXIF date/offset fields against explicit
 fixture expectations. Automated accessibility/layout checks cover 1280/430/320
-pixels. Full branded-browser, physical-iOS/Files, screen-reader, keyboard/zoom,
-performance and process-memory acceptance remain Phase 5 work.
+pixels. Phase 5 covers desktop Chrome and Safari, screen readers, keyboard
+and zoom, performance and process memory. Physical iOS checks are optional.

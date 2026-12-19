@@ -4,7 +4,7 @@ Drafted October 21, 2026 (Australia/Brisbane), from the [wish](wish.html), revie
 
 ## Experience
 
-Photo markers is a static browser application for making square JPEG dividers. A single-image editor and a CSV batch view share the same design controls, timestamp rules, renderer and export checks. The browser performs the work locally using WASM for a substantive part of the actual export. Chrome and Safari on desktop and iOS are the supported families; exact versions and devices belong in the test record.
+Photo markers is a static browser application for making square JPEG dividers. A single-image editor and a CSV batch view share the same design controls, timestamp rules, renderer and export checks. The browser performs the work locally using WASM for a substantive part of the actual export. The design targets Chrome and Safari on desktop and iOS. Record the exact versions and devices tested.
 
 The first screen offers **One marker** and **CSV batch**, a visible preview, and a short local-processing explanation. Runtime preparation has a loading state, progress where available, failure details and Retry. Once the necessary static assets are loaded, editing, previewing, CSV import, generation and downloads work with the network disconnected. No account or processing service is needed.
 
@@ -29,7 +29,7 @@ The default is the inherited donut: 2000 × 2000 pixels, JPEG quality 95, black 
 
 Store unused color values when switching designs, so switching back restores them. The inherited red ring value becomes Star's shape color; center color applies only to Donut. These are specification choices within the three reviewed designs, not additional shape families.
 
-Retain a size control, initially bounded to integer sides of 256–4096 pixels, default 2000. The upper bound is a proposed supported limit to verify on iOS, not a measured capacity. Unsupported requests must be rejected before allocating image buffers. JPEG quality remains fixed at 95, as in the reference.
+Retain a size control, initially bounded to integer sides of 256–4096 pixels, default 2000. The upper bound is a preflight limit. Capacity on iOS remains unverified. Unsupported requests must be rejected before allocating image buffers. JPEG quality remains fixed at 95, as in the reference.
 
 Bundle a licensed bold font and show its name. Permit choosing a locally supplied TTF/OTF font without uploading it; identify it by a session-local font key for batch reuse. Validate font loading, glyph coverage and text fit before export. Do not silently fall back to a different font or emit missing-glyph boxes. More bundled fonts can be added later after licensing and size review.
 
@@ -89,7 +89,7 @@ Filenames use a safe stem, a date/time component and a stable four-digit record 
 
 Proposed first-release bounds are 100 data rows per imported batch, a 1 MiB CSV, and downloadable ZIP parts containing at most 25 MiB of JPEG payload each. Hold at most one full-resolution render at a time, release intermediate buffers, and avoid retaining full-resolution previews for every row. At 2000 pixels an RGBA image alone is about 16 MB; at 4096 it is about 67 MB, before additional encoder/runtime copies. Limits are preflight constraints to test, not a claim about device memory.
 
-Flush completed parts into obtainable downloads and require the user to save or discard them before retaining enough new results to exceed a 50 MiB compressed-output budget. A single file above the ZIP-part target is offered separately. An allocation/worker/package failure identifies its stage and affected row; it must not erase the imported batch or falsely report success. Reduce the supported limit with a documented test result if physical iOS cannot meet it; do not advertise an untested larger limit.
+Flush completed parts into obtainable downloads and require the user to save or discard them before retaining enough new results to exceed a 50 MiB compressed-output budget. A single file above the ZIP-part target is offered separately. An allocation/worker/package failure identifies its stage and affected row; it must not erase the imported batch or falsely report success. Document any reduction in supported limits with measured results. Advertise tested capacities only for the platforms measured.
 
 ## Implementation options and discovery gate
 
@@ -97,7 +97,7 @@ The first implementation task is a small comparison using real JPEG exports, not
 
 | Approach | Strengths | Costs and evidence needed |
 | --- | --- | --- |
-| Pyodide worker with Pillow and a pinned metadata writer | Reuses the supplied drawing/font logic. Pyodide lists Pillow among its packages and documents worker execution. Image generation runs through its WASM runtime. | Measure total runtime/package/font transfer and cold start, iOS memory, font/glyph handling and mandatory EXIF-offset writing. The reference needs browser adaptation and failure handling. |
+| Pyodide worker with Pillow and a pinned metadata writer | Reuses the supplied drawing/font logic. Pyodide lists Pillow among its packages and documents worker execution. Image generation runs through its WASM runtime. | Measure total runtime/package/font transfer and cold start, browser memory, font/glyph handling and mandatory EXIF-offset writing. The reference needs browser adaptation and failure handling. |
 | Browser drawing/font APIs plus a WASM JPEG encoder and metadata writer | Uses familiar browser controls and text rendering; the exported JPEG encoding supplies substantive WASM processing. Squoosh documents separately built JS/WASM codec modules. | Establish a maintained, licensed build path, reproducible codec parameters, exact preview matching, explicit EXIF insertion and independent read-back. Canvas-only JPEG export would not satisfy the WASM requirement. |
 | A purpose-built Rust/C++ WASM renderer/encoder | Can centralize rendering, encoding and resource ownership in a focused module. | Greater integration/build burden and text shaping, font and metadata work. Worth considering only if measured results justify it. No suitability claim is made without a prototype. |
 
@@ -113,9 +113,9 @@ Pin and vendor all runtime assets, fonts, timezone support and licenses into the
 
 These are targets for the later plan and test plan, not passed checks. Preserve the seven objective groups and verify all three designs, title-fit failures, a ten-row mixed CSV, date-only/now/time-only cases, repeated/skipped times, a different browser zone, ZIP extraction and exact JPEG-byte preservation. Include duplicate filenames, malformed CSV, worker/package failures, cancellation/retry, offline operation and loading from the deployed subdirectory. Verify actual exported image dimensions and all six timestamp/offset fields independently. Photo-library application testing remains outside this release.
 
-Initial performance targets at 2000 pixels are an updated draft preview within 500 ms after runtime initialization; one verified warm export within 2 seconds on desktop and 5 seconds on physical iOS; and ten mixed markers plus packaging within 30 seconds on desktop and 60 seconds on physical iOS. Record cold-start transfer/time separately. UI status and Cancel must remain operable during generation; do not hide missed targets behind an unresponsive page. The comparison records measurements and explains any target revision before the implementation proceeds.
+At 2000 pixels, desktop targets are 500 ms for a draft preview after initialization, 2 seconds for a verified warm export and 30 seconds for ten mixed markers including packaging. Record cold-start transfer/time separately. UI status and Cancel must remain operable during generation; do not hide missed targets behind an unresponsive page. The comparison records measurements and explains any target revision before the implementation proceeds.
 
-Test current stable Chrome and Safari on desktop, and Safari plus Chrome on a physical iOS device, recording OS/browser/device and browser engine where known. Emulation supplements rather than substitutes for the physical iOS download/memory check. Check keyboard access, visible labels/focus, row-error navigation, responsive layout and useful progress announcements. No physical-device success is presumed from desktop browser automation.
+Test current stable Chrome and Safari on desktop. Under the [December 19 decision](decisions.html), desktop Safari satisfies the iOS testing requirement. Physical iOS checks are optional. Record the OS, browser, device and engine where known. Check keyboard access, visible labels and focus, row-error navigation, responsive layout and useful progress announcements.
 
 The next item is **draft-plan**: write `plan.md` and `test-plan.md` with the comparison first, implementation milestones, test fixtures and graduation gates. Keep this specification reviewable before building the application. More shapes, local place-to-zone assistance, multiline/layout tools, persistent projects, offline installation and photo-library integrations are optional later work.
 

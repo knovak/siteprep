@@ -1,0 +1,97 @@
+{
+  "source": "0399cc57a16b17ccfabeca99119a9eb6d76040b3",
+  "browser": "Safari 27.3",
+  "platform": "macOS 27.3 (26C62)",
+  "pillow": "13.0.0",
+  "method": "Native controls and Downloads after the asset server stopped. System networking stayed on.",
+  "zipSha256": "fd7a1ac35c94ee530c38dbaa0b5b5f995f282d47efe2010b5412c44f8207a689",
+  "files": [
+    {
+      "file": "pm-dec19-safari-20261219-154512-0001.jpg",
+      "sha256": "eb6fb84a9cd1b978e9f942e5432a51d9b0e2036d8f84b04f792eaf297a672c3d",
+      "size": 2000,
+      "local": "2026:12:19 15:45:12",
+      "offset": "-08:00"
+    },
+    {
+      "archive": "markers-66be2d88-e438-4df5-8b38-36b765edf796-part-001.zip",
+      "member": "pm-dec19-1-20261219-150000-0001.jpg",
+      "sha256": "bfb089d84c6d6eea66116d60f66cd31e12974e964993164228cdf2b942b2b3df",
+      "size": 2000,
+      "local": "2026:12:19 15:00:00",
+      "offset": "+10:00"
+    },
+    {
+      "archive": "markers-66be2d88-e438-4df5-8b38-36b765edf796-part-001.zip",
+      "member": "pm-dec19-2-20261219-150001-0002.jpg",
+      "sha256": "e790959cd9f1f3745156d535a20b216dcb5ae3f320da92d34a71ee1b2c4189a7",
+      "size": 2000,
+      "local": "2026:12:19 15:00:01",
+      "offset": "+10:00"
+    },
+    {
+      "archive": "markers-66be2d88-e438-4df5-8b38-36b765edf796-part-001.zip",
+      "member": "pm-dec19-3-20261219-150002-0003.jpg",
+      "sha256": "8d652f674ea288e3be999684ceebf2555af6b556bf5bc750a707de1e7605050d",
+      "size": 2000,
+      "local": "2026:12:19 15:00:02",
+      "offset": "+10:00"
+    },
+    {
+      "archive": "markers-66be2d88-e438-4df5-8b38-36b765edf796-part-001.zip",
+      "member": "pm-dec19-4-20261219-150003-0004.jpg",
+      "sha256": "b8d67f6d1f1224acb75f1d8c646280e26a0cd3dac7bb3570f57c4562adf95e7e",
+      "size": 2000,
+      "local": "2026:12:19 15:00:03",
+      "offset": "+10:00"
+    },
+    {
+      "archive": "markers-66be2d88-e438-4df5-8b38-36b765edf796-part-001.zip",
+      "member": "pm-dec19-5-20261219-150004-0005.jpg",
+      "sha256": "d731757bbdac54488efb71016dd9d8960e01607251524476d0fee20b226c5d6c",
+      "size": 2000,
+      "local": "2026:12:19 15:00:04",
+      "offset": "+10:00"
+    },
+    {
+      "archive": "markers-66be2d88-e438-4df5-8b38-36b765edf796-part-001.zip",
+      "member": "pm-dec19-6-20261219-150005-0006.jpg",
+      "sha256": "7ef6954d8f3a4f0ae30b018d03c046b287a8567906c926113a40235d3b93887f",
+      "size": 2000,
+      "local": "2026:12:19 15:00:05",
+      "offset": "+10:00"
+    },
+    {
+      "archive": "markers-66be2d88-e438-4df5-8b38-36b765edf796-part-001.zip",
+      "member": "pm-dec19-7-20261219-150006-0007.jpg",
+      "sha256": "a32b85676ae59b2c6590f4105e11d9fb8179d2923304b9b7f1947deceb821a1c",
+      "size": 2000,
+      "local": "2026:12:19 15:00:06",
+      "offset": "+10:00"
+    },
+    {
+      "archive": "markers-66be2d88-e438-4df5-8b38-36b765edf796-part-001.zip",
+      "member": "pm-dec19-8-20261219-150007-0008.jpg",
+      "sha256": "a0fca8484537feee61de8e7403def1f9deae7c96c8203223e104478459e6b738",
+      "size": 2000,
+      "local": "2026:12:19 15:00:07",
+      "offset": "+10:00"
+    },
+    {
+      "archive": "markers-66be2d88-e438-4df5-8b38-36b765edf796-part-001.zip",
+      "member": "pm-dec19-9-20261219-150008-0009.jpg",
+      "sha256": "4cceed14de3cf750bdec58d26c7bcf2f908983b989b3f012e5dbc29dd9f535a9",
+      "size": 2000,
+      "local": "2026:12:19 15:00:08",
+      "offset": "+10:00"
+    },
+    {
+      "archive": "markers-66be2d88-e438-4df5-8b38-36b765edf796-part-001.zip",
+      "member": "pm-dec19-10-20261219-150009-0010.jpg",
+      "sha256": "a3646760e00b2602071862374ffb8dadc37e1a777ed51a7dfacaf135e7098bfc",
+      "size": 2000,
+      "local": "2026:12:19 15:00:09",
+      "offset": "+10:00"
+    }
+  ]
+}

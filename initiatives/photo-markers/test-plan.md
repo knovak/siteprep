@@ -1,5 +1,8 @@
 # Test plan
 
+The [December 19 decision](decisions.html) supersedes the physical iOS
+requirements in the October records. T9 defines the required desktop checks.
+
 ## October 21 measured prototype receipt
 
 [The Phase 1 receipt](notes/wasm-comparison-20261021.html) maps the prototype
@@ -34,7 +37,7 @@ Run the two viable candidates from the plan with the same font and frozen settin
 
 Use the minimal harness described in the plan: the comparison does not require two complete editor/CSV implementations. Exercise one cancelled or terminated job and a retry from the UI-owned snapshot before selecting a route.
 
-For each candidate record pinned build inputs/licenses and asset hashes; cold/warm transfer bytes; three cold initialization times; five warm single-export times; three ten-row-plus-packaging times; memory observations with their limitations; independent image/tag results; offline reruns; and browser/device results. Separate network cache from runtime reuse. Keep raw samples and median/range. No result is invented for an unavailable physical device. A provisional desktop choice leaves physical acceptance open.
+For each candidate record pinned build inputs/licenses and asset hashes; cold/warm transfer bytes; three cold initialization times; five warm single-export times; three ten-row-plus-packaging times; memory observations with their limitations; independent image/tag results; offline reruns; and browser/device results. Separate network cache from runtime reuse. Keep raw samples and median/range. Mark untested platforms as unverified.
 
 ## T2 — Rendering, fonts and image bounds
 
@@ -105,9 +108,11 @@ Exercise 1 and 100 rows, reject 101, and accept/reject CSV byte sizes at and abo
 
 ## T9 — Browser and accessibility matrix
 
-Run current stable Chrome and Safari on desktop, plus Safari and Chrome on a physical iOS device. Record exact OS/browser/device and engine where known. Playwright Chromium/WebKit supplement this matrix but do not establish branded Safari, physical touch, iOS memory or Files/download behavior. Any missing cell remains unrun.
+Run current stable Chrome and Safari on desktop. Record the OS, browser version, device and engine where known. Desktop Safari satisfies the iOS testing requirement. Playwright Chromium and WebKit provide additional evidence. A WebKit run alone cannot establish a Safari pass.
 
-At desktop and narrow portrait/landscape widths, traverse all controls and errors using the keyboard where available; inspect labels, visible focus, contrast, status announcements and 200%/400% zoom without losing required controls. Run an automated accessibility audit and a real screen-reader journey separately through generation, row errors, progress, cancellation and download. On iOS actually retrieve a JPEG, ZIP and a later ZIP part, open/extract them in Files and bring their bytes to the independent verifier. Do not import into a photo-library application.
+At desktop and narrow portrait/landscape widths, traverse all controls and errors using the keyboard where available; inspect labels, visible focus, contrast, status announcements and 200%/400% zoom without losing required controls. Run an automated accessibility audit and a real screen-reader journey separately through generation, row errors, progress, cancellation and download.
+
+**Optional physical iOS follow-up.** Touch, disconnected operation, timing, memory and Files retrieval remain unverified. If testing Safari or Chrome on an iPhone, repeat the offline workflow, retrieve a JPEG and at least two ZIP parts, open the JPEG and extract each ZIP in Files, then independently verify the bytes. Do not import into a photo-library application.
 
 ## T10 — Local processing, offline operation and deployment paths
 
@@ -117,7 +122,7 @@ Serve the built output under its intended nested path with ordinary static heade
 
 ## T11 — Responsiveness and measured limits
 
-At 2000 pixels measure the plan's cold/warm runs and draft-preview latency. Targets: draft update ≤500 ms after initialization; verified warm single ≤2 seconds desktop / ≤5 seconds physical iOS; ten markers plus packaging ≤30 seconds desktop / ≤60 seconds physical iOS. Include independent verification and packaging in timings. Report median/range and every failure; no hidden warmup may substitute for cold startup.
+At 2000 pixels measure cold starts, warm exports and draft-preview latency. Desktop targets are ≤500 ms for draft updates after initialization, ≤2 seconds for a verified warm export and ≤30 seconds for ten markers including packaging. For optional physical iOS tests, compare against 5 seconds for a single export and 60 seconds for ten markers including packaging. Include independent verification and packaging in timings. Report the median, range and every failure. Record cold startup before warmup.
 
 During the worst supported batch, interact with progress/Cancel and record input response. Measure max-size exports and output-budget pauses separately. Distinguish time waiting for user download acknowledgment from active generation. Resource caps and performance targets are provisional until measured; publish lower tested limits or a documented follow-up when evidence requires it, preserving the reviewed functional requirements.
 
@@ -125,7 +130,7 @@ During the worst supported batch, interact with progress/Cancel and record input
 
 From a clean locked install, run implementation tests, the repository build once after final changes, scope and whitespace checks, and relevant browser checks. For visible UI changes take and display a screenshot after that final build under `screenshots/`. Retain a receipt mapping T1-T12 to pass/fail/unrun and the exact tested source; development tests do not establish production deployment.
 
-Check instructions for one marker, CSV schema/defaults, timezone/occurrence meaning, local fonts, session-only state, limits, deliberate ZIP-part retrieval and failure recovery. Verify build reproduction and font/runtime license notices. Confirm standalone output has no backend/account requirement and no runtime dependency into the initiative. Complete physical iOS and independent exported-file checks before claiming release readiness. Leave graduation/release for explicit user authorization; do not mark the initiative dormant.
+Check instructions for one marker, CSV schema/defaults, timezone/occurrence meaning, local fonts, session-only state, limits, deliberate ZIP-part retrieval and failure recovery. Verify build reproduction and font/runtime license notices. Confirm standalone output has no backend/account requirement and no runtime dependency into the initiative. Complete the required desktop checks and independent exported-file verification before claiming release readiness. Physical iOS tests are optional for graduation. Leave graduation and release for explicit user authorization. Keep the initiative active.
 
 ## October 21 verified pipeline receipt
 
@@ -141,7 +146,7 @@ The raw receipts retain the failed 256 MiB decoder ceiling and WebKit Blob
 worker cases separately from the final success. Browser/OS timezone-data and
 memory limits remain explicit. UI previews/downloads, CSV/parts/budgets,
 branded browser/device and full accessibility acceptance belong to later phases;
-these local checks do not close the physical-iOS `data:` item or T5–T12.
+these local checks left physical iOS and T5–T12 open in October.
 
 ## October 22 CSV batch receipt
 
@@ -157,9 +162,17 @@ unrun. No deployment or graduation is claimed.
 ## October 22 desktop delivery receipt
 
 [The Phase 5 receipt](notes/desktop-delivery-20261022.html) maps T1–T12 to
-current evidence, including exact timing samples, native Safari retrieval and
+October evidence, including exact timing samples, native Safari retrieval and
 306 independent JPEG checks. Desktop targets pass; automated axe/reflow covers
 1280×900, 430×932, 932×430 and 320×900. Failed focus/offline-emulation probes
 remain visible and qualified. Physical-iOS/Files, real screen-reader, full
 native keyboard/text/400% zoom and total process-memory acceptance remain
 unrun. This partial receipt does not close the parent milestone.
+
+## December 19 desktop Safari checks
+
+The [Safari receipt](notes/safari-delivery-20261219.html) covers the three
+automated exports and an independent download test. The [delivery guide](DELIVERY_TECHDOC.html)
+describes how to run the desktop matrix without user input. Keep desktop
+keyboard, zoom, screen-reader and process memory evidence separate from
+successful file checks.

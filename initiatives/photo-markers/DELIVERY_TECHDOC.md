@@ -3,12 +3,52 @@
 `work/pipeline/test/delivery-browser.mjs` serves the built app under
 `/nested/photo-markers/` with no-store responses. It launches the installed
 Google Chrome binary with an isolated headless profile and the repository's
-Playwright WebKit. Branded native Safari checks are a separate manual receipt;
-WebKit automation must never be relabeled Safari or physical iOS.
+Playwright WebKit. Desktop Safari runs separately. The [December 19
+decision](decisions.html) allows work to proceed without physical iOS results.
 
-## Reproduce
+## Unattended checks
 
-Install locked root dependencies with `npm ci`, then in `work/pipeline`:
+The Photo markers workflow runs after pipeline changes. Each job builds its
+own copy and moves archived files out of the test directory. The artifact
+contains the commit, build input hashes and fresh results. Inspect failed
+jobs individually. Missing browsers, failed checks and missing or duplicate
+files fail the job. Timing misses and missing WebKit keyboard stops produce
+warnings for review because performance and keyboard policy vary by host.
+
+| Job | Browser | Independent checks |
+| --- | --- | --- |
+| browser | Chromium and WebKit | 52 JPEGs, including shapes, sizes, fonts and time fixtures |
+| editor | Chromium and WebKit | 16 downloaded JPEGs and preview pixels |
+| batch | Chromium and WebKit | 220 JPEGs including cancellation and retry |
+| delivery | Google Chrome and WebKit | 294 JPEGs including 100-row runs, offline tests and ZIP retrieval |
+| safari | Safari on a hosted Mac | One star and two CSV markers in a ZIP, before the OS save dialog |
+
+`test/verify-ci.py` checks the browser pair and runs the corresponding
+Pillow verifier. For 100-row runs it compares the downloaded ZIP members
+with the final report by run, part, row ID, filename, size and SHA-256.
+The ordinary delivery verifier excludes October's Safari files by default.
+Use `--include-archived-safari` only to reproduce that historical total.
+
+## Desktop Safari
+
+After the pipeline build, `python3 test/safari.py --serve` prints a one-time
+loopback URL. Open it with the managed Safari controls within three minutes.
+This mode starts only the test server. The hosted macOS job uses `--ci` to
+open Safari on its temporary runner. Both modes check the Safari user agent
+and write to `evidence/safari/`. A timeout or an unexpected browser fails.
+
+`test/safari.mjs` drives the built pages in an iframe. It reads the editor
+download and captures the batch link before saving. Only the test wrapper
+posts those synthetic bytes to the loopback verifier. It checks JPEG
+dimensions, Software, all six EXIF date and offset fields, filenames, ZIP
+contents and hashes. It does not exercise native Downloads or prove offline
+behavior. The [December receipt](notes/safari-delivery-20261219.html) covers
+a separate test of both with the asset server stopped.
+
+## Reproduce the Playwright delivery run
+
+In Codex on macOS use GitHub Actions. Elsewhere use a clean checkout,
+install locked root dependencies with `npm ci`, then in `work/pipeline` run
 
 ```sh
 npm ci --ignore-scripts

@@ -125,6 +125,20 @@ platforms keep their existing behavior. Standalone scripts and the direct
 Playwright screenshot CLI bypass the project configuration, so the same
 no-launch rule applies to them. BUILD-24 tests the guard without a browser.
 
+## Photo markers checks
+
+`.github/workflows/photo-markers.yml` runs on pushes that change the export
+pipeline, workflow, launch guard or root dependency lock. Archived evidence alone
+does not trigger it. Run it on demand from Actions after it reaches main.
+It has read-only repository access and publishes no site.
+
+Four Ubuntu jobs test the export core, editor, CSV batches and delivery
+with Playwright. A hosted Mac runs the actual Safari application. Each job
+builds from the pipeline lock, starts with an empty evidence directory and
+retains its results for 14 days. The [delivery guide](initiatives/photo-markers/DELIVERY_TECHDOC.md)
+explains which results demonstrate a saved file and how to repeat the
+Safari check with a managed browser on a local Mac.
+
 ## Browser provisioning
 
 Playwright's browsers are not part of `npm ci`; they are downloaded separately

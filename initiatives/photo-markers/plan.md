@@ -2,6 +2,13 @@
 
 Drafted October 21, 2026 (Australia/Brisbane), from the reviewed [objectives](objectives.html), [decisions](decisions.html) and [specification](spec.html). This is an implementation sequence and an evidence contract. No runtime has been selected, prototype measured, or browser acceptance passed by writing this plan.
 
+## Browser coverage — December 19, 2026
+
+The [December 19 decision](decisions.html) supersedes the physical-device
+requirements in the October records below. Use desktop Safari for iOS
+coverage. Phase 5 and graduation can proceed without physical iOS results.
+Keep iOS-specific behavior marked unverified until measured on a device.
+
 ## First increment and lifecycle
 
 Review and critique this plan before building. The first implementation increment compares two export paths using real files, then records the choice and its limits. Keep prototypes, application source, fixtures and evidence inside this initiative until an explicitly requested graduation. Do not change the supplied reference files.
@@ -13,14 +20,14 @@ Review and critique this plan before building. The first implementation incremen
 | 2 / `build-verified-export` | Turn the selected path into a serial worker pipeline with strict settings/time resolution, all three designs, font validation, metadata insertion and independent read-back. Depends on Phase 1. | T2-T4 pass locally, including corruption and worker-failure cases. A missing timestamp or offset never reaches a successful download. |
 | 3 / `build-marker-editor` | Add the single-image editor, visible effective time, draft/authoritative previews, stable generation snapshot and deliberate JPEG download. Depends on Phase 2. | T5 and applicable T9: settings and downloaded bytes agree; previous results remain correctly labeled; keyboard/error paths work. |
 | 4 / `build-csv-batches` | Add CSV review, inheritance/row edits, frozen batch jobs, progress/cancel/retry, ZIP parts and manifests. Depends on Phase 3. | T6-T8, including ten-row mixed input, bounds, part exhaustion, packaging failure and byte-identical ZIP extraction. |
-| 5 / `verify-browser-delivery` | Exercise Chrome/Safari desktop and physical iOS, offline generation, subdirectory hosting, performance and accessibility. Depends on Phase 4. | T9-T11 receipts identify actual devices, failures and tested limits. Missing physical-device findings remain `data:` work; emulation cannot close them. |
-| 6 / `prepare-static-graduation` | Finish usage/build instructions, dependency/font notices and a self-contained static output; propose graduation readiness. Depends on Phase 5. | T12 plus the complete acceptance matrix; user chooses release/graduation. The sweep does not publish to production or declare dormancy. |
+| 5 / `verify-browser-delivery` | Exercise desktop Chrome and Safari, offline generation, subdirectory hosting, performance and accessibility. Depends on Phase 4. | T9–T11 receipts identify the browsers and devices tested, failures and measured limits. |
+| 6 / `prepare-static-graduation` | Finish usage/build instructions, dependency/font notices and a self-contained static output; propose graduation readiness. Depends on Phase 5. | T12 plus the required desktop checks. The user chooses release and graduation. The sweep does not publish to production or declare dormancy. |
 
-Add the next table item with `scripts/initiatives.mjs add` before completing the current item. Use `complete` for completion/stage transitions. A partial receipt does not close its parent acceptance item. Record unavailable user-owned device evidence as `data:`, new costs as `cost:`, and release authority as `permission:`; do not invent those answers. Seed a subsequent actionable increment only where this plan supplies it.
+Add the next table item with `scripts/initiatives.mjs add` before completing the current item. Use `complete` for completion/stage transitions. A partial receipt does not close its parent acceptance item. Record new costs as `cost:` and release authority as `permission:`. Seed a subsequent actionable increment only where this plan supplies it.
 
 ## Plan critique — October 21, 2026
 
-The [dated critique](notes/plan-critique-20261021.html) closes Phase 0. It clarifies prototype scope, timestamp freezing, stable row identity and bounded download ownership below. The historical-offset/range check and physical-device evidence remain explicit gates, not passed tests.
+The [dated critique](notes/plan-critique-20261021.html) closes Phase 0. It clarifies prototype scope, timestamp freezing, stable row identity and bounded download ownership below. The critique identified historical offsets and physical-device testing as open issues at the time.
 
 ## Compare the WASM approaches first
 
@@ -28,7 +35,7 @@ The following is a source-based comparison, not benchmark evidence. Recheck and 
 
 | Candidate | Reuse and likely benefit | Questions the prototype must settle |
 | --- | --- | --- |
-| A: Pyodide module worker, Pillow, explicit EXIF writer | Reuses much of the supplied shape and font-fitting logic. Pyodide documents module workers and lists Pillow; Pillow accepts JPEG quality and raw EXIF at save time. | Runtime/package/font transfer and initialization cost; browser font loading/glyph coverage; six required timestamp/offset tags; working serial cancellation/restart; physical iOS memory and downloads. Pin the Pillow version actually supplied by the selected Pyodide distribution, not an unrelated current Pillow release. |
+| A: Pyodide module worker, Pillow, explicit EXIF writer | Reuses much of the supplied shape and font-fitting logic. Pyodide documents module workers and lists Pillow; Pillow accepts JPEG quality and raw EXIF at save time. | Runtime/package/font transfer and initialization cost; browser font loading/glyph coverage; six required timestamp/offset tags; working serial cancellation/restart; desktop memory and downloads. Pin the Pillow version actually supplied by the selected Pyodide distribution, not an unrelated current Pillow release. |
 | B: browser drawing/font APIs, WASM JPEG codec, explicit EXIF writer | Can keep the UI and drawing code close to browser primitives while actual JPEG encoding satisfies substantive WASM processing. Squoosh documents separately built JS/WASM codec modules. | Reproducible maintained codec build and quality-95 settings; licensed glyph inspection/shaping strategy; worker drawing support or bounded main-thread raster fallback; metadata insertion and independent reader; preview equivalence, transfer and memory. A canvas-only JPEG fallback is not acceptable. |
 | C: purpose-built Rust/C++ renderer/encoder | Could own drawing, encoding and memory in one module. | Font/text/shaping and metadata development plus toolchain maintenance are additional work. Consider only if A/B have documented blocking failures or evidence justifies the additional implementation; do not build a third full application speculatively. |
 
@@ -42,7 +49,7 @@ For each candidate retain a short reproduction recipe, exact asset versions/hash
 
 First reject routes that cannot produce valid JPEGs with all six tags, use substantive WASM, run locally without later fetches, recover from worker failure, or be packaged/licensed reproducibly. Compare maintainability and measured transfer/performance among remaining routes. Prefer the smaller maintainable route that meets the contract; record why another route lost. Neither reuse nor an assumed small download selects a winner by itself.
 
-Record the evidence-backed implementation choice in a dated `decisions.md` entry. If physical iOS is unavailable, a desktop selection can be explicitly provisional so independent implementation continues; leave a `data:` acceptance item and do not claim iOS support or close Phase 5. Explain any performance or resource-limit revision with evidence before building against it. No change may remove required metadata, local processing, the three designs or supported browser families without revisiting the reviewed requirements.
+Record the evidence-backed implementation choice in a dated `decisions.md` entry. Explain any performance or resource-limit revision with evidence before building against it. No change may remove required metadata, local processing, the three designs or supported browser families without revisiting the reviewed requirements.
 
 ## Implementation boundaries
 
@@ -55,10 +62,10 @@ network-mode limitation; native Pillow independently verifies all 40 archived
 JPEGs. Build the selected serial pipeline next, retaining the two-route harness
 only as development evidence and shipping a single runtime. Resolve the
 WebKit offline-emulation Blob-decoder failure in the pipeline's verification
-strategy and test real disconnected Safari/iOS before claiming support.
+strategy. Test disconnected Safari on desktop before claiming offline support.
 
-Physical iOS findings remain unavailable and are a separate `data:` acceptance
-item. All later editor, timezone, CSV, budgets and graduation phases remain.
+The October comparison left physical iOS findings open. All later editor,
+timezone, CSV, budgets and graduation phases remain.
 
 Create directories only when their phase produces real content. The intended structure is `work/` for application source, runtime assets and package locks; `work/test/` for fixtures and tests; and `notes/` for dated comparison and acceptance receipts. Document the actual build/test commands alongside the first executable increment. Use locked dependencies and locally provisioned tools. Do not edit protected repository scripts or shared libraries during the sweep.
 
@@ -76,7 +83,7 @@ The worker protocol must distinguish initialization, validation, drawing, encodi
 
 ## Bounds and delivery ownership
 
-Carry the specification's provisional limits into preflight: side 256-4096, years 1900-2099, 100 data rows, CSV 1 MiB, ZIP JPEG payload target 25 MiB, and retained compressed-output budget 50 MiB. Measure physical iOS before advertising these as tested capacities. Render one full-size image at a time; draft previews do not retain one full image per row.
+Carry the specification's provisional limits into preflight: side 256-4096, years 1900-2099, 100 data rows, CSV 1 MiB, ZIP JPEG payload target 25 MiB, and retained compressed-output budget 50 MiB. Report tested capacities only for the platforms measured. Render one full-size image at a time; draft previews do not retain one full image per row.
 
 A row receives its immutable record ID when imported, before validation or exclusion. Number parsed data records, including blank-cell records; ignore physical empty lines outside quoted records. Multiline quoted fields do not consume extra IDs. Exclusion, edits, cancellation and retries must not renumber retained rows or change their suffixes.
 
@@ -92,7 +99,7 @@ Each ZIP manifest is a dated snapshot with a run ID, part number and the exact J
 
 The [test plan](test-plan.html) maps T1-T12 to the seven objective groups. Each milestone leaves the tested source commit, commands, fixtures and observed limitations in a dated receipt. Failed or unrun checks remain visible; no empty receipt is evidence.
 
-At 2000 pixels the initial targets remain: draft preview within 500 ms after initialization, verified warm export within 2 seconds desktop / 5 seconds physical iOS, ten markers plus packaging within 30 seconds desktop / 60 seconds physical iOS. Record cold initialization separately and keep progress/Cancel usable. Missed targets require measured follow-up, not a claim that the browser is inherently too slow.
+At 2000 pixels, desktop targets are 500 ms for a draft preview after initialization, 2 seconds for a verified warm export and 30 seconds for ten mixed markers including packaging. Record cold initialization separately and keep progress/Cancel usable. Missed targets require measured follow-up, not a claim that the browser is inherently too slow.
 
 Before graduation, build from a clean lockfile install, serve the output from its intended nested URL, disconnect after all required static assets load, and complete one marker plus CSV/ZIP retrieval. Check that runtime paths resolve within the output or graduated shared libraries, with no dependency on `initiatives/`, a development server, remote fonts or a CDN at generation time. Include font/dependency notices, CSV/defaults and time-meaning instructions, supported/tested limits and recovery/download instructions.
 
@@ -122,7 +129,7 @@ engine journeys and all 16 native downloaded-file checks pass, including offline
 recovery and cancellation/retry. Earlier results remain labeled and obtainable
 after edits. The receipt distinguishes semantic select tests from native keyboard
 acceptance and leaves the full T9 matrix open. Build Phase 4 CSV/batch and ZIP
-delivery next; physical-iOS and graduation prerequisites remain unchanged.
+delivery next. The October prerequisites still applied at this point.
 
 ## Phase 4 receipt — October 22, 2026
 
@@ -139,6 +146,7 @@ allocation faults and desktop engines do not close physical-iOS evidence.
 repeated installed-Chrome/WebKit timing, actual default-size 100-row parts and
 space pauses, native Safari single/batch/local-font retrieval, and 306 native-
 decoded files. It keeps WebKit offline-emulated file I/O distinct from HTTP
-denial and native stopped-origin results. Phase 5 remains open: physical iOS,
-real screen reader, the complete native keyboard/zoom matrix and total process
-memory remain unrun. Do not advance to Phase 6 from this partial receipt.
+denial and native stopped-origin results. In October, physical iOS, real
+screen-reader use, native keyboard and zoom coverage, and total process memory
+were still open. The [December 19 decision](decisions.html) makes only the
+physical iOS checks optional. This receipt alone cannot close Phase 5.

@@ -46,3 +46,12 @@ HTTP-denial/native stopped-origin checks. Added a T1–T12 acceptance map and
 reproduction techdoc. Phase 5 stays actionable; physical-iOS data and other
 explicit acceptance gaps remain open. No application runtime, deployment,
 graduation, stage or production release changed.
+
+## 2026-12-19 — Retire the physical iOS prerequisite
+
+Retired the physical iOS prerequisite by the December 19 decision. No iPhone tests ran. Use desktop Safari alongside desktop Chrome for the remaining browser checks.
+
+Added unattended browser checks and independent verification in GitHub
+Actions. Verified three generated images in desktop Safari 27.3 and 11 more
+from native downloads after stopping the local server. The [December
+receipt](notes/safari-delivery-20261219.html) records coverage and limits.
