@@ -56,6 +56,18 @@ footer {
   letter-spacing: 0.5px;
 }
 
+/* Keep the regional index compact while its lists are closed. */
+.region-card:has(> .card-header > .is-collapsed) {
+  margin-block: 0.75rem;
+  padding-block: 0.75rem;
+}
+
+.region-card .card-header:has(> .is-collapsed) {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
 .card-content p {
   margin: 0 0 1rem;
 }
@@ -264,6 +276,10 @@ a.tag:focus {
   .card {
     margin: 1rem;
     padding: 1.25rem;
+  }
+
+  .item-source {
+    white-space: normal;
   }
 
   .nav {
