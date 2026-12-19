@@ -209,3 +209,21 @@ test.describe('Collapsible topics: Warsaw defaults', () => {
     expect(size.h).toBeGreaterThan(0);
   });
 });
+
+test('CT-11: Tip Sheets opens with regions closed and the map visible', async ({ page }) => {
+  await page.goto('/decks/tip-sheets/index.html');
+  const regions = page.locator('.card').filter({ has: page.locator('.toc-grid') });
+  const toggles = regions.locator('.card-header .topic-toggle');
+  await expect(toggles.first()).toBeVisible();
+  await expect(regions.locator('.card-header .topic-toggle[aria-expanded="false"]')).toHaveCount(await regions.count());
+  await expect(page.locator('.toc-grid:visible')).toHaveCount(0);
+  await expect(page.locator('#map-title .topic-toggle')).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#tips-map-osm')).toBeVisible();
+
+  const first = regions.first();
+  await first.locator('h2').click();
+  await expect(first.locator('.toc-link').first()).toBeVisible();
+  await expect(page.locator('.toc-grid:visible')).toHaveCount(1);
+  await toggles.first().press('Enter');
+  await expect(page.locator('.toc-grid:visible')).toHaveCount(0);
+});

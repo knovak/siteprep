@@ -182,4 +182,5 @@ expanded - the normal case - need nothing.
 `tests/e2e/collapsible-topics.spec.js` covers the shared behavior across pages
 from several decks (topic detection, TOC cards left alone, toggling, keyboard
 operation, card-title collapsing, maps re-measured after a collapse/expand round
-trip) plus the Warsaw page's collapsed-by-default topics.
+trip). It also checks the Warsaw page’s initially collapsed topics and the
+Tip Sheets index, where each region starts closed and the map stays visible.
