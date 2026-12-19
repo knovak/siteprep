@@ -107,13 +107,22 @@ ones to follow while working; go there for what each command does and why.
 - Run `npm run build` once, after the final source change. It runs
   `scripts/build_tests.sh` itself, so do not invoke that script or
   `npm run test:build` separately afterwards.
-- Provision Chromium only when the environment has not already done so, with
-  `npm run setup:browsers`.
-- When a visible web page changes, take a screenshot with `npm run screenshot`
-  after that last build, write it under `screenshots/`, display the image in the
-  conversation, and give its path in the final response. Skip the screenshot
-  when the change is to configuration, documentation, or scripts - there is
-  nothing rendered to show.
+- **In Codex on macOS, never start a browser from the shell**, even headless
+  or as a probe. This applies to scheduled updates and separate checkouts.
+  This includes Playwright tests and screenshots, one-off research scripts,
+  initiative tools, and retries with Chrome, Firefox, Chromium or WebKit.
+  Run the build and browser-free checks locally. Use GitHub Actions for the
+  site Playwright suite. For research and visual checks use the managed
+  browser tool, serving the built site on loopback if needed. Capture and
+  show screenshots there when possible. Report any missing checks or images
+  without retrying a local launch. This rule takes precedence over local
+  browser instructions below and in individual workflows.
+- Elsewhere, use `npm run setup:browsers` only if Chromium is missing.
+- When a visible web page changes, take a screenshot after the final build.
+  Use `npm run screenshot` where local launches are supported. Save it under
+  `screenshots/`, display the image in the conversation, and give its path in
+  the final response. Skip the screenshot for changes only to configuration,
+  documentation, or scripts.
 
 ## Content organization
 

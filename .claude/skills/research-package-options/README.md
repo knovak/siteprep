@@ -127,7 +127,9 @@ and one shared footer; a link to raw Markdown alone does not deliver this page.
 Install dependencies with `npm ci`. After the final source edit, run one
 `npm run build` and appropriate focused checks for table/source consistency,
 sorting, links and mobile layout. For Eclipse, use the existing package-table
-tests; include research-notes tests if present. Run `git diff --check`. Capture
-changed visible pages with `npm run screenshot` under `screenshots/`, inspect
-and display the images, and give their paths in the final response. Follow
-repository instructions for documenting code and preparing reviewable changes.
+tests and include research-notes tests if present. Run `git diff --check`.
+Follow AGENTS.md for documentation, review and visual verification of each
+changed page. Inspect the screenshots and include them in the response.
+In Codex on macOS use the managed browser for booking flows and screenshots,
+and GitHub Actions for the site Playwright tests. Never launch a browser from
+the shell. Report anything that could not be verified.

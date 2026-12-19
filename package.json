@@ -18,7 +18,7 @@
     "build": "bash scripts/build.sh",
     "setup:browsers": "playwright install chromium",
     "setup:browsers:ci": "playwright install --with-deps chromium",
-    "screenshot": "playwright screenshot"
+    "screenshot": "node scripts/check_browser_launch.cjs && playwright screenshot"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.8.3",

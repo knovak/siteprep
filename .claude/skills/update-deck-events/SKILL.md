@@ -23,6 +23,8 @@ record of what they already turned down.
 Read `AGENTS.md` ("Item numbers", "Editing by number: promote and reject",
 "Locations", "URLs", "Merged list items") before writing anything;
 `DECK_ITEMS_TECHDOC.md` has the markup and reject-page reference.
+In Codex on macOS use the managed browser for venue checks and screenshots.
+Never launch a browser from the shell.
 
 ## 1. Resolve the scope
 
@@ -275,8 +277,8 @@ back, and they are invisible on the page itself.
 ## 8. Finish the run
 
 - Run `npm run build` once, after the last edit.
-- Screenshot each changed page with `npm run screenshot`, per the build and
-  visual verification workflow in `AGENTS.md`.
+- Screenshot each changed page following the visual verification workflow
+  in `AGENTS.md`.
 - Commit on the session's branch and open a pull request describing which decks
   were swept and what changed, per the repository's git workflow.
 

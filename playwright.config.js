@@ -1,3 +1,6 @@
+const checkBrowserLaunch = require('./scripts/check_browser_launch.cjs');
+checkBrowserLaunch({ testArgs: process.argv.slice(2) });
+
 const { defineConfig, devices } = require('@playwright/test');
 
 module.exports = defineConfig({
