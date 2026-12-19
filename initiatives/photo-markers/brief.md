@@ -6,21 +6,17 @@
 
 ## Done
 
-The single-marker editor and CSV batches share three designs, local fonts,
-strict times and verified WASM JPEGs. Stable record IDs, inherited defaults,
-frozen retry, bounded ZIP parts and deliberate save/release preserve output.
-
-Repeated Chrome/WebKit observations meet the desktop speed targets and cover
-100 default-size records through space pauses and keyboard cancellation.
-Native Safari supplies real single, batch and local-font downloads with the
-asset server stopped; 306 new JPEGs pass independent checks. The receipt keeps
-failed offline-emulation probes separate from qualified network-denial results.
+The editor and CSV batches produce verified JPEGs in three designs. Desktop
+checks cover 100 records, ZIP parts and native Safari downloads after the
+asset server stopped. Chrome now keeps keyboard focus during recovery and
+respects skipped retries after files are discarded. An independent check
+confirmed that only the two selected records entered the test ZIP.
 
 ## Remaining work
 
-Complete the remaining browser/accessibility matrix, native keyboard and text
-zoom, real screen-reader paths and measured resource-limit acceptance. Keep
-Phase 5 open before preparing standalone graduation readiness from the plan.
+Complete the native keyboard and zoom checks, screen-reader tests,
+disconnected operation and memory measurements before preparing
+the standalone demo for graduation.
 
 ## Optional later
 
