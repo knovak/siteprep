@@ -102,6 +102,29 @@ also get a channel stamp showing "Released" or "Beta" and the change date.
 byte for byte after removing the robots tag from HTML and the channel stamp
 from labeled releases. Non-HTML files are compared directly.
 
+## Codex on macOS
+
+Starting a browser from a Codex shell on macOS can trigger a crash report
+before the page loads. A headless launch can also fail. Avoid launch probes,
+alternate browsers, and scripts that start a browser directly.
+
+Run `npm ci`, `npm run build` and browser-free checks locally. The GitHub
+Actions build runs the site Playwright suite on Ubuntu after a branch push.
+For research and visual checks, use the managed browser tool. To inspect a
+local build, serve just the output directory on loopback with
+`python3 -m http.server 8000 --bind 127.0.0.1 --directory gh-pages` and open
+the page at `http://127.0.0.1:8000/`. Capture the changed pages there and
+stop the server after inspection. Report any checks or screenshots that
+could not be completed. CI does not automatically capture every changed page.
+
+`scripts/check_browser_launch.cjs` checks the platform and Codex environment
+before the root Playwright test configuration starts workers and before
+`npm run screenshot` invokes the CLI. A blocked command exits nonzero.
+`npm test -- --list` still lists tests. Ordinary Mac terminals and other
+platforms keep their existing behavior. Standalone scripts and the direct
+Playwright screenshot CLI bypass the project configuration, so the same
+no-launch rule applies to them. BUILD-24 tests the guard without a browser.
+
 ## Browser provisioning
 
 Playwright's browsers are not part of `npm ci`; they are downloaded separately
@@ -179,7 +202,7 @@ Playwright suite uses, configured in `playwright.config.js`.
 `npm run screenshot` can fail with "Executable doesn't exist at
 .../chromium_headless_shell-NNNN/...". The machine has a Chromium build that
 differs from the one the project's Playwright expects, because the image
-installed its own browser for a different Playwright version. Either install the
-matching build with `npm run setup:browsers`, where downloads are allowed, or
-take the screenshot from a short Playwright script that launches the installed
-browser by passing its path as `executablePath` to `chromium.launch()`.
+installed its own browser for a different Playwright version. Where local
+browser launches and downloads are supported, install the matching build
+with `npm run setup:browsers`. For [Codex on macOS](#codex-on-macos), use the
+managed browser instead.

@@ -96,6 +96,9 @@ for workflow in gh-pages cleanup-pr-preview; do
 done
 pass "BUILD-23 robots.txt and HTML crawler directives verified"
 
+node --test "$ROOT_DIR/tests/browser-launch.test.mjs" || fail "BUILD-24 browser launch guard failed"
+pass "BUILD-24 browser launch guard verified"
+
 # Compare every byte except the build's robots tag and, on labeled releases
 # only, the channel stamp. Non-HTML assets pass directly to cmp.
 matches_source() {
