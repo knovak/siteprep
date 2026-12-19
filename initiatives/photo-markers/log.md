@@ -49,7 +49,7 @@ graduation, stage or production release changed.
 
 ## 2026-12-19 — Keyboard recovery and selective retry
 
-[Chrome verification](notes/keyboard-recovery-20261219.html) reproduced and
+[Chrome verification](https://github.com/knovak/siteprep/blob/49fe1cfaba10247baa8b3c4cfdb581c717ed5c34/initiatives/photo-markers/notes/keyboard-recovery-20261219.md) reproduced and
 corrected misdirected color errors, lost focus and cancelled rows returning
 to the retry list after a discard. The downloaded ZIP contained only the
 two selected records. Both passed independent JPEG and EXIF checks. Phase 5

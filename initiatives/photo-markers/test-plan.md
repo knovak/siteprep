@@ -166,7 +166,7 @@ unrun. This partial receipt does not close the parent milestone.
 
 ## December 19 keyboard and retry regression checks
 
-[The Chrome receipt](notes/keyboard-recovery-20261219.html) records the
+[The Chrome receipt](https://github.com/knovak/siteprep/blob/49fe1cfaba10247baa8b3c4cfdb581c717ed5c34/initiatives/photo-markers/notes/keyboard-recovery-20261219.md) records the
 four-row interrupt, discard and selective retry sequence. Include it in
 T8 and T9. Also verify that Review this setting distinguishes Outline color
 from Outline width, and that a late result leaves focus in a field being
