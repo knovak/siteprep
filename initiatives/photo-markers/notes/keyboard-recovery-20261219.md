@@ -69,4 +69,4 @@ the verified result appeared, so this run makes no latency claim.
 
 Phase 5 remains open for the native keyboard and zoom matrix, a real
 screen reader, disconnected operation, resource limits and physical iOS
-retrieval. See the [earlier acceptance matrix](desktop-delivery-20261022.html).
+retrieval. See the [earlier acceptance matrix](desktop-delivery-20261022.md).
