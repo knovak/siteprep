@@ -235,12 +235,9 @@ export const BRIEF_HEADER = [
  * What the brief was written from.
  *
  * Hashing the initiative's tracked files gives a value that changes exactly
- * when there is something new to summarise. Two things are held out of it,
- * both for the same reason: writing the brief must not invalidate the brief's
- * own stamp. `brief.md` is one of them. The other is the stamp itself, which
- * `recordBrief` writes into `initiative.json` - so that file goes in by its
- * content with the `brief` key stripped, rather than by its blob hash, and a
- * change to the stage or the todo list still moves the digest.
+ * when there is something new to summarise. Exclude the brief and its stamp
+ * so writing a brief cannot invalidate it. The TOC group and order also have
+ * no bearing on the summary. Changes to the stage or todo list still count.
  *
  * Reading it from `HEAD` rather than the working tree means a brief is stamped
  * against committed work, so the sweep commits what it did before writing one.
@@ -271,6 +268,8 @@ export function initiativeDigest(slug) {
   try {
     const data = JSON.parse(git(['show', `HEAD:${recordPath}`]));
     delete data.brief;
+    delete data.display_group;
+    delete data.display_order;
     record = JSON.stringify(data);
   } catch { /* fall back to the blob line */ }
 
@@ -518,6 +517,17 @@ function validate() {
 
     if (!STAGES.includes(data.stage)) {
       errors.push(`${slug}: unknown stage "${data.stage}"`);
+    }
+    if (data.display_group !== undefined) {
+      if (data.display_group !== 'stable') {
+        errors.push(`${slug}: unknown display_group "${data.display_group}"`);
+      } else if (data.stage !== 'dormant') {
+        errors.push(`${slug}: display_group "stable" requires stage "dormant"`);
+      }
+    }
+    if (data.display_order !== undefined
+        && (!Number.isSafeInteger(data.display_order) || data.display_order < 0)) {
+      errors.push(`${slug}: display_order must be a non-negative integer`);
     }
 
     for (const output of data.outputs || []) {
@@ -2636,6 +2646,10 @@ function completeItem(slug, itemId, { note, stage } = {}) {
     changes.push(`stage ${data.stage} → ${stage}`);
     const enteringRefining = stage === 'refining' && data.stage !== 'refining';
     data.stage = stage;
+    if (stage !== 'dormant' && data.display_group === 'stable') {
+      delete data.display_group;
+      changes.push('removed from Stable Initiatives');
+    }
 
     // Reaching `refining` means the output has an audience, which creates work
     // that nothing else in the lifecycle asks for. Seeding it here rather than
@@ -3148,20 +3162,17 @@ ${body}
 }
 
 /**
- * The initiatives TOC: what this collection is, then the live initiatives and the
- * resting ones in separate sections. A stage in RESTING_STAGES - dormant or
- * archived - is what puts an initiative in the second section; an unreadable one
- * has no stage to go on and stays with the active list, where it is visible.
+ * Stable is an explicit TOC choice for dormant initiatives. Keep each entry's
+ * stage badge and show unreadable records with the active ones.
  */
-function renderToc() {
-  const { records } = validate();
+export function renderToc(records) {
   const parts = [];
 
   parts.push(card('What initiatives are', 'initiatives-about', `      <p>An <strong>initiative</strong> is a durable unit of intent: the wish behind a piece of
       work, the documents that elaborate it, the capability it develops, and pointers to
       whatever it produced. Unlike a project it does not end - it goes dormant, and can be
       revisited later to produce a new version using the tooling it built the first time.</p>
-      <p>An initiative can produce a deck, a demo, code that runs somewhere else entirely, or
+      <p>An initiative can produce a deck, a <a href="../demos/index.html">demo</a>, code that runs somewhere else entirely, or
       nothing published at all - one whose only output is a reusable script or skill is still
       an initiative.</p>
       <p>Each moves through a lifecycle, and carries a list of what is actionable and what is
@@ -3200,21 +3211,35 @@ function renderToc() {
         </li>`;
   };
 
-  const isResting = (record) => !record.error && RESTING_STAGES.has(record.data.stage);
-  const resting = records.filter(isResting);
-  const active = records.filter((record) => !isResting(record));
+  const stable = [];
+  const active = [];
+  const dormant = [];
+  for (const record of records) {
+    if (record.error || !RESTING_STAGES.has(record.data.stage)) {
+      active.push(record);
+    } else if (record.data.stage === 'dormant' && record.data.display_group === 'stable') {
+      stable.push(record);
+    } else {
+      dormant.push(record);
+    }
+  }
 
+  // listSlugs() already provides folder-name order. A stable sort keeps it
+  // for tied ranks and for the unranked entries at the end of each group.
+  const displayOrder = (record) => record.data?.display_order ?? Number.MAX_VALUE;
   const section = (title, id, blurb, group) => {
     if (!group.length) return;
+    group.sort((a, b) => displayOrder(a) - displayOrder(b));
     parts.push(card(title, id,
       `      <p>${blurb}</p>\n      <ul class="toc-grid">\n${group.map(row).join('\n')}\n      </ul>`));
   };
 
+  section('Stable Initiatives', 'initiatives-stable',
+    'These initiatives are dormant. Their production versions are ready to use.', stable);
   section('Active Initiatives', 'initiatives-active',
     'Initiatives still moving through the lifecycle, each with work to do.', active);
   section('Dormant Initiatives', 'initiatives-dormant',
-    'Initiatives that have been <a href="../demos/index.html">deployed to demos/</a>. '
-    + 'Can be updated for refinement at any time, and can be re-activated for major extensions.', resting);
+    'Work can resume on dormant initiatives. Archived initiatives remain available for reference.', dormant);
 
   return parts.join('\n');
 }
@@ -3701,7 +3726,7 @@ if (RUN_AS_CLI) switch (command) {
     console.log(listSlugs().join('\n'));
     break;
   case 'toc':
-    console.log(renderToc());
+    console.log(renderToc(validate().records));
     break;
   case 'page':
     console.log(renderPage(args[0]));
