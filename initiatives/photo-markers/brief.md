@@ -7,9 +7,9 @@
 ## Done
 
 The editor and CSV batch tool generate three marker designs with verified
-JPEG timestamps. The desktop workflow tests exports, recovery and downloads
-in GitHub Actions. Safari 27.3 produced 14 independently checked images,
-including 11 retrieved from Downloads after the local server stopped.
+JPEG timestamps. The unattended Safari, Chromium and WebKit tests passed
+in GitHub Actions. Desktop Safari also produced 14 verified images locally,
+including 11 saved after the local server stopped.
 
 ## Remaining work
 
