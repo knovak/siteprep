@@ -523,7 +523,7 @@ release changed. The other suggestions remain open.
 
 ## 2026-12-19 — Test recovery across local restarts
 
-[Local recovery checks](notes/restart-20261219.html) passed for two D1
+[Local recovery checks](https://github.com/knovak/siteprep/blob/9ff83937d071a1fc206be8c67c2a328f619fc810/initiatives/flings/notes/restart-20261219.md) passed for two D1
 runtime restarts, a separate JSON restore, rollback and retry of migration
 0011, and five backup variants in the organizer form. The restored
 participation settings survived reload at phone width. TypeScript and 191

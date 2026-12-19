@@ -709,7 +709,7 @@ is an additional test surface and does not settle the remaining Phase 6 work.
 
 ## December 19 local recovery and restart checks
 
-[The T11 and T12 checks](notes/restart-20261219.html) cover a local browser
+[The T11 and T12 checks](https://github.com/knovak/siteprep/blob/9ff83937d071a1fc206be8c67c2a328f619fc810/initiatives/flings/notes/restart-20261219.md) cover a local browser
 restore with participation limits, rejection of three invalid edits, two
 Miniflare restarts with persistent D1 storage, and a failed migration 0011
 followed by a clean retry. Repeat the database checks with
