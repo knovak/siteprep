@@ -40,5 +40,10 @@
       "advances_stage": false,
       "blocked_by": "todo:test-claude"
     }
-  ]
+  ],
+  "brief": {
+    "generated_at": "2026-12-19T23:52:20Z",
+    "commit": "c64e6e0a7453a8cb2ccfee4bde9157f8fe5a8659",
+    "digest": "ee6f57a2e33ff5fac9de13780bfa8224f19306c6"
+  }
 }
