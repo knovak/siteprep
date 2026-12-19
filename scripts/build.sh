@@ -370,7 +370,7 @@ if [ -d "$ROOT_DIR/initiatives" ]; then
   <main class="card" aria-labelledby="initiative-list-title">
     <div class="card-header">
       <h2 id="initiative-list-title">Initiatives</h2>
-      <p class="meta">Bodies of work in progress, with their goals, documents, and next steps.</p>
+      <p class="meta">Explore releases, work in progress, and past initiatives.</p>
     </div>
     <div class="card-content">
       <p><a href="./initiatives/index.html">Browse all initiatives</a></p>
@@ -489,7 +489,7 @@ if [ -d "$ROOT_DIR/initiatives" ]; then
   mkdir -p "$OUTPUT_DIR/initiatives"
 
   toc_page_open "$OUTPUT_DIR/initiatives/index.html" "SitePrep Initiatives" "Initiatives Index" "../" "initiatives" \
-'      <p>Bodies of work in progress, each with its own goal, documents, and next steps. Read the <a href="https://knovak.github.io/siteprep/demos/Guide%20to%20Initiatives/description.html">overview</a> or <a href="https://knovak.github.io/siteprep/demos/Guide%20to%20Initiatives/deck.html">slideshow</a> for more.</p>
+'      <p>Explore each initiative’s goals, documents, and results. Read the <a href="https://knovak.github.io/siteprep/demos/Guide%20to%20Initiatives/description.html">overview</a> or <a href="https://knovak.github.io/siteprep/demos/Guide%20to%20Initiatives/deck.html">slideshow</a> for more.</p>
       <p><a href="../index.html">Return to SitePrep home</a></p>'
   node "$ROOT_DIR/scripts/initiatives.mjs" toc >> "$OUTPUT_DIR/initiatives/index.html"
   toc_page_close "$OUTPUT_DIR/initiatives/index.html"

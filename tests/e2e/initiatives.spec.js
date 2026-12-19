@@ -35,23 +35,23 @@ test.describe('initiatives TOC', () => {
     }
   });
 
-  test('separates active initiatives from dormant ones', async ({ page }) => {
+  test('shows Stable, Active and Dormant in order with their lifecycle badges', async ({ page }) => {
     await page.goto('/initiatives/index.html');
 
-    // At least one section is on the page, and an empty one is not rendered at
-    // all, so each is asserted only when it has entries.
-    const sections = page.locator('[aria-labelledby="initiatives-active"], [aria-labelledby="initiatives-dormant"]');
-    expect(await sections.count()).toBeGreaterThan(0);
+    const order = ['initiatives-stable', 'initiatives-active', 'initiatives-dormant'];
+    const sections = await page.locator('main:has(.toc-grid)')
+      .evaluateAll(cards => cards.map(card => card.getAttribute('aria-labelledby')));
+    expect(sections.length).toBeGreaterThan(0);
+    expect(sections).toEqual(order.filter(id => sections.includes(id)));
 
-    for (const [id, expected] of [['initiatives-active', false], ['initiatives-dormant', true]]) {
+    for (const id of sections) {
       const card = page.locator(`[aria-labelledby="${id}"]`);
-      if (await card.count() === 0) continue;
-
       const stages = await card.locator('.toc-item .tag')
         .evaluateAll((els) => els.map((el) => el.textContent.trim()));
       expect(stages.length).toBeGreaterThan(0);
       for (const stage of stages) {
-        expect(['dormant', 'archived'].includes(stage), `${stage} in ${id}`).toBe(expected);
+        if (id === 'initiatives-stable') expect(stage).toBe('dormant');
+        expect(['dormant', 'archived'].includes(stage), `${stage} in ${id}`).toBe(id !== 'initiatives-active');
       }
     }
   });

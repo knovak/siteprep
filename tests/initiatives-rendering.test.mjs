@@ -1,5 +1,5 @@
 /**
- * Initiative Markdown rendering regressions.
+ * Initiative TOC and Markdown rendering regressions.
  *
  * Run with `node --test tests/initiatives-rendering.test.mjs`, or via
  * `scripts/build_tests.sh` as part of `npm run build`.
@@ -7,7 +7,32 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { renderMarkdown } from '../scripts/initiatives.mjs';
+import { renderMarkdown, renderToc } from '../scripts/initiatives.mjs';
+
+test('each TOC group puts ranked entries first and keeps folder order for ties', () => {
+  const records = [
+    ['active', { stage: 'building' }],
+    ['resting', { stage: 'dormant' }],
+    ['selected', { stage: 'dormant', display_group: 'stable' }]
+  ].flatMap(([prefix, fields]) =>
+    [undefined, 10, 2, 10, undefined, 0].map((display_order, i) => ({
+      slug: `${prefix}-${i}`, data: { ...fields, display_order }
+    }))
+  );
+  const html = renderToc(records);
+  const groups = [...html.matchAll(/<main class="card" aria-labelledby="initiatives-(\w+)">([\s\S]*?)<\/main>/g)];
+  assert.deepEqual(groups.map(m => m[1]), ['about', 'stable', 'active', 'dormant']);
+  for (const [index, prefix] of ['selected', 'active', 'resting'].entries()) {
+    const links = [...groups[index + 1][2].matchAll(/href="\.\/([^/]+)\/index.html"/g)];
+    assert.deepEqual(links.map(m => m[1]), [5, 2, 1, 3, 0, 4].map(i => `${prefix}-${i}`));
+  }
+});
+
+test('an archived initiative stays under Dormant and empty groups are omitted', () => {
+  const html = renderToc([{ slug: 'retired', data: { stage: 'archived' } }]);
+  assert.match(html, /initiatives-dormant/);
+  assert.doesNotMatch(html, /initiatives-(stable|active)/);
+});
 
 test('keeps wrapped ordered-list items in one list', () => {
   const html = renderMarkdown(`1. First line
