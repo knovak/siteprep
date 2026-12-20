@@ -610,3 +610,16 @@ Chrome kept keyboard focus during and after both preview requests.
 Tab reached the expected next control and Shift+Tab moved away without
 the response taking focus back. Both historical names stayed unassigned.
 No gathering was created or changed.
+
+## 2026-12-19 — Check organizer access across two restores
+
+[Flings Test version 24](https://github.com/knovak/siteprep/blob/7eafd34722dd8542431ef676f086d56ee8eeb434/initiatives/flings/notes/restore-mappings-20261219.md)
+listed the signed-in organizer once when both historical names mapped
+to that account. Changing one choice cleared the acknowledgement.
+The hosted check stopped at preview.
+
+The local restart script rejected an approval after an organizer
+change. Two simulated organizers could export the second restored
+gathering after deletion of the first and a restart. Their records
+matched the earlier export. Independent organizer sign-in and managed
+recovery on the host remain open.

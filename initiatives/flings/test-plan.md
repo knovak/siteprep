@@ -783,3 +783,18 @@ On the browser test runner, hold each response and press Enter again.
 Check that only one request went out. During a later preview, press
 Shift+Tab to return to the last selector and check that it keeps focus
 when the response arrives.
+
+## December 19 organizer access across two restores
+
+[The T1, T11 and T12 results](https://github.com/knovak/siteprep/blob/7eafd34722dd8542431ef676f086d56ee8eeb434/initiatives/flings/notes/restore-mappings-20261219.md)
+cover a hosted preview and a separate local restore. On Test, map both
+names in the example backup to your own account. Check for just one
+account with access. Acknowledge the preview and change one name to
+**History only**. Check that reviewing again requires a fresh
+acknowledgement. Clear the file without confirming.
+
+Run the local restart script to change the original's organizer list
+between review and restore. The old approval must fail. Review again,
+restore, export the copy and restore from that export with a second
+organizer. Verify that deleting the first copy leaves the second copy's
+records and access intact after restart.
