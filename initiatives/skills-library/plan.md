@@ -2,7 +2,8 @@
 
 The first deliverable is a ZIP that another person can try. Use the
 [specification](spec.html) and [test plan](test-plan.html) for acceptance.
-The first review is complete. Packaging and web tests follow.
+The pilot passed the offline tests and both required web trials under
+temporary names. Gemini rejected the Node.js helper during upload.
 
 ## 1. Prove the example locally
 
@@ -59,12 +60,17 @@ See the [upload findings](background.html) and [decision](decisions.html).
 
 ## 3. Share one version and improve it
 
-Prepare a separate, authorized integration PR. Transfer the reviewed changes
-to the canonical skill and remove the temporary copy. Add the initially empty
-release list and catalog, required history fetching, indexes and technical
-documentation. Identify protected build and CI changes explicitly. The sweep
-cannot make those changes or expand its own scope. Published pages must work
-without anything under `initiatives/`.
+Use the [integration checklist](https://github.com/knovak/siteprep/blob/8b63c05673fec1c03a5f9d221f1ff78ba0485331/initiatives/skills-library/notes/integration-20261219.md)
+for the separate, authorized integration PR. Transfer the reviewed changes
+to the canonical skill and remove the temporary copy. Add an empty release
+list, the catalog, index links and technical documentation. Preserve the
+full history checkout in the Pages workflow. The sweep cannot edit the
+canonical skill, build, navigation or CI. The catalog must work without
+anything under `initiatives/`.
+
+Prepare local test fixtures for R1 archive checks and R2 recovery under
+this initiative for the integration PR. Keep synthetic releases
+out of the public catalog.
 
 Rebuild and retest the exact candidate from the final source commit. Rehearse
 R1–R2 locally. Setting up `knovak/skills` and publication credentials needs

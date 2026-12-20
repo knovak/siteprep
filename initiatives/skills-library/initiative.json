@@ -15,8 +15,8 @@
       "blocked_by": "cost:user authorization of the model/service and per-run spending ceiling before any paid skill evaluations; no paid evaluation is authorized by the sweep"
     },
     {
-      "id": "prepare-integration",
-      "title": "Identify the canonical skill, catalog, build and CI changes for the separate integration PR in plan section 3, within the initiative only",
+      "id": "prepare-release-fixtures",
+      "title": "Prepare synthetic R1 archive and R2 recovery fixtures inside the initiative for the integration PR",
       "state": "actionable",
       "value": "high",
       "effort": "medium",
