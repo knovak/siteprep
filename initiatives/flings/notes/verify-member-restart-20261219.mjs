@@ -206,7 +206,10 @@ try {
       request(outing, report, null),
       request(outing, report, null),
     ]);
-    assert.deepEqual(replies.sort(), [200, 409]);
+    assert.deepEqual(
+      replies.sort((a, b) => a - b),
+      [200, 409],
+    );
     saved = await request(outing);
     assert.equal(saved.revision, before.revision + 3);
     assert.deepEqual(
