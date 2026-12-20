@@ -145,6 +145,7 @@ export default function ParticipationPanel({
             <legend>Participation for {a.title}</legend>
             <label className="choice">
               <input
+                // oxlint-disable-next-line jsx-a11y/no-autofocus -- This input replaces Manage participation only after the organizer opens the form.
                 autoFocus
                 type="checkbox"
                 checked={draft.limited}

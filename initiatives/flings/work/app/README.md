@@ -546,9 +546,11 @@ are sent by opening, editing or reviewing the test app.
 
 The hosting update pins React/React DOM/React Server DOM to 19.2.8, Vinext to
 1.0.0-beta.9, its RSC plugin to 0.5.34, and Vite to 8.0.16. The dotenvx tool’s
-compatible Undici dependency is constrained to 7.29.1. This removes the current
-production dependency audit findings; remaining development-only toolchain
-findings are documented in the deployment receipt. The React update addresses
+compatible Undici dependency is constrained to 7.29.1. The hosting update
+cleared the production dependency findings at that time. On December 19,
+2026, `npm audit --omit=dev` reported 52 findings, including 11 critical
+and 10 high. Review compatible upgrades and deployment exposure before
+using real data. The earlier React update addresses
 [the server-function denial-of-service advisory](https://github.com/advisories/GHSA-wx67-qw84-cm4g).
 
 Use the repo’s `deploy-test` skill for future refreshes, preserving this private
@@ -865,5 +867,6 @@ participation change: `npm run typecheck`, `npm test` (191 pass),
 database, with a pause before `browser.mjs` for the member-link rate limit.
 Firefox and WebKit were not available for this change, so the three-engine
 matrix was not repeated and no receipt under `test/evidence/` was replaced.
-`npm run lint` reports four errors that are on `main` already; item C8 of the
-critique lists them.
+The earlier lint findings are listed in item C8 of the critique. On December
+19, 2026, `npm run lint` passed with a documented exception for the existing
+focus behavior when an organizer opens the participation form.
