@@ -9,7 +9,7 @@ import { resolve, extname } from 'node:path';
 import { createHash } from 'node:crypto';
 import os from 'node:os';
 import { setTimeout as delay } from 'node:timers/promises';
-import { monitorMemory, trackOutputUrls } from './process-memory.mjs';
+import { monitorMemory, trackOutputUrls, watchExportBuffers } from './process-memory.mjs';
 checkBrowserLaunch();
 const root = resolve(import.meta.dirname, '..'), evidence = resolve(root, 'evidence/delivery');
 await mkdir(evidence, { recursive: true });
@@ -107,11 +107,12 @@ try {
       row.cases.push('Maximum-size verified export; keyboard focus traversal recorded separately for Tab and WebKit Option-Tab; any omitted controls remain an explicit acceptance gap');
       const batch=await context.newPage();
       await batch.addInitScript(trackOutputUrls);
+      if (memory) await batch.addInitScript(watchExportBuffers);
       batch.on('pageerror',e=>row.errors.push(e.message));await batch.goto(base+'batch.html');await batch.waitForFunction(()=>document.querySelector('#batch-runtime').textContent.startsWith('Ready'));
       await memory?.mark('before-ten-row-runs');
       const ten = [];
       row.discards = [];
-      for (let i = 1; i <= 3; i++) {
+      for (let i = 1; i <= 7; i++) {
         await pasteBatch(batch, 10);
         const t = performance.now();
         await batch.locator('#batch-generate').click();
@@ -136,6 +137,8 @@ try {
           // Fixed observation interval, outside generation and retrieval timings.
           await delay(2000);
           await memory.mark('idle-ten-' + i);
+          trial.buffersAfterIdle = await batch.evaluate(() => globalThis.deliveryBuffers());
+          assert.equal(trial.buffersAfterIdle.received, i * 10);
         }
         const report = await save(batch, batch.locator('#run-report'), name + '-report.json');
         const summary = JSON.parse(report.bytes);
@@ -143,7 +146,7 @@ try {
         trial.retainedBytes = summary.retainedBytes;
         assert.equal(trial.retainedBytes, 0);
       }
-      row.cases.push('Three ten-row discards revoke every JPEG and ZIP URL and report zero retained bytes');
+      row.cases.push('Seven ten-row discards revoke every JPEG and ZIP URL and report zero retained bytes');
       row.tenRowMs=stats(ten);row.targets.tenRow30000ms=ten.every(x=>x<=30000);
       // The worst configured batch is exercised at default resolution, acknowledging
       // real saved files when admission pauses. Retrieval time is tracked separately.
@@ -177,7 +180,7 @@ try {
       assert.equal(summary.retainedBytes, 0);
       assert.deepEqual(await liveOutputs(batch), noOutputs);
       await memory?.mark('released-100');
-      row.cases.push('Three timed ten-row packages and a 100-record default-size run with real saved parts, budget pauses and event-loop sampling');
+      row.cases.push('Seven timed ten-row packages and a 100-record default-size run with real saved parts, budget pauses and event-loop sampling');
       await batch.locator('#discard-all').click();await pasteBatch(batch,100);await batch.locator('#batch-generate').click();await batch.waitForFunction(()=>document.querySelector('[data-output="0001"]').textContent.includes('verified'));
       await batch.locator('#batch-cancel').focus();const cancelStart=performance.now();await batch.keyboard.press('Enter');await batch.waitForFunction(()=>document.querySelector('#batch-cancel').hidden);row.cancelResponseMs=performance.now()-cancelStart;
       assert.match(await batch.locator('#batch-progress').textContent(),/Cancelled/);assert(await batch.locator('[name=retry-row]').count()>0);await batch.locator('#discard-all').click();

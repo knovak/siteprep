@@ -87,3 +87,14 @@ and memory after two idle seconds. All 71 local tests passed, including
 three repeated discards with real object URLs and synthetic JPEG data.
 Review the new browser results in Actions. Phase 5 remains open for that
 review and for native keyboard, zoom and screen-reader coverage.
+
+## 2026-12-19 — Release the last export from the serial queue
+
+[All 12 ten-row discards](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/discard-memory-20261219.md)
+released their download links. In a separate local test the idle queue
+still held the last JPEG and preview. The fix released both buffers.
+All 74 local tests passed. Extended the Linux check to seven discards
+per browser with separate measurements for transferred buffers.
+
+Phase 5 stays open. Check the revised browser results and finish the
+native keyboard, zoom and screen-reader journeys.

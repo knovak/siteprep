@@ -159,7 +159,9 @@ export class ExportPipeline {
         );
       return operation();
     });
-    this.tail = task.catch(() => {});
+    // The queue needs only completion. Forwarding a successful result here
+    // would keep the last JPEG and preview alive even after a batch discard.
+    this.tail = task.then(() => {}, () => {});
     return task;
   }
   loadFont(key, bytes) {

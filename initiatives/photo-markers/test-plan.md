@@ -199,3 +199,13 @@ cancelled run too.
 Compare the immediate and two-second idle RSS samples on the same host.
 If the increase persists despite complete output release, extend the run
 and profile allocations before attributing the rise to retained references.
+
+## Checking the idle export queue
+
+The [discard measurements](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/discard-memory-20261219.md)
+found one worker result outside the batch accounting. Check that the idle
+queue retains no result after a real export and that the next task still
+runs after a rejection. Compare seven ten-row discards per browser. Pair
+the idle memory readings with weak references to the transferred JPEG
+and preview buffers. Record any surviving bytes separately from live
+download URLs and the batch report. Collection timing varies by browser.

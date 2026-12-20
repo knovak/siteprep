@@ -20,7 +20,7 @@ warnings for review because performance and keyboard policy vary by host.
 | browser | Chromium and WebKit | 52 JPEGs, including shapes, sizes, fonts and time fixtures |
 | editor | Chromium and WebKit | 16 downloaded JPEGs and preview pixels |
 | batch | Chromium and WebKit | 220 JPEGs including cancellation and retry |
-| delivery | Google Chrome and WebKit | 294 JPEGs including 100-row runs, offline tests and ZIP retrieval |
+| delivery | Google Chrome and WebKit | 374 JPEGs including 100-row runs, offline tests and ZIP retrieval |
 | safari | Safari on a hosted Mac | One star and two CSV markers in a ZIP, before the OS save dialog |
 
 `test/verify-ci.py` checks the browser pair and runs the corresponding
@@ -41,7 +41,7 @@ delivery job. Each engine in `delivery/browser.json` records
 `memory.samples` and `memory.peak`. Samples include elapsed milliseconds,
 process count and the sum of resident memory in KiB. The sampler uses
 `ps` every 250 ms and at labeled checkpoints for the 4096-pixel export,
-three ten-row batches, the 100-row batch and cancellation. The initial
+seven ten-row batches, the 100-row batch and cancellation. The initial
 sample follows the warm-up exports. Pair each `discarded-ten-N` reading
 with `idle-ten-N`, taken after two seconds with no further batch commands.
 These waits and the report downloads fall outside the generation timings.
@@ -59,6 +59,18 @@ Any remaining output URL or nonzero retained byte count fails the test.
 The URL check also runs after saving all 100 rows and discarding a
 cancelled batch. These checks cannot detect arbitrary references to
 arrays or internal decoder buffers.
+
+On Linux, `watchExportBuffers` observes replies from the batch worker.
+It keeps weak references to the JPEG and preview buffers transferred to
+the page. Each `buffersAfterIdle` reading gives the cumulative number of
+received exports and the accessible byte counts for both types of buffer.
+Missing replies fail the test. A positive byte count alone cannot establish
+that the page still owns a reference. A browser may defer collection.
+ZIPs, Blob storage and the worker's own allocations lie outside this sample.
+
+The core browser probe separately checks that the serial queue no longer
+holds a completed result. See [the discard measurements](notes/discard-memory-20261219.md)
+for the earlier runs and the local reproduction.
 
 Playwright starts one browser process group at a time. The sampler counts
 that child and its descendants, excluding Node and the process listing.
@@ -103,7 +115,7 @@ native Pillow. Exact source hashes and the actual local oracle interpreter
 are in `evidence/delivery/tested-source.json`.
 
 Each engine records three context-cold ready-to-draft starts, five warm
-2000-pixel single exports and draft changes, three ten-row packages, a 4096
+2000-pixel single exports and draft changes, seven ten-row packages, a 4096
 export and a default-size 100-record run. Input-response sampling and keyboard
 Cancel run separately. Deliberate download/acknowledgement time is excluded
 from the approximate active 100-row time and reported separately. Browser
