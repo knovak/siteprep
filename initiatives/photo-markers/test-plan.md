@@ -242,3 +242,11 @@ Repeat the [editor and CSV traversals](https://github.com/knovak/siteprep/blob/m
 at desktop, portrait and landscape widths. Check both edges of the focus
 outline, including when the caret is at the end of several wrapped CSV
 lines. Keep native zoom and viewport-size observations separate.
+
+## December 19 error navigation
+
+Repeat the [four keyboard corrections](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/error-navigation-20261219.md)
+at desktop, portrait and landscape widths. Verify the focused field,
+the link to its error message and continued typing in a hidden color.
+Test focus on the first Tab into an empty CSV box as well as on return
+to pasted text. Record native zoom separately from viewport overrides.

@@ -182,3 +182,20 @@ test("frozen timestamp tampering is refused", () => {
   s.timestamp.offset = "+10:00";
   assert.throws(() => validateSnapshot(s), /Frozen timestamp/);
 });
+
+for (const [expected, values] of [
+  ["date", {date:"2026-02-30"}],
+  ["time", {date:"2026-03-08", time:"02:30", timezone:"America/Los_Angeles"}],
+  ["timezone", {timezone:"Unknown/Nowhere"}],
+  ["occurrence", {date:"2026-11-01", time:"01:30", timezone:"America/Los_Angeles"}],
+  ["size", {size:255}],
+  ["outline_width", {outline_width:65}],
+  ["outline_color", {outline_color:"invalid"}],
+  ["shape_color", {shape:"solid", shape_color:"invalid"}],
+  ["center_color", {shape:"star", center_color:"invalid"}],
+]) {
+  test("validation identifies the correction field " + expected, () => {
+    assert.throws(() => resolveSettings(values, run), error =>
+      error.stage === "validation" && error.details?.field === expected);
+  });
+}

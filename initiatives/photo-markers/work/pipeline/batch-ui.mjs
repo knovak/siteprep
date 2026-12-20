@@ -152,6 +152,10 @@ $('edit-field').addEventListener('change',editValue);
 $('apply-edit').addEventListener('click',()=>{const row=imported?.rows.find(r=>r.id===selected);if(row){row.edits[$('edit-field').value]=$('edit-value').value;review();}});
 $('inherit').addEventListener('click',()=>{const row=imported?.rows.find(r=>r.id===selected);if(row){delete row.edits[$('edit-field').value];review();}});
 $('exclude').addEventListener('click',()=>{const row=imported?.rows.find(r=>r.id===selected);if(row){row.excluded=!row.excluded;review();}});
+// Chrome can scroll just the caret into view on first Tab into an empty box.
+$('csv-text').addEventListener('focus', event => {
+  event.target.scrollIntoView({ block: 'nearest' });
+});
 $('import-text').addEventListener('click',()=>{try{importSource($('csv-text').value);}catch(e){error(e);}});
 $('csv-file').addEventListener('change',async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>limits.csv)throw Error('CSV exceeds 1 MiB. Split the file.');importSource(new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()));}catch(e){error(e);}finally{e.target.value='';}});
 $('template').addEventListener('click',()=>downloadText('photo-markers-template.csv','title,date,time,timezone,occurrence,shape,filename\nA new chapter,2026-10-22,,Australia/Brisbane,,donut,chapter\n,,,,,solid,\n','text/csv'));

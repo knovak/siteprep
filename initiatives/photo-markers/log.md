@@ -156,3 +156,14 @@ adjusted, all 252 batch stops fit too. Safari verified a repeated-hour
 marker at 200% zoom and returned to Generate after discard at 300%.
 All 77 local tests passed. Phase 5 stays open for native 400% testing
 of the revision, remaining error paths and spoken screen-reader checks.
+
+## 2026-12-19 — Return to the field that can fix a failed marker
+
+[Keyboard and zoom checks](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/error-navigation-20261219.md)
+found a skipped time pointing to Timezone, fit errors pointing to Font
+and a hidden color losing focus on the first keystroke. The editor now
+uses the failing field and keeps a revealed color editable. At native
+400% Chrome zoom, the empty CSV field went from 58 pixels cut off to
+12 pixels clear of the window edge. Three JPEGs passed verification
+and packaging at that zoom. All 86 local tests passed. Phase 5 remains
+open for spoken screen-reader testing and other keyboard error paths.

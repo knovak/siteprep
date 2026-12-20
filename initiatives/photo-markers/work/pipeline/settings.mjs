@@ -62,19 +62,19 @@ function text(v, label) {
   if (typeof v !== "string") fail(`${label} must be text.`);
   return v.trim();
 }
-function integer(v, min, max, label) {
+function integer(v, min, max, label, field) {
   if (typeof v !== "number" && !(typeof v === "string" && /^\d+$/.test(v)))
-    fail(`${label} must be an integer from ${min} to ${max}.`);
+    fail(`${label} must be an integer from ${min} to ${max}.`, { field });
   const n = Number(v);
   if (!Number.isInteger(n) || n < min || n > max)
-    fail(`${label} must be an integer from ${min} to ${max}.`);
+    fail(`${label} must be an integer from ${min} to ${max}.`, { field });
   return n;
 }
 export function color(value, label) {
   let c = text(value, label).toLowerCase();
   if (Object.hasOwn(friendlyColors, c)) return friendlyColors[c];
   if (/^#[0-9a-f]{3}$/.test(c)) c = "#" + [...c.slice(1)].map((x) => x + x).join("");
-  if (!/^#[0-9a-f]{6}$/.test(c)) fail(`${label} needs opaque RGB hex or a supported color name.`);
+  if (!/^#[0-9a-f]{6}$/.test(c)) fail(`${label} needs opaque RGB hex or a supported color name.`, { field: label });
   return c;
 }
 export function normalizeStyle(input) {
@@ -87,13 +87,13 @@ export function normalizeStyle(input) {
       if (input[key] !== undefined && input[key] !== null) s[key] = input[key];
     }
   if (typeof s.title !== "string" || /[\u0000-\u001f\u007f-\u009f]/.test(s.title))
-    fail("Title must be one line of printable text.");
-  if (!["donut", "star", "solid"].includes(s.shape)) fail("Choose donut, star or solid.");
-  s.size = integer(s.size, 256, 4096, "Size");
+    fail("Title must be one line of printable text.", { field: "title" });
+  if (!["donut", "star", "solid"].includes(s.shape)) fail("Choose donut, star or solid.", { field: "shape" });
+  s.size = integer(s.size, 256, 4096, "Size", "size");
   s.outline_width =
-    s.outline_width === "auto" ? "auto" : integer(s.outline_width, 0, 64, "Outline width");
+    s.outline_width === "auto" ? "auto" : integer(s.outline_width, 0, 64, "Outline width", "outline_width");
   if (typeof s.font !== "string" || !/^[a-zA-Z0-9_-]{1,64}$/.test(s.font))
-    fail("Choose a bundled font or a session-local font key.");
+    fail("Choose a bundled font or a session-local font key.", { field: "font" });
   for (const key of [
     "background_color",
     "shape_color",
@@ -106,11 +106,11 @@ export function normalizeStyle(input) {
 }
 function zone(value) {
   if (typeof value !== "string" || !value || value.length > 100 || /^[+-]/.test(value))
-    fail("Choose an IANA timezone or UTC.");
+    fail("Choose an IANA timezone or UTC.", { field: "timezone" });
   try {
     Temporal.Instant.fromEpochMilliseconds(0).toZonedDateTimeISO(value);
   } catch {
-    fail("Choose a valid IANA timezone or UTC.");
+    fail("Choose a valid IANA timezone or UTC.", { field: "timezone" });
   }
   return value;
 }
@@ -146,10 +146,11 @@ export function captureRun({
   });
 }
 function resolved(z, source, occurrence = "") {
-  if (z.year < 1900 || z.year > 2099) fail("Supported years are 1900–2099.");
+  if (z.year < 1900 || z.year > 2099) fail("Supported years are 1900–2099.", { field: "date" });
   if (!/^[+-]\d{2}:\d{2}$/.test(z.offset))
     fail(
       "This historical timezone offset includes seconds and cannot be written exactly as EXIF HH:MM. Choose another date or timezone.",
+      { field: "timezone" },
     );
   const pad = (x) => String(x).padStart(2, "0");
   return {
@@ -166,14 +167,14 @@ export function resolveTime(input, run) {
   const date = blank(input.date) ? "" : text(input.date, "Date"),
     time = blank(input.time) ? "" : text(input.time, "Time");
   const occurrence = blank(input.occurrence) ? "" : text(input.occurrence, "Occurrence");
-  if (!["", "earlier", "later"].includes(occurrence)) fail("Occurrence must be earlier or later.");
+  if (!["", "earlier", "later"].includes(occurrence)) fail("Occurrence must be earlier or later.", { field: "occurrence" });
   if (!date) {
-    if (time) fail("Enter a date or clear the time to request now.");
+    if (time) fail("Enter a date or clear the time to request now.", { field: "time" });
     return resolved(instant(run.now).toZonedDateTimeISO(tz), "now");
   }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) fail("Enter date as YYYY-MM-DD.");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) fail("Enter date as YYYY-MM-DD.", { field: "date" });
   const year = Number(date.slice(0, 4));
-  if (year < 1900 || year > 2099) fail("Supported years are 1900–2099.");
+  if (year < 1900 || year > 2099) fail("Supported years are 1900–2099.", { field: "date" });
   const wallTime = time || "00:00:00";
   if (
     !/^\d{2}:\d{2}(:\d{2})?$/.test(wallTime) ||
@@ -181,20 +182,21 @@ export function resolveTime(input, run) {
     Number(wallTime.slice(3, 5)) > 59 ||
     Number(wallTime.slice(6) || 0) > 59
   )
-    fail("Enter a real 24-hour time as HH:MM or HH:MM:SS.");
+    fail("Enter a real 24-hour time as HH:MM or HH:MM:SS.", { field: "time" });
   let plain, earlier, later;
   try {
     plain = Temporal.PlainDateTime.from(date + "T" + wallTime, { overflow: "reject" });
     earlier = plain.toZonedDateTime(tz, { disambiguation: "earlier" });
     later = plain.toZonedDateTime(tz, { disambiguation: "later" });
   } catch {
-    fail("Enter a real calendar date and time.");
+    fail("Enter a real calendar date and time.", { field: "date" });
   }
   if (!earlier.toPlainDateTime().equals(plain) || !later.toPlainDateTime().equals(plain))
-    fail("This local time does not exist in that timezone. Choose another time.");
+    fail("This local time does not exist in that timezone. Choose another time.", { field: "time" });
   const ambiguous = earlier.epochNanoseconds !== later.epochNanoseconds;
   if (ambiguous && !occurrence)
     fail("This local time repeats. Choose Earlier or Later.", {
+      field: "occurrence",
       choices: [resolved(earlier, "explicit", "earlier"), resolved(later, "explicit", "later")],
     });
   return resolved(

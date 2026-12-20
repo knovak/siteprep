@@ -3,24 +3,24 @@
   "lockSha256": "ae3b53b5d859120a85b562a774688201dc8fe62fe3aebbbfc6cca43e9566e239",
   "files": {
     "client.js": {
-      "bytes": 251546,
-      "sha256": "9109951e3c4cbcd7214f36137aff25ceaa0e445909b2ce7249b8cac7805d9e8a"
+      "bytes": 251937,
+      "sha256": "4a9730eb24214223d17b95e0c7c9e3e97f52b69896d4b3f6717d6a2c2a04d9c3"
     },
     "worker.js": {
-      "bytes": 1045741,
-      "sha256": "57d0e3a1df59dcde289afbe3bd3821f8ca9246716547f397ae03abf66e6ea121"
+      "bytes": 1046380,
+      "sha256": "b191f13e223c8589a9e92b3c6775d9e71f7729c03c22d64d71493ba666cea6d9"
     },
     "probe.js": {
-      "bytes": 404240,
-      "sha256": "eca501d57fda475794644f8742b8adf0a3f6bcd054600bd8102cb7881749decb"
+      "bytes": 404631,
+      "sha256": "32f56e636c7287205cc4db2d7961c67e8df474c92baf4ddcf77a30f53740225e"
     },
     "editor.js": {
-      "bytes": 264702,
-      "sha256": "e55e62ced68826ac25ff9a5e28da83f0a337c53fb4db923e2eb3de02dab2e169"
+      "bytes": 265354,
+      "sha256": "bc2434be13bb6a5d93a00aad5d495787d8facac7cd31d9510c69f3da2d818c4c"
     },
     "batch-ui.js": {
-      "bytes": 302230,
-      "sha256": "a9d096cfc535c7ea691405ee9e81ff240988b8a5109e3f24231dd1a182fe5585"
+      "bytes": 302732,
+      "sha256": "e66cc69d7c05219bdbc0f22382c1fc6a25cbd5d581ed0d8e58e0448e09d4c9ba"
     },
     "batch.html": {
       "bytes": 5360,
