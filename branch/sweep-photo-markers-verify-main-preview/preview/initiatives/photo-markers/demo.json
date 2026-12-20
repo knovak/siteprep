@@ -1,0 +1,10 @@
+{
+  "title": "Photo markers",
+  "description": "Add a chapter title between groups of photos. Make a square JPEG with a capture date and time, or create a batch from a CSV file. Everything runs in your browser.",
+  "initiative": "photo-markers",
+  "root": "index.html",
+  "links": [
+    { "label": "User guide", "href": "guide.html" },
+    { "label": "CSV batch", "href": "batch.html" }
+  ]
+}
