@@ -68,10 +68,12 @@ full history checkout in the Pages workflow. The sweep cannot edit the
 canonical skill, build, navigation or CI. The catalog must work without
 anything under `initiatives/`.
 
-The [local tests](test-plan.html) cover R1 archive checks and R2 recovery.
-Prepare the remaining R1 examples for the integration PR here, including
-HTML to display as text and links to check on phone and desktop. Keep
-synthetic releases out of the public catalog.
+The [local tests](test-plan.html) cover R1 archive checks, catalog examples
+and R2 recovery. The examples include HTML to display as text and expected
+link destinations for desktop and phone. Keep synthetic releases out of
+the public catalog. Before transferring the README, rehearse its batch,
+import and undo instructions with synthetic bookmarks in a separate
+working folder. Preserve the tested pilot until the transfer.
 
 Rebuild and retest the exact candidate from the final source commit. Rehearse
 R1–R2 locally. Setting up `knovak/skills` and publication credentials needs

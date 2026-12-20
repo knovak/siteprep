@@ -69,3 +69,7 @@ Both pilot rebuilds matched the original ZIP. Ten damaged copies failed before e
 ## 2026-12-20 — Rehearse R2 interruptions before and after the local mirror update, retry matching downloads and reject conflicts using synthetic fixtures
 
 All five [local recovery tests](test-plan.html) passed. The catalog kept the earlier selection through four interruptions. Retries reused verified files, rejected five conflicts and preserved a rollback after the second skill advanced. All four ZIPs matched the pinned files. No publication occurred.
+
+## 2026-12-20 — Prepare local R1 examples for displaying HTML as text and checking catalog links on desktop and phone in the integration PR
+
+Prepared empty and populated catalogs and link expectations for two selected versions. Three [offline checks](test-plan.html) verified the ZIPs, escaped HTML and eight pilot README destinations. Desktop and Pixel 5 checks await the separate integration PR.

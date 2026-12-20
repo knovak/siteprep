@@ -206,6 +206,55 @@ On December 19, 2026, all five fixture tests passed on SitePrep
 pilot checks P1–P3 and four offline web verifier tests also passed with
 Node.js 23.11.0. The fixtures establish the inputs and expected results.
 
+### R1 catalog examples for desktop and phone
+
+Run these commands at the repository root. The second command creates
+a new directory and refuses to overwrite one. Keep it outside the site.
+
+```bash
+samples=initiatives/skills-library/lib/test_catalog_samples.py
+python3 -B "$samples" -v
+scratch="$(mktemp -d)"
+python3 -B "$samples" --prepare "$scratch/catalog"
+```
+
+The directory contains the R2 repositories and ZIPs plus three files.
+
+| File | Expected result |
+| --- | --- |
+| `empty.json` | The catalog says “No skills released yet.” It has no skill or ZIP links. |
+| `selected.json` | Show show-alpha 1.0.0 and show-bravo 1.1.0. Omit show-charlie because its current version is null. Ignore the uncommitted README. |
+| `expected.json` | The expected heading, sample link label, source text, escaped example, history, license, ZIP URL and hash for each selected skill. |
+
+In the integration PR, render each input against the temporary `source/`
+repository. Serve only the generated site. Use both Chromium and Mobile
+Chrome (Pixel 5) in `tests/e2e/navigation.spec.js` on GitHub Actions.
+Repeat under the branch preview prefix to catch links that lose the prefix.
+
+1. Open **Skills** from the home page. Check the empty and populated
+   results separately. Check that Back and Forward remain last.
+2. For each entry, follow its README, history, license and sample links
+   and the README’s **Result** link. Check for a successful response and
+   the selected version’s content. Return to the catalog after each visit.
+   Every link must be reachable without horizontal page scrolling.
+3. Compare the preview’s `textContent` to `sampleText` exactly. The literal
+   tags and `&amp;` must be readable. Expect no bold or script element in
+   the preview and no `data-sample-ran` attribute on the document element.
+   The `sampleMarkup` field shows one valid encoding. Never inject the
+   expected markup into the page being tested.
+4. Compare the ZIP link to `zipUrl`. Intercept that request locally with
+   the corresponding file in `downloads/` and check the downloaded SHA-256.
+   Fail any unexpected external request. Never contact the placeholder host.
+5. Separately check all eight local destinations in the bookmark README
+   against the final candidate. **See the result** must open the tagged
+   JSON first. Keep the unreleased pilot out of the catalog.
+
+On December 19, 2026, the three offline tests passed on SitePrep
+`80cd7995c` plus these changes with Python 3.9.6 and Git 2.42.1.
+They compared the selected files and hashes with the ZIPs, parsed an
+escaped sample as text and checked the pilot links. The site renderer
+and both browser checks still belong to the integration PR.
+
 ### R2 interruption and retry rehearsal
 
 From the repository root, run the following command with Python 3.9+
