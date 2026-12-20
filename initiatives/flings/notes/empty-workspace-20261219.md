@@ -64,3 +64,18 @@ The application build, TypeScript, lint on changed application files and
 scripts were linted only. Independent organizer sign-in, member-link
 expiry, managed restart, migration and provider backup recovery, and
 the full browser and screen-reader matrix remain open.
+
+### Expired review retest
+
+In Chrome, the 46-record preview with both names kept as history expired
+at 10:12:16 p.m. Pacific. Space checked the acknowledgment, Tab reached
+confirmation and Enter submitted the expired review. By 10:12:26 the
+server had rejected the review. The backup panel disappeared and focus
+moved to **Reload workspace**. At 10:12:42 the error was still visible,
+the button still had focus and the backup panel was still hidden.
+Enter reopened the original gathering with **Check backup file** disabled
+and no pending confirmation.
+
+All 25 application tables compared above still matched the original
+counts and row checksums. The 221 rows included 12 gatherings and three
+imports. The expired confirmation created no gathering.
