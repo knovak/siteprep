@@ -227,3 +227,11 @@ satisfy the T8 repeated-discard check and the T11 desktop timing and
 memory measurements for the tested Chrome and WebKit builds. No earlier
 batch contributed observable JPEG or preview bytes by the next idle
 sample. The full native T9 accessibility checks remain open.
+
+## December 19 selection and keyboard focus
+
+Repeat the [CSV review test](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/review-focus-20261219.md)
+at desktop and narrow widths. Tab to a second record and press Enter.
+Its selection must remain visible when Shift+Tab moves the focus ring
+back to the first record. Confirm that tabbing through the output
+controls still reaches Discard all retained output after generation.

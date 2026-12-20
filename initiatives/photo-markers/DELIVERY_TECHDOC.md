@@ -36,6 +36,15 @@ under `batch/<engine>-row-correction.png`. With a 430-pixel viewport,
 Enter on an invalid date must move focus to the visible field selector.
 The editor and batch jobs also check the status after releasing output.
 
+The batch job also records `reviewFocus` in `batch/browser.json`.
+At 1280 × 900, 430 × 932, 932 × 430 and 320 × 640 it moves between
+two records with Tab in Chromium and Option-Tab in WebKit, selects the
+second and reverses direction with Shift. The selected row has an inset
+border so the outer focus ring can follow the keyboard. The test compares
+the computed outlines and saves the review panel after selection in
+`batch/<engine>-review-focus-<width>.png`. These viewport tests supplement
+the [desktop keyboard check](notes/review-focus-20261219.md).
+
 On Linux, `test/process-memory.mjs` samples resident memory during the
 delivery job. Each engine in `delivery/browser.json` records
 `memory.samples` and `memory.peak`. Samples include elapsed milliseconds,

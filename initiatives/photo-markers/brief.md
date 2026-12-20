@@ -12,9 +12,9 @@
 - Chrome and WebKit met every desktop timing target. All 374 JPEG
   hashes matched the independent checks. Only the latest batch still
   had visible buffers after repeated discards.
-- In a 100-row test, two release actions triggered two list updates
-  instead of 105. Chrome preserved the save acknowledgement for an
-  individual JPEG when the ZIP was discarded.
+- In Chrome the focus ring stayed visible on a selected CSV record.
+  The keyboard reached all 15 output controls for a three-record batch.
+  Discarding the batch released all retained output.
 
 ## Remaining work
 

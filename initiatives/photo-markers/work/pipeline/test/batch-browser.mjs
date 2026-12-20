@@ -16,6 +16,49 @@ const sha=b=>createHash('sha256').update(b).digest('hex');
 const receipt={at:new Date().toISOString(),engines:[],files:[],limitations:'Playwright desktop engines; branded browsers, physical iOS/Files, screen reader and full zoom/performance matrix remain unrun. Budget faults use pure model tests with injected bytes.'};
 const fixture='title,date,time,timezone,occurrence,shape,shape_color,filename\n"Comma, title",2026-10-22,,Australia/Brisbane,,donut,red,same\n"A ""quote""",2026-10-22,12:34:56,UTC,,star,blue,same\n,,,,,solid,,\nRepeat,2026-11-01,01:30,America/Los_Angeles,earlier,donut,,con\nRepeat,2026-11-01,01:30,America/Los_Angeles,later,star,,con\nDate,2026-10-22,,Asia/Kathmandu,,solid,,../path\nSeconds,2026-10-22,01:02:03,UTC,,donut,,\nBlank,2026-10-22,,UTC,earlier,star,,\nNow,,,,,solid,,\nLast,2026-10-22,,Australia/Brisbane,,donut,,\n';
 const expected=[['2026:10:22 00:00:00','+10:00'],['2026:10:22 12:34:56','+00:00'],['2026:10:22 00:00:01','+10:00'],['2026:11:01 01:30:00','-07:00'],['2026:11:01 01:30:00','-08:00'],['2026:10:22 00:00:00','+05:45'],['2026:10:22 01:02:03','+00:00'],['2026:10:22 00:00:00','+00:00'],['2026:10:22 00:00:01','+10:00'],['2026:10:22 00:00:00','+10:00']];
+// Walk between records with the browser's keyboard policy. Selection persists
+// after leaving the row, while the visible focus ring must follow the keyboard.
+async function checkReviewFocus(page, engine) {
+  const tab = engine === 'webkit' ? 'Alt+Tab' : 'Tab';
+  const first = page.locator('[data-record="0001"]');
+  const second = page.locator('[data-record="0002"]');
+  const ring = locator => locator.evaluate(button => {
+    const style = getComputedStyle(button);
+    return { visible: button.matches(':focus-visible'), selected: button.getAttribute('aria-pressed'),
+      outline: style.outlineStyle, width: style.outlineWidth, color: style.outlineColor };
+  });
+  const samples = [];
+  for (const [width, height] of [[1280, 900], [430, 932], [932, 430], [320, 640]]) {
+    await page.setViewportSize({width, height});
+    await page.getByText('Effective settings & sources', {exact:true}).press(tab);
+    const selected = await ring(first);
+    assert.equal(selected.visible, true);
+    assert.equal(selected.selected, 'true');
+    assert.equal(selected.outline, 'solid');
+    assert(parseFloat(selected.width) >= 2);
+    await page.keyboard.press(tab);
+    const resting = await ring(first);
+    assert.equal(resting.selected, 'true');
+    assert.equal(resting.visible, false);
+    assert.equal(resting.outline, 'none', 'Selection must not keep the keyboard focus ring');
+    const next = await ring(second);
+    assert.deepEqual(next, {...selected, selected:'false'});
+    await page.keyboard.press('Enter');
+    assert.deepEqual(await ring(second), selected);
+    await page.locator('#row-preview').waitFor();
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.locator('#review-list').locator('..').screenshot({
+      path:resolve(out, engine + '-review-focus-' + width + '.png')
+    });
+    await page.keyboard.press('Shift+' + tab);
+    assert.deepEqual(await ring(first), next);
+    await page.keyboard.press('Enter');
+    await page.locator('#row-preview').waitFor();
+    samples.push({width, height, tab, selected, resting, next});
+  }
+  return samples;
+}
+
 try{for(const[engine,launcher]of[['chromium',chromium],['webkit',webkit]]){
   const browser=await launcher.launch(),context=await browser.newContext({viewport:{width:1280,height:900},timezoneId:'Australia/Brisbane',acceptDownloads:true});const page=await context.newPage();
   const row={engine,version:browser.version(),cases:[],pageErrors:[]};receipt.engines.push(row);page.on('pageerror',e=>row.pageErrors.push(e.message));let downloads=0;page.on('download',()=>downloads++);
@@ -30,6 +73,10 @@ try{for(const[engine,launcher]of[['chromium',chromium],['webkit',webkit]]){
     await page.locator('#inherit').click();assert.match(await page.locator('[data-record="0002"]').textContent(),/donut/);
     await page.locator('[data-record="0001"]').click();await page.locator('#edit-field').selectOption('shape_color');await page.locator('#edit-value').fill('red');await page.locator('#apply-edit').click();await page.locator('#exclude').click();assert.equal(await page.locator('[data-record="0003"]').count(),1);
     row.cases.push('Invalid CSV values block; explicit exclusion/correction/restoration preserves IDs; row override inheritance; imported HTML stays text');
+    await paste('title,shape,date\nWinter,donut,2026-12-01\nSpring,star,2027-03-01\nSummer,solid,2027-06-01');
+    await page.locator('#row-preview').waitFor();
+    row.reviewFocus = await checkReviewFocus(page, engine);
+    row.cases.push('Keyboard focus remains distinct from selection at desktop, portrait, landscape and 320px');
     // Start with a valid preview. Removing it used to scroll the focused
     // record offscreen in the single-column layout.
     await page.setViewportSize({width:430,height:900});
