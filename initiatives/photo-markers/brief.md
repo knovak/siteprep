@@ -6,24 +6,22 @@
 
 ## Done
 
-- The editor and CSV tool generate three JPEG designs with verified
-  timestamps. Desktop Safari produced 11 verified images after the
-  local server stopped.
-- Chrome and WebKit met every desktop timing target. All 374 JPEG
-  hashes matched the independent checks. Only the latest batch still
-  had visible buffers after repeated discards.
-- At 400% zoom in Chrome, four editor errors led to the right
-  fields. The full CSV input stayed visible and three verified
-  JPEGs went into one ZIP.
+- Both editors generate three JPEG designs with verified timestamps.
+  Desktop Safari produced 11 verified images after the server stopped.
+- Chrome and WebKit met the desktop timing targets. All 374 JPEG hashes
+  matched independent checks.
+- In Chrome, Retry kept focus when the encoder was missing. Bad CSV and
+  font files returned focus to the picker. After correction, both JPEGs
+  in a two-record batch passed verification.
 
 ## Remaining work
 
-Check keyboard recovery from file and runtime errors. Use a screen
-reader through generation, row errors, progress, cancellation and
-download before preparing the standalone release.
+Check spoken screen-reader feedback through startup, input errors,
+generation, progress, cancellation and download. Finish the remaining
+browser checks before preparing a standalone release.
 
 ## Optional later
 
-Desktop Safari satisfies the current iOS testing requirement. Physical
-iPhone testing, more designs, saved projects and photo-library integration
+Desktop Safari covers the current iOS requirement. Physical iPhone
+testing, additional designs, saved projects and photo-library integration
 remain optional.
