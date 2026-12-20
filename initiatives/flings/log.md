@@ -582,7 +582,7 @@ empty file picker. See the [retest](notes/backup-keyboard-20261219.md).
 
 ## 2026-12-19 — Retry a restore after a database interruption
 
-[Three local runs](notes/interrupted-restore-20261219.md) each tested
+[Three local runs](https://github.com/knovak/siteprep/blob/b9d6e3cbade6d5ea24f22e82a457d4b8c4cde343/initiatives/flings/notes/interrupted-restore-20261219.md) each tested
 two fictional organizers across three D1 restarts. All 28 tables matched
 after rollback. Only the importer could see the restored copy. After
 deletion, the original confirmation could not recreate it. A new restore

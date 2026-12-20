@@ -760,8 +760,8 @@ and a cleared file should stay empty.
 
 ## December 19 interrupted backup restore
 
-Run the [local D1 checks](RECOVERY_TECHDOC.md#local-restart-and-migration-checks).
-The [interrupted restore](notes/interrupted-restore-20261219.md) covers
+Run the [local D1 checks](https://github.com/knovak/siteprep/blob/b9d6e3cbade6d5ea24f22e82a457d4b8c4cde343/initiatives/flings/RECOVERY_TECHDOC.md#local-restart-and-migration-checks).
+The [interrupted restore](https://github.com/knovak/siteprep/blob/b9d6e3cbade6d5ea24f22e82a457d4b8c4cde343/initiatives/flings/notes/interrupted-restore-20261219.md) covers
 T1, T11 and T12. Force a late import failure, reopen the database and
 retry with each of two simulated organizers. After a successful retry,
 find the copy from the workspace alone. Check that a repeated confirmation
