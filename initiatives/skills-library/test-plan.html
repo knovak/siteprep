@@ -39,6 +39,19 @@
 <p>For P3, write <code>custom.txt</code> outside the extracted folder with two lines, <code>dimension: topic</code> and <code>water_policy</code>. Pass <code>--vocabulary custom.txt</code> to both <code>prepare</code> and <code>apply</code>. Assign only <code>water_policy</code> to <code>b0001</code>. Expect that tag and the run tag on the first item, and just the run tag on each other item. Repeat P2 with the defaults and compare the package files with their original bytes.</p>
 <h3>P4. Test the web apps in order</h3>
 <p>After P1–P3, run P4a <strong>ChatGPT</strong>, then P4b <strong>Claude</strong>, then P4c <strong>Gemini</strong> if Claude passes. Finish cleanup before switching products. Stop on a failed or inconclusive required check. If Claude stalls, skip Gemini. A major Gemini error can end P4c. Record the reason and omit Gemini from the supported clients. The <a href="plan.html">plan</a> covers retries and who acts.</p>
+<h4>Prepare and check files offline</h4>
+<p>Run these commands from the repository root with Python 3.9 or later and Node.js. Keep the attempt folder outside the checkout. Use a new folder for each attempt.</p>
+<pre><code>python3 initiatives/skills-library/lib/pilot.py
+python3 initiatives/skills-library/lib/test_web_trial.py
+trial=initiatives/skills-library/lib/web_trial.py
+attempt=&quot;$(mktemp -d)/trial&quot;
+python3 &quot;$trial&quot; prepare &quot;$attempt&quot;</code></pre>
+<p>The helper checks the reviewed ZIP&#39;s SHA-256 and generates a randomly named copy. It saves the sample, a shuffled copy, a one-tag vocabulary and an invalid assignment alongside the ZIP. It prints both fingerprints. Upload only the ZIP during installation. Attach the appropriate examples to each chat separately.</p>
+<p>Use the following commands with the actual download paths. The first command also applies to the automatic choice case with its own download.</p>
+<pre><code>python3 &quot;$trial&quot; check &quot;$attempt/export-sample.json&quot; /path/to/explicit.json
+python3 &quot;$trial&quot; check &quot;$attempt/export-sample.json&quot; /path/to/custom.json --custom
+python3 &quot;$trial&quot; check &quot;$attempt/reordered.json&quot; /path/to/reordered-result.json</code></pre>
+<p>The verifier accepts only the six synthetic records in any order. It replays the returned tags with the local pilot and checks the full result except for the two creation times, which must be valid and agree. Review the printed choices and the product&#39;s execution record separately. The tests use local files and make no requests to an assistant.</p>
 <h4>Set up one temporary install</h4>
 <ol><li>Record the existing names, identifiers and enabled states privately. Use a unique name such as <code>tag-bookmarks-test-7f3a</code> for each attempt. Check it is free. Never replace, disable or delete an existing skill.</li><li>Copy the candidate outside the repository. Match the folder name, <code>SKILL.md</code> name, display label and explicit invocation references to the new name. Include <code>display_name</code> and the invocation in <code>default_prompt</code> in <code>agents/openai.yaml</code>. Keep the script filename unchanged. Compare with the original. Only those identifiers should change. Keep the scripts, sample, vocabulary and description identical.</li><li>Upload via the <a href="background.html">recipient&#39;s menu</a>. Record the installed identifier and confirm that the correct copy is active. Keep the ZIP until cleanup is verified. Aim for ten minutes per install and example, excluding prerequisites.</li></ol>
 <h4>Run each case in a fresh chat</h4>

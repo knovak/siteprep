@@ -123,6 +123,13 @@
 <h3>2026-12-19 — Restore a limited gathering and keep keyboard focus</h3>
 <p><a href="https://github.com/knovak/siteprep/blob/4d96c4f55f125a54a1f9dd6891a5bcea59ee07c4/initiatives/flings/notes/hosted-participation-20261219.md">Hosted checks</a> confirmed the invitation order, responses, history and organizer access after restoring a fictional backup. Removing just the copy returned 25 database tables to their original counts and checksums.</p>
 <p>The participation editor now keeps keyboard focus with the moved member and returns it to Manage participation after cancel or save. TypeScript, 191 application tests and the app build passed. Flings Test version 22 kept public access. Chrome passed entry, moves and cancel at desktop and phone widths on the host, plus save locally. Phase 6 remains open.</p>
+<h3>2026-12-19 — Exercise two memberships through local D1 restarts</h3>
+<p><a href="https://github.com/knovak/siteprep/blob/6effe6299a532a28d73d9d385afcb782e71f6a43/initiatives/flings/notes/member-restart-20261219.md">The member checks</a> passed three times. Separate posts, a vote and the backup survived restart. Two concurrent reports of the same partial payment produced one ledger entry. Revoking one link left the other membership usable. The remaining link and session expired on their own 35-day schedules. TypeScript and 191 application tests passed.</p>
+<p>Four anonymous GETs on Flings Test showed signed-out status and withheld member and organizer data. Multi-membership writes, expiry and revocation were exercised locally. Phase 6 and <code>verify-hosted-test</code> remain open.</p>
+<h3>2026-12-19 — Keep focus in the backup checker</h3>
+<p><a href="https://github.com/knovak/siteprep/blob/67fed57b3c0465d4573014144aa7f45dcde60f0a/initiatives/flings/notes/backup-keyboard-20261219.md">Flings Test version 22</a> caught broken payment, vote and member references and accepted the original 46-record backup. Both Check and Clear dropped keyboard focus. After Clear, the next Tab reached the delete button.</p>
+<p>The checker keeps the busy button focusable and returns focus to the file picker on Clear. Added browser assertions for valid and invalid files, pending checks and late responses. TypeScript, all 191 application tests and lint on the changed files passed. Full application lint flagged six diagnostics in four unchanged files.</p>
+<p>The unchanged and missing-poll files passed the revised keyboard path locally. On Flings Test version 23, all four validation results matched version 22. Each Check retained focus and each Clear returned it to the empty file picker. See the <a href="notes/backup-keyboard-20261219.md">retest</a>.</p>
     </div>
   </main>
   <footer class="site-footer" data-version="main" data-root="../../">

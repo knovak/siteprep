@@ -62,13 +62,13 @@
           <li>Verify browser delivery, offline operation, performance and accessibility</li>
         </ul></dd>
         <dt>Done</dt>
-        <dd><ul><li>The editor and CSV batch tool generate three marker designs with verified JPEG timestamps.</li><li>Unattended Safari, Chromium and WebKit tests passed in GitHub Actions. Desktop Safari also produced 14 verified images locally, including 11 saved after the local server stopped.</li><li>At 200% in Safari and 400% in Chrome, activating an invalid CSV record now focuses its correction field. Both browsers cleared download prompts after discard. All 69 local tests passed.</li></ul></dd>
+        <dd><ul><li>The editor and CSV tool generate three JPEG designs with verified timestamps. Desktop Safari produced 11 verified images after the local server stopped.</li><li>Chrome and WebKit met every timing target on two Linux hosts. All 588 downloaded images matched their verification records.</li><li>All 71 local tests passed, including repeated batch discards.</li></ul></dd>
         <dt>Remaining work</dt>
-        <dd><p>Review the Linux browser memory samples. Finish the desktop keyboard, zoom and screen-reader checks before preparing the standalone release. Desktop Safari satisfies the current testing requirement for iOS.</p></dd>
+        <dd><p>WebKit used more memory after each discard. Check whether JPEG and ZIP links are released and how memory changes after two idle seconds. Finish desktop keyboard, zoom and screen-reader checks before preparing the standalone release.</p></dd>
         <dt>Optional later</dt>
-        <dd><p>Physical iPhone tests could establish touch, Files, offline and memory behavior. More designs, saved projects and photo-library integration are outside the current release.</p></dd>
+        <dd><p>Desktop Safari satisfies the current iOS testing requirement. Physical iPhone testing, more designs, saved projects and photo-library integration remain optional.</p></dd>
       </dl>
-      <p class="meta">The last four rows are a written summary of this initiative's own documents, current as of the latest change (2026-12-19). Correct the document it summarises rather than the summary.</p>
+      <p class="meta">The last four rows are a written summary of this initiative's own documents, current as of the latest change (2026-12-20). Correct the document it summarises rather than the summary.</p>
     </div>
   </main>
   <main class="card" aria-labelledby="initiative-documents">
