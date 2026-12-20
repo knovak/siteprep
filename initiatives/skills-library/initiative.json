@@ -15,10 +15,10 @@
       "blocked_by": "cost:user authorization of the model/service and per-run spending ceiling before any paid skill evaluations; no paid evaluation is authorized by the sweep"
     },
     {
-      "id": "rehearse-interrupted-recovery",
-      "title": "Rehearse R2 interruptions before and after the local mirror update, retry matching downloads and reject conflicts using synthetic fixtures",
+      "id": "prepare-sample-link-fixtures",
+      "title": "Prepare local R1 examples for displaying HTML as text and checking catalog links on desktop and phone in the integration PR",
       "state": "actionable",
-      "value": "high",
+      "value": "medium",
       "effort": "medium",
       "advances_stage": false
     }
