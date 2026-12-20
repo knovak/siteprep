@@ -6,15 +6,14 @@
 
 ## Done
 
-The bookmark example passed all 26 offline tests before and after a
-custom vocabulary. A new tool prepares a disposable ZIP and verifies
-downloads against the six synthetic bookmarks.
+The bookmark example passed 26 offline tests and all six ChatGPT web
+cases. Four downloaded files matched local replays. The temporary copy
+was removed and both skill lists matched the starting inventory.
 
 ## Remaining work
 
-The browser declined the upload before installation. All six ChatGPT
-web cases and removal of the temporary copy remain untested. Claude
-follows a successful ChatGPT trial.
+Repeat the upload, six cases and cleanup in Claude web. The exact
+release ZIP still needs testing under its original name before publication.
 
 ## Optional later
 
