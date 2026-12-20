@@ -9,12 +9,12 @@
 - Organizers manage events, invitations, discussions, polls and payments.
   One organizer restored a 46-record fictional backup and removed the copy.
   All 25 checked tables matched their original counts and checksums.
-- In Chrome, both restore preview buttons kept focus during and after
-  each request. Moving focus away also worked. All 191 application
-  tests passed.
-- An interrupted local restore left all 28 tables unchanged. After a
-  retry, only the importer saw the copy. Repeating the confirmation
-  after deletion could not recreate it.
+- In Chrome, the restore preview listed one account for two historical
+  names. Changing one mapping cleared the previous approval. Both
+  preview buttons kept keyboard focus.
+- Local tests covered interrupted restores and two successive restores.
+  Two organizers could still export the same records from the second
+  copy after deleting the first and restarting the server.
 
 ## Remaining work
 
