@@ -7,6 +7,7 @@ from hashlib import sha256
 from io import BytesIO
 import json
 from pathlib import Path
+import re
 import secrets
 import subprocess
 import sys
@@ -66,7 +67,14 @@ def prepare(original, skill, destination):
     print("Reordered fingerprint", sheet["source"]["fingerprint"])
 
 
-def check(skill, source, download, custom):
+def check(skill, source, download, custom, staged_name=None):
+    # Text vocabulary names come from the filename. Use only an independently
+    # observed upload name, never a path or a value taken from the download.
+    if staged_name is not None and (
+        not custom or not re.fullmatch(r"[0-9a-f]{8}-custom\.txt", staged_name)
+    ):
+        raise ValueError("--staged-name requires --custom and an eight-hex prefix on custom.txt")
+
     # Limit the trial to the sample in any order. Never run anything from a download.
     sample = json.loads((skill / FIXTURE).read_bytes())
     root = skill.parent
@@ -94,8 +102,9 @@ def check(skill, source, download, custom):
     picks.write_text(json.dumps(choices))
     flags = []
     if custom:
-        (root / "custom.txt").write_text(CUSTOM)
-        flags = ["--vocabulary", root / "custom.txt"]
+        vocabulary = root / (staged_name or "custom.txt")
+        vocabulary.write_text(CUSTOM)
+        flags = ["--vocabulary", vocabulary]
     expected = root / "expected.json"
     subprocess.run(["node", skill / HELPER, "apply", snapshot, picks, *flags,
                     "--run-tag", run, "--quiet", "-o", expected], cwd=root, check=True)
@@ -117,6 +126,7 @@ def main():
     verify.add_argument("source", type=Path)
     verify.add_argument("download", type=Path)
     verify.add_argument("--custom", action="store_true")
+    verify.add_argument("--staged-name", help="Claude's observed upload basename, e.g. 1234abcd-custom.txt")
     args = parser.parse_args()
     data = ARCHIVE.read_bytes()
     if sha256(data).hexdigest() != PILOT_SHA256:
@@ -128,7 +138,7 @@ def main():
             if args.command == "prepare":
                 prepare(archive, root / NAME, args.destination)
             else:
-                check(root / NAME, args.source, args.download, args.custom)
+                check(root / NAME, args.source, args.download, args.custom, args.staged_name)
 
 
 if __name__ == "__main__":

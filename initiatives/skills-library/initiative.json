@@ -15,26 +15,17 @@
       "blocked_by": "cost:user authorization of the model/service and per-run spending ceiling before any paid skill evaluations; no paid evaluation is authorized by the sweep"
     },
     {
-      "id": "test-claude",
-      "title": "After ChatGPT passes, test Claude web and verify cleanup (P4b)",
+      "id": "prepare-integration",
+      "title": "Identify the canonical skill, catalog, build and CI changes for the separate integration PR in plan section 3, within the initiative only",
       "state": "actionable",
       "value": "high",
       "effort": "medium",
       "advances_stage": false
-    },
-    {
-      "id": "try-gemini",
-      "title": "Only after Claude passes, try Gemini web and record a pass or reason for omission (P4c)",
-      "state": "blocked",
-      "value": "low",
-      "effort": "medium",
-      "advances_stage": false,
-      "blocked_by": "todo:test-claude"
     }
   ],
   "brief": {
-    "generated_at": "2026-12-20T02:14:17Z",
-    "commit": "5de1042a68e4b837602efb8e354d6b454ff27489",
-    "digest": "f13392360b076af35415a4a3b4c22d8cd06f1309"
+    "generated_at": "2026-12-20T03:10:18Z",
+    "commit": "12645f1cc495f6769218220524ef2c3f9e7245be",
+    "digest": "69977958a81c2a4e58765a7b2bea119b4d415c9d"
   }
 }

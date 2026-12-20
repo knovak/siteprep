@@ -6,16 +6,16 @@
 
 ## Done
 
-The bookmark example passed 26 offline tests and all six ChatGPT web
-cases. Four downloaded files matched local replays. The temporary copy
-was removed and both skill lists matched the starting inventory.
+The bookmark pilot passed all six cases in both ChatGPT and Claude
+on the web. Eight downloads matched local replays and both temporary
+copies were removed. Gemini rejected the Node.js module during upload.
 
 ## Remaining work
 
-Repeat the upload, six cases and cleanup in Claude web. The exact
-release ZIP still needs testing under its original name before publication.
+Identify which files a separate integration PR needs to change for the
+skill and catalog. Rebuild and retest the exact release ZIP under its
+original name before publication.
 
 ## Optional later
 
-Gemini can follow a successful Claude trial. Desktop apps, bundles and
-shared code are separate experiments.
+Desktop apps, bundles and shared code are separate experiments.
