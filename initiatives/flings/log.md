@@ -561,3 +561,21 @@ link and session expired on their own 35-day schedules. TypeScript and
 Four anonymous GETs on Flings Test showed signed-out status and withheld
 member and organizer data. Multi-membership writes, expiry and revocation
 were exercised locally. Phase 6 and `verify-hosted-test` remain open.
+
+## 2026-12-19 — Keep focus in the backup checker
+
+[Flings Test version 22](https://github.com/knovak/siteprep/blob/67fed57b3c0465d4573014144aa7f45dcde60f0a/initiatives/flings/notes/backup-keyboard-20261219.md)
+caught broken payment, vote and member references and accepted the original
+46-record backup. Both Check and Clear dropped keyboard focus. After
+Clear, the next Tab reached the delete button.
+
+The checker keeps the busy button focusable and returns focus to the file
+picker on Clear. Added browser assertions for valid and invalid files,
+pending checks and late responses. TypeScript, all 191 application tests
+and lint on the changed files passed. Full application lint flagged six
+diagnostics in four unchanged files.
+
+The unchanged and missing-poll files passed the revised keyboard path
+locally. On Flings Test version 23, all four validation results matched
+version 22. Each Check retained focus and each Clear returned it to the
+empty file picker. See the [retest](notes/backup-keyboard-20261219.md).
