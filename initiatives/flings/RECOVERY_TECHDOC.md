@@ -339,3 +339,25 @@ statement to the same batch, reopening the database and retrying the original
 migration. The script deletes its temporary directory on exit. It makes no
 requests to Sites. See the [December 19 results](notes/restart-20261219.md)
 for the tested cases and limits.
+
+## Keyboard focus during backup checks
+
+The check button used to become a natively disabled button during each
+read, which dropped keyboard focus. `recovery-check-panel.tsx` now uses
+the Base UI button's `focusableWhenDisabled` option only while a check is
+busy. The button reports its busy and disabled states, rejects activation
+and keeps its place in the tab order. The existing live result and error
+regions announce the response. A completed check never moves focus, so
+someone who tabbed elsewhere stays there.
+
+Clearing resets the file input and immediately focuses it before React
+disables the two action buttons. This works while a check is pending too.
+The sequence counter still discards late results after a clear or a file
+change. With no file or an oversized file the check button remains natively
+disabled.
+
+`work/app/test/recovery-check-browser.mjs` checks focus after malformed
+JSON, an invalid relationship and a valid backup. It holds a validation
+response to check the busy button and Tab to Clear, then tests both clearing
+and leaving focus on Clear as the response arrives. Set `FLINGS_EVIDENCE`
+to choose a fresh receipt path on a browser test runner.

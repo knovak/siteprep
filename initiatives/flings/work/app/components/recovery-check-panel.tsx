@@ -29,7 +29,10 @@ export default function RecoveryCheckPanel({
     setBusy(false);
     setError('');
     setResult(null);
-    if (input.current) input.current.value = '';
+    if (input.current) {
+      input.current.value = '';
+      input.current.focus();
+    }
   }
   async function check() {
     if (!file) return;
@@ -101,6 +104,8 @@ export default function RecoveryCheckPanel({
       <div className="actions">
         <Button
           disabled={!file || file.size > MAX_BYTES || busy}
+          focusableWhenDisabled={busy}
+          aria-busy={busy}
           onClick={() => void check()}
         >
           {busy ? 'Checking file…' : 'Check backup file'}
