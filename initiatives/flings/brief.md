@@ -6,21 +6,20 @@
 
 ## Done
 
-- Restored two fictional gatherings with matching contacts. Posts and
-  votes stayed separate. Three downloaded backups passed verification.
-- Revoking or replacing a member link ended existing sessions. Opening
-  a different member's link cleared the first member's unsaved draft.
-- In Firefox at 200% text zoom, both reload buttons kept keyboard focus
-  through two consecutive denials. Back and Forward kept stale data hidden.
+- Restored two fictional backups into empty local workspaces. All 22
+  collections in each recovered export matched across a restart.
+- An expired restore left all 25 checked tables unchanged. Keyboard focus
+  stayed on **Reload workspace** until the organizer pressed Enter.
+- Revoking or replacing a member link ended existing sessions. Switching
+  members cleared the previous member’s unsaved draft.
 
 ## Remaining work
 
-Verify another organizer, timed expiry, restart, migration and managed
-backup recovery on the host. Finish narrow Firefox, keyboard, text zoom
+Check a second organizer, timed member-link expiry, restart, migration and
+provider backup recovery on the host. Finish the browser, zoom, keyboard
 and spoken screen-reader checks before the pilot.
 
 ## Optional later
 
-Direct email and SMS integrations, in-app drafting and encrypted exports remain
-deferred. Organizers can use the reviewed prompt in their own tool or send the
-messages manually.
+Direct email and SMS delivery, in-app drafting and encrypted exports
+remain deferred. Organizers can draft and send messages manually.
