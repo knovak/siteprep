@@ -50,3 +50,17 @@ All 25 checked application tables had matching counts and row checksums
 before and after the rejection, with 221 rows in total. The comparison
 excluded attempts, codes and sessions. The database still had 12
 gatherings and three imports. No new gathering appeared.
+
+## Version 27
+
+The deployed source tree matched the application in `505ace42f`.
+In the same Chrome organizer session at 1925 × 1079, two Enter presses
+in separate export attempts each produced 60 records and 24,604 bytes.
+**Prepare JSON export** retained focus during preparation and after each
+reply. Tab reached the download and Shift-Tab returned to preparation.
+
+The application build, TypeScript, lint on changed application files and
+194 application tests passed. The two updated three-engine Playwright
+scripts were linted only. Independent organizer sign-in, member-link
+expiry, managed restart, migration and provider backup recovery, and
+the full browser and screen-reader matrix remain open.

@@ -827,3 +827,19 @@ twice on Reload. Each failure must leave the button focused and enabled.
 Check the next control with Tab and return with Shift-Tab. Both hosted
 retries passed in Firefox. Keep spoken feedback and narrow layout checks
 separate.
+
+## December 19 recovery in an empty workspace
+
+For T11 and T12, use the [empty workspace rehearsal](notes/empty-workspace-20261219.md)
+with the example and a downloaded fictional export. The rejected review
+must leave all tables unchanged. After a fresh review, remove the temporary
+gathering in the local database and compare the surviving gathering's
+exported records across a restart. Test the real ten-minute expiry on
+the host separately from the controlled local clock.
+
+After an export, use Tab and Shift-Tab between the preparation button
+and the download link. Confirm a local restore with Enter. Check focus
+on the link to the new gathering. If the review expired instead, check
+focus on **Reload workspace** and wait through a timed refresh before
+reloading. Recheck the file and organizer choices. Do not interpret
+application-level JSON recovery as a provider backup restore.
