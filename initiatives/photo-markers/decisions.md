@@ -132,3 +132,10 @@ keyboard handling or wait for a spoken walkthrough. Speech remains unverified.
 Desktop Chrome and Safari, clear labels and status, error recovery, zoom,
 layout and automated accessibility checks remain in scope. Graduation and
 release still require the user's approval.
+
+## 2026-12-19 — Prepare the demo for testing before release
+
+The user asked for a release-ready PR and will test it from All Versions.
+Use the same standalone package for the branch preview and the eventual
+demo. The first release to the demo collection and the merge remain
+separate decisions.

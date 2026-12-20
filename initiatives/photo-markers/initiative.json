@@ -4,6 +4,14 @@
   "stage": "building",
   "value": "medium",
   "outputs": [],
+  "deployments": [
+    {
+      "kind": "demo",
+      "source": "initiatives/photo-markers/work/site",
+      "destination": "photo-markers",
+      "root_html": "index.html"
+    }
+  ],
   "todo": [
     {
       "id": "graduate-static-demo",
@@ -12,7 +20,15 @@
       "value": "high",
       "effort": "medium",
       "advances_stage": true,
-      "blocked_by": "permission:explicit approval to add Photo markers under demos/ and release it through the site"
+      "blocked_by": "permission:Approve the first release to demos/photo-markers/ after trying the preview."
+    },
+    {
+      "id": "verify-main-preview",
+      "title": "Compare the main branch preview with the tested release package after merge",
+      "state": "actionable",
+      "value": "medium",
+      "effort": "small",
+      "advances_stage": false
     }
   ],
   "brief": {

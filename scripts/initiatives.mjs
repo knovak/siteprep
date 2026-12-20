@@ -3361,7 +3361,8 @@ function renderPage(slug) {
         const rows = DEPLOY_ENVIRONMENTS.map((env) => {
           const label = env === 'test' ? 'Test' : 'Production';
           const stored = entry[env] && typeof entry[env] === 'object' ? entry[env] : null;
-          if (!urls[env]) {
+          // A first demo has a planned destination before it has a live page.
+          if (!urls[env] || (env === 'prod' && !stored)) {
             return `        <li>${label} — <em>${env === 'test' ? 'not deployed yet' : 'not released yet'}</em></li>`;
           }
           const detail = [
@@ -3377,6 +3378,11 @@ function renderPage(slug) {
             + `${detail ? ` <em>(${escapeHtml(detail)})</em>` : ''}</li>`;
         }).join('\n') + betaRow(entry);
         const heading = escapeHtml(DEPLOYMENT_LABELS[entry.kind] || entry.kind || 'Deployment');
+        // Before the first demo release these two rows say everything we know.
+        // A branch preview can contain files that main has never had.
+        if (entry.kind === 'demo' && !entry.prod) {
+          return `      <p><strong>${heading}</strong></p>\n      <ul>\n${rows}\n      </ul>`;
+        }
         // Where each environment stands against main, which is the question a
         // reader has: is the thing I am about to open the current work, or
         // something older? Derived from content, so the page cannot claim a

@@ -502,6 +502,10 @@ with what is published:
 | `prod` | `demos/<destination>/` | someone runs `release-initiative` |
 | `test` | `[branch/<branch-with-slashes-as-dashes>/]preview/initiatives/<slug>/<root_html>` | any build of that branch |
 
+The overview links to the test preview as soon as the source is declared.
+Until the first release is recorded, the Production row says “not released
+yet”. The plan still reports the destination URL for release preparation.
+
 **The preview directory is why a demo has a test environment at all.** Before
 it, a demo's test URL was `demos/<destination>/` under the branch preview — but
 that directory holds the *last release*, and only a release changes it. The

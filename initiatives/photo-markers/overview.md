@@ -1,0 +1,17 @@
+## Try the editors
+
+[Make one marker](../../preview/initiatives/photo-markers/index.html).
+Enter a short title, pick a shape and choose a date. When the tools are
+ready, select **Generate JPEG** and check the time below the preview.
+Save the JPEG before leaving the page.
+
+[Try a CSV batch](../../preview/initiatives/photo-markers/batch.html).
+Choose **Paste CSV instead**, paste these rows, then select **Review
+pasted CSV** and **Generate batch**. Download the ZIP and check that it
+contains two JPEGs and a manifest.
+
+```csv
+title,date,time,timezone,shape
+Arrival,2026-10-22,09:00,America/Guayaquil,star
+Day two,2026-10-23,08:30,America/Guayaquil,donut
+```

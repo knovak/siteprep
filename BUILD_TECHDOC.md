@@ -128,8 +128,11 @@ no-launch rule applies to them. BUILD-24 tests the guard without a browser.
 ## Photo markers checks
 
 `.github/workflows/photo-markers.yml` runs on pushes that change the export
-pipeline, workflow, launch guard or root dependency lock. Archived evidence alone
-does not trigger it. Run it on demand from Actions after it reaches main.
+pipeline, committed preview in `initiatives/photo-markers/work/site/`, workflow,
+launch guard or root dependency lock. Each job compares the freshly built
+standalone package with the preview before testing. A missing, different or
+extra file fails the comparison. Archived evidence alone does not trigger it.
+Run it on demand from Actions after it reaches main.
 It has read-only repository access and publishes no site.
 
 Four Ubuntu jobs test the export core, editor, CSV batches and delivery
