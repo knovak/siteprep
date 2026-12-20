@@ -77,3 +77,27 @@ These samples retain the run order in milliseconds, rounded to 0.1 ms.
 | PR WebKit | 1022.5, 637.2, 639.0 | 197.7, 122.2, 121.9, 123.3, 140.6 | 834.9, 660.7, 632.1, 617.4, 632.9 | 6045.1, 5667.2, 5616.6 |
 | Main Chrome | 1019.0, 451.8, 504.4 | 142.5, 116.2, 125.6, 110.7, 125.4 | 606.0, 500.3, 632.7, 500.5, 500.3 | 4996.1, 4430.6, 4376.7 |
 | Main WebKit | 907.7, 503.7, 465.8 | 182.1, 122.7, 125.9, 129.3, 125.9 | 535.7, 419.2, 402.2, 389.1, 402.8 | 3575.0, 3425.5, 3422.2 |
+
+## After the queue fix
+
+The [delivery run for PR #790](https://github.com/knovak/siteprep/actions/runs/50568129707)
+tested `44d2cbffc` on Linux x64, Intel Xeon Platinum 8573C. Its build
+inputs matched the revised pipeline. I compared all 374 JPEG hashes,
+including the ZIP members, with the independent Pillow 13.0.0 records.
+All matched. Each browser produced seven ten-row batches. All 14
+discards left zero live JPEG or ZIP links and zero reported bytes.
+
+| Browser | Resident memory after two idle seconds, MiB, in run order | JPEG bytes still visible to the observer in each sample | Preview buffers in run order |
+| --- | --- | --- | --- |
+| Chrome 158.0.8127.88 | 2297.4, 2290.0, 1958.4, 1966.0, 1963.1, 1952.7, 1961.5 | 1,869,459 | 10, 4, 3, 4, 3, 4, 3 |
+| WebKit 26.0 | 1783.0, 1814.1, 1793.5, 1707.0, 1804.5, 1807.2, 1801.1 | 1,862,110 | 1, 2, 1, 5, 6, 7, 2 |
+
+Each preview was 705,600 bytes. The observed JPEG bytes stayed at one
+batch in both engines. WebKit ended 18.1 MiB above its first sample
+and below its second. Neither series grew steadily. Weak references can
+still point to buffers awaiting collection. These samples cannot establish
+when memory will return to the operating system.
+
+Both browsers passed the draft, warm single and ten-row timing targets.
+The respective medians in milliseconds were 124, 750 and 7190 in Chrome
+and 123, 647 and 6250 in WebKit. The idle queue check passed in both.

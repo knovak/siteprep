@@ -98,3 +98,10 @@ per browser with separate measurements for transferred buffers.
 
 Phase 5 stays open. Check the revised browser results and finish the
 native keyboard, zoom and screen-reader journeys.
+
+## 2026-12-19 — Verify the queue change in Chrome and WebKit
+
+All 374 JPEGs matched the independent records. Seven discards per
+browser left no download links and showed no steady increase in observed
+buffer bytes. The browser measurements still showed one batch of JPEG
+bytes after two idle seconds. See the [results](https://github.com/knovak/siteprep/actions/runs/50568129707).
