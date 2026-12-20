@@ -6,12 +6,31 @@
   "outputs": [],
   "todo": [
     {
-      "id": "verify-hosted-test",
-      "title": "Verify native ChatGPT organizer sign-in, hosted acceptance and simple backup recovery",
-      "state": "actionable",
+      "id": "verify-independent-organizer",
+      "title": "Verify the second organizer’s own sign-in and assigned gatherings",
+      "state": "blocked",
+      "value": "high",
+      "effort": "medium",
+      "advances_stage": false,
+      "blocked_by": "external:Lucas must sign in independently and confirm that he can see only his assigned gatherings"
+    },
+    {
+      "id": "run-authorized-pilot",
+      "title": "Run the live email and text pilot after Phase 6",
+      "state": "blocked",
       "value": "high",
       "effort": "large",
-      "advances_stage": false
+      "advances_stage": false,
+      "blocked_by": "permission:after hosted acceptance and dependency review, approve the sending setup, consenting recipients, exact test batch and any charges"
+    },
+    {
+      "id": "verify-managed-recovery",
+      "title": "Verify managed recovery, restart, rollback and member-link expiry",
+      "state": "blocked",
+      "value": "high",
+      "effort": "large",
+      "advances_stage": false,
+      "blocked_by": "upstream:Sites must provide a supported isolated test for Worker restart, failed migration and approval, timed link rejection and backup recovery, plus retention and erasure details"
     }
   ],
   "brief": {

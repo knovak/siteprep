@@ -664,3 +664,26 @@ visible across a refresh interval and all 25 checked tables were unchanged.
 A successful local confirmation focused the restored gathering link.
 All 194 application tests passed. Phase 6 remains open for the other
 hosted and accessibility checks.
+
+## 2026-12-20 — Verify native ChatGPT organizer sign-in, hosted acceptance and simple backup recovery
+
+The locally executable part of Phase 6 is complete. **Phase 6 remains
+open** for independent organizer sign-in and provider operations. This
+December 19 Pacific review splits those checks from the completed work.
+
+- [Local browser results](https://github.com/knovak/siteprep/blob/main/initiatives/flings/notes/local-acceptance-20261219.md)
+  record 50 main and 40 interruption checks in each of Chrome, Safari and
+  Firefox across two widths. All passed. Eighteen axe scans reported zero
+  violations. Spoken walkthroughs were waived and keyboard checks optional.
+- [Restart and rollback results](https://github.com/knovak/siteprep/blob/main/initiatives/flings/notes/approval-recovery-20261219.md)
+  cover 194 app tests, six D1 recovery scenarios and 38 member requests.
+  Approval failure, retry and timed link rejection were exercised locally.
+- [Hosted results](https://github.com/knovak/siteprep/blob/main/initiatives/flings/notes/hosted-acceptance-20261219.md)
+  cover 28 tables and 252 unchanged rows, an existing organizer session,
+  expired records hidden after refresh and a fresh 41-record export
+  restored locally. No live approval or expired-link replay was tested.
+
+Track the second organizer under `verify-independent-organizer`. Track
+hosted restart, failure, rollback, expiry, provider backup and erasure
+under `verify-managed-recovery`. The separate `run-authorized-pilot`
+requires acceptance, dependency review and permission before any sends.

@@ -234,13 +234,17 @@ assigned gatherings. Verify the host's access setting
 separately from app roles. An owner-only test Site cannot prove an outside
 member's login-free journey.
 
-Walk the complete organizer/member flow by keyboard at desktop and narrow-phone
-widths in Chromium, Firefox and WebKit. Check focus on dialogs/errors, visible
-labels, loading/empty/denied/failed/retry states, zoomed text and no horizontal
-loss of essential controls. Run automated accessibility checks and record an
-actual screen-reader walkthrough separately. Rehearse network interruption,
-server restart, migration failure and backup restore. Record measured pilot
-fixture sizes and latency; do not extrapolate unsupported production capacity.
+Walk the organizer and member flows at desktop and narrow-phone widths
+in Chromium, Firefox and WebKit. Check visible labels, dialogs, loading,
+empty, denied, failed and retry states, zoomed text and horizontal fit of
+essential controls. Run automated accessibility checks. Under the
+[December 19 decision](decisions.html), keyboard navigation checks are
+optional and spoken screen-reader and text-to-speech testing is out of
+scope. Earlier receipts describe the criteria in effect when recorded.
+
+Rehearse network interruption, server restart, migration failure and backup
+restore. Record measured pilot fixture sizes and latency. Make no production
+capacity claim from fictional fixtures.
 
 ## T13 — Authorized real-world acceptance
 
@@ -843,3 +847,23 @@ on the link to the new gathering. If the review expired instead, check
 focus on **Reload workspace** and wait through a timed refresh before
 reloading. Recheck the file and organizer choices. Do not interpret
 application-level JSON recovery as a provider backup restore.
+
+## December 19 · Approval rollback and sending deadline
+
+For T8–T10 and T12, follow the [approval recovery check](https://github.com/knovak/siteprep/blob/main/initiatives/flings/notes/approval-recovery-20261219.md).
+Fail the last approval write, compare every table, reopen the database
+and try both organizers. Verify that a repeated approval cannot duplicate
+the post. Check copying on either side of the sending deadline and reopen
+the database once more. Keep prompt contents in memory and never send a
+message. This extends the existing database and restore driver.
+
+## December 19 · Local organizer, member and interruption matrix
+
+See [the browser procedure and results](https://github.com/knovak/siteprep/blob/main/initiatives/flings/notes/local-acceptance-20261219.md)
+for T1, T2, T11 and T12. The launcher serves the app and tests in an
+isolated local database. Run both pages at both widths in all three
+engines. Verify account assignments, backup rejection, approval reset,
+restored data, deletion and member reload. Check that retry recovers
+from lost or invalid responses without retaining private details on the
+error screen. Keep local browser results separate from
+[hosted acceptance](https://github.com/knovak/siteprep/blob/main/initiatives/flings/notes/hosted-acceptance-20261219.md).

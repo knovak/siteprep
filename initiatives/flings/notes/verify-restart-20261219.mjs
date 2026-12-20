@@ -451,6 +451,7 @@ async function interruptedRestore() {
 // Restore twice from successive exports. The historical names match the
 // live accounts, but only explicit choices should grant access to each copy.
 async function repeatedRestore() {
+  const byId = (a, b) => a.localeCompare(b);
   const file = await exampleFile();
   const backup = async (actor, id) => {
     const { file } = await actor(id + '/organizer/recovery/export', {
@@ -550,8 +551,8 @@ async function repeatedRestore() {
     const { id } = await a(restore, fresh, 201);
     const saved = await backup(b, id);
     assert.deepEqual(
-      saved.records.assignments.map((r) => r.organizer).sort(),
-      [first.organizer, second.organizer].sort(),
+      saved.records.assignments.map((r) => r.organizer).sort(byId),
+      [first.organizer, second.organizer].sort(byId),
     );
     assert.deepEqual((await backup(a, copy.id)).records, next.records);
     const { title, revision } = (await a(copy.id + '/organizer')).fling;
@@ -566,8 +567,8 @@ async function repeatedRestore() {
   await run('mapping', async (s) => {
     for (const actor of clients(s)) {
       assert.deepEqual(
-        (await actor(workspace)).flings.map((row) => row.id).sort(),
-        [source, id].sort(),
+        (await actor(workspace)).flings.map((row) => row.id).sort(byId),
+        [source, id].sort(byId),
       );
       assert.deepEqual((await backup(actor, id)).records, saved.records);
     }
@@ -691,6 +692,152 @@ async function emptyWorkspaceRestore(file) {
   );
 }
 
+// T8–T10: force the last approval write to fail, then retry using the same
+// review. Everything stays in the disposable database and process memory.
+async function interruptedApproval() {
+  const elapsed = {};
+  const timed = async (label, check) => {
+    const start = performance.now();
+    const result = await check();
+    elapsed[label] = Math.round(performance.now() - start);
+    return result;
+  };
+  const { source, before, identity, deadline, approvedInput } = await run(
+    'approval',
+    async (s) => {
+      const { a, source } = await sharedOriginal(s);
+      const organizer = source + '/organizer';
+      for (const name of ['Alex', 'Robin'])
+        await a(
+          organizer + '/members',
+          {
+            name,
+            preference: name === 'Alex' ? 'both' : 'email',
+            phone: name === 'Alex' ? '+12025550123' : '',
+            email: name.toLowerCase() + '@example.invalid',
+          },
+          201,
+        );
+      const { revision } = (await a(organizer)).fling;
+      const path = organizer + '/messages';
+      const review = await timed('review', () =>
+        a(path + '/prepare', {
+          revision,
+          subject: 'Fictional outing',
+          core_text: 'Dinner at six',
+          discussion: { body: 'Dinner plans are ready.' },
+        }),
+      );
+      const { batch_id, deliveries, send_before } = review.manifest;
+      assert.equal(deliveries.length, 3);
+      const deadline = Date.parse(send_before);
+      assert.equal(deadline, now + 14 * 86400000);
+      const identity = {
+        batch_id,
+        revision: 1,
+        fingerprint: review.fingerprint,
+      };
+      const approvedInput = {
+        ...identity,
+        confirm: true,
+        confirm_discussion: true,
+      };
+      const before = await snapshot(s);
+      assert.equal(before.codes.length, 2);
+      assert.equal(before.message_batches[0].approved, null);
+      assert.equal(before.posts.length, 0);
+      await s
+        .q(`CREATE TRIGGER interrupt_approval BEFORE INSERT ON audit
+        WHEN NEW.action='approve-message'
+        BEGIN SELECT RAISE(ABORT, 'test interruption'); END`)
+        .run();
+      await a(path + '/approve', approvedInput, 409);
+      assert.ok(
+        isDeepStrictEqual(await snapshot(s), before),
+        'Partial approval persisted',
+      );
+      return { source, before, identity, deadline, approvedInput };
+    },
+  );
+  const path = source + '/organizer/messages';
+  const promptDigest = await run('approval', async (s) => {
+    assert.ok(
+      isDeepStrictEqual(await snapshot(s), before),
+      'Rollback lost on restart',
+    );
+    await s.q('DROP TRIGGER interrupt_approval').run();
+    const [a, b] = clients(s);
+    await a(workspace);
+    await b(workspace);
+    await b(path + '/approve', approvedInput, 409);
+    assert.ok(
+      isDeepStrictEqual(await snapshot(s), before),
+      'Other organizer approved the review',
+    );
+    await timed('approval', () => a(path + '/approve', approvedInput));
+    const exported = await timed('export', () => a(path + '/export', identity));
+    assert.equal(exported.state, 'exported for sending');
+    return digest(exported.prompt);
+  });
+
+  now = deadline - 1;
+  const expired = await run('approval', async (s) => {
+    const [a, b] = clients(s);
+    await a(workspace);
+    await b(workspace);
+    const saved = await snapshot(s);
+    assert.equal(saved.posts.length, 1);
+    assert.equal(saved.message_discussions.length, 1);
+    assert.equal(saved.message_deliveries.length, 3);
+    assert.equal(
+      saved.audit.filter((r) => r.action === 'approve-message').length,
+      1,
+    );
+    assert.ok(saved.codes.every((r) => r.ciphertext));
+    assert.ok(saved.message_batches[0].ciphertext);
+    await a(path + '/approve', approvedInput, 409);
+    await b(path + '/export', identity, 409);
+    const copy = await timed('recopy', () => a(path + '/export', identity));
+    assert.equal(await digest(copy.prompt), promptDigest);
+    assert.ok(
+      isDeepStrictEqual(await snapshot(s), saved),
+      'Repeat changed the approved batch',
+    );
+    now = deadline;
+    await a(path + '/export', identity, 409);
+    const current = await snapshot(s);
+    const expected = structuredClone(saved);
+    for (const row of [...expected.codes, ...expected.message_batches])
+      row.ciphertext = null;
+    assert.ok(
+      isDeepStrictEqual(current, expected),
+      'Expiry did not clear just the recoverable secrets',
+    );
+    return current;
+  });
+
+  await run('approval', async (s) => {
+    const [a] = clients(s);
+    await a(workspace);
+    await a(path + '/export', identity, 409);
+    const { batches } = await a(path);
+    assert.equal(batches.length, 1);
+    assert.equal(batches[0].outcome, 'unknown');
+    assert.ok(batches[0].needs_renewed_review);
+    assert.ok(!JSON.stringify(batches).includes('#code='));
+    assert.ok(
+      isDeepStrictEqual(await snapshot(s), expired),
+      'Expired handoff changed after restart',
+    );
+  });
+  console.log(
+    'PASS: interrupted approval, three restarts, two organizers, three deliveries, one post, 14-day purge, no sending;',
+    Object.keys(before).length,
+    'tables. Local elapsed milliseconds:',
+    elapsed,
+  );
+}
+
 try {
   await restartAndRestore();
   await migrationRollback();
@@ -702,6 +849,7 @@ try {
       ? JSON.parse(await readFile(process.argv[2], 'utf8'))
       : await exampleFile(),
   );
+  await interruptedApproval();
 } finally {
   mock.restoreAll();
   await rm(root, { recursive: true, force: true });

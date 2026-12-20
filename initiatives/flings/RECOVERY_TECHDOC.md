@@ -443,3 +443,20 @@ goes away. If the removed controls had focus, the organizer page focuses
 button alone while no records are visible. An explicit reload still
 checks sign-in and access. After a rejected restore, select the file
 and review the organizer choices again.
+
+## Local browser verification without launching a browser from the shell
+
+`notes/serve-acceptance.sh` extracts the committed app and root lockfile
+into separate temporary directories and installs dependencies with
+`npm ci`. It copies the locked axe script and `notes/local-acceptance.js`
+only into the disposable app. The launcher uses local D1 migrations,
+a random temporary secret and a loopback URL. No server or test asset
+is added to the deployed application.
+
+The [test procedure](notes/local-acceptance-20261219.md) uses a
+same-origin frame. It checks the local origin and rehearsal mode before
+doing any work. Only a copy with a freshly generated title can be deleted.
+Export checks read the JSON blob in memory. Retry cases intercept one
+local request inside the frame and restore normal fetching before
+activating the retry button. The optional progress trace sends only
+fixed test step labels and page visibility to the local status route.

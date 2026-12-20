@@ -79,3 +79,22 @@ The user supplied these answers and asked to record them and run a sweep:
   sign-in does not decide the separate host-audience setting for outside
   members. Hosted acceptance, pilot setup, actual message batches and a
   production release retain their existing prerequisites.
+
+## 2026-12-19 — Which accessibility checks are needed for acceptance?
+
+**Spoken screen-reader and text-to-speech testing are outside the current
+acceptance scope. Keyboard navigation is optional.** The user asked for no
+special keyboard code. This applies to the current T12 assessment.
+
+### Alternatives considered
+
+| Option | Benefit | Cost |
+| --- | --- | --- |
+| Require a spoken walkthrough and full keyboard journeys | Direct evidence for those interactions | Holds acceptance for checks the user has waived |
+| Keep existing controls and use visual, layout and automated accessibility checks | Tests the requested flows without adding keyboard-specific behavior | Leaves speech output unverified |
+
+### What remains open
+
+Prior keyboard results still describe the tested versions. No spoken
+walkthrough was counted as a pass. The decision leaves responsive layout,
+zoom, labels, errors, access controls, recovery and pilot approval unchanged.
