@@ -99,11 +99,15 @@ export function rasterize(s) {
           low = candidate.size + 1;
         } else high = candidate.size - 1;
       }
-      if (!best)
+      if (!best) {
+        const { width, height, stroke } = measure(4);
+        const fitsWithoutOutline = width - 2 * stroke <= side * bw && height - 2 * stroke <= side * bh;
         throw new ExportError(
           "drawing",
           "Title and outline cannot fit at the minimum font size. Shorten the title or reduce the outline.",
+          { field: fitsWithoutOutline ? "outline_width" : "title" },
         );
+      }
       const { size, m, stroke } = best,
         x =
           (side - m.actualBoundingBoxLeft - m.actualBoundingBoxRight) / 2 + m.actualBoundingBoxLeft,

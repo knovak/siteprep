@@ -61,9 +61,11 @@ async function checkReviewFocus(page, engine) {
 
 // Chrome scrolls to the caret when returning to pasted text. Keep the
 // entire control and its keyboard outline in view in a short window.
-async function checkPasteFocus(page) {
+async function checkPasteFocus(page, empty = false) {
   await page.setViewportSize({width:332, height:183});
-  await page.getByText('Paste CSV instead', {exact:true}).press('Tab');
+  const summary = page.getByText('Paste CSV instead', {exact:true});
+  if (empty) await summary.press('Enter');
+  await summary.press('Tab');
   const box = await page.locator('#csv-text').evaluate(field => {
     const style = getComputedStyle(field);
     const rect = field.getBoundingClientRect();
@@ -73,7 +75,7 @@ async function checkPasteFocus(page) {
   });
   assert(box.keyboard && box.outline === 'solid' && box.clearance > 0);
   assert(box.top >= box.clearance && box.bottom >= box.clearance, JSON.stringify(box));
-  await page.screenshot({path:resolve(out, 'chromium-paste-focus.png')});
+  await page.screenshot({path:resolve(out, empty ? 'chromium-empty-paste-focus.png' : 'chromium-paste-focus.png')});
   return box;
 }
 
@@ -85,6 +87,10 @@ try{for(const[engine,launcher]of[['chromium',chromium],['webkit',webkit]]){
   async function download(locator,name){const event=page.waitForEvent('download');await locator.click();const d=await event;await d.saveAs(resolve(out,name));return {bytes:await readFile(resolve(out,name)),filename:d.suggestedFilename()};}
   try{
     await page.clock.setFixedTime(new Date('2026-10-21T14:00:01Z'));await page.goto(url);await page.waitForFunction(()=>document.getElementById('batch-runtime').textContent.startsWith('Ready'));
+    if (engine === 'chromium') {
+      row.emptyPasteFocus = await checkPasteFocus(page, true);
+      await page.setViewportSize({width:1280, height:900});
+    }
     await paste('title,shape_color\n<script>alert(1)</script>,invalid\nGood,red\n,\n');assert.equal(await page.locator('#batch-generate').isDisabled(),true);assert.equal(await page.locator('#review-list script').count(),0);
     await page.locator('#exclude').click();assert.equal(await page.locator('#batch-generate').isEnabled(),true);
     await page.locator('[data-record="0002"]').click();await page.locator('#edit-field').selectOption('shape');await page.locator('#edit-value').fill('star');await page.locator('#apply-edit').click();assert.match(await page.locator('[data-record="0002"]').textContent(),/star/);

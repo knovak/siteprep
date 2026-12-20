@@ -1,4 +1,4 @@
-import { ExportPipeline, captureRun, resolveSettings } from "./client.mjs";
+import { ExportError, ExportPipeline, captureRun, resolveSettings } from "./client.mjs";
 import { defaults, friendlyColors, color } from "./settings.mjs";
 import { filenameFor } from "./filenames.mjs";
 const $ = (id) => document.getElementById(id);
@@ -27,17 +27,16 @@ for (const value of new Set(["UTC", detected.timezone, ...zones])) $("zones").ap
 function input() { return Object.fromEntries(new FormData(form)); }
 function timestamp(s) { const t = s.timestamp; return `${t.local} ${t.offset} · ${t.timezone} · ${t.instant}${t.occurrence ? ` · ${t.occurrence} occurrence` : ""}`; }
 function currentLabel() { if (result) $("result-state").textContent = result.revision === revision ? "Verified · current settings" : "Previous settings · still available"; }
-function showError(error, focus = false) {
-  $("error").textContent = `${error.stage ? error.stage + ": " : ""}${error.message}`; $("error").hidden = false;
-  const message = error.message.toLowerCase();
-  // Match the exact color key before the general outline-width message.
-  const colorField = colors.find(([key]) => message.startsWith(key + " "))?.[0];
-  const field = colorField ?? (error.details?.choices ? "occurrence" : /font|glyph/.test(message) ? "font"
-    : /outline/.test(message) ? "outline_width" : /title/.test(message) ? "title"
-    : /size/.test(message) ? "size" : /timezone|offset/.test(message) ? "timezone"
-    : /enter a date or clear/.test(message) ? "time" : /date|calendar|years/.test(message) ? "date"
-    : /time/.test(message) ? "time" : undefined);
-  if (field) {
+function showError(error, field = error.details?.field ?? (error.stage === "font" ? "font" : undefined)) {
+  clearError();
+  const description = document.createElement("span");
+  description.id = "error-message";
+  description.textContent = `${error.stage ? error.stage + ": " : ""}${error.message}`;
+  $("error").append(description);
+  $("error").hidden = false;
+  if (field && form.elements.namedItem(field)) {
+    $(field).setAttribute("aria-invalid", "true");
+    $(field).setAttribute("aria-errormessage", description.id);
     const action = document.createElement("button"); action.id = "error-action"; action.type = "button";
     action.className = "secondary"; action.textContent = "Review this setting";
     action.addEventListener("click", () => {
@@ -45,14 +44,21 @@ function showError(error, focus = false) {
         // Invalid hidden colors still need a direct correction path.
         $(`${field}-group`).hidden = false;
       }
-      if (["font", "size", "outline_width"].includes(field)) $("advanced").open = true;
+      if (["font", "local-font", "size", "outline_width"].includes(field)) $("advanced").open = true;
       $(field).focus();
     });
     $("error").append(document.createElement("br"), action);
-    if (focus) action.focus();
-  } else if (focus) $("error").focus();
+    action.focus();
+  } else $("error").focus();
 }
-function clearError() { $("error").hidden = true; $("error").textContent = ""; }
+function clearError() {
+  for (const field of form.querySelectorAll('[aria-errormessage="error-message"]')) {
+    field.removeAttribute("aria-invalid");
+    field.removeAttribute("aria-errormessage");
+  }
+  $("error").hidden = true;
+  $("error").textContent = "";
+}
 function describeTime() {
   const data = input();
   // Resolve ambiguity without the previous choice so both offsets stay visible.
@@ -75,12 +81,20 @@ function describeTime() {
     return null;
   }
 }
+function updateColorVisibility() {
+  for (const [key, unused] of [["shape_color", $("shape").value === "solid"], ["center_color", $("shape").value !== "donut"]]) {
+    const group = $(key + "-group");
+    group.hidden = unused && !group.contains(document.activeElement);
+  }
+}
+form.addEventListener("focusin", updateColorVisibility);
 function changed(event) {
   if (event?.target.id === "local-font") return;
   if (["date", "time", "timezone"].includes(event?.target.id)) $("occurrence").value = "";
   revision++; clearError(); currentLabel();
-  $("shape_color-group").hidden = $("shape").value === "solid";
-  $("center_color-group").hidden = $("shape").value !== "donut";
+  // A correction may have revealed a color unused by the current shape.
+  // Preserve the field (and the caret) until the user leaves its controls.
+  updateColorVisibility();
   $("draft").hidden = true; $("draft-status").textContent = "Updating draft…";
   describeTime(); scheduleDraft();
 }
@@ -129,7 +143,7 @@ async function generate(retry = false) {
     try {
       const run = pipeline.createRun([input()]);
       frozen = { run, revision, filename: filenameFor(run.jobs[0].settings), failed: false };
-    } catch (e) { describeTime(); showError(e, true); return; }
+    } catch (e) { describeTime(); showError(e); return; }
   }
   const attempt = ++generation, snapshot = frozen;
   snapshot.failed = false; busy = true; controls();
@@ -140,7 +154,7 @@ async function generate(retry = false) {
     if (attempt !== generation) return;
     if (!exported.verified) throw Error("The file did not pass verification.");
     // Budget both retained bytes and the Blob allocation before replacing anything.
-    if (exported.bytes.byteLength * 2 + (result?.size || 0) > 50 * 1024 * 1024) throw Error("This result exceeds the retained-output budget. Reduce the size or discard the previous result and retry.");
+    if (exported.bytes.byteLength * 2 + (result?.size || 0) > 50 * 1024 * 1024) throw new ExportError("output", "This result exceeds the retained-output budget. Reduce the size or discard the previous result and retry.", { field: "size" });
     const blob = new Blob([exported.bytes], { type: "image/jpeg" });
     const url = URL.createObjectURL(blob);
     const replacement = { url, size: blob.size, revision: snapshot.revision };
@@ -155,7 +169,7 @@ async function generate(retry = false) {
     $("download").href = url; $("download").download = snapshot.filename;
     currentLabel(); $("progress").textContent = snapshot.revision === revision ? "Verified. Your JPEG is ready to download." : "Verified previous settings. Current edits are shown in the draft.";
   } catch (e) {
-    if (attempt === generation) { snapshot.failed = true; showError(e, true); $("progress").textContent = result ? "Generation did not finish. The previous JPEG is still available." : "Generation did not finish. Retry the frozen settings or edit them and generate again."; }
+    if (attempt === generation) { snapshot.failed = true; showError(e); $("progress").textContent = result ? "Generation did not finish. The previous JPEG is still available." : "Generation did not finish. Retry the frozen settings or edit them and generate again."; }
   } finally {
     if (attempt === generation) { busy = false; controls(); scheduleDraft(); }
   }
@@ -190,7 +204,7 @@ $("local-font").addEventListener("change", async (event) => {
     $("font").append(new Option(`${loaded.name} · local`, key)); $("font").value = key;
     $("runtime").textContent = "Ready · local font loaded in this tab";
     changed();
-  } catch (e) { showError(e, true); $("runtime").textContent = "Local font was not loaded. Previous font is still selected."; }
+  } catch (e) { showError(e, "local-font"); $("runtime").textContent = "Local font was not loaded. Previous font is still selected."; }
   finally { event.target.value = ""; ready = true; controls(); scheduleDraft(); }
 });
 window.addEventListener("pagehide", (event) => { if (!event.persisted) { discard(); pipeline.close(); } });
