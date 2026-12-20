@@ -8,7 +8,8 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
 import { createHash } from 'node:crypto';
 import os from 'node:os';
-import { monitorMemory } from './process-memory.mjs';
+import { setTimeout as delay } from 'node:timers/promises';
+import { monitorMemory, trackOutputUrls } from './process-memory.mjs';
 checkBrowserLaunch();
 const root = resolve(import.meta.dirname, '..'), evidence = resolve(root, 'evidence/delivery');
 await mkdir(evidence, { recursive: true });
@@ -30,6 +31,8 @@ const base = `http://127.0.0.1:${server.address().port}${prefix}`;
 const receipt = { at:new Date().toISOString(), host:{ platform:os.platform(), release:os.release(), arch:os.arch(), cpus:os.cpus()[0]?.model },
   sourceCommit:process.env.PHOTO_SOURCE_COMMIT || null, engines:[], files:[],
   caveats:'Installed Google Chrome runs headless with an isolated automation profile. Playwright WebKit is supplementary engine evidence, not branded Safari. Context-cold means a new context/no-store responses; OS/WASM caches are not reset. UI timings include driver latency. Linux browser-tree RSS samples can count shared pages more than once and miss transient peaks. They exclude the Node driver and are separate from the compressed output budget. Physical iOS/Files and real screen reader remain unrun.' };
+const noOutputs = { jpegs: 0, zips: 0, bytes: 0 };
+const liveOutputs = page => page.evaluate(() => globalThis.deliveryOutputs());
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 function stats(samples) { const sorted=[...samples].sort((a,b)=>a-b); return { samples, median:sorted[Math.floor(sorted.length/2)], min:sorted[0], max:sorted.at(-1) }; }
 const ready = page => page.waitForFunction(() => document.querySelector('#runtime')?.textContent.startsWith('Ready') && !document.querySelector('#draft').hidden);
@@ -41,7 +44,7 @@ async function save(page, locator, name) {
 async function auditZip(bytes, engine, label) {
   const zip=unzipSync(bytes), manifest=JSON.parse(strFromU8(zip['manifest.json']));
   for (const item of manifest.files) {
-    const b=zip[item.filename]; assert.equal(sha(b),item.sha256);
+    const b=zip[item.filename]; assert.equal(b.byteLength, item.size); assert.equal(sha(b),item.sha256);
     const archive=`${engine}-${label}.zip`;
     // Independent constants, not the application's settings object, drive the native oracle.
     receipt.files.push({archive,member:item.filename,sha256:item.sha256,size:2000,local:'2026:10:22 00:00:00',offset:'+10:00'});
@@ -102,14 +105,45 @@ try {
       row.keyboardFocus=forward;row.keyboardMissing=required.filter(id=>!forward.some(x=>x.id===id));
       if(engine==='chrome')assert.deepEqual(row.keyboardMissing,[]);
       row.cases.push('Maximum-size verified export; keyboard focus traversal recorded separately for Tab and WebKit Option-Tab; any omitted controls remain an explicit acceptance gap');
-      const batch=await context.newPage();batch.on('pageerror',e=>row.errors.push(e.message));await batch.goto(base+'batch.html');await batch.waitForFunction(()=>document.querySelector('#batch-runtime').textContent.startsWith('Ready'));
+      const batch=await context.newPage();
+      await batch.addInitScript(trackOutputUrls);
+      batch.on('pageerror',e=>row.errors.push(e.message));await batch.goto(base+'batch.html');await batch.waitForFunction(()=>document.querySelector('#batch-runtime').textContent.startsWith('Ready'));
       await memory?.mark('before-ten-row-runs');
-      const ten=[];
-      for(let i=0;i<3;i++){
-        await pasteBatch(batch,10);const t=performance.now();await batch.locator('#batch-generate').click();await batch.waitForFunction(()=>document.querySelector('#batch-cancel').hidden&&document.querySelector('#batch-progress').textContent.startsWith('Finished'));ten.push(performance.now()-t);
-        const d=await save(batch,batch.getByRole('button',{name:'Download ZIP',exact:true}).last(),`${engine}-ten-${i+1}.zip`);await auditZip(d.bytes,engine,`ten-${i+1}`);await batch.locator('#discard-all').click();
-        await memory?.mark(`discarded-ten-${i+1}`);
+      const ten = [];
+      row.discards = [];
+      for (let i = 1; i <= 3; i++) {
+        await pasteBatch(batch, 10);
+        const t = performance.now();
+        await batch.locator('#batch-generate').click();
+        await batch.waitForFunction(() => document.querySelector('#batch-cancel').hidden &&
+          document.querySelector('#batch-progress').textContent.startsWith('Finished'));
+        ten.push(performance.now() - t);
+
+        const name = engine + '-ten-' + i;
+        const zip = await save(batch, batch.getByRole('button', {name:'Download ZIP', exact:true}).last(), name + '.zip');
+        const manifest = await auditZip(zip.bytes, engine, 'ten-' + i);
+        const trial = { runId: manifest.runId, before: await liveOutputs(batch) };
+        row.discards.push(trial);
+        assert.equal(manifest.files.length, 10);
+        const bytes = manifest.files.reduce((sum, file) => sum + file.size, zip.bytes.length);
+        assert.deepEqual(trial.before, { jpegs: 10, zips: 1, bytes });
+
+        await batch.locator('#discard-all').click();
+        await memory?.mark('discarded-ten-' + i);
+        trial.after = await liveOutputs(batch);
+        assert.deepEqual(trial.after, noOutputs);
+        if (memory) {
+          // Fixed observation interval, outside generation and retrieval timings.
+          await delay(2000);
+          await memory.mark('idle-ten-' + i);
+        }
+        const report = await save(batch, batch.locator('#run-report'), name + '-report.json');
+        const summary = JSON.parse(report.bytes);
+        assert.equal(summary.runId, manifest.runId);
+        trial.retainedBytes = summary.retainedBytes;
+        assert.equal(trial.retainedBytes, 0);
       }
+      row.cases.push('Three ten-row discards revoke every JPEG and ZIP URL and report zero retained bytes');
       row.tenRowMs=stats(ten);row.targets.tenRow30000ms=ten.every(x=>x<=30000);
       // The worst configured batch is exercised at default resolution, acknowledging
       // real saved files when admission pauses. Retrieval time is tracked separately.
@@ -140,6 +174,8 @@ try {
       row.eventLoop=await batch.evaluate(()=>{clearInterval(window.deliveryTimer);return {samples:window.deliveryLags.length,maxGapMs:Math.max(...window.deliveryLags)};});
       const report=await save(batch,batch.locator('#run-report'),`${engine}-100-report.json`),summary=JSON.parse(report.bytes);
       assert.equal(summary.rows.filter(r=>r.status==='verified').length,100);assert(summary.peakAccountedBytes<=50*1024*1024);row.worst100.peakAccountedBytes=summary.peakAccountedBytes;
+      assert.equal(summary.retainedBytes, 0);
+      assert.deepEqual(await liveOutputs(batch), noOutputs);
       await memory?.mark('released-100');
       row.cases.push('Three timed ten-row packages and a 100-record default-size run with real saved parts, budget pauses and event-loop sampling');
       await batch.locator('#discard-all').click();await pasteBatch(batch,100);await batch.locator('#batch-generate').click();await batch.waitForFunction(()=>document.querySelector('[data-output="0001"]').textContent.includes('verified'));
@@ -147,6 +183,7 @@ try {
       assert.match(await batch.locator('#batch-progress').textContent(),/Cancelled/);assert(await batch.locator('[name=retry-row]').count()>0);await batch.locator('#discard-all').click();
       await memory?.stop();
       await memory?.mark('discarded-cancelled-run');
+      assert.deepEqual(await liveOutputs(batch), noOutputs);
       for(const [width,height] of [[1280,900],[430,932],[932,430],[320,900]]){
         await batch.setViewportSize({width,height});assert(await batch.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));const audit=await new AxeBuilder({page:batch}).analyze();assert.deepEqual(audit.violations.map(v=>v.id),[]);
       }

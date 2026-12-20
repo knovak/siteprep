@@ -185,3 +185,17 @@ the skipped row stays unchecked and the ZIP contains only the two selected
 records. Verify that **Review this setting** distinguishes **Outline color**
 from **Outline width** and that a late result leaves focus in the field
 being edited. These checks cover part of the desktop keyboard workflow.
+
+## December 19 release checks for T8 and T11
+
+The [first two Linux runs](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/linux-delivery-20261219.md)
+showed increasing WebKit resident memory immediately after three successive
+ten-row discards. For each repeat, compare live JPEG and ZIP object URLs
+with the downloaded ZIP and its members. Require zero live output URLs
+and zero retained bytes in the matching report after discard. Check for
+unreleased URLs after acknowledging all 100 records and discarding a
+cancelled run too.
+
+Compare the immediate and two-second idle RSS samples on the same host.
+If the increase persists despite complete output release, extend the run
+and profile allocations before attributing the rise to retained references.
