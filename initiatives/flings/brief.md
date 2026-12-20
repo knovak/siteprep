@@ -9,9 +9,9 @@
 - Organizers manage events, invitations, discussions, polls and payments.
   One organizer restored a 46-record fictional backup and removed the copy.
   All 25 checked tables matched their original counts and checksums.
-- The restore preview now keeps the active button focusable while
-  loading organizer choices and preparing the preview. All 191
-  application tests passed.
+- In Chrome, both restore preview buttons kept focus during and after
+  each request. Moving focus away also worked. All 191 application
+  tests passed.
 - An interrupted local restore left all 28 tables unchanged. After a
   retry, only the importer saw the copy. Repeating the confirmation
   after deletion could not recreate it.
