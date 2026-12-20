@@ -42,6 +42,41 @@ failed or inconclusive required check. If Claude stalls, skip Gemini.
 A major Gemini error can end P4c. Record the reason and omit Gemini from
 the supported clients. The [plan](plan.html) covers retries and who acts.
 
+### Prepare and check files offline
+
+Run these commands from the repository root with Python 3.9 or later and
+Node.js. Keep the attempt folder outside the checkout. Use a new folder
+for each attempt.
+
+```bash
+python3 initiatives/skills-library/lib/pilot.py
+python3 initiatives/skills-library/lib/test_web_trial.py
+trial=initiatives/skills-library/lib/web_trial.py
+attempt="$(mktemp -d)/trial"
+python3 "$trial" prepare "$attempt"
+```
+
+The helper checks the reviewed ZIP's SHA-256 and generates a randomly
+named copy. It saves the sample, a shuffled copy, a one-tag vocabulary
+and an invalid assignment alongside the ZIP. It prints both fingerprints.
+Upload only the ZIP during installation. Attach the appropriate examples
+to each chat separately.
+
+Use the following commands with the actual download paths. The first
+command also applies to the automatic choice case with its own download.
+
+```bash
+python3 "$trial" check "$attempt/export-sample.json" /path/to/explicit.json
+python3 "$trial" check "$attempt/export-sample.json" /path/to/custom.json --custom
+python3 "$trial" check "$attempt/reordered.json" /path/to/reordered-result.json
+```
+
+The verifier accepts only the six synthetic records in any order. It
+replays the returned tags with the local pilot and checks the full result
+except for the two creation times, which must be valid and agree. Review
+the printed choices and the product's execution record separately.
+The tests use local files and make no requests to an assistant.
+
 ### Set up one temporary install
 
 1. Record the existing names, identifiers and enabled states privately.

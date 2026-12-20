@@ -38,3 +38,10 @@ Reviewed the seven tracked files, MIT notice and standalone commands. Verified 2
 ## 2026-12-19 — Prepare a standalone tag-bookmarks ZIP in the initiative and verify the offline example with checks P1–P3
 
 Packaged the unreleased tag-bookmarks 0.1.0 example and verified P1–P3. All 26 tests passed before and after a custom vocabulary. Unknown tags and stale assignments failed without writing output. See notes/portable-pilot-20261219.md for the ZIP hash and replay steps. ChatGPT web is next. No account or release changed.
+
+## 2026-12-19 — Prepare and attempt the ChatGPT web trial
+
+Repeated P1–P3 and tested disposable ZIP preparation and download
+verification. The browser declined the upload before installation.
+The visible inventory was unchanged. All six web cases remain open.
+See [the trial record](notes/chatgpt-trial-20261219.md).
