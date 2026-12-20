@@ -181,3 +181,21 @@ of the batch text area so the browser can scroll to the caret while
 showing the field. In Chromium, the batch job tabs into populated CSV at
 332 × 183 and compares both vertical gaps with the computed outline.
 See `pasteFocus` in the engine results and `batch/chromium-paste-focus.png`.
+
+## Retry and file input errors
+
+Both pages call `prepareTools` in `work/pipeline/preparation.mjs` with the
+worker pipeline, status, retry button and a callback to enable the editor.
+The button stays in the tab sequence until preparation succeeds. A busy
+flag rejects repeated activations. On success the status takes focus only
+if the button still has it. The next Tab reaches the first control.
+
+The batch page keeps separate alerts for pasted text, the CSV picker and
+the font picker. Replacing a list parses the entire new input before
+changing the current list. Both pickers clear the file value after use so
+the same file can be selected again. Re-enable the font picker before
+returning focus to it. A failed load preserves the selected font.
+
+The [keyboard checks](notes/input-retry-20261219.md) cover both startup
+and imports. The settings tests also exercise a second activation while
+busy and moving to a field before the worker answers.
