@@ -8,6 +8,9 @@ The [December 19 decision](decisions.html) supersedes the physical-device
 requirements in the October records below. Use desktop Safari for iOS
 coverage. Phase 5 and graduation can proceed without physical iOS results.
 Keep iOS-specific behavior marked unverified until measured on a device.
+The [same day's guidance on accessibility](decisions.html) makes keyboard
+navigation and spoken screen-reader testing optional. Retain the existing
+checks as supplementary evidence.
 
 ## First increment and lifecycle
 
@@ -18,7 +21,7 @@ Review and critique this plan before building. The first implementation incremen
 | 0 / `critique-plan` | Critique the plan and test plan after this planning PR merges: metadata independence, timezone fixtures, font coverage, worker cancellation, download ownership and physical-device prerequisites. Correct concrete defects before building. | Dated critique with resolved findings and explicit remaining limitations; seed `compare-wasm-exports` from this table. Stage remains `planned`. |
 | 1 / `compare-wasm-exports` | Build two minimal export prototypes under `work/`, using identical frozen input fixtures. Depends on Phase 0. | T1 comparison receipt, real JPEGs and independent metadata output; reproducible dependencies/builds; measured selection or a specific documented blocker. This first executable increment advances to `building` and requires a current brief. |
 | 2 / `build-verified-export` | Turn the selected path into a serial worker pipeline with strict settings/time resolution, all three designs, font validation, metadata insertion and independent read-back. Depends on Phase 1. | T2-T4 pass locally, including corruption and worker-failure cases. A missing timestamp or offset never reaches a successful download. |
-| 3 / `build-marker-editor` | Add the single-image editor, visible effective time, draft/authoritative previews, stable generation snapshot and deliberate JPEG download. Depends on Phase 2. | T5 and applicable T9: settings and downloaded bytes agree; previous results remain correctly labeled; keyboard/error paths work. |
+| 3 / `build-marker-editor` | Add the single-image editor, visible effective time, draft/authoritative previews, stable generation snapshot and deliberate JPEG download. Depends on Phase 2. | T5 and applicable T9: settings and downloaded bytes agree; previous results remain correctly labeled; input errors are recoverable. |
 | 4 / `build-csv-batches` | Add CSV review, inheritance/row edits, frozen batch jobs, progress/cancel/retry, ZIP parts and manifests. Depends on Phase 3. | T6-T8, including ten-row mixed input, bounds, part exhaustion, packaging failure and byte-identical ZIP extraction. |
 | 5 / `verify-browser-delivery` | Exercise desktop Chrome and Safari, offline generation, subdirectory hosting, performance and accessibility. Depends on Phase 4. | T9–T11 receipts identify the browsers and devices tested, failures and measured limits. |
 | 6 / `prepare-static-graduation` | Finish usage/build instructions, dependency/font notices and a self-contained static output; propose graduation readiness. Depends on Phase 5. | T12 plus the required desktop checks. The user chooses release and graduation. The sweep does not publish to production or declare dormancy. |
@@ -148,5 +151,12 @@ space pauses, native Safari single/batch/local-font retrieval, and 306 native-
 decoded files. It keeps WebKit offline-emulated file I/O distinct from HTTP
 denial and native stopped-origin results. In October, physical iOS, real
 screen-reader use, native keyboard and zoom coverage, and total process memory
-were still open. The [December 19 decision](decisions.html) makes only the
-physical iOS checks optional. This receipt alone cannot close Phase 5.
+were still open. See the [December 19 decisions](decisions.html) for the current scope.
+
+## Phases 5 and 6 — December 19, 2026
+
+The [desktop acceptance record](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/standalone-20261219.md)
+maps T1–T12 to the tested source, performance samples and file checks.
+The standalone folder reproduced byte for byte. It contains the two editors,
+worker, encoder, font, styles, guide and notices. Keep it under development
+until the user authorizes graduation to the demo collection and release.

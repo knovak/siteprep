@@ -123,7 +123,7 @@ if __name__ == '__main__':
                    scope='Synthetic UI events and Blob bytes only. No OS downloads.')
     done = threading.Event()
     prefix = '/' + secrets.token_urlsafe(24) + '/'
-    assets = {prefix + 'app/' + p.name: p for p in (ROOT / 'dist').iterdir() if p.suffix in MIME}
+    assets = {prefix + 'app/' + p.name: p for p in (ROOT / 'dist' / 'standalone').iterdir() if p.suffix in MIME}
     try:
         with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server:
             origin = f'http://127.0.0.1:{server.server_port}'

@@ -6,6 +6,21 @@ Google Chrome binary with an isolated headless profile and the repository's
 Playwright WebKit. Desktop Safari runs separately. The [December 19
 decision](decisions.md) allows work to proceed without physical iOS results.
 
+## Static package
+
+Run `npm ci --ignore-scripts`, `npm run build` and `npm test` in
+`work/pipeline/`. The build recreates `dist/standalone/` with the eight
+runtime assets, user instructions and notices. It copies only current build
+inputs, leaving out the test runner, fixtures and any stale files. The
+delivery server and Safari test serve the package directly. The core
+verification harness still needs the separate probe under `dist/`.
+
+See the [build instructions](work/pipeline/README.md) and
+[user guide](work/pipeline/USING.md). The three package checks verify the
+links and bytes, the library notices and the guide's CSV example. In
+addition to the license files, the build keeps the decoder and wrapper
+headers and the MIT license of the copy of tiny-inflate inside OpenType.
+
 ## Unattended checks
 
 The Photo markers workflow runs after pipeline changes. Each job builds its
@@ -152,9 +167,10 @@ that check, so it is not physical-disconnection acceptance.
 
 Tab/Option-Tab focus lists are recorded. Option-Tab is the Safari alternative
 for clickable items described by [Apple's keyboard guide](https://support.apple.com/en-ie/guide/safari/cpsh003/mac).
-The test changes no global keyboard setting. Focus reaching a control,
-automated axe results and native visual zoom samples are supplementary to a
-complete native keyboard and real screen-reader journey.
+The test changes no global keyboard setting. The [December 19
+decisions](decisions.md) make keyboard navigation and spoken screen-reader
+testing optional. Automated axe and zoom results do not establish what a
+screen reader says.
 
 ## Evidence ownership
 

@@ -1,7 +1,8 @@
 # Test plan
 
-The [December 19 decision](decisions.html) supersedes the physical iOS
-requirements in the October records. T9 defines the required desktop checks.
+The [December 19 decisions](decisions.html) supersede the physical iOS,
+keyboard and speech requirements in earlier records. T9 defines the required
+desktop checks. The keyboard exercises below remain optional regression tests.
 
 ## October 21 measured prototype receipt
 
@@ -75,9 +76,9 @@ An unavailable metadata writer must never reproduce the reference's successful-J
 
 ## T5 — Single editor and preview lifecycle
 
-Keyboard-complete the workflow: select a shape, change its colors/title/font, set a different timezone, inspect resolved time, Generate, and deliberately download. Independently inspect the retrieved file and its visible filename. Change controls while generation is running; the result remains tied to its frozen settings, stale responses never replace the current preview, and previous verified bytes are clearly labeled and obtainable until discarded or successfully replaced.
+Complete the workflow: select a shape, change its colors/title/font, set a different timezone, inspect resolved time, Generate, and deliberately download. Independently inspect the retrieved file and its visible filename. Change controls while generation is running; the result remains tied to its frozen settings, stale responses never replace the current preview, and previous verified bytes are clearly labeled and obtainable until discarded or successfully replaced.
 
-Delay font loading, fail initialization, Retry, and simulate a validation error. Focus reaches the first actionable error and returns sensibly. A draft is labeled; authoritative preview comes from the verified file. Reload honestly loses session-only state as documented. Batch settings export/reimport explains missing local font files rather than fetching font keys.
+Delay font loading, fail initialization, Retry, and simulate a validation error. Focus reaches the first actionable error and returns sensibly. A draft is labeled; authoritative preview comes from the verified file. Reload honestly loses session-only state as documented. Batch settings export/reimport explains missing local font files rather than fetching font keys. Check the settings round trip in the review model. In the editor, import the original CSV and reload the local fonts.
 
 Phase 3 evidence is in [the October 22 editor receipt](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/marker-editor-20261022.md).
 It records local T5 journeys, two-engine automated T9 checks and independently
@@ -110,7 +111,12 @@ Exercise 1 and 100 rows, reject 101, and accept/reject CSV byte sizes at and abo
 
 Run current stable Chrome and Safari on desktop. Record the OS, browser version, device and engine where known. Desktop Safari satisfies the iOS testing requirement. Playwright Chromium and WebKit provide additional evidence. A WebKit run alone cannot establish a Safari pass.
 
-At desktop and narrow portrait/landscape widths, traverse all controls and errors using the keyboard where available; inspect labels, visible focus, contrast, status announcements and 200%/400% zoom without losing required controls. Run an automated accessibility audit and a real screen-reader journey separately through generation, row errors, progress, cancellation and download.
+At desktop and narrow portrait and landscape widths, inspect labels, visible
+focus, contrast and status messages. Verify that controls remain usable at
+200% and 400% zoom where the browser offers these settings. Run an automated
+accessibility audit. Exercise generation, row errors, progress, cancellation
+and download. Keyboard navigation and spoken screen-reader testing are
+optional. An automated audit gives no evidence about speech.
 
 **Optional physical iOS follow-up.** Touch, disconnected operation, timing, memory and Files retrieval remain unverified. If testing Safari or Chrome on an iPhone, repeat the offline workflow, retrieve a JPEG and at least two ZIP parts, open the JPEG and extract each ZIP in Files, then independently verify the bytes. Do not import into a photo-library application.
 
@@ -257,5 +263,15 @@ Repeat the [startup and import checks](https://github.com/knovak/siteprep/blob/m
 Press Enter on Retry with the encoder still missing and again after
 restoring it. Check the next Tab stop in both editors. Load a valid
 list before each failed replacement and check that its records survive.
-Verify that correcting a file clears only the relevant error. Repeat
-with a screen reader and record the announcements separately.
+Verify that correcting a file clears only the relevant error.
+
+## T12 package checks, December 19
+
+Build a fresh copy from the locked dependencies. Compare the resulting
+`dist/standalone` folder with a rebuild that starts with a stale file in
+that folder. Check all eight runtime hashes, the page links, bundled
+notices and the guide's CSV example. The delivery and Safari jobs must
+serve this folder without access to the internal probe. The
+[acceptance record](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/standalone-20261219.md)
+identifies the exact source and which browser observations used the same
+runtime before it was packaged.

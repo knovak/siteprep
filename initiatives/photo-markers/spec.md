@@ -115,7 +115,7 @@ These are targets for the later plan and test plan, not passed checks. Preserve 
 
 At 2000 pixels, desktop targets are 500 ms for a draft preview after initialization, 2 seconds for a verified warm export and 30 seconds for ten mixed markers including packaging. Record cold-start transfer/time separately. UI status and Cancel must remain operable during generation; do not hide missed targets behind an unresponsive page. The comparison records measurements and explains any target revision before the implementation proceeds.
 
-Test current stable Chrome and Safari on desktop. Under the [December 19 decision](decisions.html), desktop Safari satisfies the iOS testing requirement. Physical iOS checks are optional. Record the OS, browser, device and engine where known. Check keyboard access, visible labels and focus, row-error navigation, responsive layout and useful progress announcements.
+Test current stable Chrome and Safari on desktop. Under the [December 19 decision](decisions.html), desktop Safari satisfies the iOS testing requirement. Physical iOS checks are optional. Record the OS, browser, device and engine where known. Check visible labels and focus, row-error correction, responsive layout and useful progress messages. Keyboard navigation and spoken screen-reader testing are optional.
 
 The next item is **draft-plan**: write `plan.md` and `test-plan.md` with the comparison first, implementation milestones, test fixtures and graduation gates. Keep this specification reviewable before building the application. More shapes, local place-to-zone assistance, multiline/layout tools, persistent projects, offline installation and photo-library integrations are optional later work.
 

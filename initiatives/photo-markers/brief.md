@@ -6,22 +6,16 @@
 
 ## Done
 
-- Both editors generate three JPEG designs with verified timestamps.
-  Desktop Safari produced 11 verified images after the server stopped.
-- Chrome and WebKit met the desktop timing targets. All 374 JPEG hashes
-  matched independent checks.
-- In Chrome, Retry kept focus when the encoder was missing. Bad CSV and
-  font files returned focus to the picker. After correction, both JPEGs
-  in a two-record batch passed verification.
-
-## Remaining work
-
-Check spoken screen-reader feedback through startup, input errors,
-generation, progress, cancellation and download. Finish the remaining
-browser checks before preparing a standalone release.
+- Chrome and Safari saved 26 verified JPEGs after the server stopped.
+  Both preserved the two occurrences of the same Los Angeles clock time.
+- All 665 image checks from the five hosted jobs passed independent
+  verification. Chrome and WebKit each delivered 100 records in five ZIP
+  parts and met the desktop timing targets.
+- Two builds produced the same 21-file standalone package with usage
+  instructions and notices. All 92 browser-free checks passed.
 
 ## Optional later
 
-Desktop Safari covers the current iOS requirement. Physical iPhone
-testing, additional designs, saved projects and photo-library integration
-remain optional.
+Physical iPhone tests, keyboard navigation checks and a spoken screen-reader
+walkthrough remain optional. Extra designs, saved projects and photo-library
+integration are outside this release.

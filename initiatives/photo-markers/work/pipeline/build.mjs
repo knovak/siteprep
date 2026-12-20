@@ -1,6 +1,7 @@
 import { build } from "esbuild";
-import { mkdir, copyFile, cp, readFile, writeFile, readdir } from "node:fs/promises";
+import { mkdir, copyFile, rm, readFile, writeFile, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
+import { dirname } from "node:path";
 process.chdir(import.meta.dirname);
 const hash = (b) => createHash("sha256").update(b).digest("hex");
 await mkdir("dist/notices", { recursive: true });
@@ -42,6 +43,7 @@ for (const [name, source, expected] of [
     await writeFile("dist/" + name, bytes);
   }
 }
+const notices = ["notices/Noto-LICENSE"];
 for (const name of [
   "@js-temporal/polyfill",
   "@jsquash/jpeg",
@@ -51,15 +53,19 @@ for (const name of [
   "jsbi",
   "fflate",
 ]) {
-  const dest = "dist/notices/" + name.replaceAll("/", "-");
-  await mkdir(dest, { recursive: true });
-  for (const file of await readdir("node_modules/" + name))
-    if (/^(license|copying|notice)/i.test(file))
-      await copyFile("node_modules/" + name + "/" + file, dest + "/" + file);
+  const dest = "notices/" + name.replaceAll("/", "-");
+  await mkdir("dist/" + dest, { recursive: true });
+  for (const file of await readdir("node_modules/" + name)) {
+    if (!/^(license|copying|notice)/i.test(file)) continue;
+    await copyFile("node_modules/" + name + "/" + file, "dist/" + dest + "/" + file);
+    notices.push(dest + "/" + file);
+  }
 }
-for (const file of await readdir("node_modules/@jsquash/jpeg/codec"))
-  if (/^(license|copying|notice|readme)/i.test(file))
-    await copyFile("node_modules/@jsquash/jpeg/codec/" + file, "dist/notices/" + file);
+for (const file of await readdir("node_modules/@jsquash/jpeg/codec")) {
+  if (!/^(license|copying|notice|readme)/i.test(file)) continue;
+  await copyFile("node_modules/@jsquash/jpeg/codec/" + file, "dist/notices/" + file);
+  notices.push("notices/" + file);
+}
 await writeFile(
   "dist/test.html",
   '<!doctype html><html lang="en"><meta charset="utf-8"><title>Export pipeline test runner</title><body><p>Internal pipeline test runner.</p><script type="module" src="./probe.js"></script></body></html>',
@@ -88,4 +94,31 @@ await writeFile(
     2,
   ) + "\n",
 );
-console.log("Built standalone single-codec pipeline with local assets and notices.");
+// Keep fixtures, developer entry points and stale files out of the static copy.
+const output = "dist/standalone";
+await rm(output, { recursive: true, force: true });
+await mkdir(output);
+for (const file of [
+  "index.html", "batch.html", "editor.css", "editor.js", "batch-ui.js",
+  "worker.js", "mozjpeg_enc.wasm", "NotoSans-Bold.ttf",
+  ...notices,
+]) {
+  const dest = output + "/" + file;
+  await mkdir(dirname(dest), { recursive: true });
+  await copyFile("dist/" + file, dest);
+}
+await copyFile("USING.md", output + "/USING.md");
+await copyFile("tiny-inflate-LICENSE.txt", output + "/notices/tiny-inflate-LICENSE.txt");
+
+// The package licenses and the individual decoder and wrapper source headers differ.
+// Preserve those headers even when the bundler strips ordinary comments.
+for (const [source, destination, pattern] of [
+  ["jpeg-js/lib/decoder.js", "jpeg-js/decoder", /\/\*\s+Copyright 2011 notmasteryet[\s\S]*?\*\//],
+  ["@jsquash/jpeg/utils.js", "@jsquash-jpeg/wrapper", /^\/\*\*[\s\S]*?Jamie Sinclair[\s\S]*?\*\//],
+]) {
+  const text = await readFile("node_modules/" + source, "utf8");
+  const notice = text.match(pattern)?.[0];
+  if (!notice) throw Error("Review changed source notice in " + source);
+  await writeFile(output + "/notices/" + destination + ".txt", notice + "\n");
+}
+console.log("Built Photo markers in dist/standalone with local assets, guide and notices.");

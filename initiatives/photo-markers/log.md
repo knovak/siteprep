@@ -176,3 +176,11 @@ Tab reached the first control. CSV and font errors returned focus to
 their own fields. A corrected batch produced two verified JPEGs in one
 part. All 88 browser-free tests passed. Phase 5 stays open for spoken
 screen-reader testing and remaining browser checks.
+
+## 2026-12-20 — Verify browser delivery, offline operation, performance and accessibility
+
+The [desktop acceptance record](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/standalone-20261219.md) covers all five hosted jobs and 665 independent JPEG checks. Chrome and WebKit met the timing targets. Each 100-row delivery run produced five ZIP parts and finished below the compressed-output limit. Desktop Safari covered the iOS requirement. Keyboard navigation and speech checks are optional under the [December 19 decisions](decisions.html).
+
+## 2026-12-20 — Prepare the static application, usage guide, notices and acceptance evidence
+
+Two clean installs produced the same 21-file package. All three package tests and 89 browser-free tests passed. The [guide](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/work/pipeline/USING.md) includes a tested CSV example, time defaults, font handling and recovery. No production release or demo was created.

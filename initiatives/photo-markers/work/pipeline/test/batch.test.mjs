@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {unzipSync,strFromU8} from 'fflate';
-import {parseCSV,reviewRows,effectiveInput,limits} from '../csv.mjs';
+import {parseCSV,reviewRows,effectiveInput,limits,settingsFile} from '../csv.mjs';
 import {BatchRun} from '../batch.mjs';
 import {ExportPipeline} from '../client.mjs';
 import {trackOutputUrls} from './process-memory.mjs';
@@ -40,6 +40,21 @@ test('precedence, clearing override, supplied unused colors and unavailable font
   r.edits.shape_color='red';r.edits.font='https://example.org/font';assert.match(reviewRows([r],shared)[0].error,/font/i);
   r.edits.font='local-1';assert.match(reviewRows([r],shared)[0].error,/not loaded/);
   assert.equal(reviewRows([r],shared,{fonts:['local-1']})[0].error,null);
+});
+test('settings round trip keeps local font keys and requires the font in a new session', () => {
+  const { rows } = parseCSV('title,font\nBefore,local-1\nSkip,');
+  rows[0].edits.title = 'After';
+  rows[1].excluded = true;
+  const saved = JSON.parse(settingsFile(rows, shared));
+  assert.match(saved.notice, /reloading the original fonts/);
+  assert.deepEqual(saved.rows, rows);
+  const missing = reviewRows(saved.rows, saved.defaults);
+  assert.match(missing[0].error, /local-1 is not loaded/);
+  const [restored, skipped] = reviewRows(saved.rows, saved.defaults, { fonts: ['noto-bold', 'local-1'] });
+  assert.equal(restored.error, null);
+  assert.equal(restored.settings.font, 'local-1');
+  assert.equal(restored.settings.title, 'After');
+  assert.equal(skipped.excluded, true);
 });
 test('ten-row time/style fixture has independently specified expectations',()=>{
   const rows=review('title,date,time,timezone,occurrence,shape,filename\n"Comma, title",2026-10-22,,Australia/Brisbane,,donut,same\n"A ""quote""",2026-10-22,12:34:56,UTC,,star,same\n,,,,,solid,\nRepeat,2026-11-01,01:30,America/Los_Angeles,earlier,donut,con\nRepeat,2026-11-01,01:30,America/Los_Angeles,later,star,con\nDate,2026-10-22,,Asia/Kathmandu,,solid,../path\nSeconds,2026-10-22,01:02:03,UTC,,donut,\nBlank,2026-10-22,,UTC,earlier,star,\nNow,,,,,solid,\nLast,2026-10-22,,Australia/Brisbane,,donut,');

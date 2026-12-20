@@ -14,14 +14,15 @@ checkBrowserLaunch();
 const root = resolve(import.meta.dirname, '..'), evidence = resolve(root, 'evidence/delivery');
 await mkdir(evidence, { recursive: true });
 const prefix = '/nested/photo-markers/';
+const standalone = resolve(root, 'dist/standalone');
 const mime = { '.js':'text/javascript', '.html':'text/html', '.css':'text/css', '.wasm':'application/wasm' };
 const served = [];
 const server = createServer(async (req, res) => {
   try {
     const path = new URL(req.url, 'http://localhost').pathname;
     assert(path.startsWith(prefix));
-    const file = resolve(root, 'dist', path.slice(prefix.length) || 'index.html');
-    assert(file.startsWith(root + '/dist/'));
+    const file = resolve(standalone, path.slice(prefix.length) || 'index.html');
+    assert(file.startsWith(standalone + '/'));
     const bytes = await readFile(file); served.push({ path, bytes:bytes.length, method:req.method });
     res.writeHead(200, { 'Content-Type':mime[extname(file)] || 'application/octet-stream', 'Cache-Control':'no-store' }); res.end(bytes);
   } catch { res.writeHead(404); res.end(); }
@@ -197,7 +198,7 @@ try {
       }
       row.cases.push('Keyboard Cancel remains usable during a 100-row run; zero detected axe violations/overflow at desktop, portrait, landscape and 320px');
       let laterRequests=0;await context.route(/^https?:\/\//,r=>{laterRequests++;return r.abort();});if(engine==='chrome')await context.setOffline(true);row.networkMode=engine==='chrome'?'context offline plus HTTP deny':'HTTP deny; context-offline File I/O fails separately in this environment';
-      await page.locator('#local-font').setInputFiles(resolve(root,'dist/NotoSans-Bold.ttf'));await page.waitForFunction(()=>document.querySelector('#font').value.startsWith('local-'));
+      await page.locator('#local-font').setInputFiles(resolve(standalone,'NotoSans-Bold.ttf'));await page.waitForFunction(()=>document.querySelector('#font').value.startsWith('local-'));
       await page.locator('#title').fill('Offline local font');await ready(page);await page.locator('#generate').click();await generated(page);
       const offline=await save(page,page.locator('#download'),`${engine}-offline-font.jpg`);receipt.files.push({file:`${engine}-offline-font.jpg`,sha256:sha(offline.bytes),size:2000,local:'2026:10:22 00:00:00',offset:'+10:00'});
       await pasteBatch(batch,10);await batch.locator('#batch-generate').click();await batch.waitForFunction(()=>document.querySelector('#batch-cancel').hidden&&document.querySelector('#batch-progress').textContent.startsWith('Finished'));
