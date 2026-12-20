@@ -798,3 +798,15 @@ between review and restore. The old approval must fail. Review again,
 restore, export the copy and restore from that export with a second
 organizer. Verify that deleting the first copy leaves the second copy's
 records and access intact after restart.
+
+## December 19 two signed-out memberships on Test
+
+[The hosted results](https://github.com/knovak/siteprep/blob/39f95d677761f8d0fe55c3fbac19ac3680d5734d/initiatives/flings/notes/hosted-pair-20261219.md)
+cover T1, T2, T6, T7, T11 and T12. Follow the
+[paired gathering walkthrough](https://github.com/knovak/siteprep/blob/39f95d677761f8d0fe55c3fbac19ac3680d5734d/initiatives/flings/COORDINATION_TECHDOC.md#verify-two-hosted-memberships-from-local-files).
+Check that the same contact can post separately in both gatherings,
+change one vote and save just one of two competing reports. After deleting
+one gathering, check its stale draft and original link. The other gathering
+must still accept a post. Compare all three exports before discarding them.
+Link revocation within a surviving gathering and timed expiry on the host
+still need separate tests.

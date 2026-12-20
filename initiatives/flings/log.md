@@ -623,3 +623,13 @@ change. Two simulated organizers could export the second restored
 gathering after deletion of the first and a restart. Their records
 matched the earlier export. Independent organizer sign-in and managed
 recovery on the host remain open.
+
+## 2026-12-19 — Check two signed-out memberships on Flings Test
+
+[Two fictional gatherings](https://github.com/knovak/siteprep/blob/39f95d677761f8d0fe55c3fbac19ac3680d5734d/initiatives/flings/notes/hosted-pair-20261219.md)
+kept posts, votes and payment reports separate. Two tabs submitted the
+same report and only one saved. Deleting A prevented a stale post while
+B still accepted one. Three downloaded backups passed local verification.
+Both temporary copies were removed. All 25 table counts returned to their
+initial values. Two checksums changed consistently with expired sending
+data being cleared. Independent organizer and managed recovery work remains.
