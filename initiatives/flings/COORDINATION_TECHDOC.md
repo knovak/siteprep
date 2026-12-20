@@ -33,3 +33,27 @@ preview, closure and history assertions. `FLINGS_BROWSER` optionally selects
 one engine; `FLINGS_EVIDENCE` preserves earlier dated receipts when rerunning.
 These local fictional-data journeys do not establish hosted screen-reader
 or independent-account acceptance.
+
+## Two memberships across local D1 restarts
+
+From the repository root, install the pinned app dependencies and run the
+standalone check with Node 22.13 or later.
+
+```sh
+(cd initiatives/flings/work/app && npm ci)
+node --experimental-strip-types initiatives/flings/notes/verify-member-restart-20261219.mjs
+```
+
+The script applies the app migrations and seeds fictional data in a temporary
+Miniflare D1 directory. It calls the Worker request handler in process in
+ChatGPT mode without an organizer identity. Organizer setup, revocation and
+export comparisons use the local store directly. The client returns both
+gathering cookies on requests and chooses the matching CSRF value per write.
+
+The Node process controls the clock. It keeps the same secret and client
+through two D1 runtime restarts, then restores the clock and removes the
+temporary directory. Run it as a separate process. It needs no browser,
+hosted database, real account or provider access. The printed response
+counts include expected errors for refused requests and one concurrent save.
+See the [December 19 results](notes/member-restart-20261219.md) for the
+separate public GET checks.
