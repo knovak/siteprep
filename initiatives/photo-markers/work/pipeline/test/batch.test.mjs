@@ -169,3 +169,43 @@ test('a failed task rejects its caller and leaves the next queued task runnable'
   assert.deepEqual(order, ['failed', 'next']);
   assert.equal(await pipeline.tail, undefined);
 });
+
+test('each ZIP release or bulk discard publishes only the final availability', async () => {
+  // Use five equal parts to catch a redraw per JPEG at the 100-row limit.
+  const batch = new BatchRun(new FakePipeline(), { partTarget: 20_000 });
+  batch.start(source(100), shared, ['noto-bold'], now);
+  await batch.process();
+  assert.deepEqual(batch.parts.map(p => p.rows.length), [20, 20, 20, 20, 20]);
+  const changes = [];
+  batch.onChange = run => changes.push(run.report());
+  batch.releasePart(3, 'user reported saving');
+  assert.equal(changes.length, 1);
+  assert.equal(changes[0].rows.filter(row => row.availability === 'available').length, 80);
+  assert(changes[0].rows.filter(row => row.part === 3).every(row => row.availability === 'user reported saving'));
+  assert.equal(changes[0].parts[2].availability, 'user reported saving');
+  batch.discardAll();
+  assert.equal(changes.length, 2);
+  assert.equal(changes[1].retainedBytes, 0);
+  assert.equal(changes[1].rows.filter(row => row.availability === 'discarded').length, 80);
+  assert.equal(changes[1].parts[2].availability, 'user reported saving');
+  batch.discardAll();
+  assert.equal(changes.length, 2);
+});
+
+test('individual acknowledgement survives a later ZIP discard and a failed pack', async () => {
+  const batch = new BatchRun(new FakePipeline(), { partTarget: 2000 });
+  batch.start(source(3), shared, ['noto-bold'], now);
+  await batch.process();
+  batch.releaseRow('0001', 'user reported saving');
+  batch.releasePart(1, 'discarded');
+  assert.deepEqual(batch.rows.map(row => row.availability), ['user reported saving', 'discarded', 'available']);
+  batch.discardAll();
+  batch.pack = () => { throw Error('injected packaging failure'); };
+  batch.start(source(2), shared, ['noto-bold'], now);
+  await batch.process();
+  assert.equal(batch.parts.length, 0);
+  batch.releaseRow('0001', 'user reported saving');
+  batch.discardAll();
+  assert.deepEqual(batch.rows.map(row => row.availability), ['user reported saving', 'discarded']);
+  assert.equal(batch.retained, 0);
+});

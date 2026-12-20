@@ -102,12 +102,23 @@ export function watchExportBuffers(scope = globalThis) {
       });
     }
   };
-  scope.deliveryBuffers = () => {
+  // Mark the boundary by successful reply count. Every fixture repeats
+  // identical rows, so byte totals alone cannot identify an older batch.
+  scope.deliveryBuffers = (earlierCount = 0) => {
+    if (!Number.isInteger(earlierCount) || earlierCount < 0 || earlierCount > exports.length)
+      throw Error('Invalid previous export count');
+    const earlier = { received: earlierCount, jpegBytes: 0, previewBytes: 0 };
     let jpegBytes = 0, previewBytes = 0;
-    for (const entry of exports) {
-      jpegBytes += entry.jpeg.deref()?.byteLength ?? 0;
-      previewBytes += entry.preview.deref()?.byteLength ?? 0;
+    for (const [i, entry] of exports.entries()) {
+      const jpeg = entry.jpeg.deref()?.byteLength ?? 0;
+      const preview = entry.preview.deref()?.byteLength ?? 0;
+      jpegBytes += jpeg;
+      previewBytes += preview;
+      if (i < earlierCount) {
+        earlier.jpegBytes += jpeg;
+        earlier.previewBytes += preview;
+      }
     }
-    return { received: exports.length, jpegBytes, previewBytes };
+    return { received: exports.length, jpegBytes, previewBytes, earlier };
   };
 }

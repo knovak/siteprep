@@ -71,10 +71,19 @@ test('observe export buffers without counting drafts, progress or errors', () =>
   send({ type: 'progress' });
   send({ type: 'error' });
   send({ result: { image: { data: new Uint8ClampedArray(4) } } });
-  assert.deepEqual(scope.deliveryBuffers(), { received: 0, jpegBytes: 0, previewBytes: 0 });
+  const empty = { received: 0, jpegBytes: 0, previewBytes: 0 };
+  assert.deepEqual(scope.deliveryBuffers(), { ...empty, earlier: empty });
   for (const length of [7, 8]) {
     send({ result: { bytes: new Uint8Array(length), preview: { data: new Uint8ClampedArray(4) } } });
   }
   // New weak references stay valid until the current job ends.
-  assert.deepEqual(scope.deliveryBuffers(), { received: 2, jpegBytes: 15, previewBytes: 8 });
+  const totals = { received: 2, jpegBytes: 15, previewBytes: 8 };
+  assert.deepEqual(scope.deliveryBuffers(), { ...totals, earlier: empty });
+  assert.deepEqual(scope.deliveryBuffers(1), {
+    ...totals, earlier: { received: 1, jpegBytes: 7, previewBytes: 4 },
+  });
+  assert.deepEqual(scope.deliveryBuffers(2), { ...totals, earlier: totals });
+  for (const boundary of [-1, 0.5, 3]) {
+    assert.throws(() => scope.deliveryBuffers(boundary), /Invalid previous export count/);
+  }
 });

@@ -209,3 +209,15 @@ runs after a rejection. Compare seven ten-row discards per browser. Pair
 the idle memory readings with weak references to the transferred JPEG
 and preview buffers. Record any surviving bytes separately from live
 download URLs and the batch report. Collection timing varies by browser.
+
+## December 19 batch release and earlier buffers
+
+At 100 rows, check that acknowledging a ZIP part updates its members
+together. Discard the rest and require a single final update, no retained
+bytes and the original acknowledgement for the saved part. Repeat with
+individual saves and a failed ZIP.
+
+The seven ten-row batches repeat the same images. Compare earlier JPEG
+and preview bytes separately from the latest batch at each idle sample,
+then check all 70 again after the 100-row run. A constant total alone
+cannot tell which batch the browser still has in memory.

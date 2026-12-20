@@ -105,3 +105,16 @@ All 374 JPEGs matched the independent records. Seven discards per
 browser left no download links and showed no steady increase in observed
 buffer bytes. The browser measurements still showed one batch of JPEG
 bytes after two idle seconds. See the [results](https://github.com/knovak/siteprep/actions/runs/50568129707).
+
+## 2026-12-19 — Update the list once when releasing batch files
+
+With 100 synthetic JPEGs in five equal ZIPs, acknowledging part three
+triggered 21 changes and discarding the rest triggered 84. The revised
+code reported one change for each action. Earlier saves survived and
+no output bytes remained. All 76 local tests passed on Node 23.11.0.
+These counts measure calls to the page's change handler, not elapsed
+browser time.
+
+Extended the delivery test to distinguish old buffers from new copies of
+the same images. Phase 5 remains open for the new browser results and
+the remaining keyboard, zoom and screen-reader checks.

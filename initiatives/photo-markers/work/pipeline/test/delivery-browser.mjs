@@ -137,7 +137,7 @@ try {
           // Fixed observation interval, outside generation and retrieval timings.
           await delay(2000);
           await memory.mark('idle-ten-' + i);
-          trial.buffersAfterIdle = await batch.evaluate(() => globalThis.deliveryBuffers());
+          trial.buffersAfterIdle = await batch.evaluate(n => globalThis.deliveryBuffers(n), (i - 1) * 10);
           assert.equal(trial.buffersAfterIdle.received, i * 10);
         }
         const report = await save(batch, batch.locator('#run-report'), name + '-report.json');
@@ -180,6 +180,11 @@ try {
       assert.equal(summary.retainedBytes, 0);
       assert.deepEqual(await liveOutputs(batch), noOutputs);
       await memory?.mark('released-100');
+      if (memory) {
+        const earlier = row.discards.at(-1).buffersAfterIdle.received;
+        row.worst100.buffersAfterRelease = await batch.evaluate(n => globalThis.deliveryBuffers(n), earlier);
+        assert.equal(row.worst100.buffersAfterRelease.received, earlier + 100);
+      }
       row.cases.push('Seven timed ten-row packages and a 100-record default-size run with real saved parts, budget pauses and event-loop sampling');
       await batch.locator('#discard-all').click();await pasteBatch(batch,100);await batch.locator('#batch-generate').click();await batch.waitForFunction(()=>document.querySelector('[data-output="0001"]').textContent.includes('verified'));
       await batch.locator('#batch-cancel').focus();const cancelStart=performance.now();await batch.keyboard.press('Enter');await batch.waitForFunction(()=>document.querySelector('#batch-cancel').hidden);row.cancelResponseMs=performance.now()-cancelStart;
