@@ -1,6 +1,6 @@
 /* oxlint-disable next/no-html-link-for-pages -- Navigation clears the recovery upload and authority context. */
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import type { RecoveryPreview } from '../lib/recovery-preview';
@@ -27,6 +27,17 @@ export default function RecoveryPreviewPanel({
   const busy = pending !== null;
   const sequence = useRef(0);
   const reviewed = useRef<Record<string, unknown> | null>(null);
+  const confirmButton = useRef<HTMLButtonElement>(null);
+  const reviewButton = useRef<HTMLButtonElement>(null);
+  const openLink = useRef<HTMLAnchorElement>(null);
+  const moveFocus = useRef(false);
+  // Follow the confirmation only if it still has focus when it disappears.
+  useLayoutEffect(() => {
+    if (pending || !moveFocus.current) return;
+    moveFocus.current = false;
+    if (created) openLink.current?.focus();
+    else reviewButton.current?.focus();
+  }, [pending, created]);
   const choice = (id: string) =>
     Object.hasOwn(choices, id) ? choices[id] : '';
   useEffect(
@@ -120,7 +131,10 @@ export default function RecoveryPreviewPanel({
         reviewed.current = null;
       }
     } finally {
-      if (current === sequence.current) setPending(null);
+      if (current === sequence.current) {
+        moveFocus.current = confirmButton.current === document.activeElement;
+        setPending(null);
+      }
     }
   }
   const plan = result?.plan;
@@ -136,7 +150,9 @@ export default function RecoveryPreviewPanel({
           No member links were created and no messages were sent. Imported
           message outcomes are history.
         </p>
-        <a href={'/organizer/' + created.id}>Open restored gathering</a>
+        <a ref={openLink} href={'/organizer/' + created.id}>
+          Open restored gathering
+        </a>
       </section>
     );
   return (
@@ -219,6 +235,7 @@ export default function RecoveryPreviewPanel({
             </label>
           ))}
           <Button
+            ref={reviewButton}
             disabled={busy || result.identities.some((r) => !choice(r.id))}
             focusableWhenDisabled={pending === 'review'}
             aria-busy={pending === 'review'}
@@ -304,7 +321,10 @@ export default function RecoveryPreviewPanel({
                 new gathering.
               </label>
               <Button
+                ref={confirmButton}
                 disabled={busy || !confirmed}
+                focusableWhenDisabled={pending === 'restore'}
+                aria-busy={pending === 'restore'}
                 onClick={() => void restore()}
               >
                 {busy

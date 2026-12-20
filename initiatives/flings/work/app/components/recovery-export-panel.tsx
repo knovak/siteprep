@@ -62,9 +62,10 @@ export default function RecoveryExportPanel({
           Fictional example
         </a>
       </p>
-      <fieldset disabled={busy}>
+      <fieldset>
         <Label className="choice">
           <Checkbox
+            disabled={busy}
             checked={confirmed}
             onCheckedChange={(v) => {
               setConfirmed(v === true);
@@ -75,7 +76,9 @@ export default function RecoveryExportPanel({
           I understand that this file contains unencrypted personal data.
         </Label>
         <Button
-          disabled={!confirmed}
+          disabled={!confirmed || busy}
+          focusableWhenDisabled={busy}
+          aria-busy={busy}
           onClick={() => {
             setBusy(true);
             setError('');

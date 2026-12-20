@@ -103,6 +103,11 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
           );
           throw error;
         });
+      await expect(prepare).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(save).toBeFocused();
+      await page.keyboard.press('Shift+Tab');
+      await expect(prepare).toBeFocused();
       const url = await save.getAttribute('href');
       const downloadEvent = page.waitForEvent('download');
       await save.click();
@@ -150,14 +155,23 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
       const inFlight = new Promise((resolve) => {
         received = resolve;
       });
+      let requests = 0;
       await page.route('**/organizer/recovery/export', async (route) => {
+        requests++;
         const response = await route.fetch();
         received();
         await hold;
         await route.fulfill({ response });
       });
-      await prepare.click();
+      await prepare.focus();
+      await page.keyboard.press('Enter');
       await inFlight;
+      const pending = panel.getByRole('button', { name: 'Preparing file…' });
+      await expect(pending).toBeFocused();
+      await expect(pending).toBeDisabled();
+      await expect(pending).toHaveAttribute('aria-busy', 'true');
+      await expect(consent).toBeDisabled();
+      await page.keyboard.press('Enter');
       await context.request.post(base + '/api/flings/local/organizer', {
         headers: { Origin: base, 'x-flings-local': '1' },
         data: { organizer: 'c' },
@@ -166,6 +180,7 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
       await expect(panel).toHaveCount(0);
       release();
       await page.unrouteAll({ behavior: 'wait' });
+      assert.equal(requests, 1);
       await expect(
         page.getByRole('link', { name: 'Save JSON file', exact: true }),
       ).toHaveCount(0);
@@ -229,6 +244,8 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
         checks: [
           'plain-data-confirmation',
           'keyboard-prepare',
+          'prepare-focus-and-tab-to-save',
+          'busy-prepare-rejects-second-enter',
           'actual-browser-download',
           'schema-valid-file',
           'exact-unicode-and-record-ids',
@@ -251,7 +268,8 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
   }
 }
 await writeFile(
-  'test/evidence/recovery-export-browser-20260914.json',
+  process.env.FLINGS_EVIDENCE ||
+    'test/evidence/recovery-export-browser-20260914.json',
   JSON.stringify(
     { recorded_at: new Date().toISOString(), base, receipts },
     null,

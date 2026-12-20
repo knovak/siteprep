@@ -53,31 +53,34 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
         name: 'Check a gathering backup',
         exact: true,
       });
-      await parent
-        .getByLabel('Gathering JSON file (up to 8 MiB)')
-        .setInputFiles({
-          name: 'edited-copy.json',
-          mimeType: 'application/json',
-          buffer: Buffer.from(JSON.stringify(fixture)),
-        });
-      await parent
-        .getByRole('button', { name: 'Check backup file', exact: true })
-        .click();
-      await expect(parent).toContainText('File checks passed.');
       const panel = parent.getByRole('region', {
         name: 'Preview a new gathering',
         exact: true,
       });
-      await panel
-        .getByRole('button', { name: 'Load organizer choices', exact: true })
-        .click();
-      for (let i = 0; i < fixture.records.organizers.length; i++)
+      const preview = async (firstAccount) => {
+        await parent
+          .getByLabel('Gathering JSON file (up to 8 MiB)')
+          .setInputFiles({
+            name: 'edited-copy.json',
+            mimeType: 'application/json',
+            buffer: Buffer.from(JSON.stringify(fixture)),
+          });
+        await parent
+          .getByRole('button', { name: 'Check backup file', exact: true })
+          .click();
+        await expect(parent).toContainText('File checks passed.');
         await panel
-          .getByLabel('Account for historical organizer ' + (i + 1))
-          .selectOption('history');
-      await panel
-        .getByRole('button', { name: 'Review restore preview', exact: true })
-        .click();
+          .getByRole('button', { name: 'Load organizer choices', exact: true })
+          .click();
+        for (let i = 0; i < fixture.records.organizers.length; i++)
+          await panel
+            .getByLabel('Account for historical organizer ' + (i + 1))
+            .selectOption(i === 0 ? firstAccount : 'history');
+        await panel
+          .getByRole('button', { name: 'Review restore preview', exact: true })
+          .click();
+      };
+      await preview('history');
       const submit = panel.getByRole('button', {
         name: 'Confirm and create restored gathering',
         exact: true,
@@ -103,6 +106,27 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
           name: 'I reviewed this file and organizer access and want to create a new gathering.',
         })
         .check();
+      // Simulate the server rejecting the first confirmation at its deadline.
+      // The next attempt must use a new review and acknowledgement.
+      await page.route(
+        '**/organizer/recovery/restore',
+        (route) =>
+          route.fulfill({
+            status: 409,
+            json: { error: 'This restore review changed or expired.' },
+          }),
+        { times: 1 },
+      );
+      await submit.focus();
+      await page.keyboard.press('Enter');
+      const reload = page.getByRole('button', { name: 'Reload workspace' });
+      await expect(reload).toBeFocused();
+      await expect(parent).toHaveCount(0);
+      await page.keyboard.press('Enter');
+      await expect(parent).toBeVisible();
+      await preview('account:a');
+      await expect(submit).toBeDisabled();
+      await panel.getByRole('checkbox').check();
       await submit.focus();
       await page.keyboard.press('Enter');
       const success = page.getByRole('region', {
@@ -115,6 +139,7 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
         }),
         href = await link.getAttribute('href');
       const id = href.split('/').at(-1);
+      await expect(link).toBeFocused();
       assert.notEqual(id, source);
       assert.notEqual(id, fixture.fling_id);
       const exported = await context.request.post(
@@ -230,6 +255,8 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
           'edited-file restore',
           'explicit and reset consent',
           'keyboard confirmation',
+          'focus on restored gathering link',
+          'expired confirmation focuses workspace reload',
           'fresh gathering',
           'imported outcomes',
           'cancel deletion',
@@ -247,7 +274,8 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
 }
 await mkdir(new URL('evidence/', import.meta.url), { recursive: true });
 await writeFile(
-  new URL('evidence/recovery-restore-browser-20260914.json', import.meta.url),
+  process.env.FLINGS_EVIDENCE ||
+    new URL('evidence/recovery-restore-browser-20260914.json', import.meta.url),
   JSON.stringify({ at: new Date().toISOString(), receipts }, null, 2) + '\n',
 );
 console.log(JSON.stringify({ journeys: receipts.length, passed: true }));
