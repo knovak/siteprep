@@ -332,7 +332,7 @@ with Node 22.13 or later.
 node --experimental-strip-types initiatives/flings/notes/verify-restart-20261219.mjs
 ```
 
-The script creates three disposable, disk-backed Miniflare D1 databases.
+The script creates four disposable, disk-backed Miniflare D1 databases.
 One holds an accepted invitation across two runtime restarts and a version-1
 JSON restore. The second checks rollback of migration 0011 by adding a failing
 statement to the same batch, reopening the database and retrying the original
@@ -348,6 +348,14 @@ rollback, retry, deletion and rejected confirmation attempts. The test
 clock advances to the confirmation deadline to check that a fresh
 restore removes the expired entry in `recovery_tokens`. The script makes
 no requests to Sites and removes its temporary directory on exit.
+
+The [fourth check](notes/restore-mappings-20261219.md) calls the same
+handler with the example backup. It changes the list of eligible
+organizers between review and restore. It then restores the file,
+exports the new gathering and uses that export for a second restore.
+Two restarts check whether a stale approval stays invalid and whether
+deleting the first copy affects the second. Compare each organizer's
+exported records with the snapshot taken before deletion.
 
 ## Keyboard focus during backup checks
 

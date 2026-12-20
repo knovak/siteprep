@@ -297,13 +297,34 @@ async function snapshot(store) {
   return rows;
 }
 
-async function interruptedRestore() {
-  const file = JSON.parse(
+const workspace = 'workspace/organizer';
+const clients = (store) => people.map((person) => client(store, person));
+const exampleFile = async () =>
+  JSON.parse(
     await readFile(
       new URL('../work/app/public/recovery/example-v1.json', import.meta.url),
       'utf8',
     ),
   );
+
+async function sharedOriginal(s) {
+  for (const name of migrations) await migrate(s, name);
+  const [a, b] = clients(s);
+  await a('native/open', {});
+  await b('native/open', {});
+  const first = await a(workspace);
+  const second = await b(workspace);
+  assert.notEqual(first.organizer, second.organizer);
+  const { id: source } = await a(workspace, { title: 'Shared original' }, 201);
+  await a(source + '/organizer/assignments', {
+    organizer: second.organizer,
+    confirm: true,
+  });
+  return { a, first, second, source };
+}
+
+async function interruptedRestore() {
+  const file = await exampleFile();
   const input = {
     file,
     organizer_mapping: file.records.organizers.map(({ id }) => ({
@@ -311,26 +332,8 @@ async function interruptedRestore() {
       target: null,
     })),
   };
-  const workspace = 'workspace/organizer';
-  mock.method(Date, 'now', () => now);
-  const clients = (store) => people.map((person) => client(store, person));
   const { source, confirm, before } = await run('interrupted', async (s) => {
-    for (const name of migrations) await migrate(s, name);
-    const [a, b] = clients(s);
-    await a('native/open', {});
-    await b('native/open', {});
-    const first = await a(workspace);
-    const second = await b(workspace);
-    assert.notEqual(first.organizer, second.organizer);
-    const { id: source } = await a(
-      workspace,
-      { title: 'Shared original' },
-      201,
-    );
-    await a(source + '/organizer/assignments', {
-      organizer: second.organizer,
-      confirm: true,
-    });
+    const { a, first, source } = await sharedOriginal(s);
     const before = await snapshot(s);
     const preview = await a(
       source + '/organizer/recovery/restore-preview',
@@ -444,10 +447,146 @@ async function interruptedRestore() {
   );
 }
 
+// Restore twice from successive exports. The historical names match the
+// live accounts, but only explicit choices should grant access to each copy.
+async function repeatedRestore() {
+  const file = await exampleFile();
+  const backup = async (actor, id) => {
+    const { file } = await actor(id + '/organizer/recovery/export', {
+      confirm_unencrypted: true,
+    });
+    const check = checkRecoveryFile(file);
+    assert.ok(check.valid, JSON.stringify(check.issues));
+    return file;
+  };
+  const review = async (actor, source, input, accounts) => {
+    const preview = await actor(
+      source + '/organizer/recovery/restore-preview',
+      input,
+    );
+    assert.deepEqual(
+      preview.plan.organizers.map((o) => o.id).sort(),
+      accounts.toSorted(),
+    );
+    return {
+      ...input,
+      ticket: preview.confirmation.ticket,
+      confirm_restore: true,
+    };
+  };
+  const { source, first, second, stale, before } = await run(
+    'mapping',
+    async (s) => {
+      const { a, source, first, second } = await sharedOriginal(s);
+      const input = {
+        file,
+        organizer_mapping: file.records.organizers.map(({ id }) => ({
+          source: id,
+          target: first.organizer,
+        })),
+      };
+      const stale = await review(a, source, input, [first.organizer]);
+      await a(source + '/organizer/assignments/remove', {
+        organizer: second.organizer,
+        confirm: true,
+      });
+      return { source, first, second, stale, before: await snapshot(s) };
+    },
+  );
+
+  const restore = source + '/organizer/recovery/restore';
+  const { id, saved } = await run('mapping', async (s) => {
+    const [a, b] = clients(s);
+    await a(workspace);
+    await b(workspace);
+    assert.match((await a(restore, stale, 409)).error, /changed or expired/);
+    assert.deepEqual(await snapshot(s), before);
+    const input = { file, organizer_mapping: stale.organizer_mapping };
+    const confirmation = await review(a, source, input, [first.organizer]);
+    const copy = await a(restore, confirmation, 201);
+    const next = await backup(a, copy.id);
+    assert.deepEqual(next.records.assignments, [
+      { fling: copy.id, organizer: first.organizer },
+    ]);
+    const history = next.records.organizers.filter(
+      (o) => o.id !== first.organizer,
+    );
+    assert.deepEqual(history.map((o) => o.name).sort(), ['Casey', 'Rowan']);
+    assert.deepEqual(
+      next.records.message_batches[0].discussion.organizers
+        .map((o) => o.id)
+        .sort(),
+      history.map((o) => o.id).sort(),
+    );
+
+    // Make Rowan eligible again on the original. The existing copy stays private.
+    await a(source + '/organizer/assignments', {
+      organizer: second.organizer,
+      confirm: true,
+    });
+    const prior = await snapshot(s);
+    await b(copy.id + '/organizer', undefined, 409);
+    assert.deepEqual(await snapshot(s), prior);
+    const mapping = next.records.organizers.map(({ id }) => ({
+      source: id,
+      target: id === first.organizer ? second.organizer : null,
+    }));
+    const invalid = structuredClone(mapping);
+    invalid.find((row) => row.source === history[0].id).target =
+      first.organizer;
+    await a(
+      restore + '-preview',
+      { file: next, organizer_mapping: invalid },
+      400,
+    );
+    assert.deepEqual(await snapshot(s), prior);
+    const fresh = await review(
+      a,
+      source,
+      { file: next, organizer_mapping: mapping },
+      [first.organizer, second.organizer],
+    );
+    const { id } = await a(restore, fresh, 201);
+    const saved = await backup(b, id);
+    assert.deepEqual(
+      saved.records.assignments.map((r) => r.organizer).sort(),
+      [first.organizer, second.organizer].sort(),
+    );
+    assert.deepEqual((await backup(a, copy.id)).records, next.records);
+    const { title, revision } = (await a(copy.id + '/organizer')).fling;
+    await a(copy.id + '/organizer/recovery/delete', {
+      title,
+      revision,
+      confirm_delete: true,
+    });
+    return { id, saved };
+  });
+
+  await run('mapping', async (s) => {
+    for (const actor of clients(s)) {
+      assert.deepEqual(
+        (await actor(workspace)).flings.map((row) => row.id).sort(),
+        [source, id].sort(),
+      );
+      assert.deepEqual((await backup(actor, id)).records, saved.records);
+    }
+    const current = await snapshot(s);
+    assert.equal(current.recovery_imports.length, 1);
+    assert.equal(current.recovery_imports[0].fling, id);
+    assert.equal(current.codes.length, 0);
+    assert.equal(current.sessions.length, 0);
+  });
+  console.log(
+    'PASS: two restores, stale roster, historical names, shared re-export after deletion and two restarts',
+  );
+}
+
 try {
   await restartAndRestore();
   await migrationRollback();
+  mock.method(Date, 'now', () => now);
   await interruptedRestore();
+  await repeatedRestore();
 } finally {
   mock.restoreAll();
   await rm(root, { recursive: true, force: true });
