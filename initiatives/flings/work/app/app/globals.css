@@ -723,3 +723,33 @@ html {
 .activity > .actions {
   margin: 12px 0;
 }
+.member-links {
+  flex: 1 0 100%;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--muted);
+  overflow-wrap: anywhere;
+}
+.member-links h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.member-links p,
+.member-links output:not(:empty) {
+  margin-top: 6px;
+}
+.member-links .actions {
+  margin: 12px 0;
+}
+.member-links .link-record {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 14px;
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
+}

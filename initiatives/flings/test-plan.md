@@ -808,5 +808,11 @@ Check that the same contact can post separately in both gatherings,
 change one vote and save just one of two competing reports. After deleting
 one gathering, check its stale draft and original link. The other gathering
 must still accept a post. Compare all three exports before discarding them.
-Link revocation within a surviving gathering and timed expiry on the host
-still need separate tests.
+
+## December 19 member links within one gathering
+
+Follow the [member link walkthrough](https://github.com/knovak/siteprep/blob/efa30c6e5d3d43661f2dbc5d566abd45a7bc1c0e/initiatives/flings/notes/member-links-20261219.md).
+Check both the cleaned session URL and a fresh exchange after revocation
+and replacement. Keep the gathering intact during the checks. Confirm
+that canceling preserves the session and that a newly issued link works.
+These checks passed on Test. Timed expiry on the host remains open.
