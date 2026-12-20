@@ -6,22 +6,21 @@
 
 ## Done
 
-- Organizers manage events, discussions, polls and payments. They can limit
-  attendance, invite members in order, set deadlines and allow late replies.
-- A local backup restore preserved the invitation order, responses and
-  deadline. Two local database restarts preserved the original and the
-  separate copy. A failed upgrade rolled back and a clean retry succeeded.
-- All 191 application tests passed. One organizer signed in with ChatGPT.
-  The local and hosted forms accepted two backups and rejected three bad
-  edits. Both participation forms fit desktop and phone widths.
+- Organizers manage events, invitations, discussions, polls and payments.
+  Keyboard focus follows an invitee when the organizer changes the order.
+- One organizer restored a 46-record fictional backup. The copy preserved
+  the order, responses and payment history without granting access to
+  imported organizers. After removal, all 25 checked tables matched their
+  original counts and checksums.
+- All 191 application tests passed. Local restart and migration recovery
+  passed, as did desktop and phone-width Chrome checks of the revised form.
 
 ## Remaining work
 
-Verify the revised layout on the host and invitation handling in Firefox.
-Hosted checks still include independent organizers, multiple memberships,
-link expiry and revocation, and signed-out discussion, poll and payment
-changes. Complete screen-reader and text zoom checks, hosted restart,
-migration and managed backup recovery before the pilot.
+Verify a second organizer, multiple memberships, link expiry and revocation
+and signed-out discussion, poll and payment changes. Finish Firefox,
+screen-reader and text zoom checks, hosted restart, migration and managed
+backup recovery before the pilot.
 
 ## Optional later
 
