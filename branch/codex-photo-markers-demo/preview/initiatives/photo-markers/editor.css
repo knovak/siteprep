@@ -15,3 +15,39 @@ textarea { max-height: max(5rem, 50vh); }
 /* Keep focus visible as a successful retry moves to the ready message. */
 [role=status]:focus-visible { outline: 3px solid #9a4b11; outline-offset: 3px; }
 button[aria-disabled=true] { cursor: wait; }
+
+nav { flex-wrap: wrap; row-gap: 0; }
+.date-time { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; }
+.date-time > div, #default-fields > div { min-width: 0; }
+@media (max-width: 940px) { .date-time { grid-template-columns: minmax(0, 1fr); } }
+.picker { display: flex; position: relative; gap: 6px; }
+.picker > input { min-width: 0; }
+.calendar, button.zone-toggle {
+  position: relative; display: grid; place-items: center; flex: 0 0 46px;
+  border: 1px solid #798679; border-radius: 6px; padding: 0;
+  color: #254c34; background: #eef2e8;
+}
+.calendar:hover, button.zone-toggle:hover:not(:disabled) { background: #254c34; color: white; }
+.calendar:focus-within { outline: 3px solid #9a4b11; outline-offset: 3px; }
+/* The native date control receives the click, including in Safari. */
+#calendar, .calendar svg {
+  position: absolute; inset: 0; margin: auto;
+}
+#calendar::-webkit-calendar-picker-indicator {
+  position: absolute; inset: 0; margin: 0; padding: 0; width: 100%; height: 100%; cursor: pointer;
+}
+#calendar { opacity: 0; min-width: 0; width: 100%; height: 100%; padding: 0; cursor: pointer; }
+.zone-toggle::after {
+  content: ""; border: 6px solid transparent; border-bottom: 0; border-top-color: currentColor;
+}
+.zone-options {
+  position: absolute; z-index: 2; top: calc(100% + 5px); right: 0;
+  width: min(max(100%, 20rem), 100vw - 78px);
+  overflow-y: auto; overscroll-behavior: contain; overflow-wrap: anywhere;
+  background: white; border: 1px solid #798679; border-radius: 6px;
+  box-shadow: 0 5px 15px #26362e24;
+}
+.zone-options.opens-up { top: auto; bottom: calc(100% + 5px); }
+.zone-options [role=option] { padding: 10px 12px; cursor: pointer; }
+.zone-options [role=option]:hover { background: #eef2e8; }
+.zone-options [role=option][aria-selected=true] { background: #254c34; color: white; }

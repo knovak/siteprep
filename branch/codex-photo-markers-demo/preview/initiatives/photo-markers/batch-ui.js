@@ -1071,31 +1071,140 @@ var require_jsbi_umd = __commonJS({
   }
 });
 
-// preparation.mjs
-function prepareTools(pipeline2, status, retry, readyText, onReady) {
-  retry.setAttribute("aria-describedby", status.id);
-  status.tabIndex = -1;
-  async function prepare() {
-    if (retry.hasAttribute("aria-disabled")) return;
-    retry.setAttribute("aria-disabled", "true");
-    status.textContent = "Preparing the local image tools\u2026";
-    try {
-      await pipeline2.ready();
-    } catch (error2) {
-      status.textContent = error2.message;
-      retry.hidden = false;
-      if (document.activeElement === document.body) retry.focus();
-      return;
-    } finally {
-      retry.removeAttribute("aria-disabled");
-    }
-    status.textContent = readyText;
-    if (document.activeElement === retry) status.focus();
-    retry.hidden = true;
-    onReady();
+// date-controls.mjs
+function choose(input, value) {
+  if (input.value === value) return;
+  input.value = value;
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+}
+function availableZones() {
+  try {
+    return Intl.supportedValuesOf("timeZone");
+  } catch {
+    return [
+      "Africa/Johannesburg",
+      "America/Chicago",
+      "America/Denver",
+      "America/Guayaquil",
+      "America/Los_Angeles",
+      "America/New_York",
+      "Asia/Kolkata",
+      "Asia/Tokyo",
+      "Australia/Brisbane",
+      "Australia/Sydney",
+      "Europe/London",
+      "Europe/Paris",
+      "Pacific/Auckland"
+    ];
   }
-  retry.addEventListener("click", prepare);
-  return prepare();
+}
+function setupTimezone(input, detectedZone) {
+  const prefix = input.id === "timezone" ? "" : "batch-";
+  const wrapper = document.createElement("div");
+  wrapper.className = "picker";
+  const toggle = document.createElement("button");
+  toggle.id = prefix + "zone-toggle";
+  toggle.type = "button";
+  toggle.className = "zone-toggle";
+  toggle.setAttribute("aria-label", "Browse all timezones");
+  toggle.setAttribute("aria-haspopup", "listbox");
+  const list = document.createElement("div");
+  list.id = prefix + "zones";
+  list.className = "zone-options";
+  list.setAttribute("role", "listbox");
+  list.setAttribute("aria-label", "Timezones");
+  input.before(wrapper);
+  wrapper.append(input, toggle, list);
+  input.autocomplete = "off";
+  input.setAttribute("role", "combobox");
+  input.setAttribute("aria-autocomplete", "list");
+  for (const control of [input, toggle]) control.setAttribute("aria-controls", list.id);
+  const zones = [...new Set(["UTC", detectedZone, ...availableZones()].filter(Boolean))];
+  let index = -1;
+  let filtered = false;
+  function expand(open) {
+    list.hidden = !open;
+    for (const control of [input, toggle]) control.setAttribute("aria-expanded", String(open));
+    if (!open) {
+      index = -1;
+      input.removeAttribute("aria-activedescendant");
+    }
+  }
+  function highlight(next) {
+    list.children[index]?.setAttribute("aria-selected", "false");
+    index = next;
+    const option = list.children[index];
+    if (!option) return;
+    option.setAttribute("aria-selected", "true");
+    input.setAttribute("aria-activedescendant", option.id);
+    list.scrollTop = option.offsetTop - (list.clientHeight - option.offsetHeight) / 2;
+  }
+  function show(query = "") {
+    filtered = Boolean(query);
+    const matches = zones.filter((zone2) => zone2.toLowerCase().includes(query));
+    expand(false);
+    list.replaceChildren(...matches.map((zone2, i3) => {
+      const option = document.createElement("div");
+      option.id = list.id + "-" + i3;
+      option.textContent = zone2;
+      option.setAttribute("role", "option");
+      option.setAttribute("aria-selected", "false");
+      return option;
+    }));
+    if (matches.length) {
+      const rect = input.getBoundingClientRect();
+      const top = window.visualViewport?.offsetTop ?? 0;
+      const above = rect.top - top;
+      const below = top + (window.visualViewport?.height ?? window.innerHeight) - rect.bottom;
+      const upward = below < 270 && above > below;
+      list.classList.toggle("opens-up", upward);
+      list.style.maxHeight = `min(16rem, ${Math.max(46, (upward ? above : below) - 12)}px)`;
+      expand(true);
+      list.scrollTop = 0;
+      highlight(matches.indexOf(input.value));
+    }
+  }
+  function select2(option) {
+    choose(input, option.textContent);
+    expand(false);
+    input.focus();
+  }
+  expand(false);
+  input.addEventListener("input", () => {
+    const query = input.value.trim().toLowerCase().replaceAll(" ", "_");
+    if (zones.includes(input.value)) expand(false);
+    else show(query);
+  });
+  input.addEventListener("keydown", (event) => {
+    if (event.isComposing) return;
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (list.hidden) show();
+      const count = list.children.length;
+      highlight(event.key === "ArrowDown" ? (index + 1) % count : index <= 0 ? count - 1 : index - 1);
+    } else if (!list.hidden && event.key === "Escape") {
+      event.preventDefault();
+      expand(false);
+    } else if (!list.hidden && event.key === "Enter" && (index >= 0 || filtered)) {
+      event.preventDefault();
+      select2(list.children[Math.max(0, index)]);
+    }
+  });
+  toggle.addEventListener("mousedown", (event) => event.preventDefault());
+  toggle.addEventListener("click", () => {
+    input.focus();
+    if (list.hidden || filtered) {
+      input.select();
+      show();
+    } else expand(false);
+  });
+  list.addEventListener("mousedown", (event) => event.preventDefault());
+  list.addEventListener("click", (event) => {
+    if (event.target.parentNode === list) select2(event.target);
+  });
+  wrapper.addEventListener("focusout", (event) => {
+    if (!wrapper.contains(event.relatedTarget)) expand(false);
+  });
 }
 
 // node_modules/@js-temporal/polyfill/dist/index.esm.js
@@ -5322,6 +5431,189 @@ function resolveSettings(input, run = captureRun()) {
   return freeze({ ...style, timestamp: t2, capturedNow: run.now, timezoneFallback: run.fallback });
 }
 
+// filenames.mjs
+function filenameFor(settings, id = "0001") {
+  let stem = settings.title.normalize("NFKC").trim().toLowerCase().replace(/[\u0000-\u001f\u007f-\u009f/\\:*?"<>|]/g, "-").replace(/\s+/g, "-").replace(/^[. -]+|[. -]+$/g, "").slice(0, 80).replace(/[. -]+$/g, "") || "marker";
+  if (/^(con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\.|$)/i.test(stem)) stem = `marker-${stem}`.slice(0, 80);
+  const [date, time] = settings.timestamp.local.split(" ");
+  return `${stem}-${date.replaceAll(":", "")}-${time.replaceAll(":", "")}-${id}.jpg`;
+}
+
+// csv.mjs
+var columns = Object.freeze([
+  "title",
+  "date",
+  "time",
+  "timezone",
+  "occurrence",
+  "shape",
+  "background_color",
+  "shape_color",
+  "center_color",
+  "text_color",
+  "outline_color",
+  "size",
+  "font",
+  "outline_width",
+  "filename"
+]);
+var limits = Object.freeze({ csv: 1024 * 1024, rows: 100, payload: 25 * 1024 * 1024, retained: 50 * 1024 * 1024 });
+var blank2 = (value) => value == null || !String(value).trim();
+function parseCSV(source) {
+  if (new TextEncoder().encode(source).length > limits.csv) throw Error("CSV exceeds 1 MiB. Split the file.");
+  source = source.replace(/^\uFEFF/, "");
+  const records = [];
+  let fields2 = [], field = "", quoted = false, closed = false, touched = false;
+  let line = 1, start = 1, ignored = 0;
+  const fail2 = (message) => {
+    throw Error(`Source line ${line}, column ${fields2.length + 1}: ${message}`);
+  };
+  const finish = () => {
+    fields2.push(field);
+    if (touched) records.push({ fields: fields2, line: start });
+    else ignored++;
+    fields2 = [];
+    field = "";
+    closed = false;
+    touched = false;
+    start = line + 1;
+  };
+  for (let i3 = 0; i3 < source.length; i3++) {
+    const ch = source[i3];
+    if (quoted) {
+      if (ch === '"') {
+        if (source[i3 + 1] === '"') {
+          field += '"';
+          i3++;
+        } else {
+          quoted = false;
+          closed = true;
+        }
+      } else {
+        field += ch;
+        if (ch === "\n") line++;
+        else if (ch === "\r" && source[i3 + 1] !== "\n") line++;
+      }
+    } else if (ch === ",") {
+      touched = true;
+      fields2.push(field);
+      field = "";
+      closed = false;
+    } else if (ch === "\r" || ch === "\n") {
+      finish();
+      if (ch === "\r" && source[i3 + 1] === "\n") i3++;
+      line++;
+      start = line;
+    } else if (ch === '"') {
+      if (field || closed) fail2("Unexpected quote.");
+      quoted = true;
+      touched = true;
+    } else {
+      if (closed) fail2("Only a comma or record ending may follow a closing quote.");
+      field += ch;
+      touched = true;
+    }
+  }
+  if (quoted) fail2("Quoted field is not closed.");
+  if (touched || fields2.length || field || closed) finish();
+  if (records.length < 2) throw Error('Supply a header and at least one data record. A blank-cell record can be written as "".');
+  const headers = records.shift().fields;
+  if (new Set(headers).size !== headers.length) throw Error("Duplicate CSV header.");
+  for (const h2 of headers) if (!columns.includes(h2)) throw Error(`Unknown header ${JSON.stringify(h2)}. Use exact lower-case column names.`);
+  if (records.length > limits.rows) throw Error("CSV exceeds 100 records. Split the file.");
+  const rows = records.map((r2, index) => {
+    if (r2.fields.length !== headers.length) throw Error(`Record ${index + 1}, source line ${r2.line}: expected ${headers.length} columns, found ${r2.fields.length}.`);
+    return { id: String(index + 1).padStart(4, "0"), line: r2.line, values: Object.fromEntries(headers.map((h2, j2) => [h2, r2.fields[j2]])), edits: {}, excluded: false };
+  });
+  return { headers, rows, ignored };
+}
+function effectiveInput(row, shared2) {
+  const input = { ...defaults, timezone: shared2.timezone };
+  for (const key of Object.keys(defaults)) if (key !== "title" && !blank2(shared2[key])) input[key] = shared2[key];
+  for (const [key, value] of Object.entries(row.values)) if (key !== "filename" && !blank2(value)) input[key] = key === "title" ? value : String(value).trim();
+  for (const [key, value] of Object.entries(row.edits)) if (key !== "filename") {
+    if (blank2(value) && !["title", "date", "time", "occurrence"].includes(key)) continue;
+    input[key] = key === "title" ? value : String(value).trim();
+  }
+  return input;
+}
+function reviewRows(rows, shared2, { run = captureRun(), fonts: fonts2 = ["noto-bold"] } = {}) {
+  return rows.map((row) => {
+    const input = effectiveInput(row, shared2);
+    try {
+      const settings = resolveSettings(input, run);
+      if (!fonts2.includes(settings.font)) throw Error(`Font ${settings.font} is not loaded. Load that font in this session or choose a bundled key.`);
+      const preferred = Object.hasOwn(row.edits, "filename") ? row.edits.filename : row.values.filename;
+      const filename = filenameFor({ ...settings, title: blank2(preferred) ? settings.title : preferred.trim() }, row.id);
+      const unused = [];
+      if (settings.shape === "solid") unused.push("shape_color", "center_color");
+      else if (settings.shape === "star") unused.push("center_color");
+      if (blank2(settings.title)) unused.push("font", "text_color", "outline_color", "outline_width");
+      if (!blank2(input.occurrence) && !settings.timestamp.occurrence) unused.push("occurrence");
+      return { ...row, input, settings, filename, unused, error: null };
+    } catch (error2) {
+      return { ...row, input, error: error2.message, choices: error2.details?.choices || [] };
+    }
+  });
+}
+function settingsFile(rows, shared2) {
+  return JSON.stringify({
+    schema: "photo-markers-settings-v1",
+    defaults: shared2,
+    rows,
+    notice: "Settings only; no JPEG bytes. Session-local font keys require reloading the original fonts."
+  }, null, 2);
+}
+
+// marker-session.mjs
+function draftKey(url) {
+  return "photo-markers:one:v1:" + new URL(".", url).pathname;
+}
+var fields = columns.filter((name) => name !== "filename");
+function readMarker(tab = window) {
+  try {
+    const draft = JSON.parse(tab.sessionStorage.getItem(draftKey(tab.location.href)));
+    if (draft && fields.every((key) => typeof draft[key] === "string")) {
+      return Object.fromEntries(fields.map((key) => [key, draft[key]]));
+    }
+  } catch {
+  }
+  return null;
+}
+function markerCSV(draft) {
+  function cell(value) {
+    return /[",\r\n]/.test(value) ? '"' + value.replaceAll('"', '""') + '"' : value;
+  }
+  return fields.join(",") + "\n" + fields.map((key) => cell(draft[key])).join(",");
+}
+
+// preparation.mjs
+function prepareTools(pipeline2, status, retry, readyText, onReady) {
+  retry.setAttribute("aria-describedby", status.id);
+  status.tabIndex = -1;
+  async function prepare() {
+    if (retry.hasAttribute("aria-disabled")) return;
+    retry.setAttribute("aria-disabled", "true");
+    status.textContent = "Preparing the local image tools\u2026";
+    try {
+      await pipeline2.ready();
+    } catch (error2) {
+      status.textContent = error2.message;
+      retry.hidden = false;
+      if (document.activeElement === document.body) retry.focus();
+      return;
+    } finally {
+      retry.removeAttribute("aria-disabled");
+    }
+    status.textContent = readyText;
+    if (document.activeElement === retry) status.focus();
+    retry.hidden = true;
+    onReady();
+  }
+  retry.addEventListener("click", prepare);
+  return prepare();
+}
+
 // client.mjs
 var ExportPipeline = class {
   constructor({
@@ -5540,140 +5832,6 @@ var ExportPipeline = class {
     this.fonts.clear();
   }
 };
-
-// filenames.mjs
-function filenameFor(settings, id = "0001") {
-  let stem = settings.title.normalize("NFKC").trim().toLowerCase().replace(/[\u0000-\u001f\u007f-\u009f/\\:*?"<>|]/g, "-").replace(/\s+/g, "-").replace(/^[. -]+|[. -]+$/g, "").slice(0, 80).replace(/[. -]+$/g, "") || "marker";
-  if (/^(con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\.|$)/i.test(stem)) stem = `marker-${stem}`.slice(0, 80);
-  const [date, time] = settings.timestamp.local.split(" ");
-  return `${stem}-${date.replaceAll(":", "")}-${time.replaceAll(":", "")}-${id}.jpg`;
-}
-
-// csv.mjs
-var columns = Object.freeze([
-  "title",
-  "date",
-  "time",
-  "timezone",
-  "occurrence",
-  "shape",
-  "background_color",
-  "shape_color",
-  "center_color",
-  "text_color",
-  "outline_color",
-  "size",
-  "font",
-  "outline_width",
-  "filename"
-]);
-var limits = Object.freeze({ csv: 1024 * 1024, rows: 100, payload: 25 * 1024 * 1024, retained: 50 * 1024 * 1024 });
-var blank2 = (value) => value == null || !String(value).trim();
-function parseCSV(source) {
-  if (new TextEncoder().encode(source).length > limits.csv) throw Error("CSV exceeds 1 MiB. Split the file.");
-  source = source.replace(/^\uFEFF/, "");
-  const records = [];
-  let fields = [], field = "", quoted = false, closed = false, touched = false;
-  let line = 1, start = 1, ignored = 0;
-  const fail2 = (message) => {
-    throw Error(`Source line ${line}, column ${fields.length + 1}: ${message}`);
-  };
-  const finish = () => {
-    fields.push(field);
-    if (touched) records.push({ fields, line: start });
-    else ignored++;
-    fields = [];
-    field = "";
-    closed = false;
-    touched = false;
-    start = line + 1;
-  };
-  for (let i3 = 0; i3 < source.length; i3++) {
-    const ch = source[i3];
-    if (quoted) {
-      if (ch === '"') {
-        if (source[i3 + 1] === '"') {
-          field += '"';
-          i3++;
-        } else {
-          quoted = false;
-          closed = true;
-        }
-      } else {
-        field += ch;
-        if (ch === "\n") line++;
-        else if (ch === "\r" && source[i3 + 1] !== "\n") line++;
-      }
-    } else if (ch === ",") {
-      touched = true;
-      fields.push(field);
-      field = "";
-      closed = false;
-    } else if (ch === "\r" || ch === "\n") {
-      finish();
-      if (ch === "\r" && source[i3 + 1] === "\n") i3++;
-      line++;
-      start = line;
-    } else if (ch === '"') {
-      if (field || closed) fail2("Unexpected quote.");
-      quoted = true;
-      touched = true;
-    } else {
-      if (closed) fail2("Only a comma or record ending may follow a closing quote.");
-      field += ch;
-      touched = true;
-    }
-  }
-  if (quoted) fail2("Quoted field is not closed.");
-  if (touched || fields.length || field || closed) finish();
-  if (records.length < 2) throw Error('Supply a header and at least one data record. A blank-cell record can be written as "".');
-  const headers = records.shift().fields;
-  if (new Set(headers).size !== headers.length) throw Error("Duplicate CSV header.");
-  for (const h2 of headers) if (!columns.includes(h2)) throw Error(`Unknown header ${JSON.stringify(h2)}. Use exact lower-case column names.`);
-  if (records.length > limits.rows) throw Error("CSV exceeds 100 records. Split the file.");
-  const rows = records.map((r2, index) => {
-    if (r2.fields.length !== headers.length) throw Error(`Record ${index + 1}, source line ${r2.line}: expected ${headers.length} columns, found ${r2.fields.length}.`);
-    return { id: String(index + 1).padStart(4, "0"), line: r2.line, values: Object.fromEntries(headers.map((h2, j2) => [h2, r2.fields[j2]])), edits: {}, excluded: false };
-  });
-  return { headers, rows, ignored };
-}
-function effectiveInput(row, shared2) {
-  const input = { ...defaults, timezone: shared2.timezone };
-  for (const key of Object.keys(defaults)) if (key !== "title" && !blank2(shared2[key])) input[key] = shared2[key];
-  for (const [key, value] of Object.entries(row.values)) if (key !== "filename" && !blank2(value)) input[key] = key === "title" ? value : String(value).trim();
-  for (const [key, value] of Object.entries(row.edits)) if (key !== "filename") {
-    if (blank2(value) && !["title", "date", "time", "occurrence"].includes(key)) continue;
-    input[key] = key === "title" ? value : String(value).trim();
-  }
-  return input;
-}
-function reviewRows(rows, shared2, { run = captureRun(), fonts: fonts2 = ["noto-bold"] } = {}) {
-  return rows.map((row) => {
-    const input = effectiveInput(row, shared2);
-    try {
-      const settings = resolveSettings(input, run);
-      if (!fonts2.includes(settings.font)) throw Error(`Font ${settings.font} is not loaded. Load that font in this session or choose a bundled key.`);
-      const preferred = Object.hasOwn(row.edits, "filename") ? row.edits.filename : row.values.filename;
-      const filename = filenameFor({ ...settings, title: blank2(preferred) ? settings.title : preferred.trim() }, row.id);
-      const unused = [];
-      if (settings.shape === "solid") unused.push("shape_color", "center_color");
-      else if (settings.shape === "star") unused.push("center_color");
-      if (blank2(settings.title)) unused.push("font", "text_color", "outline_color", "outline_width");
-      if (!blank2(input.occurrence) && !settings.timestamp.occurrence) unused.push("occurrence");
-      return { ...row, input, settings, filename, unused, error: null };
-    } catch (error2) {
-      return { ...row, input, error: error2.message, choices: error2.details?.choices || [] };
-    }
-  });
-}
-function settingsFile(rows, shared2) {
-  return JSON.stringify({
-    schema: "photo-markers-settings-v1",
-    defaults: shared2,
-    rows,
-    notice: "Settings only; no JPEG bytes. Session-local font keys require reloading the original fonts."
-  }, null, 2);
-}
 
 // node_modules/fflate/esm/browser.js
 var u8 = Uint8Array;
@@ -6699,21 +6857,35 @@ for (const key of [...Object.keys(defaults).filter((k2) => k2 !== "title"), "tim
     input.min = 256;
     input.max = 4096;
   }
-  if (key === "timezone") {
-    input.setAttribute("list", "batch-zones");
-    const list = document.createElement("datalist");
-    list.id = "batch-zones";
-    let zones = [];
-    try {
-      zones = Intl.supportedValuesOf("timeZone");
-    } catch {
-    }
-    for (const zone2 of /* @__PURE__ */ new Set(["UTC", detected.timezone, ...zones])) list.append(new Option(zone2, zone2));
-    wrap.append(list);
-  }
   wrap.append(label, input);
   $2("default-fields").append(wrap);
 }
+setupTimezone($2("batch-timezone"), detected.timezone);
+function showExample() {
+  const draft = readMarker();
+  $2("single-example").hidden = !draft;
+  $2("copy-status").textContent = "";
+  $2("example-csv").value = draft ? markerCSV(draft) : "";
+  if (draft) {
+    $2("columns").open = true;
+    $2("example-help").textContent = draft.font === defaults.font ? "Copy this header and row to start a CSV. They do not change your batch defaults. Blank date and time fields use the instant you generate the batch." : "Load the local font again in this editor and check its key in the sample before importing.";
+  }
+}
+showExample();
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) showExample();
+});
+$2("copy-example").addEventListener("click", async () => {
+  const example = $2("example-csv");
+  try {
+    await navigator.clipboard.writeText(example.value);
+    $2("copy-status").textContent = "Copied header and row.";
+  } catch {
+    example.focus();
+    example.select();
+    $2("copy-status").textContent = "Sample selected. Use Copy on your device.";
+  }
+});
 if (detected.fallback) $2("batch-timezone").setAttribute("aria-description", "Timezone detection failed. Using UTC.");
 for (const key of columns) $2("edit-field").append(new Option(key, key));
 function shared() {
