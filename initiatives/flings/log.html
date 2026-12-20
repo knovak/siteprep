@@ -137,6 +137,9 @@
 <p>Each action now keeps its own button focusable while busy. The browser test checks the next Tab stop, a second Enter while waiting and focus after moving back to an organizer choice. TypeScript, lint on the changed app files, all 191 application tests and the app build passed. The three-engine browser test was not run on this Mac.</p>
 <h3>2026-12-19 — Verify the restore preview on Flings Test version 24</h3>
 <p>Chrome kept keyboard focus during and after both preview requests. Tab reached the expected next control and Shift+Tab moved away without the response taking focus back. Both historical names stayed unassigned. No gathering was created or changed.</p>
+<h3>2026-12-19 — Check organizer access across two restores</h3>
+<p><a href="https://github.com/knovak/siteprep/blob/7eafd34722dd8542431ef676f086d56ee8eeb434/initiatives/flings/notes/restore-mappings-20261219.md">Flings Test version 24</a> listed the signed-in organizer once when both historical names mapped to that account. Changing one choice cleared the acknowledgement. The hosted check stopped at preview.</p>
+<p>The local restart script rejected an approval after an organizer change. Two simulated organizers could export the second restored gathering after deletion of the first and a restart. Their records matched the earlier export. Independent organizer sign-in and managed recovery on the host remain open.</p>
     </div>
   </main>
   <footer class="site-footer" data-version="main" data-root="../../">

@@ -100,6 +100,10 @@
 <p>Compare the immediate and two-second idle RSS samples on the same host. If the increase persists despite complete output release, extend the run and profile allocations before attributing the rise to retained references.</p>
 <h3>Checking the idle export queue</h3>
 <p>The <a href="https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/discard-memory-20261219.md">discard measurements</a> found one worker result outside the batch accounting. Check that the idle queue retains no result after a real export and that the next task still runs after a rejection. Compare seven ten-row discards per browser. Pair the idle memory readings with weak references to the transferred JPEG and preview buffers. Record any surviving bytes separately from live download URLs and the batch report. Collection timing varies by browser.</p>
+<h3>December 19 batch release and earlier buffers</h3>
+<p>At 100 rows, check that acknowledging a ZIP part updates its members together. Discard the rest and require a single final update, no retained bytes and the original acknowledgement for the saved part. Repeat with individual saves and a failed ZIP.</p>
+<p>The seven ten-row batches repeat the same images. Compare earlier JPEG and preview bytes separately from the latest batch at each idle sample, then check all 70 again after the 100-row run. A constant total alone cannot tell which batch the browser still has in memory.</p>
+<p><a href="https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/batch-release-20261219.md">The hosted results</a> satisfy the T8 repeated-discard check and the T11 desktop timing and memory measurements for the tested Chrome and WebKit builds. No earlier batch contributed observable JPEG or preview bytes by the next idle sample. The full native T9 accessibility checks remain open.</p>
     </div>
   </main>
   <footer class="site-footer" data-version="main" data-root="../../">
