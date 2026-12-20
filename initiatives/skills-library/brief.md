@@ -6,16 +6,15 @@
 
 ## Done
 
-The tag-bookmarks ZIP includes six sample bookmarks, a prompt, tag choices
-and a reviewed result. All 26 tests passed before and after trying a custom
-vocabulary. Invalid tags and reordered input produced clear errors and no
-import file.
+The bookmark example passed all 26 offline tests before and after a
+custom vocabulary. A new tool prepares a disposable ZIP and verifies
+downloads against the six synthetic bookmarks.
 
 ## Remaining work
 
-Test upload, selection, file generation and removal in ChatGPT web first,
-then Claude web. Both trials must pass before preparing the catalog and
-first release.
+The browser declined the upload before installation. All six ChatGPT
+web cases and removal of the temporary copy remain untested. Claude
+follows a successful ChatGPT trial.
 
 ## Optional later
 
