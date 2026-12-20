@@ -9,16 +9,17 @@
 - The editor and CSV tool generate three JPEG designs with verified
   timestamps. Desktop Safari produced 11 verified images after the
   local server stopped.
-- Chrome and WebKit met every timing target on two Linux hosts. All 588
-  downloaded images matched their verification records.
-- All 71 local tests passed, including repeated batch discards.
+- Chrome and WebKit met every timing target on two Linux hosts. All 12
+  batch discards released every download link.
+- The idle queue no longer keeps the last JPEG and preview. All 74 local
+  tests passed.
 
 ## Remaining work
 
-WebKit used more memory after each discard. Check whether JPEG and ZIP
-links are released and how memory changes after two idle seconds.
-Finish desktop keyboard, zoom and screen-reader checks before preparing
-the standalone release.
+WebKit used more memory after successive discards, even after two idle
+seconds. Compare the next seven runs with the revised queue and check
+which image buffers remain. Finish desktop keyboard, zoom and
+screen-reader checks before preparing the standalone release.
 
 ## Optional later
 
