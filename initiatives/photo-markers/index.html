@@ -57,16 +57,44 @@
       <dl class="stands">
         <dt>Needs from you</dt>
         <dd><ul>
-          <li>explicit approval to add Photo markers under demos/ and release it through the site <em>(Graduate the verified application to the demo collection — <code>permission:</code>)</em></li>
+          <li>Approve the first release to demos/photo-markers/ after trying the preview. <em>(Graduate the verified application to the demo collection — <code>permission:</code>)</em></li>
         </ul></dd>
         <dt>Scheduled</dt>
-        <dd><p>Nothing actionable.</p></dd>
+        <dd><ul>
+          <li>Compare the main branch preview with the tested release package after merge</li>
+        </ul></dd>
         <dt>Done</dt>
-        <dd><ul><li>Chrome and Safari saved 26 verified JPEGs after the server stopped. Both preserved the two occurrences of the same Los Angeles clock time.</li><li>All 665 image checks from the five hosted jobs passed independent verification. Chrome and WebKit each delivered 100 records in five ZIP parts and met the desktop timing targets.</li><li>Two builds produced the same 21-file standalone package with usage instructions and notices. All 92 browser-free checks passed.</li></ul></dd>
+        <dd><ul><li>The Demos preview links to the editor and a step-by-step user guide.</li><li>Type a date or pick one from a calendar. Type a city or browse timezones.</li><li>Switch to CSV batch to copy a sample row with your settings. Return to One marker in the same tab to keep editing your design.</li></ul></dd>
         <dt>Optional later</dt>
         <dd><p>Physical iPhone tests, keyboard navigation checks and a spoken screen-reader walkthrough remain optional. Extra designs, saved projects and photo-library integration are outside this release.</p></dd>
       </dl>
       <p class="meta">The last four rows are a written summary of this initiative's own documents, current as of the latest change (2026-12-20). Correct the document it summarises rather than the summary.</p>
+    </div>
+  </main>
+  <main class="card" aria-labelledby="initiative-deployments">
+    <div class="card-header">
+      <h2 id="initiative-deployments">Deployments</h2>
+    </div>
+    <div class="card-content">
+      <p><strong>Demo</strong></p>
+      <ul>
+        <li>Test — <a href="https://knovak.github.io/siteprep/preview/initiatives/photo-markers/index.html">https://knovak.github.io/siteprep/preview/initiatives/photo-markers/index.html</a> <em>(built from the initiative source)</em></li>
+        <li>Production — <em>not released yet</em></li>
+      </ul>
+    </div>
+  </main>
+  <main class="card" aria-labelledby="initiative-overview">
+    <div class="card-header">
+      <h2 id="initiative-overview">In detail</h2>
+    </div>
+    <div class="card-content">
+<h3>Try the editors</h3>
+<p><a href="../../preview/initiatives/photo-markers/guide.html">Read the user guide</a> for date and timezone choices, sample rows and download instructions. One marker remembers your settings when you visit CSV batch and return in this tab. Under <strong>Column names &amp; inheritance</strong>, choose <strong>Copy sample CSV</strong> to reuse your marker in a batch.</p>
+<p><a href="../../preview/initiatives/photo-markers/index.html">Make one marker</a>. Enter a short title, pick a shape and choose a date. When the tools are ready, select <strong>Generate JPEG</strong> and check the time below the preview. Save the JPEG before leaving the page.</p>
+<p><a href="../../preview/initiatives/photo-markers/batch.html">Try a CSV batch</a>. Choose <strong>Paste CSV instead</strong>, paste these rows, then select <strong>Review pasted CSV</strong> and <strong>Generate batch</strong>. Download the ZIP and check that it contains two JPEGs and a manifest.</p>
+<pre><code>title,date,time,timezone,shape
+Arrival,2026-10-22,09:00,America/Guayaquil,star
+Day two,2026-10-23,08:30,America/Guayaquil,donut</code></pre>
     </div>
   </main>
   <main class="card" aria-labelledby="initiative-documents">
