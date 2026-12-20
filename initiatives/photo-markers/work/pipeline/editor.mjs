@@ -1,3 +1,4 @@
+import { prepareTools } from './preparation.mjs';
 import { ExportError, ExportPipeline, captureRun, resolveSettings } from "./client.mjs";
 import { defaults, friendlyColors, color } from "./settings.mjs";
 import { filenameFor } from "./filenames.mjs";
@@ -124,12 +125,6 @@ function controls() {
     else if (result) $("download").focus();
   }
 }
-async function prepare() {
-  $("prepare").hidden = true; $("runtime").textContent = "Preparing the local image tools…"; clearError();
-  try { await pipeline.ready(); ready = true; $("runtime").textContent = "Ready · local image tools and font loaded"; scheduleDraft(); }
-  catch (e) { ready = false; $("runtime").textContent = e.message; $("prepare").hidden = false; $("prepare").focus(); }
-  controls();
-}
 function discard() {
   if (!result) return;
   URL.revokeObjectURL(result.url); result = null;
@@ -181,7 +176,6 @@ $("cancel").addEventListener("click", () => {
   $("progress").textContent = "Cancelled. Retry keeps the frozen settings and timestamp."; controls(); $("retry").focus(); scheduleDraft();
 });
 $("retry").addEventListener("click", () => generate(true));
-$("prepare").addEventListener("click", prepare);
 $("discard").addEventListener("click", () => {
   discard();
   if (busy) {
@@ -208,4 +202,10 @@ $("local-font").addEventListener("change", async (event) => {
   finally { event.target.value = ""; ready = true; controls(); scheduleDraft(); }
 });
 window.addEventListener("pagehide", (event) => { if (!event.persisted) { discard(); pipeline.close(); } });
-changed(); prepare();
+changed();
+controls();
+prepareTools(pipeline, $("runtime"), $("prepare"), "Ready · local image tools and font loaded", () => {
+  ready = true;
+  controls();
+  scheduleDraft();
+});

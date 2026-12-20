@@ -1,3 +1,4 @@
+import { prepareTools } from './preparation.mjs';
 import { ExportPipeline, captureRun } from './client.mjs';
 import { defaults } from './settings.mjs';
 import { columns, parseCSV, reviewRows, settingsFile, limits } from './csv.mjs';
@@ -140,11 +141,25 @@ function renderOutput(){
   }));
 }
 function fileDownload(item,type){const a=document.createElement('a');a.href=batch.downloadURL(item,type);a.download=item.filename;a.click();}
-async function prepare(){
-  $('batch-prepare').hidden=true;clearError();
-  try{await pipeline.ready();ready=true;$('batch-runtime').textContent='Ready · local image tools and bundled font loaded';review();}
-  catch(e){ready=false;$('batch-runtime').textContent=e.message;$('batch-prepare').hidden=false;}
-  controls();
+// Import errors belong next to the source, even if an earlier list is still valid.
+function clearInputError(field) {
+  const message = $(field.id + '-error');
+  message.hidden = true;
+  message.textContent = '';
+  field.removeAttribute('aria-invalid');
+  field.removeAttribute('aria-errormessage');
+}
+function inputError(field, failure) {
+  const message = $(field.id + '-error');
+  message.textContent = failure.message;
+  message.hidden = false;
+  field.setAttribute('aria-invalid', 'true');
+  field.setAttribute('aria-errormessage', message.id);
+  if (document.activeElement === document.body || document.activeElement === $('import-text') || document.activeElement === field) field.focus();
+}
+function clearImportErrors() {
+  clearInputError($('csv-file'));
+  clearInputError($('csv-text'));
 }
 $('batch-defaults').addEventListener('submit',e=>e.preventDefault());
 $('batch-defaults').addEventListener('input',review);
@@ -156,8 +171,28 @@ $('exclude').addEventListener('click',()=>{const row=imported?.rows.find(r=>r.id
 $('csv-text').addEventListener('focus', event => {
   event.target.scrollIntoView({ block: 'nearest' });
 });
-$('import-text').addEventListener('click',()=>{try{importSource($('csv-text').value);}catch(e){error(e);}});
-$('csv-file').addEventListener('change',async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>limits.csv)throw Error('CSV exceeds 1 MiB. Split the file.');importSource(new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()));}catch(e){error(e);}finally{e.target.value='';}});
+$('csv-text').addEventListener('input', event => clearInputError(event.target));
+$('import-text').addEventListener('click', () => {
+  const field = $('csv-text');
+  clearImportErrors();
+  try { importSource(field.value); }
+  catch (failure) { inputError(field, failure); }
+});
+$('csv-file').addEventListener('change', async event => {
+  const field = event.target, file = field.files[0];
+  if (!file) return;
+  clearImportErrors();
+  try {
+    if (file.size > limits.csv) throw Error('CSV exceeds 1 MiB. Split the file.');
+    const bytes = await file.arrayBuffer();
+    let source;
+    try { source = new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
+    catch { throw Error('Save the CSV as UTF-8 and choose the file again.'); }
+    importSource(source);
+  } catch (failure) {
+    inputError(field, failure);
+  } finally { field.value = ''; }
+});
 $('template').addEventListener('click',()=>downloadText('photo-markers-template.csv','title,date,time,timezone,occurrence,shape,filename\nA new chapter,2026-10-22,,Australia/Brisbane,,donut,chapter\n,,,,,solid,\n','text/csv'));
 $('export-settings').addEventListener('click',()=>downloadText('photo-markers-settings.json',settingsFile(imported.rows,shared())));
 $('batch-generate').addEventListener('click',async()=>{clearError();try{previewSequence++;batch.start(imported.rows,shared(),fonts);frozenRevision=revision;await batch.process();}catch(e){error(e);}});
@@ -166,7 +201,33 @@ $('batch-resume').addEventListener('click',async()=>{clearError();const ids=[...
 $('batch-package').addEventListener('click',async()=>{clearError();try{await batch.packageAvailable();}catch(e){error(e);}renderOutput();});
 $('run-report').addEventListener('click',()=>downloadText(`markers-${batch.id}-report.json`,JSON.stringify(batch.report(),null,2)));
 $('discard-all').addEventListener('click',()=>batch.discardAll());
-$('batch-prepare').addEventListener('click',prepare);
-$('batch-local-font').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>16*1024*1024)throw Error('Font exceeds 16 MiB.');ready=false;controls();const key=`local-${++fontSequence}`;await pipeline.loadFont(key,await file.arrayBuffer());fonts.push(key);$('font-keys').textContent=`Loaded keys: ${fonts.join(', ')}`;$('batch-font').value=key;review();}catch(e){error(e);}finally{e.target.value='';ready=true;controls();}});
+$('batch-local-font').addEventListener('change', async event => {
+  const field = event.target, file = field.files[0];
+  if (!file) return;
+  clearInputError(field);
+  ready = false;
+  controls();
+  try {
+    if (file.size > 16 * 1024 * 1024) throw Error('Font exceeds 16 MiB.');
+    const key = `local-${++fontSequence}`;
+    await pipeline.loadFont(key, await file.arrayBuffer());
+    fonts.push(key);
+    $('font-keys').textContent = `Loaded keys: ${fonts.join(', ')}`;
+    $('batch-font').value = key;
+  } catch (failure) {
+    // Re-enable the chooser before trying to return focus to it.
+    ready = true;
+    controls();
+    inputError(field, failure);
+    return;
+  } finally { field.value = ''; }
+  ready = true;
+  review();
+  if (document.activeElement === document.body) field.focus();
+});
 window.addEventListener('pagehide',e=>{if(!e.persisted){batch.discardAll();pipeline.close();if(auxiliaryURL)URL.revokeObjectURL(auxiliaryURL);}});
-prepare();
+controls();
+prepareTools(pipeline, $('batch-runtime'), $('batch-prepare'), 'Ready · local image tools and bundled font loaded', () => {
+  ready = true;
+  review();
+});

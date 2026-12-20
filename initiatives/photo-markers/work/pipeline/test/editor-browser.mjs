@@ -182,7 +182,16 @@ try {
       const recovery = await browser.newContext(); const rp = await recovery.newPage();
       await recovery.route("**/mozjpeg_enc.wasm", route => route.fulfill({ status:404, body:"missing" }));
       await rp.goto(url); await rp.locator("#prepare").waitFor(); assert.equal(await rp.locator("#generate").isDisabled(), true);
-      await recovery.unroute("**/mozjpeg_enc.wasm"); await rp.locator("#prepare").click(); await rp.waitForFunction(() => !document.getElementById("generate").disabled);
+      const retry = rp.locator("#prepare");
+      await retry.press("Enter");
+      await rp.locator("#prepare:not([aria-disabled])").waitFor();
+      assert.equal(await rp.locator(":focus").getAttribute("id"), "prepare");
+      await recovery.unroute("**/mozjpeg_enc.wasm");
+      await retry.press("Enter");
+      await rp.waitForFunction(() => !document.getElementById("generate").disabled);
+      assert.equal(await rp.locator(":focus").getAttribute("id"), "runtime");
+      await rp.keyboard.press("Tab");
+      assert.equal(await rp.locator(":focus").getAttribute("id"), "title");
       row.cases.push("Missing startup asset disables Generate; explicit Retry recovers"); await recovery.close();
       row.pass = true;
     } catch (e) { row.pass = false; row.error = e.stack; await page.screenshot({ path:resolve(evidence, `${engine}-failure.png`), fullPage:true }).catch(()=>{}); }
