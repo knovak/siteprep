@@ -163,6 +163,51 @@ private. Record the outcome of each case, cleanup and any manual steps.
   commits, version, size and hash. Run the example from the download.
   Report partial delivery until all checks pass.
 
+### R1 and R2 fixtures for the integration PR
+
+Run from the repository root with full Git history, Git 2.28 or newer
+and Python 3.9 or newer. Use the same Python and compression versions as
+the pilot to compare ZIP bytes. All files go into temporary directories.
+
+```bash
+python3 -B initiatives/skills-library/lib/test_release_fixtures.py -v
+```
+
+**R1.** Two rebuilds must match the committed pilot byte for byte.
+`damaged_archives(files)` yields ten ZIP variants for the pilot's reviewed
+file list. They cover traversal, an absolute path, duplicate and case-only
+names, a hook, an extra file, a missing license, a link, a bad version and
+a broken README link. Each must fail before extraction. The pilot compares
+against known names, permissions and bytes. The general catalog and
+package checks still need to handle new skills.
+
+**R2.** Call `recovery_fixtures(root)` with an empty temporary directory.
+It creates two local Git repositories without remotes, four ZIPs in
+`downloads/` and the following JSON files. Each history entry gives the
+source and mirror commits, a placeholder URL, byte count and SHA-256.
+Read the ZIP locally by filename. Never contact the placeholder host.
+
+| File | show-alpha | show-bravo |
+| --- | --- | --- |
+| `initial.json` | 1.0.0 | 1.0.0 |
+| `advance-show-alpha.json` | 1.1.0 | 1.0.0 |
+| `advance-show-bravo.json` | 1.1.0 | 1.1.0 |
+| `rollback.json` | 1.0.0 | 1.1.0 |
+
+The `source/` repository also contains show-charlie and an uncommitted
+README edit. Both stay out of all four selections. The final `mirror/`
+commit restores only show-alpha. Check each ZIP against both recorded
+trees. Feed `rollback.json` to `invalid_selections` as a parsed object
+to get three cases for the future catalog reader. They select an absent
+version, a missing commit and a commit with the wrong version.
+
+On December 19, 2026, all five fixture tests passed on SitePrep
+`b33fd5527` plus these changes with Python 3.9.6 and Git 2.42.1. The
+pilot checks P1–P3 and four offline web verifier tests also passed with
+Node.js 23.11.0. The fixtures establish the inputs and expected results.
+Interruption and retry, catalog rendering and exact release tests remain
+open.
+
 ## As each extension is tried
 
 - **I1. Import twice.** Reject traversal, links, duplicate paths and excessive

@@ -15,8 +15,8 @@
       "blocked_by": "cost:user authorization of the model/service and per-run spending ceiling before any paid skill evaluations; no paid evaluation is authorized by the sweep"
     },
     {
-      "id": "prepare-release-fixtures",
-      "title": "Prepare synthetic R1 archive and R2 recovery fixtures inside the initiative for the integration PR",
+      "id": "rehearse-interrupted-recovery",
+      "title": "Rehearse R2 interruptions before and after the local mirror update, retry matching downloads and reject conflicts using synthetic fixtures",
       "state": "actionable",
       "value": "high",
       "effort": "medium",
