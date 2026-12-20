@@ -603,3 +603,10 @@ test checks the next Tab stop, a second Enter while waiting and focus
 after moving back to an organizer choice. TypeScript, lint on the changed
 app files, all 191 application tests and the app build passed. The
 three-engine browser test was not run on this Mac.
+
+## 2026-12-19 — Verify the restore preview on Flings Test version 24
+
+Chrome kept keyboard focus during and after both preview requests.
+Tab reached the expected next control and Shift+Tab moved away without
+the response taking focus back. Both historical names stayed unassigned.
+No gathering was created or changed.

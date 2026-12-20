@@ -24,3 +24,20 @@ Repeat the steps above and check that each button retains focus until
 Tab moves to the indicated control. The separate browser test also
 checks a repeated Enter while waiting and a deliberate Shift+Tab away
 from the preview button.
+
+## Version 24 retest
+
+Repeated the keyboard path in the same browser and signed-in session
+after deploying the fix to Flings Test. Both buttons kept focus while
+disabled and after the reply. Tab from **Load organizer choices** went
+to the first account selector. Tab from **Review restore preview** went
+to **Proposed record additions**. On a separate request, Shift+Tab moved
+back to the second account selector and focus stayed there when the
+reply arrived.
+
+The same 46 records passed validation. With both historical names set
+to **History only**, the current organizer was the only proposed account.
+Changing a mapping dismissed the old preview and confirmation controls.
+Clear returned focus to the empty file picker. No restore was confirmed.
+The hosted check covered Chrome and one account. The repeated Enter
+test with a deliberately delayed reply remains a browser-suite check.
