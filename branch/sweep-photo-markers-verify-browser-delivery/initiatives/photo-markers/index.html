@@ -62,9 +62,9 @@
           <li>Verify browser delivery, offline operation, performance and accessibility</li>
         </ul></dd>
         <dt>Done</dt>
-        <dd><ul><li>The editor and CSV tool generate three JPEG designs with verified timestamps. Desktop Safari produced 11 verified images after the local server stopped.</li><li>In Chrome, discarding a ZIP preserved the save acknowledgement for one JPEG. The saved file matched its report and all six time fields. In a 100-row test, two release actions triggered two list updates instead of 105. All 77 local tests passed.</li></ul></dd>
+        <dd><ul><li>The editor and CSV tool generate three JPEG designs with verified timestamps. Desktop Safari produced 11 verified images after the local server stopped.</li><li>Chrome and WebKit met every desktop timing target. All 374 JPEG hashes matched the independent checks. Only the latest batch still had visible buffers after repeated discards.</li><li>In a 100-row test, two release actions triggered two list updates instead of 105. Chrome preserved the save acknowledgement for an individual JPEG when the ZIP was discarded.</li></ul></dd>
         <dt>Remaining work</dt>
-        <dd><p>Check which JPEG and preview buffers remain visible to the browser after later batches finish. Complete the desktop keyboard, zoom and screen-reader checks before the standalone release.</p></dd>
+        <dd><p>Finish the desktop keyboard, zoom and spoken screen-reader checks before preparing the standalone release.</p></dd>
         <dt>Optional later</dt>
         <dd><p>Desktop Safari satisfies the current iOS testing requirement. Physical iPhone testing, more designs, saved projects and photo-library integration remain optional.</p></dd>
       </dl>
