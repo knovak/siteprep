@@ -173,7 +173,7 @@ When a deck or section is given a specific date range:
 
 Every new deck or section should have a map with all the locations on the page included.
 
-Before writing a new deck or section page, check the Tip Sheets deck (`decks/tip-sheets/`) for the same place: the page for its region and any subregion or destination page under it (for a Kyoto section, `sections/japan/` and anything below it). Import every tip sheet item that applies to the new page's location. When the page has a date range, import the recurring events whose dates fall within it or within a week either side, and leave out the ones that do not.
+Before writing a new deck or section page, check the Tip Sheets deck (`decks/tip-sheets/`) for the same place: the page for its region and any subregion or destination page under it (for a Kyoto section, `sections/japan/` and anything below it). Import every tip sheet item that applies to the new page's location. For a dated trip, include recurring events within a week of the stay, extending that to 10 days on either side for festivals.
 - Copy the item's text, links, address and hours, and keep its source exactly as written, such as `<span class="item-source">(from Bea, 3/2024)</span>`. Keep any *Possibly:* qualifier.
 - Put it in the matching topic: places to go under Attractions, recurring events under Events, food under the page's restaurant topic if it has one, and tips under Basic Info or a Tips topic.
 - Give it a new item number on the new page. The tip sheet keeps its own copy and its own number.
@@ -181,6 +181,30 @@ Before writing a new deck or section page, check the Tip Sheets deck (`decks/tip
 - If the deck's `assets/styles.css` has no `.item-source` rule, copy the rule from `decks/tip-sheets/assets/styles.css`.
 - Before copying hours, prices or dates, check that they are still current.
 - In the reply, list the imported items by their numbers on the tip sheet and on the new page.
+
+### Destination festivals
+
+When creating a destination deck or section page, check
+[`decks/festival-calendar/data/festivals.csv`](decks/festival-calendar/data/festivals.csv)
+and add every applicable festival to **Events**. Check local spellings
+(Cuzco/Cusco), the area and towns the page visits (Carthage and Hammamet
+on the Tunis page). For an undated destination, include local listings
+with their published dates or usual season.
+
+For each dated stay, include a festival if **any festival day falls from
+10 calendar days before arrival through 10 calendar days after departure**,
+inclusive. For June 3–14, this includes May 24 and June 24. Use local dates
+and check each stay separately. Apply this rule to festivals from all sources.
+Keep the visit dates unchanged and flag events before or after the stay.
+
+Run `python3 scripts/festival_calendar.py --trip Peru 2027-06-03 2027-06-14`
+with the relevant country and dates. Review both groups for the destination.
+Search local sources even if the calendar has no matching entries.
+Check sources for actual performances, especially for split runs. If only
+the usual season is known and it plausibly overlaps, label it as tentative
+and say what remains unannounced. Never invent performance dates.
+Follow [the Events workflow](.claude/skills/update-deck-events/SKILL.md)
+for source links, deduplication, rejects, trip item numbers and venue markers.
 
 ### Item numbers
 Attractions and events are numbered items: each one carries a three-digit number that the user quotes back when asking for a later edit ("promote 121, 980", "reject 475"). Give every attraction and every event a number as you add it. See `DECK_ITEMS_TECHDOC.md`.
@@ -258,7 +282,7 @@ The Tip Sheets deck (`decks/tip-sheets/`) keeps ideas for future travel, organiz
 **Images** go in `decks/tip-sheets/assets/images/`, with the item number as the start of the file name (`218-big-sur-1.jpg`). Resize each to at most 1600 px on the long edge, remove EXIF, GPS and color-profile data, give it alt text, and add a credit line and source link when the image is not the user's. Place it inside its item as `<figure class="item-image"><img ...><figcaption>credit</figcaption></figure>`; the rule is in the deck's `assets/styles.css`.
 
 ### Refreshing events
-`update-deck-events` (`.claude/skills/update-deck-events/SKILL.md`) refreshes the Events topic of every current or future deck page that has a date range: it searches for festivals, fairs, religious celebrations, concerts, and theater in that place during that window, checks the calendar of every venue listed for that place in the skill's `venues.json`, then reconciles what it finds against the events already on the page and on its reject page. Use it rather than sweeping the decks by hand, and follow it as the pattern when refreshing a single page.
+`update-deck-events` (`.claude/skills/update-deck-events/SKILL.md`) refreshes the Events topic of every current or future deck page that has a date range: it applies the Destination festivals rule above, searches for other events during the stay, checks the calendar of every venue listed for that place in the skill's `venues.json`, then reconciles what it finds against the events already on the page and on its reject page. Use it rather than sweeping the decks by hand, and follow it as the pattern when refreshing a single page.
 
 ### Researching package options
 
