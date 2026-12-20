@@ -73,3 +73,17 @@ is discarded. The batch report preserves prior save acknowledgements.
 All 69 local tests passed. Added process memory sampling to the Linux
 delivery job. Phase 5 remains open for a real screen reader, the remaining
 desktop coverage and review of memory measurements.
+
+## 2026-12-19 — Linux delivery timing and memory
+
+[Both Linux runs](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/linux-delivery-20261219.md)
+met every desktop timing target. All 588 downloaded images matched their
+independent verification records. After three successive discards, WebKit
+resident memory rose by 22.8 MiB on the pull request and 73.4 MiB on main.
+These immediate readings cannot establish a leak.
+
+Added checks for unreleased JPEG and ZIP object URLs, exact retained bytes
+and memory after two idle seconds. All 71 local tests passed, including
+three repeated discards with real object URLs and synthetic JPEG data.
+Review the new browser results in Actions. Phase 5 remains open for that
+review and for native keyboard, zoom and screen-reader coverage.

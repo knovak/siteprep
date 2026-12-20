@@ -42,7 +42,23 @@ delivery job. Each engine in `delivery/browser.json` records
 process count and the sum of resident memory in KiB. The sampler uses
 `ps` every 250 ms and at labeled checkpoints for the 4096-pixel export,
 three ten-row batches, the 100-row batch and cancellation. The initial
-sample follows the warm-up exports.
+sample follows the warm-up exports. Pair each `discarded-ten-N` reading
+with `idle-ten-N`, taken after two seconds with no further batch commands.
+These waits and the report downloads fall outside the generation timings.
+The idle interval gives the browser time to release resources. It does
+not force garbage collection.
+
+On the batch page, the test wraps the native object URL functions before
+the app loads. The observer keeps each JPEG and ZIP URL, type and size
+until revocation. It holds no Blob references. Auxiliary CSV and JSON
+downloads are outside this count. Each entry in `discards` records the
+run ID, live URL counts and bytes before and after discard, and retained
+bytes from the matching downloaded run report. Each ten-row ZIP and its
+members must match the size of the eleven live outputs before discard.
+Any remaining output URL or nonzero retained byte count fails the test.
+The URL check also runs after saving all 100 rows and discarding a
+cancelled batch. These checks cannot detect arbitrary references to
+arrays or internal decoder buffers.
 
 Playwright starts one browser process group at a time. The sampler counts
 that child and its descendants, excluding Node and the process listing.

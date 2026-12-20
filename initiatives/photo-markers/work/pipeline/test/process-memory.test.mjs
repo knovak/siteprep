@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { browserRss, monitorMemory } from './process-memory.mjs';
+import { browserRss, monitorMemory, trackOutputUrls } from './process-memory.mjs';
 
 test('sum one browser tree, excluding the driver, ps and other sessions', () => {
   const table = `
@@ -39,4 +39,26 @@ test('missing process data cannot count as a successful observation', async () =
   } finally {
     await monitor.stop();
   }
+});
+
+test('count live output URLs individually and leave auxiliary downloads alone', () => {
+  const revoked = [];
+  let next = 0;
+  const scope = { URL: {
+    createObjectURL: () => 'blob:' + ++next,
+    revokeObjectURL: url => revoked.push(url),
+  } };
+  trackOutputUrls(scope);
+  const jpeg = new Blob(['abc'], { type: 'image/jpeg' });
+  const first = scope.URL.createObjectURL(jpeg);
+  const second = scope.URL.createObjectURL(jpeg);
+  const zip = scope.URL.createObjectURL(new Blob(['12345'], { type: 'application/zip' }));
+  const report = scope.URL.createObjectURL(new Blob(['{}'], { type: 'application/json' }));
+  assert.deepEqual(scope.deliveryOutputs(), { jpegs: 2, zips: 1, bytes: 11 });
+  for (const url of [zip, first, first]) scope.URL.revokeObjectURL(url);
+  assert.deepEqual(scope.deliveryOutputs(), { jpegs: 1, zips: 0, bytes: 3 });
+  scope.URL.revokeObjectURL(second);
+  assert.deepEqual(scope.deliveryOutputs(), { jpegs: 0, zips: 0, bytes: 0 });
+  scope.URL.revokeObjectURL(report);
+  assert.deepEqual(revoked, [zip, first, first, second, report]);
 });

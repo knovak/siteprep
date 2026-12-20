@@ -56,3 +56,30 @@ export function monitorMemory(read = readMemory) {
     },
   };
 }
+
+// Installed by Playwright before the batch page loads. Keep only URL strings,
+// media types and sizes so the observer itself cannot keep a Blob alive.
+export function trackOutputUrls(scope = globalThis) {
+  const live = new Map();
+  const create = scope.URL.createObjectURL.bind(scope.URL);
+  const revoke = scope.URL.revokeObjectURL.bind(scope.URL);
+  scope.URL.createObjectURL = blob => {
+    const url = create(blob);
+    if (blob.type === 'image/jpeg' || blob.type === 'application/zip') {
+      live.set(url, { type: blob.type, size: blob.size });
+    }
+    return url;
+  };
+  scope.URL.revokeObjectURL = url => {
+    revoke(url);
+    live.delete(url);
+  };
+  scope.deliveryOutputs = () => {
+    const result = { jpegs: 0, zips: 0, bytes: 0 };
+    for (const { type, size } of live.values()) {
+      result[type === 'image/jpeg' ? 'jpegs' : 'zips']++;
+      result.bytes += size;
+    }
+    return result;
+  };
+}

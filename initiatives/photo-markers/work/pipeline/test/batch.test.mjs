@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {unzipSync,strFromU8} from 'fflate';
 import {parseCSV,reviewRows,effectiveInput,limits} from '../csv.mjs';
 import {BatchRun} from '../batch.mjs';
+import {trackOutputUrls} from './process-memory.mjs';
 import {captureRun,defaults,resolveSettings} from '../settings.mjs';
 const now='2026-10-21T14:00:01Z',shared={...defaults,timezone:'Australia/Brisbane'};
 const review=source=>reviewRows(parseCSV(source).rows,shared,{run:captureRun({now})});
@@ -114,4 +115,21 @@ test('a failed record stays retryable after discarding the successful export',as
   await b.process(['0002']);
   assert.deepEqual(b.rows.map(r=>r.availability),['discarded','available']);
   assert.match(b.message,/Download each part/);
+});
+
+test('repeated batch discard revokes actual object URLs independently of the run report', async t => {
+  const scope = { URL: class extends URL {} };
+  trackOutputUrls(scope);
+  t.mock.method(URL, 'createObjectURL', scope.URL.createObjectURL);
+  t.mock.method(URL, 'revokeObjectURL', scope.URL.revokeObjectURL);
+  const batch = new BatchRun(new FakePipeline());
+  for (let i = 0; i < 3; i++) {
+    batch.start(source(10), shared, ['noto-bold'], now);
+    await batch.process();
+    const bytes = 10 * 1000 + batch.parts[0].bytes.length;
+    assert.deepEqual(scope.deliveryOutputs(), { jpegs: 10, zips: 1, bytes });
+    batch.discardAll();
+    assert.equal(batch.report().retainedBytes, 0);
+    assert.deepEqual(scope.deliveryOutputs(), { jpegs: 0, zips: 0, bytes: 0 });
+  }
 });
