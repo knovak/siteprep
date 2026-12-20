@@ -59,6 +59,24 @@ async function checkReviewFocus(page, engine) {
   return samples;
 }
 
+// Chrome scrolls to the caret when returning to pasted text. Keep the
+// entire control and its keyboard outline in view in a short window.
+async function checkPasteFocus(page) {
+  await page.setViewportSize({width:332, height:183});
+  await page.getByText('Paste CSV instead', {exact:true}).press('Tab');
+  const box = await page.locator('#csv-text').evaluate(field => {
+    const style = getComputedStyle(field);
+    const rect = field.getBoundingClientRect();
+    const clearance = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+    return {keyboard: field.matches(':focus-visible'), outline:style.outlineStyle,
+      top:rect.top, bottom:innerHeight - rect.bottom, clearance};
+  });
+  assert(box.keyboard && box.outline === 'solid' && box.clearance > 0);
+  assert(box.top >= box.clearance && box.bottom >= box.clearance, JSON.stringify(box));
+  await page.screenshot({path:resolve(out, 'chromium-paste-focus.png')});
+  return box;
+}
+
 try{for(const[engine,launcher]of[['chromium',chromium],['webkit',webkit]]){
   const browser=await launcher.launch(),context=await browser.newContext({viewport:{width:1280,height:900},timezoneId:'Australia/Brisbane',acceptDownloads:true});const page=await context.newPage();
   const row={engine,version:browser.version(),cases:[],pageErrors:[]};receipt.engines.push(row);page.on('pageerror',e=>row.pageErrors.push(e.message));let downloads=0;page.on('download',()=>downloads++);
@@ -75,6 +93,7 @@ try{for(const[engine,launcher]of[['chromium',chromium],['webkit',webkit]]){
     row.cases.push('Invalid CSV values block; explicit exclusion/correction/restoration preserves IDs; row override inheritance; imported HTML stays text');
     await paste('title,shape,date\nWinter,donut,2026-12-01\nSpring,star,2027-03-01\nSummer,solid,2027-06-01');
     await page.locator('#row-preview').waitFor();
+    if (engine === 'chromium') row.pasteFocus = await checkPasteFocus(page);
     row.reviewFocus = await checkReviewFocus(page, engine);
     row.cases.push('Keyboard focus remains distinct from selection at desktop, portrait, landscape and 320px');
     // Start with a valid preview. Removing it used to scroll the focused
