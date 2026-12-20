@@ -146,3 +146,13 @@ focus ring followed the keyboard through review and all 15 output
 controls for a three-record batch. Field borders now have 3.78 to 1
 contrast against the card. All 77 local tests passed. Phase 5 remains
 open for native keyboard, zoom and spoken screen-reader checks.
+
+## 2026-12-19 — Keep full focus rings visible in short windows
+
+[Chrome measurements](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/short-window-focus-20261219.md)
+found 19 clipped editor outlines in 150 stops across six layouts.
+After reserving scrolling space, all 150 fit. With the CSV field height
+adjusted, all 252 batch stops fit too. Safari verified a repeated-hour
+marker at 200% zoom and returned to Generate after discard at 300%.
+All 77 local tests passed. Phase 5 stays open for native 400% testing
+of the revision, remaining error paths and spoken screen-reader checks.

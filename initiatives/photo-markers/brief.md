@@ -12,14 +12,15 @@
 - Chrome and WebKit met every desktop timing target. All 374 JPEG
   hashes matched the independent checks. Only the latest batch still
   had visible buffers after repeated discards.
-- In Chrome the focus ring stayed visible on a selected CSV record.
-  The keyboard reached all 15 output controls for a three-record batch.
-  Discarding the batch released all retained output.
+- Chrome showed complete focus rings at 150 editor and 252 batch
+  stops across six layouts. Safari generated a repeated-hour marker
+  at 200% zoom and discarded it at 300%.
 
 ## Remaining work
 
-Finish the desktop keyboard, zoom and spoken screen-reader checks
-before preparing the standalone release.
+Check the revision at native 400% zoom, finish keyboard testing for
+error cases and run the spoken screen-reader journey before preparing
+the standalone release.
 
 ## Optional later
 
