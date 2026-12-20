@@ -171,3 +171,13 @@ T1–T12 to passed, partial and unrun evidence. It preserves physical iOS/Files,
 400-percent/native text zoom, real screen-reader, total process memory and
 remaining acceptance gaps. It does not complete the parent delivery milestone,
 create a deployment, graduate an output or authorize production release.
+
+## Keyboard focus at short viewport heights
+
+The [short-window checks](notes/short-window-focus-20261219.md) measure
+the three-pixel focus ring plus its three-pixel offset. The shared editor
+stylesheet sets vertical scroll padding on the root and caps the height
+of the batch text area so the browser can scroll to the caret while
+showing the field. In Chromium, the batch job tabs into populated CSV at
+332 × 183 and compares both vertical gaps with the computed outline.
+See `pasteFocus` in the engine results and `batch/chromium-paste-focus.png`.

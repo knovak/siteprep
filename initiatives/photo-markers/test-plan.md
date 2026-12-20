@@ -235,3 +235,10 @@ at desktop and narrow widths. Tab to a second record and press Enter.
 Its selection must remain visible when Shift+Tab moves the focus ring
 back to the first record. Confirm that tabbing through the output
 controls still reaches Discard all retained output after generation.
+
+## December 19 short-window keyboard check
+
+Repeat the [editor and CSV traversals](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/short-window-focus-20261219.md)
+at desktop, portrait and landscape widths. Check both edges of the focus
+outline, including when the caret is at the end of several wrapped CSV
+lines. Keep native zoom and viewport-size observations separate.
