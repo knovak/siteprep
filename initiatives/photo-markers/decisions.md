@@ -117,3 +117,18 @@ Chrome and Safari on iOS remain intended targets. We have no results for
 Files retrieval, touch, disconnection, timing or memory on a physical iPhone.
 Report those limits when describing compatibility. Desktop accessibility,
 performance, file checks and release authorization remain separate.
+
+## 2026-12-19 — Does desktop acceptance require speech or keyboard testing?
+
+**No.** The user said “Don't worry about testing for screen readers of text
+to speech” and “keyboard navigation is optional. no need for special code
+for that”.
+
+A spoken walkthrough and a complete keyboard traversal would give direct
+evidence for those input and output modes. The user made both optional.
+Keep existing native controls and regression results. Do not add special
+keyboard handling or wait for a spoken walkthrough. Speech remains unverified.
+
+Desktop Chrome and Safari, clear labels and status, error recovery, zoom,
+layout and automated accessibility checks remain in scope. Graduation and
+release still require the user's approval.

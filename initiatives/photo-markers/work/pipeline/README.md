@@ -29,11 +29,32 @@ browser font/raster APIs plus jSquash/MozJPEG WASM. The parent directory retains
 the earlier two-route comparison as development evidence; it is not a runtime
 dependency of this pipeline.
 
-`dist/` is generated and ignored. Runtime consumers need `client.js`,
-`worker.js`, `mozjpeg_enc.wasm`, `NotoSans-Bold.ttf` and `notices/`. The build also
-produces the editor (`index.html`, `editor.js`, `editor.css`) and an internal
-test runner/probe. Serve `dist/` over localhost and open its `index.html` for
-the editor. Test-only files are not a future production bundle.
+## Standalone package
+
+For the two editors, take only the contents of `dist/standalone/` from a
+successful build. The parent `dist/` includes the test runner and the
+separate `client.js` API used in development. The editors already bundle
+that client. Neither directory is tracked.
+
+To try the package locally, run the following from this directory and open
+[the editor](http://127.0.0.1:8763/standalone/) in a browser.
+
+```sh
+python3 -m http.server 8763 --bind 127.0.0.1 --directory dist
+```
+
+For another static host, keep the same relative paths under a single
+HTTPS directory. Serve modules as JavaScript and WASM as
+`application/wasm`. The browser uses a secure context for cryptography
+and starts a module worker from a data URL. See [USING.md](USING.md) for
+the CSV example, timestamp rules and download steps.
+
+The build runs three browser-free tests on the package. They compare the
+runtime with the build manifest, check relative links and notices, and
+import the guide's CSV with expected times. The hosted delivery and
+Safari jobs serve the standalone files. The core test still serves the
+internal probe.
+
 `build-inputs.json` records exact bundle/asset hashes and the lockfile hash.
 All runtime dependencies are bundled locally, and the font comes from a pinned
 commit with a checked SHA-256. Only build preparation may download assets.
@@ -154,9 +175,13 @@ Phase 3 editor receipt adds UI, offline and downloaded-file checks.
 
 Pinned runtime inputs/licenses: Temporal 0.5.1 (ISC), JSBI (Apache-2.0), jSquash
 JPEG 1.6.0 (Apache-2.0 wrapper plus codec notices), exifr 7.1.3 (MIT), OpenType.js
-2.0.0 (MIT), jpeg-js 0.4.4's decoder (Apache-2.0), and unmodified Noto Sans Bold
+2.0.0 with tiny-inflate 1.0.3 (MIT), jpeg-js 0.4.4 (BSD-3-Clause with an
+Apache-2.0 decoder), and unmodified Noto Sans Bold
 (SIL OFL 1.1). Build uses esbuild 0.28.2. The lockfile pins transitive versions;
-`dist/notices/` retains package, codec and font licenses. jSquash npm gitHead is
+`dist/standalone/notices/` retains package, codec and font licenses.
+The OpenType distribution embeds tiny-inflate. Its
+[MIT notice](https://unpkg.com/tiny-inflate@1.0.3/LICENSE) is kept as
+`tiny-inflate-LICENSE.txt`. jSquash npm gitHead is
 `1f62015f53e28bd18b2d7c8a3ca3326577efc445`; Noto is pinned to
 `ffebf8c1ee449e544955a7e813c54f9b73848eac`. The synthetic OTF fixture is generated
 from authored triangle geometry, without modifying or copying the Noto font.

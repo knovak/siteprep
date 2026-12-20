@@ -136,6 +136,10 @@ and memory accounting. Settings export is a separate JSON artifact containing
 defaults, original CSV cells, edits and exclusions, without binary output or
 local font files. A single small auxiliary URL is reused for template,
 settings and report downloads, separately from the compressed-image budget.
+The settings test reads the exported JSON back into the review model,
+checks edits and exclusions and verifies a missing font key before and
+after supplying it again. The page accepts CSV as input and offers the
+JSON as a reference.
 
 ## Verification and limits
 
@@ -148,5 +152,6 @@ Browser journeys generate and retrieve actual 2000-pixel mixed batches and
 retry, offline operation and multiple obtained parts. Native Pillow checks
 retrieved JPEG dimensions and all six EXIF date/offset fields against explicit
 fixture expectations. Automated accessibility/layout checks cover 1280/430/320
-pixels. Phase 5 covers desktop Chrome and Safari, screen readers, keyboard
-and zoom, performance and process memory. Physical iOS checks are optional.
+pixels. Phase 5 covers desktop Chrome and Safari, zoom, performance and
+process memory. Physical iOS, keyboard and spoken screen-reader checks
+are optional under the [December 19 decisions](decisions.md).
