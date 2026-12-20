@@ -5,8 +5,10 @@ import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { mock } from 'node:test';
 import { digest } from '../work/app/lib/access.ts';
 import { seed } from '../work/app/lib/fixtures.ts';
+import { handle } from '../work/app/lib/http.ts';
 import { checkRecoveryFile } from '../work/app/lib/recovery-check.ts';
 import { RecoveryRestoreStore } from '../work/app/lib/recovery-restore.ts';
 
@@ -234,9 +236,219 @@ async function migrationRollback() {
   });
 }
 
+// Only the in-process handler sees these fictional platform identities.
+const origin = 'https://flings.example.invalid';
+const people = [
+  { name: 'Casey', email: 'one@example.invalid' },
+  { name: 'Rowan', email: 'two@example.invalid' },
+];
+function client(store, person) {
+  const headers = {
+    Origin: origin,
+    'Content-Type': 'application/json',
+    'oai-authenticated-user-id': 'fictional-' + person.name,
+    'oai-authenticated-user-email': person.email,
+  };
+  return async (path, body, expected = 200) => {
+    const response = await handle(
+      new Request(origin + '/api/flings/' + path, {
+        method: body ? 'POST' : 'GET',
+        headers:
+          path === 'native/open'
+            ? { ...headers, 'x-flings-native': '1' }
+            : headers,
+        body: JSON.stringify(body),
+      }),
+      {
+        DB: store.db,
+        FLINGS_SECRET: secret,
+        FLINGS_MODE: 'chatgpt',
+        FLINGS_ORIGIN: origin,
+        FLINGS_ORGANIZERS: JSON.stringify(people),
+      },
+    );
+    assert.equal(response.status, expected, path + ': ' + response.status);
+    assert.equal(response.headers.get('cache-control'), 'no-store, private');
+    const data = await response.json();
+    if (!response.ok) assert.deepEqual(Object.keys(data), ['error']);
+    if (response.ok && path === 'workspace/organizer' && !body) {
+      headers['x-flings-organizer'] = data.organizer;
+      headers['x-flings-csrf'] = data.csrf;
+    }
+    return data;
+  };
+}
+
+async function snapshot(store) {
+  const tables = await store
+    .q(
+      "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT GLOB '_cf_*' ORDER BY name",
+    )
+    .all();
+  const rows = {};
+  for (const { name } of tables.results)
+    rows[name] = (
+      await store.q(`SELECT * FROM "${name}" ORDER BY rowid`).all()
+    ).results;
+  assert.deepEqual(
+    (await store.q('PRAGMA foreign_key_check').all()).results,
+    [],
+  );
+  return rows;
+}
+
+async function interruptedRestore() {
+  const file = JSON.parse(
+    await readFile(
+      new URL('../work/app/public/recovery/example-v1.json', import.meta.url),
+      'utf8',
+    ),
+  );
+  const input = {
+    file,
+    organizer_mapping: file.records.organizers.map(({ id }) => ({
+      source: id,
+      target: null,
+    })),
+  };
+  const workspace = 'workspace/organizer';
+  mock.method(Date, 'now', () => now);
+  const clients = (store) => people.map((person) => client(store, person));
+  const { source, confirm, before } = await run('interrupted', async (s) => {
+    for (const name of migrations) await migrate(s, name);
+    const [a, b] = clients(s);
+    await a('native/open', {});
+    await b('native/open', {});
+    const first = await a(workspace);
+    const second = await b(workspace);
+    assert.notEqual(first.organizer, second.organizer);
+    const { id: source } = await a(
+      workspace,
+      { title: 'Shared original' },
+      201,
+    );
+    await a(source + '/organizer/assignments', {
+      organizer: second.organizer,
+      confirm: true,
+    });
+    const before = await snapshot(s);
+    const preview = await a(
+      source + '/organizer/recovery/restore-preview',
+      input,
+    );
+    assert.equal(preview.plan.total, 46);
+    assert.deepEqual(
+      preview.plan.organizers.map((o) => o.id),
+      [first.organizer],
+    );
+    const confirm = {
+      ...input,
+      ticket: preview.confirmation.ticket,
+      confirm_restore: true,
+    };
+    // Fail after inserting the imported business rows and assignments.
+    await s
+      .q(`CREATE TRIGGER interrupt_import BEFORE INSERT ON recovery_imports
+      BEGIN SELECT RAISE(ABORT, 'test interruption'); END`)
+      .run();
+    const failed = await a(
+      source + '/organizer/recovery/restore',
+      confirm,
+      409,
+    );
+    assert.match(failed.error, /No new gathering/);
+    assert.deepEqual(await snapshot(s), before);
+    return { source, confirm, before };
+  });
+
+  const restore = source + '/organizer/recovery/restore';
+  await run('interrupted', async (s) => {
+    assert.deepEqual(await snapshot(s), before);
+    await s.q('DROP TRIGGER interrupt_import').run();
+    const [a, b] = clients(s);
+    await a(workspace);
+    await b(workspace);
+    assert.match((await b(restore, confirm, 409)).error, /changed or expired/);
+    assert.deepEqual(await snapshot(s), before);
+    // Simulate losing the result after commit. Discover the copy by reloading.
+    await a(restore, confirm, 201);
+  });
+
+  const afterDeletion = await run('interrupted', async (s) => {
+    const [a, b] = clients(s);
+    const list = (await a(workspace)).flings;
+    assert.equal(list.length, 2);
+    const copy = list.find((row) => row.id !== source);
+    assert.equal(copy.title, file.records.flings[0].title);
+    assert.deepEqual(
+      (await b(workspace)).flings.map((row) => row.id),
+      [source],
+    );
+    const saved = await snapshot(s);
+    assert.equal(saved.recovery_imports.length, 1);
+    assert.equal(saved.recovery_imports[0].fling, copy.id);
+    assert.equal(saved.codes.length, 0);
+    assert.equal(saved.sessions.length, 0);
+    assert.equal(saved.recovery_tokens.length, 1);
+    await b(copy.id + '/organizer', undefined, 409);
+    assert.match((await a(restore, confirm, 409)).error, /already used/);
+    assert.deepEqual(await snapshot(s), saved);
+    const { title, revision } = (await a(copy.id + '/organizer')).fling;
+    await a(copy.id + '/organizer/recovery/delete', {
+      title,
+      revision,
+      confirm_delete: true,
+    });
+    const current = await snapshot(s);
+    assert.deepEqual(current, {
+      ...before,
+      recovery_tokens: saved.recovery_tokens,
+    });
+    return current;
+  });
+
+  await run('interrupted', async (s) => {
+    const [a] = clients(s);
+    assert.deepEqual(
+      (await a(workspace)).flings.map((row) => row.id),
+      [source],
+    );
+    const [used] = afterDeletion.recovery_tokens;
+    assert.equal(used.expires, now + 10 * 60_000);
+    now = used.expires - 1;
+    assert.match((await a(restore, confirm, 409)).error, /already used/);
+    now++;
+    assert.match((await a(restore, confirm, 409)).error, /expired/);
+    assert.deepEqual(await snapshot(s), afterDeletion);
+
+    // An intentional new review issues a new ticket. Only its use should remain.
+    const fresh = await a(restore + '-preview', input);
+    const next = await a(
+      restore,
+      { ...confirm, ticket: fresh.confirmation.ticket },
+      201,
+    );
+    const current = await snapshot(s);
+    assert.equal(current.recovery_tokens.length, 1);
+    assert.notEqual(current.recovery_tokens[0].id, used.id);
+    assert.equal(current.recovery_imports.length, 1);
+    assert.equal(current.recovery_imports[0].id, current.recovery_tokens[0].id);
+    assert.equal(current.recovery_imports[0].fling, next.id);
+    assert.match((await a(restore, confirm, 409)).error, /expired/);
+    assert.deepEqual(await snapshot(s), current);
+  });
+  console.log(
+    'PASS: interrupted restore, three restarts, two simulated organizers, retry, deletion, expiry and cleanup;',
+    Object.keys(before).length,
+    'tables',
+  );
+}
+
 try {
   await restartAndRestore();
   await migrationRollback();
+  await interruptedRestore();
 } finally {
+  mock.restoreAll();
   await rm(root, { recursive: true, force: true });
 }

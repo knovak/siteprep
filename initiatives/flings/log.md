@@ -579,3 +579,34 @@ The unchanged and missing-poll files passed the revised keyboard path
 locally. On Flings Test version 23, all four validation results matched
 version 22. Each Check retained focus and each Clear returned it to the
 empty file picker. See the [retest](notes/backup-keyboard-20261219.md).
+
+## 2026-12-19 — Retry a restore after a database interruption
+
+[Three local runs](https://github.com/knovak/siteprep/blob/b9d6e3cbade6d5ea24f22e82a457d4b8c4cde343/initiatives/flings/notes/interrupted-restore-20261219.md) each tested
+two fictional organizers across three D1 restarts. All 28 tables matched
+after rollback. Only the importer could see the restored copy. After
+deletion, the original confirmation could not recreate it. A new restore
+removed the expired confirmation entry. TypeScript, lint on the changed
+script and all 191 application tests passed. The second organizer's
+hosted sign-in and managed recovery remain open.
+
+## 2026-12-19 — Keep keyboard focus in the restore preview
+
+[Flings Test version 23](https://github.com/knovak/siteprep/blob/11c0a6da0e71514f7848e275ba81092b53d87afc/initiatives/flings/notes/preview-keyboard-20261219.md)
+accepted the 46-record example and proposed access for the importer
+alone. In Chrome, both loading organizer choices and preparing the
+preview dropped focus. Changing one choice removed the preview and
+clearing the file returned focus to the picker. No restore was confirmed.
+
+Each action now keeps its own button focusable while busy. The browser
+test checks the next Tab stop, a second Enter while waiting and focus
+after moving back to an organizer choice. TypeScript, lint on the changed
+app files, all 191 application tests and the app build passed. The
+three-engine browser test was not run on this Mac.
+
+## 2026-12-19 — Verify the restore preview on Flings Test version 24
+
+Chrome kept keyboard focus during and after both preview requests.
+Tab reached the expected next control and Shift+Tab moved away without
+the response taking focus back. Both historical names stayed unassigned.
+No gathering was created or changed.

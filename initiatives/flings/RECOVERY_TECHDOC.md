@@ -332,13 +332,22 @@ with Node 22.13 or later.
 node --experimental-strip-types initiatives/flings/notes/verify-restart-20261219.mjs
 ```
 
-The script creates two disposable, disk-backed Miniflare D1 databases.
+The script creates three disposable, disk-backed Miniflare D1 databases.
 One holds an accepted invitation across two runtime restarts and a version-1
-JSON restore. The other checks rollback of migration 0011 by adding a failing
+JSON restore. The second checks rollback of migration 0011 by adding a failing
 statement to the same batch, reopening the database and retrying the original
-migration. The script deletes its temporary directory on exit. It makes no
-requests to Sites. See the [December 19 results](notes/restart-20261219.md)
-for the tested cases and limits.
+migration. The [first two checks](notes/restart-20261219.md) use the
+store directly.
+
+The [third check](notes/interrupted-restore-20261219.md) calls the
+application's HTTP handler in process. Two fictional identities share
+one original gathering. A temporary trigger aborts the import just
+before D1 writes its provenance row. Each restart reopens the same local
+database with fresh clients. Compare every application table after
+rollback, retry, deletion and rejected confirmation attempts. The test
+clock advances to the confirmation deadline to check that a fresh
+restore removes the expired entry in `recovery_tokens`. The script makes
+no requests to Sites and removes its temporary directory on exit.
 
 ## Keyboard focus during backup checks
 
@@ -361,3 +370,20 @@ JSON, an invalid relationship and a valid backup. It holds a validation
 response to check the busy button and Tab to Clear, then tests both clearing
 and leaving focus on Clear as the response arrives. Set `FLINGS_EVIDENCE`
 to choose a fresh receipt path on a browser test runner.
+
+## Keyboard focus during restore preview
+
+`work/app/components/recovery-preview-panel.tsx` tracks which request is
+pending. While loading organizer choices or preparing a preview, the
+button that started the request uses Base UI's `focusableWhenDisabled`
+and reports `aria-busy`. This keeps the button in the tab order while
+preventing a second activation. The other actions stay disabled. The
+response never moves focus back from a field the organizer has reached
+by pressing Tab or Shift+Tab. Changing a mapping still clears the plan
+and confirmation.
+
+`work/app/test/recovery-preview-browser.mjs` holds each response to check
+focus and request count after a repeated Enter. It checks the next Tab
+stop after each successful request and moves back to a selector while
+waiting for a later preview. Set `FLINGS_EVIDENCE` to a fresh output
+path when running it on a browser test runner.

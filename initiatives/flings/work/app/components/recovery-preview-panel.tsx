@@ -16,12 +16,15 @@ export default function RecoveryPreviewPanel({
 }) {
   const [result, setResult] = useState<RecoveryPreview | null>(null),
     [choices, setChoices] = useState<Record<string, string>>({}),
-    [busy, setBusy] = useState(false),
+    [pending, setPending] = useState<'load' | 'review' | 'restore' | null>(
+      null,
+    ),
     [error, setError] = useState(''),
     [confirmed, setConfirmed] = useState(false),
     [created, setCreated] = useState<{ id: string; title: string } | null>(
       null,
     );
+  const busy = pending !== null;
   const sequence = useRef(0);
   const reviewed = useRef<Record<string, unknown> | null>(null);
   const choice = (id: string) =>
@@ -35,7 +38,7 @@ export default function RecoveryPreviewPanel({
   );
   async function review(withMapping: boolean) {
     const current = ++sequence.current;
-    setBusy(true);
+    setPending(withMapping ? 'review' : 'load');
     setError('');
     setConfirmed(false);
     reviewed.current = null;
@@ -84,13 +87,13 @@ export default function RecoveryPreviewPanel({
         setError((e as Error).message);
       }
     } finally {
-      if (current === sequence.current) setBusy(false);
+      if (current === sequence.current) setPending(null);
     }
   }
   async function restore() {
     if (!confirmed || !result?.confirmation || !reviewed.current) return;
     const current = ++sequence.current;
-    setBusy(true);
+    setPending('restore');
     setError('');
     try {
       const value = (await request(
@@ -117,7 +120,7 @@ export default function RecoveryPreviewPanel({
         reviewed.current = null;
       }
     } finally {
-      if (current === sequence.current) setBusy(false);
+      if (current === sequence.current) setPending(null);
     }
   }
   const plan = result?.plan;
@@ -151,9 +154,11 @@ export default function RecoveryPreviewPanel({
       <Button
         variant="outline"
         disabled={busy}
+        focusableWhenDisabled={pending === 'load'}
+        aria-busy={pending === 'load'}
         onClick={() => void review(false)}
       >
-        {busy && !result
+        {pending === 'load'
           ? 'Loading organizer choices…'
           : 'Load organizer choices'}
       </Button>
@@ -187,7 +192,7 @@ export default function RecoveryPreviewPanel({
                 value={choice(identity.id)}
                 onChange={(e) => {
                   sequence.current++;
-                  setBusy(false);
+                  setPending(null);
                   setError('');
                   setConfirmed(false);
                   reviewed.current = null;
@@ -215,9 +220,13 @@ export default function RecoveryPreviewPanel({
           ))}
           <Button
             disabled={busy || result.identities.some((r) => !choice(r.id))}
+            focusableWhenDisabled={pending === 'review'}
+            aria-busy={pending === 'review'}
             onClick={() => void review(true)}
           >
-            {busy ? 'Preparing preview…' : 'Review restore preview'}
+            {pending === 'review'
+              ? 'Preparing preview…'
+              : 'Review restore preview'}
           </Button>
         </>
       )}

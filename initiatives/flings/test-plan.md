@@ -757,3 +757,29 @@ verify that Check cannot submit again and Tab reaches Clear. Leave
 focus there for one response and activate Clear before another response
 arrives. The late response should leave focus on the chosen control
 and a cleared file should stay empty.
+
+## December 19 interrupted backup restore
+
+Run the [local D1 checks](https://github.com/knovak/siteprep/blob/b9d6e3cbade6d5ea24f22e82a457d4b8c4cde343/initiatives/flings/RECOVERY_TECHDOC.md#local-restart-and-migration-checks).
+The [interrupted restore](https://github.com/knovak/siteprep/blob/b9d6e3cbade6d5ea24f22e82a457d4b8c4cde343/initiatives/flings/notes/interrupted-restore-20261219.md) covers
+T1, T11 and T12. Force a late import failure, reopen the database and
+retry with each of two simulated organizers. After a successful retry,
+find the copy from the workspace alone. Check that a repeated confirmation
+cannot duplicate the copy before or after deletion. At the ten-minute
+deadline verify expiration, then review again and check cleanup.
+
+## December 19 keyboard checks for restore preview
+
+[The keyboard check](https://github.com/knovak/siteprep/blob/11c0a6da0e71514f7848e275ba81092b53d87afc/initiatives/flings/notes/preview-keyboard-20261219.md)
+found two focus losses on Flings Test version 23. From a checked file,
+press Enter on **Load organizer choices**. Check focus during and after
+loading, then press Tab to reach the first account selector. Choose
+**History only** for both names. Press Enter on **Review restore
+preview** and check focus again. Tab should reach **Proposed record
+additions**. Change one mapping to discard the preview, then clear the
+file without confirming a restore.
+
+On the browser test runner, hold each response and press Enter again.
+Check that only one request went out. During a later preview, press
+Shift+Tab to return to the last selector and check that it keeps focus
+when the response arrives.
