@@ -652,3 +652,15 @@ stay mounted. Each retained focus through two denials on Test version 26.
 The stale member tab exposed neither profile after switching, and history
 navigation kept the draft hidden. All 25 table checksums matched after
 cleanup. Phase 6 remains open for the rest of the hosted acceptance checks.
+
+## 2026-12-19 — Recover a backup without the original database
+
+[Two fictional backups](https://github.com/knovak/siteprep/blob/cf668de372cff61b225c8bc94b84176a29fb35ad/initiatives/flings/notes/empty-workspace-20261219.md)
+restored into empty local workspaces. Each copy survived deletion of the
+temporary gathering and another restart. Test 26 rejected an expired
+review. Test 27 kept focus on the export button, then moved focus to
+**Reload workspace** after an expired confirmation. The error stayed
+visible across a refresh interval and all 25 checked tables were unchanged.
+A successful local confirmation focused the restored gathering link.
+All 194 application tests passed. Phase 6 remains open for the other
+hosted and accessibility checks.

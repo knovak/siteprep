@@ -109,6 +109,13 @@ export default function OrganizerPage({ fling }: { fling?: string }) {
   const membersHeading = useRef<HTMLHeadingElement | null>(null);
   const reloadButton = useRef<HTMLButtonElement | null>(null);
   const errorAlert = useRef<HTMLDivElement | null>(null);
+  const focusReload = useRef(false);
+  useLayoutEffect(() => {
+    if (!focusReload.current) return;
+    focusReload.current = false;
+    if (!data && error && document.activeElement === document.body)
+      reloadButton.current?.focus();
+  }, [data, error]);
   // An action far down the page reports its failure at the top; bring that
   // report into view instead of leaving the page looking unchanged.
   useEffect(() => {
@@ -169,6 +176,10 @@ export default function OrganizerPage({ fling }: { fling?: string }) {
       };
       if (!r.ok) {
         if ([401, 403, 409].includes(r.status) && isCurrent()) {
+          // The focused action may disappear along with the private records.
+          focusReload.current = !!flingBody.current?.contains(
+            document.activeElement,
+          );
           setError(
             value.error ||
               'Access or the record changed. Reload this workspace.',
@@ -265,6 +276,9 @@ export default function OrganizerPage({ fling }: { fling?: string }) {
       if (
         fling &&
         document.visibilityState === 'visible' &&
+        // Leave the focused retry available while no records are displayed.
+        (flingBody.current ||
+          document.activeElement !== reloadButton.current) &&
         !refreshing.current
       )
         void refresh(true);

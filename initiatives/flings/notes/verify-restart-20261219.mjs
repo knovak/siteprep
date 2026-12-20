@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { mock } from 'node:test';
+import { isDeepStrictEqual } from 'node:util';
 import { digest } from '../work/app/lib/access.ts';
 import { seed } from '../work/app/lib/fixtures.ts';
 import { handle } from '../work/app/lib/http.ts';
@@ -581,12 +582,126 @@ async function repeatedRestore() {
   );
 }
 
+// Rehearse recovery without any original database or previous sign-in.
+// Only use fictional exports. Never print the records in assertion diffs.
+async function emptyWorkspaceRestore(file) {
+  const checked = checkRecoveryFile(file);
+  assert.ok(checked.valid, 'Invalid rehearsal backup');
+  const input = {
+    file,
+    organizer_mapping: file.records.organizers.map(({ id }) => ({
+      source: id,
+      target: null,
+    })),
+  };
+  const restorePath = (id) => id + '/organizer/recovery/restore';
+  const { source, ticket, expires } = await run('empty', async (s) => {
+    for (const name of migrations) await migrate(s, name);
+    const [a] = clients(s);
+    await a('native/open', {});
+    assert.equal((await a(workspace)).flings.length, 0);
+    // The recovery form lives inside an assigned gathering.
+    const { id } = await a(workspace, { title: 'Temporary workspace' }, 201);
+    const preview = await a(restorePath(id) + '-preview', input);
+    assert.equal(preview.plan.total, checked.summary.total);
+    return { source: id, ...preview.confirmation };
+  });
+  now = expires;
+  const path = restorePath(source);
+  const { id, records } = await run('empty', async (s) => {
+    const [a] = clients(s);
+    const { organizer } = await a(workspace);
+    const before = await snapshot(s);
+    const rejected = await a(
+      path,
+      { ...input, ticket, confirm_restore: true },
+      409,
+    );
+    assert.match(rejected.error, /expired/);
+    assert.ok(
+      isDeepStrictEqual(await snapshot(s), before),
+      'Expired restore wrote data',
+    );
+
+    const preview = await a(path + '-preview', input);
+    const { id } = await a(
+      path,
+      {
+        ...input,
+        ticket: preview.confirmation.ticket,
+        confirm_restore: true,
+      },
+      201,
+    );
+    assert.ok(id !== source && id !== file.fling_id);
+    const { title, revision } = (await a(source + '/organizer')).fling;
+    await a(source + '/organizer/recovery/delete', {
+      title,
+      revision,
+      confirm_delete: true,
+    });
+    const { file: copy } = await a(id + '/organizer/recovery/export', {
+      confirm_unencrypted: true,
+    });
+    assert.ok(
+      checkRecoveryFile(copy).valid,
+      'Recovered export failed validation',
+    );
+    assert.ok(
+      isDeepStrictEqual(copy.records.assignments, [{ fling: id, organizer }]),
+    );
+    // Only the importer has access. The import itself adds an audit entry.
+    for (const [table, count] of Object.entries(file.counts)) {
+      if (table === 'assignments' || table === 'organizers') continue;
+      assert.equal(
+        copy.counts[table],
+        count + (table === 'audit' ? 1 : 0),
+        table,
+      );
+    }
+    const current = await snapshot(s);
+    assert.equal(current.organizers.length, file.counts.organizers + 1);
+    assert.equal(current.codes.length + current.sessions.length, 0);
+    assert.ok(
+      current.message_batches.every(
+        (b) => b.imported_at != null && b.ciphertext === null,
+      ),
+    );
+    assert.ok(current.message_deliveries.every((d) => d.code === null));
+    return { id, records: copy.records };
+  });
+
+  await run('empty', async (s) => {
+    const [a] = clients(s);
+    const w = await a(workspace);
+    assert.ok(w.flings.length === 1 && w.flings[0].id === id);
+    const { file: reopened } = await a(id + '/organizer/recovery/export', {
+      confirm_unencrypted: true,
+    });
+    assert.ok(
+      isDeepStrictEqual(reopened.records, records),
+      'Restart changed recovered records',
+    );
+    assert.equal((await snapshot(s)).recovery_imports.length, 1);
+  });
+  console.log(
+    'PASS: empty workspace, expired review, fresh restore, temporary gathering removed, restart,',
+    checked.summary.total,
+    'input records',
+  );
+}
+
 try {
   await restartAndRestore();
   await migrationRollback();
   mock.method(Date, 'now', () => now);
   await interruptedRestore();
   await repeatedRestore();
+  await emptyWorkspaceRestore(
+    process.argv[2]
+      ? JSON.parse(await readFile(process.argv[2], 'utf8'))
+      : await exampleFile(),
+  );
 } finally {
   mock.restoreAll();
   await rm(root, { recursive: true, force: true });

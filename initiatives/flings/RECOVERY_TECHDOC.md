@@ -395,3 +395,51 @@ focus and request count after a repeated Enter. It checks the next Tab
 stop after each successful request and moves back to a selector while
 waiting for a later preview. Set `FLINGS_EVIDENCE` to a fresh output
 path when running it on a browser test runner.
+
+## Recovering into an empty workspace
+
+An organizer with no gatherings can create a temporary one to reach
+**Backup & deletion**. Check the saved JSON there and choose which accounts
+should have access. Review and confirm, then open the separate restored
+gathering. Check the contents and save a new export before removing the
+temporary gathering. The restored gathering has its own assignments and
+does not depend on the temporary one. Keep the original file.
+
+The fifth database in `notes/verify-restart-20261219.mjs` starts empty.
+It uses the 46-record example by default. To exercise a downloaded
+**fictional** export instead, supply its path as the only argument.
+
+```sh
+node --experimental-strip-types initiatives/flings/notes/verify-restart-20261219.mjs "/path/to/fictional.json"
+```
+
+The test uses a simulated organizer. It restarts at the confirmation
+deadline and compares all application tables after the rejection. A new
+review creates a copy with history-only mappings. After deleting the
+temporary gathering locally, it checks the copy's inventory and access
+and compares its exported records across a second restart. No file goes
+to the host. This checks application recovery from JSON. It cannot
+rehearse a managed database restore.
+
+## Keyboard access to export and confirmation
+
+The export button stays focusable while busy. The acknowledgement and
+repeat activation are disabled separately. Tab reaches the download link
+after preparation. Confirmation also stays focusable until the response
+replaces it. If it still holds focus then, a successful restore focuses
+**Open restored gathering**. An error that leaves the form mounted returns
+focus to **Review restore preview**. Moving to another control while
+waiting cancels the focus transfer.
+
+The browser checks in `test/recovery-export-browser.mjs` and
+`test/recovery-restore-browser.mjs` cover those success paths. The export
+check also holds an in-flight reply and repeats Enter. Set
+`FLINGS_EVIDENCE` to a different output path for each run to keep the
+original records.
+
+When a 401, 403 or 409 response clears the entire gathering, the form
+goes away. If the removed controls had focus, the organizer page focuses
+**Reload workspace** instead. The timed refresh leaves that focused
+button alone while no records are visible. An explicit reload still
+checks sign-in and access. After a rejected restore, select the file
+and review the organizer choices again.
