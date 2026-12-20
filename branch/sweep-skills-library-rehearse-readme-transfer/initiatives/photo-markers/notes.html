@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="siteprep-version-root" content="../../">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes — Photo markers</title>
+  <link rel="stylesheet" href="../../shared/site_base/site_base.css">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../shared_assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../shared_assets/icon-192.png">
+  <meta name="theme-color" content="#1e3a8a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="SitePrep">
+  <script defer src="../../shared/site_base/site_base.js" data-nav-current="initiatives"></script>
+</head>
+<body>
+  <header class="card">
+    <div class="card-header">
+      <p class="tag">Initiative Document</p>
+      <h1>Notes — Photo markers</h1>
+    </div>
+    <div class="card-content">
+      <p><a href="./index.html">Back to Photo markers</a></p>
+    </div>
+  </header>
+  <main class="card" aria-labelledby="doc-body">
+    <div class="card-header">
+      <h2 id="doc-body">Notes</h2>
+    </div>
+    <div class="card-content">
+<h2>Desktop Safari delivery — December 19, 2026</h2>
+<p>Safari 27.3 on macOS 27.3 (26C62) produced 14 verified JPEGs. These tests used the application from <code>0399cc57a16b17ccfabeca99119a9eb6d76040b3</code>. The locked build reproduced <code>build-inputs.json</code>. All 64 settings and batch tests passed. The <a href="https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/DELIVERY_TECHDOC.md">delivery guide</a> describes the automated tests. The <a href="decisions.html">decision</a> makes iPhone testing optional. No physical iOS tests ran.</p>
+<h3>Two local Safari checks</h3>
+<ol><li>Opened the loopback test in desktop Safari. It generated a 2000-pixel star at Brisbane midnight and a ZIP containing a 512-pixel donut at 12:34:56 UTC and a 512-pixel solid marker at Kathmandu midnight. Pillow 13.0.0 verified the bytes before the OS save dialog.</li><li>Loaded the editor and batch pages in separate Safari tabs and imported ten mixed-design records. Stopped the server and confirmed that the origin refused connections. Entered a title and time in the editor, pressed Return and saved a JPEG. Generated and downloaded the batch ZIP. The system network stayed on. After verifying the files, acknowledging the saved part reduced retained output from 6.95 MiB to zero and disabled all eleven batch download controls.</li></ol>
+<p>The 11 files from Downloads were 2000 × 2000 JPEGs. The single marker used December 19 at 15:45:12 in Los Angeles (−08:00). The batch cycled through donut, star and solid at 15:00:00 through 15:00:09 in Brisbane (+10:00). The first check of the downloaded JPEG used the October fixture date and correctly rejected the mismatch. The verifier now accepts each fixture&#39;s full expected timestamp. All saved images passed independent decoding, Software, three date and three offset tags, dimensions and SHA-256 checks. The ten named ZIP members also matched their manifest IDs and byte counts.</p>
+<p>The samples and results are under <code>work/pipeline/evidence/safari-20261219/</code>. <code>receipt.json</code> records the automated check and <code>downloads.json</code> records the downloaded files. The workflow keeps future runs in separate artifacts.</p>
+<h3>Unattended browser tests</h3>
+<p>The <a href="https://github.com/knovak/siteprep/actions/runs/50553562498">first Actions run</a> tested <code>545d1ed72587499bca7e7c60d945d84f7db59296</code>. Safari 27.2 on the hosted Mac (macOS 15.8.3, arm64) passed the three-image check. Chromium 143.0.7499.4 and WebKit 26.0 on Ubuntu produced 52 images in the core tests, 16 in the editor and 220 in the CSV tests. The retrieved samples passed a second independent verification with Pillow 13.0.0. All four jobs built the same application bytes as the local test. The separate delivery job records Google Chrome and WebKit timings and the full-size 100-row downloads.</p>
+<h3>Acceptance status</h3>
+<div class="table-scroll"><table><thead><tr><th>Tests</th><th>Evidence</th></tr></thead><tbody><tr><td>T1–T3</td><td>Earlier comparison and rendering tests stand. This run checks all three designs and three offset examples plus UTC.</td></tr><tr><td>T4–T7</td><td>Both Safari paths passed the tested single, CSV, ZIP and metadata cases.</td></tr><tr><td>T8</td><td>Releasing saved output worked. Process memory still needs measurement.</td></tr><tr><td>T9</td><td>Native Safari and keyboard submission passed. Full keyboard, zoom and real screen-reader journeys remain open.</td></tr><tr><td>T10</td><td>The prepared app worked after the origin stopped. OS networking stayed enabled.</td></tr><tr><td>T11–T12</td><td>No new performance or graduation claim. Phase 5 remains active.</td></tr></tbody></table></div>
+    </div>
+  </main>
+  <footer class="site-footer" data-version="sweep/skills-library/rehearse-readme-transfer" data-root="../../">
+    <script src="../../shared/site_footer/site_footer.js"></script>
+  </footer>
+</body>
+</html>
