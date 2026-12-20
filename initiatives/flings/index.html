@@ -70,13 +70,13 @@
           <li>Verify native ChatGPT organizer sign-in, hosted acceptance and simple backup recovery</li>
         </ul></dd>
         <dt>Done</dt>
-        <dd><ul><li>Organizers manage events, discussions, polls and payments. They can limit attendance, invite members in order, set deadlines and allow late replies.</li><li>A local backup restore preserved the invitation order, responses and deadline. Two local database restarts preserved the original and the separate copy. A failed upgrade rolled back and a clean retry succeeded.</li><li>All 191 application tests passed. One organizer signed in with ChatGPT. The local and hosted forms accepted two backups and rejected three bad edits. Both participation forms fit desktop and phone widths.</li></ul></dd>
+        <dd><ul><li>Organizers manage events, invitations, discussions, polls and payments. Keyboard focus follows an invitee when the organizer changes the order.</li><li>One organizer restored a 46-record fictional backup. The copy preserved the order, responses and payment history without granting access to imported organizers. After removal, all 25 checked tables matched their original counts and checksums.</li><li>All 191 application tests passed. Local restart and migration recovery passed, as did desktop and phone-width Chrome checks of the revised form.</li></ul></dd>
         <dt>Remaining work</dt>
-        <dd><p>Verify the revised layout on the host and invitation handling in Firefox. Hosted checks still include independent organizers, multiple memberships, link expiry and revocation, and signed-out discussion, poll and payment changes. Complete screen-reader and text zoom checks, hosted restart, migration and managed backup recovery before the pilot.</p></dd>
+        <dd><p>Verify a second organizer, multiple memberships, link expiry and revocation and signed-out discussion, poll and payment changes. Finish Firefox, screen-reader and text zoom checks, hosted restart, migration and managed backup recovery before the pilot.</p></dd>
         <dt>Optional later</dt>
         <dd><p>Direct email and SMS integrations, in-app drafting and encrypted exports remain deferred. Organizers can use the reviewed prompt in their own tool or send the messages manually.</p></dd>
       </dl>
-      <p class="meta">The last four rows are a written summary of this initiative's own documents, current as of the latest change (2026-12-19). Correct the document it summarises rather than the summary.</p>
+      <p class="meta">The last four rows are a written summary of this initiative's own documents, current as of the latest change (2026-12-20). Correct the document it summarises rather than the summary.</p>
     </div>
   </main>
   <main class="card" aria-labelledby="initiative-deployments">
@@ -86,14 +86,14 @@
     <div class="card-content">
       <p><strong>ChatGPT Site</strong></p>
       <ul>
-        <li>Test — <a href="https://flings-test.ken-novak.chatgpt.site">https://flings-test.ken-novak.chatgpt.site</a> <em>(public, version 21, deployed 2026-11-11)</em></li>
+        <li>Test — <a href="https://flings-test.ken-novak.chatgpt.site">https://flings-test.ken-novak.chatgpt.site</a> <em>(public, version 22, deployed 2026-12-19)</em></li>
         <li>Production — <em>not released yet</em></li>
       </ul>
       <ul class="currency">
-        <li><strong>Test</strong> <span class="verdict verdict-differs">differs from main</span> — content is not main&#39;s, and the recorded commit cannot place it</li>
+        <li><strong>Test</strong> <span class="verdict verdict-current">current with main</span> — matches main</li>
         <li><strong>Production</strong> <span class="verdict verdict-none">not deployed</span> — not released yet</li>
       </ul>
-      <p class="deployment-status">on test, never released</p>
+      <p class="deployment-status">main is on test, never released · on test, never released</p>
     </div>
   </main>
   <main class="card" aria-labelledby="initiative-documents">
