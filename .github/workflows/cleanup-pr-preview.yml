@@ -11,6 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     # Only run for branch deletions, not tag deletions
     if: github.event.ref_type == 'branch'
+    # Share the deploy job's queue. Each deletion has its own preview to remove.
+    concurrency:
+      group: gh-pages-writers
+      queue: max
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
