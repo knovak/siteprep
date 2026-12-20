@@ -21,7 +21,9 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Playwright 1.57 supports installing Chromium on 24.04. A cache miss
+    # on ubuntu-latest (26.04) fails before the site can build.
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4

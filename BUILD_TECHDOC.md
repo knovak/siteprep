@@ -64,6 +64,10 @@ coordinates; using the unadjusted point taps below the route. The tests still
 use real mouse/touch input and assert selection, deselection, highlight and
 the cumulative travel time.
 
+The Pages build uses Ubuntu 24.04. The locked Playwright 1.57 installer
+cannot provision Chromium on Ubuntu 26.04 after a browser cache miss.
+Revisit the runner when upgrading Playwright. This only affects the build job.
+
 ## Festival Calendar
 
 After copying decks, the build validates the Festival Calendar CSV, joins
