@@ -71,9 +71,9 @@ anything under `initiatives/`.
 The [local tests](test-plan.html) cover R1 archive checks, catalog examples
 and R2 recovery. The examples include HTML to display as text and expected
 link destinations for desktop and phone. Keep synthetic releases out of
-the public catalog. Before transferring the README, rehearse its batch,
-import and undo instructions with synthetic bookmarks in a separate
-working folder. Preserve the tested pilot until the transfer.
+the public catalog. The README rehearsal verified two batches, repeated
+imports and selective removal against Bookmark Sorter. Carry the tested
+steps into the guide during integration. Preserve the pilot until then.
 
 Rebuild and retest the exact candidate from the final source commit. Rehearse
 R1–R2 locally. Setting up `knovak/skills` and publication credentials needs

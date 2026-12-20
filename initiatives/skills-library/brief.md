@@ -9,17 +9,16 @@
 ChatGPT and Claude passed six bookmark cases each on the web.
 Gemini rejected the Node.js helper during upload.
 
-Two builds reproduced the pilot ZIP. Ten damaged copies failed before
-extraction. Local retries recovered from four interruptions and stopped
-on five conflicts. The catalog examples check two selected versions,
-HTML shown as text and eight bookmark README destinations.
+Offline tests reproduced the ZIP, recovered interrupted updates and
+checked catalog examples. Bookmark Sorter merged two batches twice
+without duplicates. Removing only the new tags restored all six original
+records, including the existing technology tag.
 
 ## Remaining work
 
-Rehearse the batch, import and undo steps before transferring the
-bookmark guide. The separate integration PR will add an empty catalog
-and check navigation on desktop and phone. Rebuild and retest the
-final ZIP under its original name before publication.
+Transfer the bookmark guide, add an empty catalog and check navigation
+on desktop and phone. Rebuild and retest the final ZIP under its
+original name before publication.
 
 ## Optional later
 

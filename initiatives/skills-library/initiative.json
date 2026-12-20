@@ -15,17 +15,18 @@
       "blocked_by": "cost:user authorization of the model/service and per-run spending ceiling before any paid skill evaluations; no paid evaluation is authorized by the sweep"
     },
     {
-      "id": "rehearse-readme-transfer",
-      "title": "Rehearse the original bookmark README’s batch, import and undo steps with synthetic data before the separate integration PR",
-      "state": "actionable",
-      "value": "medium",
-      "effort": "medium",
-      "advances_stage": false
+      "id": "integrate-catalog",
+      "title": "Transfer the bookmark skill and add the empty Skills catalog in a separate integration PR",
+      "state": "blocked",
+      "value": "high",
+      "effort": "large",
+      "advances_stage": false,
+      "blocked_by": "permission:authorize a separate integration PR covering the canonical skill, catalog, build, navigation and tests outside sweep scope. No publication or paid evaluation is included."
     }
   ],
   "brief": {
-    "generated_at": "2026-12-20T05:49:34Z",
-    "commit": "d677b7270d1be0518501d5f9bfc73bab5201a1b7",
-    "digest": "29ec5427bf138ee0de28a1a314fcb6791477cd9b"
+    "generated_at": "2026-12-20T06:10:39Z",
+    "commit": "3bcef6cdb3755827d5786285328f76a4e7215878",
+    "digest": "dae74b89b8f93bf9e61248d3fd2921f9543e2871"
   }
 }
