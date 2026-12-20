@@ -1,7 +1,7 @@
 {
   "title": "Skills Library",
   "summary": "Help people preview, download, test and adapt a skill in their preferred assistant. Start with one portable bookmark example.",
-  "stage": "planned",
+  "stage": "building",
   "value": "high",
   "outputs": [],
   "todo": [
@@ -15,21 +15,12 @@
       "blocked_by": "cost:user authorization of the model/service and per-run spending ceiling before any paid skill evaluations; no paid evaluation is authorized by the sweep"
     },
     {
-      "id": "prepare-portable-pilot",
-      "title": "Prepare a standalone tag-bookmarks ZIP in the initiative and verify the offline example with checks P1–P3",
+      "id": "test-chatgpt",
+      "title": "Test the temporary skill in ChatGPT web and verify cleanup (P4a)",
       "state": "actionable",
       "value": "high",
       "effort": "medium",
-      "advances_stage": true
-    },
-    {
-      "id": "test-chatgpt",
-      "title": "Test the temporary skill in ChatGPT web and verify cleanup (P4a)",
-      "state": "blocked",
-      "value": "high",
-      "effort": "medium",
-      "advances_stage": false,
-      "blocked_by": "todo:prepare-portable-pilot"
+      "advances_stage": false
     },
     {
       "id": "test-claude",
@@ -49,5 +40,10 @@
       "advances_stage": false,
       "blocked_by": "todo:test-claude"
     }
-  ]
+  ],
+  "brief": {
+    "generated_at": "2026-12-19T23:52:20Z",
+    "commit": "c64e6e0a7453a8cb2ccfee4bde9157f8fe5a8659",
+    "digest": "ee6f57a2e33ff5fac9de13780bfa8224f19306c6"
+  }
 }
