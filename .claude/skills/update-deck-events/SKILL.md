@@ -68,6 +68,24 @@ passing over it.
 The place is the section's own subject: its `<h1>`, the Basic Info topic, and the
 map's marker names. A section covering two towns is searched for both.
 
+### Check the Festival Calendar for each stay
+
+Apply [Destination festivals](../../../AGENTS.md#destination-festivals) when
+creating or refreshing a page. Read `decks/festival-calendar/data/festivals.csv`
+through the [trip lookup](../../../FESTIVAL_CALENDAR_TECHDOC.md#destination-lookups).
+For example, run `python3 scripts/festival_calendar.py --trip Tunisia 2027-07-30 2027-08-05`.
+Review both the dated and uncertain results for the places the page covers.
+Verify each against the linked source and reconcile it in step 5. Include
+all matching festivals, even at venues with a summary calendar. Respect
+rejected events and venues. Keep catalog IDs separate from trip item numbers.
+
+For festivals only, extend each search window by **10 days on either side**,
+including both endpoints. Include a run already underway if at least one
+festival day overlaps. Mark events outside the stay. For a likely overlap
+based on usual timing alone, describe the season and label dates pending.
+On filtered lists, use `data-event-dates` only for known occurrences.
+Keep other events and venue counts within the original stay.
+
 ## 3. Check the listed venues
 
 [`venues.json`](venues.json) groups venues into areas. A page is in an area when
@@ -91,8 +109,7 @@ name, so their events are included even when the page is already full:
 3. **Five or fewer:** each event is a found event, and goes through step 5 like
    one from the general search.
 4. **More than five:** the venue gets **one** calendar item for that window, and
-   none of its events is added on its own - by this step or by the general
-   search.
+   only qualifying festivals are also listed individually.
 
 A calendar item names the venue and the window in its label, says that more
 than five events fall within the dates, may name up to three of the largest in
@@ -105,7 +122,7 @@ calendar supports it - with the address and a Google Maps link:
 
 It is a numbered item like any other: promote and reject work on it, and its
 number is permanent. Once a page has a calendar item for a venue and window,
-it stands for all of that venue's events in that window on later runs, even if
+it covers that venue's non-festival events on later runs, even if
 the count later falls to five or fewer. Events at the venue that were already
 on the page as their own items stay where they are; removing them is the user's
 `reject`.
@@ -150,10 +167,10 @@ under `--dry-run`.
 
 ## 4. Search
 
-For each page and window, look for festivals, fairs, religious and civic
-celebrations, markets, concerts, theater, dance, film programs, and sporting
-events open to visitors. Search the sources a local would use, not just the
-first aggregator:
+Search for festivals throughout the extended window above. For each stay,
+look for fairs, religious and civic celebrations, markets, concerts, theater,
+dance, film programs and sporting events open to visitors. Search the sources
+a local would use, even when the Festival Calendar has no matches.
 
 | Source | Query shape |
 |---|---|
@@ -166,10 +183,9 @@ first aggregator:
 
 Rules for what may leave the search and reach the page:
 
-- **A source must give a date inside the window.** No date, no item. An event
-  that is expected but whose program is unpublished belongs in the report, not
-  on the page - unless the page already has a "check this calendar" entry, in
-  which case confirm the link still resolves.
+- **Other events require a sourced date during the stay.** Report events with
+  unpublished dates separately. If a "check this calendar" item already exists
+  on the page, confirm the link still resolves.
 - **Prefer the organizer or venue** over an aggregator, and link what you used.
 - **Never invent** a date, an address, a price, or a URL. A detail that is not in
   a source is left out.
@@ -249,8 +265,7 @@ Keep a run proportionate: roughly eight new items per page from the general
 search is a full pass. When the search turns up more, add the largest, the free,
 and the ones unique to that place, and list the remainder in the report for the
 user to ask for. Events from the listed venues in step 3 do not count toward
-the eight and are never trimmed; the five-event rule there keeps each venue to
-a few lines.
+the eight. Include every qualifying festival regardless of the count.
 
 ## 7. Report
 

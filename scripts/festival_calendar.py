@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Validate Festival Calendar sources, build the deck's JSON, or plan a refresh."""
+"""Validate the Festival Calendar, build its JSON, find trip candidates or plan a refresh."""
 
 import argparse
 import csv
 import json
 import re
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
@@ -157,15 +157,43 @@ def plan(calendar, as_of):
     return result
 
 
+def trip_candidates(calendar, country, arrival, departure):
+    """Keep the whole country for local spellings, regional festivals and side trips."""
+    require(arrival <= departure, "departure precedes arrival")
+    first, last = arrival - timedelta(days=10), departure + timedelta(days=10)
+    months = months_from(first, month_number(last) - month_number(first) + 1)
+    rows = [r for r in calendar["festivals"] if r["country"].casefold() == country.casefold()]
+    result = {"countryListed": bool(rows), "from": first.isoformat(), "through": last.isoformat(),
+              "outsideCalendar": [m for m in months if m not in calendar["months"]],
+              "dated": [], "verifyTiming": []}
+    for row in rows:
+        if not row["start"]:
+            if any(month in months for month in row["months"]):
+                result["verifyTiming"].append(row)
+        elif row["start"] <= result["through"] and row["end"] >= result["from"]:
+            # Only the outer bounds of split runs are machine-readable.
+            span = (iso_date(row["end"]) - iso_date(row["start"])).days + 1
+            key = "dated" if row["status"] == "Published" and row["days"] == span else "verifyTiming"
+            result[key].append(row)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--output", type=Path, help="write the validated JSON to FILE", metavar="FILE")
     mode.add_argument("--plan", nargs="?", const="today", metavar="YYYY-MM-DD",
                       help="print refresh priorities for a date (default today in Los Angeles)")
+    mode.add_argument("--trip", nargs=3, metavar=("COUNTRY", "ARRIVAL", "DEPARTURE"),
+                      help="find festival candidates within 10 days of a stay (YYYY-MM-DD)")
     args = parser.parse_args()
     try:
         calendar = read_calendar()
+        if args.trip:
+            country, arrival, departure = args.trip
+            matches = trip_candidates(calendar, country, iso_date(arrival), iso_date(departure))
+            print(json.dumps(matches, ensure_ascii=False, indent=2))
+            return
         if args.plan:
             day = (datetime.now(ZoneInfo("America/Los_Angeles")).date()
                    if args.plan == "today" else iso_date(args.plan))

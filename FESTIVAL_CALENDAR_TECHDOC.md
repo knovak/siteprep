@@ -48,6 +48,27 @@ Checked value records the survey date. No second verification is implied.
 | ID | Stable catalog key such as F0001. Over 900 entries share this table, so it uses catalog IDs instead of three-digit trip list numbers. Format nextId with at least four digits, prefix F, increment nextId and never reuse retired IDs. |
 | Checked | ISO date the evidence was reviewed. Keep this unchanged on untouched rows. |
 
+## Destination lookups
+
+Use `python3 scripts/festival_calendar.py --trip Peru 2027-06-03 2027-06-14`
+for each stay when writing or refreshing a destination page. Use the CSV
+country or territory spelling and local arrival and departure dates.
+The lookup reads the calendar without modifying it. It includes the 10 days
+before and after the stay, inclusive. It returns country-wide candidates
+so alternate spellings and stops beyond the main city are visible.
+
+- `dated` contains published continuous runs overlapping the extended dates.
+- `verifyTiming` contains provisional ranges, split runs whose outer dates
+  overlap, and estimates sharing a month with the extended dates. Check the
+  source for gaps, the correct edition and any confirmed performance dates.
+- `outsideCalendar` lists months beyond the current calendar. Search local
+  sources for these months. If `countryListed` is false, check spelling and
+  continue with local research for places with no catalog coverage.
+
+Use [Destination festivals](AGENTS.md#destination-festivals) to select the
+local entries and write them into Events. Calendar updates do not rewrite
+destination pages. Reconcile the listings at the next Events refresh.
+
 ## Monthly maintenance
 
 Run `python3 scripts/festival_calendar.py --plan` against the existing data

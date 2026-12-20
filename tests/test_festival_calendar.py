@@ -54,6 +54,40 @@ class FestivalCalendarTest(unittest.TestCase):
         self.assertIsNone(b["days"])
         self.assertEqual(b["lat"], 0)
 
+    def test_trip_includes_both_tenth_days_and_festivals_already_underway(self):
+        data = self.compile(self.row)
+        for day, expected in [("2027-12-18", 0), ("2027-12-19", 1), ("2028-01-01", 1),
+                              ("2028-01-13", 1), ("2028-01-14", 0)]:
+            with self.subTest(day=day):
+                visit = date.fromisoformat(day)
+                result = calendar.trip_candidates(data, "test country", visit, visit)
+                self.assertEqual(len(result["dated"]), expected)
+                self.assertEqual(result["verifyTiming"], [])
+        with self.assertRaisesRegex(ValueError, "departure"):
+            calendar.trip_candidates(data, "Test Country", date(2028, 1, 2), date(2028, 1, 1))
+
+    def test_trip_outside_catalog_coverage(self):
+        data = self.compile(self.row)
+        result = calendar.trip_candidates(data, "Unlisted", date(2027, 12, 20), date(2027, 12, 29))
+        self.assertFalse(result["countryListed"])
+        self.assertEqual(result["dated"], [])
+        self.assertEqual(result["verifyTiming"], [])
+
+    def test_trip_separates_possible_matches_and_uncovered_months(self):
+        estimate = dict(self.row, status="Usual timing", start="", end="", days="",
+                        months="2027-12", timing="Dec")
+        provisional = dict(self.row, id="F0002", name="Film week", status="Provisional")
+        split = dict(self.row, id="F0003", name="Concerts", timing="29 Dec & 3 Jan",
+                     days="2", note="Separate concerts.")
+        data = self.compile(estimate, provisional, split,
+                            dict(estimate, id="F0004", months="2028-02", timing="Feb"))
+        data["festivals"].append(dict(data["festivals"][0], country="Elsewhere"))
+        result = calendar.trip_candidates(data, "Test Country", date(2027, 12, 1), date(2027, 12, 27))
+        self.assertTrue(result["countryListed"])
+        self.assertEqual(result["outsideCalendar"], ["2027-11"])
+        self.assertEqual(result["dated"], [])
+        self.assertEqual([r["id"] for r in result["verifyTiming"]], ["F0001", "F0002", "F0003"])
+
     def test_invalid_rows_and_missing_places(self):
         for change in ({"days": "5"}, {"end": "2028-02-30"}, {"months": "2028-01"},
                        {"city": "Missing City"}, {"status": "Usual timing"}, {"id": "F0010"},
