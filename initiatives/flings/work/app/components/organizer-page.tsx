@@ -9,6 +9,7 @@ import {
   useState,
 } from 'react';
 import { Button } from '@/components/ui/button';
+import MemberLinks from './member-links';
 import AudiencePanel from './audience-panel';
 import CoordinationPanel from './coordination-panel';
 import GatheringEditor from './gathering-editor';
@@ -101,6 +102,7 @@ export default function OrganizerPage({ fling }: { fling?: string }) {
     [confirmation, setConfirmation] = useState(false);
   const [profileName, setProfileName] = useState('');
   const [newOrganizer, setNewOrganizer] = useState('');
+  const [reviewEpoch, setReviewEpoch] = useState(0);
   const [memberDraft, setMemberDraft] = useState<Member | null>(null);
   const memberEditor = useRef<HTMLFormElement | null>(null);
   const memberSection = useRef<HTMLElement | null>(null);
@@ -271,7 +273,7 @@ export default function OrganizerPage({ fling }: { fling?: string }) {
       window.clearInterval(timer);
       window.removeEventListener('focus', recheck);
     };
-  }, [refresh]);
+  }, [fling, refresh]);
   async function act(action: () => Promise<void>) {
     setBusy(true);
     setError('');
@@ -606,6 +608,20 @@ export default function OrganizerPage({ fling }: { fling?: string }) {
                       >
                         Edit profile for {m.name}
                       </Button>
+                      <MemberLinks
+                        key={JSON.stringify([
+                          data.organizer,
+                          fling,
+                          m.id,
+                          data.fling.state,
+                        ])}
+                        fling={fling!}
+                        member={m.id}
+                        name={m.name}
+                        closed={data.fling.state === 'closed'}
+                        request={request}
+                        resetReview={() => setReviewEpoch((epoch) => epoch + 1)}
+                      />
                     </div>
                     {memberDraft?.id === m.id && (
                       <form
@@ -959,6 +975,8 @@ export default function OrganizerPage({ fling }: { fling?: string }) {
             />
             <AudiencePanel
               key={
+                reviewEpoch +
+                ':' +
                 data.fling.revision +
                 ':' +
                 data.members.map((m) => m.id + ':' + m.revision).join(',')
