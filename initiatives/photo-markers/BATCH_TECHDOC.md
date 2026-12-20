@@ -57,6 +57,11 @@ other retries. The UI tracks each skipped row by its object in the frozen run.
 A new run makes new objects even when it reuses the same record numbers.
 Retry controls are disabled during processing.
 
+Activating an invalid row moves focus to Field to change. Its accessible
+description includes the record number and source-line error. The error
+appears once in the detail panel. Recomputing the list while someone edits
+a value leaves focus in place.
+
 Keyboard focus follows Generate, Resume or Package to Cancel, then returns
 to Resume when Cancel disappears. Download keeps the same button in place.
 Release moves focus to the updated availability after all redraws finish.
@@ -101,7 +106,9 @@ Acknowledgement records only the user's report. Releasing a part revokes both
 its URL and its included individual URLs; released rows cannot be downloaded
 or repackaged from this page. Status, hashes, size, settings and part assignment
 remain in the final report. An excluded/ungenerated row is never relabeled as
-a successfully saved or discarded binary.
+a successfully saved or discarded binary. Releasing the last file replaces
+the download prompt with instructions for queued rows, retries or the final
+report. Discard all leaves earlier save acknowledgements intact.
 
 Each immutable part manifest contains run ID, timestamp, part number and only
 that part's verified filenames/settings/time/hashes. Later retries produce new

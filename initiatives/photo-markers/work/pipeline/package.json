@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test test/settings.test.mjs test/batch.test.mjs",
+    "test": "node --test test/settings.test.mjs test/batch.test.mjs test/process-memory.test.mjs",
     "test:browser": "node test/browser.mjs",
     "test:editor": "node test/editor-browser.mjs",
     "test:batch": "node test/batch-browser.mjs",

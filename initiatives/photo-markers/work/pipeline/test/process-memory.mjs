@@ -1,0 +1,58 @@
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+
+const run = promisify(execFile);
+const intervalMs = 250;
+
+// Playwright starts one detached browser at a time. The ps subprocess
+// inherits Node's group, so it cannot be mistaken for the browser.
+export function browserRss(table, parent) {
+  const rows = table.trim().split('\n').map(line => line.trim().split(/\s+/).map(Number));
+  const roots = rows.filter(([pid, ppid, group]) => ppid === parent && pid === group);
+  if (roots.length !== 1) throw Error(`Expected one browser process tree, found ${roots.length}`);
+  const queue = [roots[0]];
+  let rssKiB = 0;
+  for (const [pid, , , rss] of queue) {
+    rssKiB += rss;
+    queue.push(...rows.filter(([, ppid]) => ppid === pid));
+  }
+  if (!Number.isSafeInteger(rssKiB) || rssKiB <= 0) throw Error('Invalid browser RSS');
+  return { processes: queue.length, rssKiB };
+}
+
+async function readMemory() {
+  const {stdout} = await run('ps', ['-e', '-o', 'pid=,ppid=,pgid=,rss='], {timeout: 5000});
+  return browserRss(stdout, process.pid);
+}
+
+export function monitorMemory(read = readMemory) {
+  const report = { intervalMs, samples: [], peak: null };
+  const start = performance.now();
+  let pending;
+  async function sample(checkpoint) {
+    try {
+      const entry = { checkpoint, elapsedMs: Math.round(performance.now() - start), ...await read() };
+      report.samples.push(entry);
+      if (!report.peak || entry.rssKiB > report.peak.rssKiB) report.peak = entry;
+    } catch (error) {
+      report.error = error.message;
+    }
+  }
+  // Never overlap two process listings or leave an active timer on failure.
+  const timer = setInterval(() => {
+    if (!pending && !report.error) pending = sample().finally(() => { pending = null; });
+  }, intervalMs);
+  return {
+    report,
+    async mark(checkpoint) {
+      if (pending) await pending;
+      pending = sample(checkpoint).finally(() => { pending = null; });
+      await pending;
+      if (report.error) throw Error(report.error);
+    },
+    async stop() {
+      clearInterval(timer);
+      await pending;
+    },
+  };
+}

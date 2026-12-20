@@ -12,7 +12,15 @@ export class BatchRun {
   }
   get retained(){return this.rows.reduce((n,r)=>n+(r.bytes?.byteLength||0)+(r.url?r.size:0),0)+this.parts.reduce((n,p)=>n+(p.bytes?.byteLength||0)+(p.url?p.size:0),0);}
   record(extra=0){const amount=this.retained+extra; if(amount>this.budget) throw Error('Output budget exceeded. Save or discard retained files.');this.peak=Math.max(this.peak,amount);}
-  notify(){this.onChange(this);}
+  notify(){
+    if (!this.active && !this.retained && this.rows.some(row => row.status === 'verified')) {
+      const next = this.rows.some(row => row.status === 'queued') ? 'Resume to generate the remaining records.'
+        : this.rows.some(row => ['failed','cancelled'].includes(row.status)) ? 'Retry selected records with their frozen settings.'
+        : 'The final report is still available.';
+      this.message = 'No JPEGs or ZIPs remain in this tab. ' + next;
+    }
+    this.onChange(this);
+  }
   start(source,shared,fonts,now=Date.now()) {
     if(this.active || this.retained) throw Error('Save or discard previous output before starting a new run. Its frozen report remains available.');
     const captured=captureRun({now});
@@ -118,7 +126,7 @@ export class BatchRun {
     if(row.url) URL.revokeObjectURL(row.url);delete row.url;delete row.bytes;row.availability=reason;this.notify();
   }
   releasePart(number,reason) {
-    const part=this.parts.find(p=>p.number===number);if(!part)return;
+    const part=this.parts.find(p=>p.number===number);if(!part?.bytes)return;
     if(part.url)URL.revokeObjectURL(part.url);delete part.url;delete part.bytes;part.availability=reason;
     for(const id of part.rows)this.releaseRow(id,reason);this.notify();
   }

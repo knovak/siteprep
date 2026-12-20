@@ -74,6 +74,8 @@ test('50 MiB budget reserves ZIP headers/copies, splits early and releases only 
   b.releasePart(first.number,'user reported saving');assert(!first.bytes);assert.equal(first.availability,'user reported saving');assert.throws(()=>b.downloadURL(first,'application/zip'),/released/);
   assert.equal(JSON.stringify(first.manifest),original);await b.process();assert(b.peak<=limits.retained);b.discardAll();assert.equal(b.retained,0);
   assert(!JSON.stringify(b.report()).includes('"bytes"'));
+  assert.match(b.message,/Resume to generate/);
+  assert.equal(first.availability,'user reported saving');
 });
 test('oversize JPEG offered individually; impossible outputs fail without a pause loop',async()=>{
   const p=new FakePipeline();p.size=1000;const b=new BatchRun(p,{partTarget:900,reserve:()=>30*1024*1024});b.start(source(1),shared,['noto-bold'],now);await b.process();assert.equal(b.parts.length,0);assert.equal(b.rows[0].status,'verified');
@@ -85,4 +87,31 @@ test('cancel ignores late result, preserves verified files and retries only sele
   b.start(source(),shared,['noto-bold'],now);const running=b.process();while(!release)await new Promise(r=>setTimeout(r,1));b.cancel();await release();await running;
   assert.equal(b.rows[0].status,'verified');assert.equal(b.rows[1].status,'cancelled');assert(!b.rows[1].bytes);assert.equal(b.rows[2].status,'cancelled');
   p.export=real;await b.process(['0002']);assert.equal(b.rows[1].status,'verified');assert.equal(b.rows[2].status,'cancelled');
+});
+
+test('only the final release clears the download prompt and keeps the report',async()=>{
+  const b=new BatchRun(new FakePipeline(),{partTarget:1500});
+  b.start(source(2),shared,['noto-bold'],now);
+  await b.process();
+  b.releasePart(1,'user reported saving');
+  assert.match(b.message,/Download each part/);
+  b.discardAll();
+  const report=b.report();
+  assert.equal(report.retainedBytes,0);
+  assert.match(report.message,/No JPEGs or ZIPs remain.*final report/);
+  assert.deepEqual(report.parts.map(p=>p.availability),['user reported saving','discarded']);
+  assert.deepEqual(report.rows.map(r=>r.availability),['user reported saving','discarded']);
+});
+
+test('a failed record stays retryable after discarding the successful export',async()=>{
+  const p=new FakePipeline(),b=new BatchRun(p);
+  p.fail.add('0002');
+  b.start(source(2),shared,['noto-bold'],now);
+  await b.process();
+  b.discardAll();
+  assert.match(b.message,/No JPEGs or ZIPs remain.*Retry selected/);
+  p.fail.clear();
+  await b.process(['0002']);
+  assert.deepEqual(b.rows.map(r=>r.availability),['discarded','available']);
+  assert.match(b.message,/Download each part/);
 });

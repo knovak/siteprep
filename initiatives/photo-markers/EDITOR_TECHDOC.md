@@ -60,7 +60,10 @@ and previous results stay available.
 
 Keyboard focus follows Generate or Retry to Cancel and, on success, to
 Download JPEG. If the user moves to another field while rendering, a
-successful export leaves focus there.
+successful export leaves focus there. Discarding a result removes the
+download prompt and returns focus to Generate. Discarding an older result
+during a new attempt keeps the progress message and focuses Cancel. After
+an interrupted attempt, it keeps the frozen timestamp and focuses Retry.
 Cancel terminates the worker; retry restores it from retained
 assets and the frozen job. Status and controls stay available while encoding.
 
