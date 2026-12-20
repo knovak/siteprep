@@ -46,6 +46,7 @@ window.pipelineProbe = {
         geometry: result.geometry,
         layout: result.layout,
       });
+      check((await p.tail) === undefined, "Idle queue has released the worker result");
       output[id] = result.bytes;
       return result;
     }

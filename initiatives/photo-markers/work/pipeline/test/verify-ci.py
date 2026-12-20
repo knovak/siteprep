@@ -9,7 +9,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parent.parent
 # Expected number of independently decoded JPEGs per engine, including
 # repeated exports. A desktop run must never include archived Safari data.
-COUNTS = {'browser': 26, 'editor': 8, 'batch': 110, 'delivery': 147}
+COUNTS = {'browser': 26, 'editor': 8, 'batch': 110, 'delivery': 187}
 
 
 def check_parts(folder, engine):

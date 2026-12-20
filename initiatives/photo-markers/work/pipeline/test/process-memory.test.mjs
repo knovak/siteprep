@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { browserRss, monitorMemory, trackOutputUrls } from './process-memory.mjs';
+import { browserRss, monitorMemory, trackOutputUrls, watchExportBuffers } from './process-memory.mjs';
 
 test('sum one browser tree, excluding the driver, ps and other sessions', () => {
   const table = `
@@ -61,4 +61,20 @@ test('count live output URLs individually and leave auxiliary downloads alone', 
   assert.deepEqual(scope.deliveryOutputs(), { jpegs: 0, zips: 0, bytes: 0 });
   scope.URL.revokeObjectURL(report);
   assert.deepEqual(revoked, [zip, first, first, second, report]);
+});
+
+test('observe export buffers without counting drafts, progress or errors', () => {
+  const scope = { Worker: class extends EventTarget {} };
+  watchExportBuffers(scope);
+  const worker = new scope.Worker();
+  const send = data => worker.dispatchEvent(new MessageEvent('message', { data }));
+  send({ type: 'progress' });
+  send({ type: 'error' });
+  send({ result: { image: { data: new Uint8ClampedArray(4) } } });
+  assert.deepEqual(scope.deliveryBuffers(), { received: 0, jpegBytes: 0, previewBytes: 0 });
+  for (const length of [7, 8]) {
+    send({ result: { bytes: new Uint8Array(length), preview: { data: new Uint8ClampedArray(4) } } });
+  }
+  // New weak references stay valid until the current job ends.
+  assert.deepEqual(scope.deliveryBuffers(), { received: 2, jpegBytes: 15, previewBytes: 8 });
 });

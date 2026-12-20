@@ -75,6 +75,12 @@ lightweight report. Only the existing verified pipeline can make a row
 successful. Progress/cancel preserve completed files. Worker cancellation and
 generation tokens reject late completions, including interrupted packaging.
 
+The serial queue in `client.mjs` returns the worker result or error to
+the caller. Its internal promise resolves to `undefined` in both cases.
+Keeping the result there would retain the last JPEG and its preview even
+after the batch released its own copies. The queue test checks this after
+discard and after a failure followed by a successful task.
+
 The 50 MiB compressed-output budget counts each owned JPEG byte array and its
 download Blob, each ZIP array and its Blob, plus admission reservations. URLs
 are created with successful admission so an accepted result has a retrievable

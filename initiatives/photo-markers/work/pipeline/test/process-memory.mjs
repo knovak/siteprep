@@ -83,3 +83,31 @@ export function trackOutputUrls(scope = globalThis) {
     return result;
   };
 }
+
+// Observe only the transferred buffers in successful export replies. The test
+// never keeps the result itself or forces a collection. A surviving buffer
+// might merely be waiting for the browser's next garbage collection.
+export function watchExportBuffers(scope = globalThis) {
+  const exports = [];
+  scope.Worker = class extends scope.Worker {
+    constructor(...args) {
+      super(...args);
+      this.addEventListener('message', ({ data }) => {
+        const { bytes, preview } = data.result ?? {};
+        if (!bytes || !preview) return;
+        exports.push({
+          jpeg: new WeakRef(bytes.buffer),
+          preview: new WeakRef(preview.data.buffer),
+        });
+      });
+    }
+  };
+  scope.deliveryBuffers = () => {
+    let jpegBytes = 0, previewBytes = 0;
+    for (const entry of exports) {
+      jpegBytes += entry.jpeg.deref()?.byteLength ?? 0;
+      previewBytes += entry.preview.deref()?.byteLength ?? 0;
+    }
+    return { received: exports.length, jpegBytes, previewBytes };
+  };
+}

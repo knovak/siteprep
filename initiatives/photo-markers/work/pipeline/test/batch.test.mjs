@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {unzipSync,strFromU8} from 'fflate';
 import {parseCSV,reviewRows,effectiveInput,limits} from '../csv.mjs';
 import {BatchRun} from '../batch.mjs';
+import {ExportPipeline} from '../client.mjs';
 import {trackOutputUrls} from './process-memory.mjs';
 import {captureRun,defaults,resolveSettings} from '../settings.mjs';
 const now='2026-10-21T14:00:01Z',shared={...defaults,timezone:'Australia/Brisbane'};
@@ -132,4 +133,39 @@ test('repeated batch discard revokes actual object URLs independently of the run
     assert.equal(batch.report().retainedBytes, 0);
     assert.deepEqual(scope.deliveryOutputs(), { jpegs: 0, zips: 0, bytes: 0 });
   }
+});
+
+test('discard leaves no JPEG or preview in the idle export queue', async () => {
+  const pipeline = new ExportPipeline();
+  // Substitute only the worker. Exercise the real queue and batch ownership.
+  pipeline.ready = async () => {};
+  pipeline.send = async () => {
+    const bytes = new Uint8Array([1, 2, 3]);
+    return { bytes, sha256: hash(bytes), preview: { data: new Uint8ClampedArray(4) } };
+  };
+  const batch = new BatchRun(pipeline);
+  batch.start(source(1), shared, ['noto-bold'], now);
+  await batch.process();
+  assert.deepEqual(batch.rows[0].bytes, new Uint8Array([1, 2, 3]));
+  batch.discardAll();
+  assert.equal(batch.report().retainedBytes, 0);
+  assert.equal(await pipeline.tail, undefined);
+});
+
+test('a failed task rejects its caller and leaves the next queued task runnable', async () => {
+  const pipeline = new ExportPipeline();
+  const order = [];
+  const failed = pipeline.enqueue(async () => {
+    await Promise.resolve();
+    order.push('failed');
+    throw Error('injected export failure');
+  });
+  const next = pipeline.enqueue(() => {
+    order.push('next');
+    return 42;
+  });
+  await assert.rejects(failed, /injected export failure/);
+  assert.equal(await next, 42);
+  assert.deepEqual(order, ['failed', 'next']);
+  assert.equal(await pipeline.tail, undefined);
 });
