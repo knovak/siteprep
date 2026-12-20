@@ -6,22 +6,22 @@
 
 ## Done
 
-- Organizers manage events, invitations, discussions, polls and payments.
-  One organizer restored a 46-record fictional backup and removed the copy.
-  All 25 checked tables matched their original counts and checksums.
-- In Chrome, the restore preview listed one account for two historical
-  names. Changing one mapping cleared the previous approval. Both
-  preview buttons kept keyboard focus.
+- One organizer restored two fictional gatherings with the same member
+  contacts. Signed-out members posted in both. Changing one vote left
+  the other unchanged. Two tabs submitted one payment report each and
+  only one copy saved.
+- All three downloaded backups passed verification. Deleting the first
+  gathering stopped a stale post while the other still accepted one.
 - Local tests covered interrupted restores and two successive restores.
-  Two organizers could still export the same records from the second
-  copy after deleting the first and restarting the server.
+  Two organizers could still export the second copy after deleting the
+  first and restarting the server.
 
 ## Remaining work
 
-Verify a second organizer on the host. Repeat the two memberships,
-discussion, vote, payment report, revocation and expiry checks there.
-Finish Firefox, screen-reader and text zoom checks, hosted restart,
-migration and managed backup recovery before the pilot.
+Verify a second organizer on the host. Check individual link revocation
+and timed expiry there. Finish Firefox, screen-reader and text zoom
+checks, hosted restart, migration and managed backup recovery before
+the pilot.
 
 ## Optional later
 
