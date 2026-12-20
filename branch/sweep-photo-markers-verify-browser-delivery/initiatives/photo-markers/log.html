@@ -65,6 +65,8 @@
 <h3>2026-12-19 — Release the last export from the serial queue</h3>
 <p><a href="https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/discard-memory-20261219.md">All 12 ten-row discards</a> released their download links. In a separate local test the idle queue still held the last JPEG and preview. The fix released both buffers. All 74 local tests passed. Extended the Linux check to seven discards per browser with separate measurements for transferred buffers.</p>
 <p>Phase 5 stays open. Check the revised browser results and finish the native keyboard, zoom and screen-reader journeys.</p>
+<h3>2026-12-19 — Verify the queue change in Chrome and WebKit</h3>
+<p>All 374 JPEGs matched the independent records. Seven discards per browser left no download links and showed no steady increase in observed buffer bytes. The browser measurements still showed one batch of JPEG bytes after two idle seconds. See the <a href="https://github.com/knovak/siteprep/actions/runs/50568129707">results</a>.</p>
     </div>
   </main>
   <footer class="site-footer" data-version="sweep/photo-markers/verify-browser-delivery" data-root="../../">
