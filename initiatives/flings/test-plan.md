@@ -723,7 +723,7 @@ Hosted restart, managed recovery and independent organizer access remain open.
 
 ## December 19 hosted restore and participation focus
 
-[The T11 and T12 results](notes/hosted-participation-20261219.md) cover
+[The T11 and T12 results](https://github.com/knovak/siteprep/blob/4d96c4f55f125a54a1f9dd6891a5bcea59ee07c4/initiatives/flings/notes/hosted-participation-20261219.md) cover
 a fictional version-21 restore, member previews and deletion, including
 comparisons across 25 hosted tables. On version 22, repeat entry, moving
 an invitee to each end and cancellation with the keyboard at desktop and
