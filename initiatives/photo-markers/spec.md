@@ -39,6 +39,18 @@ Preview and output use the same resolved parameters, font metrics and geometry. 
 
 ## Dates, times and metadata
 
+### One marker photo import — December 20, 2026
+
+Choosing a local photo fills its capture date and time and, when present,
+its fixed UTC offset. The title comes from an embedded country name or code
+or from an offline GPS lookup. Count letters only in the common English
+name. Keep up to eight letters in full and use the ISO three-letter code
+for longer names. The editor leaves unavailable fields unchanged, reports
+missing details and lets the user correct any result before generation.
+The marker includes none of the source pixels or GPS tags.
+
+### Time rules
+
 Use ISO Gregorian dates `YYYY-MM-DD` and 24-hour times `HH:MM` or `HH:MM:SS`, to whole-second precision. Seconds default to zero. Validate real calendar values without normalizing invalid dates. Initial supported years are 1900–2099; other dates receive a visible range error.
 
 | Inputs | Interpretation |
@@ -66,7 +78,7 @@ Import UTF-8 comma-separated CSV, accepting an optional BOM, CRLF/LF records, qu
 | --- | --- |
 | `title` | Optional text; blank means no title. It does not inherit the single editor's title. |
 | `date`, `time` | Optional; omitted/blank values follow the timestamp table above. They never inherit an unrelated date/time left in the single editor. |
-| `timezone` | IANA name or UTC; omitted/blank inherits the displayed batch zone. |
+| `timezone` | IANA name, UTC or signed HH:MM offset. Omitted/blank inherits the displayed batch zone. |
 | `occurrence` | `earlier` or `later`; blank is accepted for an unambiguous time. A repeated local time requires a row choice before generation. An occurrence supplied for an unambiguous time is harmless and shown as unused. |
 | `shape` | `donut`, `star` or `solid`; omitted/blank inherits the batch style. |
 | `background_color`, `shape_color`, `center_color`, `text_color`, `outline_color` | Opaque hex or a supported legacy friendly name; omitted/blank inherits the corresponding batch setting. Validate supplied colors even when a design does not use them, and mark unused controls in the row detail. |

@@ -1,6 +1,6 @@
 {
   "title": "Photo markers",
-  "description": "Add a chapter title between groups of photos. Make a square JPEG with a capture date and time, or create a batch from a CSV file. Everything runs in your browser.",
+  "description": "Create a JPEG chapter marker for your photo library. Choose a photo to fill in its capture time and country, or make a batch from a CSV file. Everything stays in your browser.",
   "initiative": "photo-markers",
   "root": "index.html",
   "links": [

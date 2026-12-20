@@ -148,3 +148,12 @@ The user also asked to keep typed dates alongside a calendar, offer a
 timezone list and preserve One marker settings across mode switches.
 Use those values for a CSV example without silently applying them to
 unrelated rows. File imports and downloads remain local to each editor.
+
+## 2026-12-20 — Release Photo markers and list it in Stable
+
+The user requested a photo picker in One marker to set the date, time
+and country title, abbreviating country names longer than eight letters.
+They also asked to “release the tool into demos/” in the same change,
+then set the initiative to Dormant and display it in Stable after Tide Here.
+This approves the first demo release. The pull request still needs a merge
+before the live site changes.

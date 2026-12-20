@@ -86,10 +86,9 @@ cut its link to the initiative that produced it. Set either field by editing
 ## Branch previews before the first release
 
 An unreleased demo can include a `demo.json` in its deployment source to
-show a **Preview** card on the Demos page of branch builds. For example,
-Photo markers links to the editor, [user guide](initiatives/photo-markers/work/site/guide.html)
-and CSV batch inside the current branch. The title always opens the declared
-entry page. The preview lists all additional links below the description.
+show a **Preview** card on the Demos page of branch builds. The title always
+opens the declared entry page. The preview lists all additional links
+below the description.
 
 `scripts/demo_metadata.mjs preview-cards` uses the existing demo validator
 and checks that the manifest's initiative and entry page match the deployment.
@@ -118,3 +117,16 @@ browser setup, and screenshot workflow.
 See the [RMD calculator README](demos/RMD%20calculator/README.md) for the model,
 parameter file format and implementation. See the [instructions](demos/RMD%20calculator/instructions.html)
 for how to use both versions.
+
+## Photo markers
+
+The [single editor](demos/photo-markers/index.html) reads a local photo
+to suggest a country title and capture time. The [batch editor](demos/photo-markers/batch.html)
+accepts CSV. Both use a bundled browser worker and a local JPEG encoder.
+See the [user guide](demos/photo-markers/guide.html) and the
+[editor techdoc](initiatives/photo-markers/EDITOR_TECHDOC.md) for details.
+
+Build the standalone package in `initiatives/photo-markers/work/pipeline`.
+The Photo markers workflow compares that package with the preview source
+in `work/site`. Release the committed source through the initiative release
+process to update `demos/photo-markers`.

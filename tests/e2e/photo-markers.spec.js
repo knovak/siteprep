@@ -19,6 +19,15 @@ test('Photo markers has working editor and guide links on the branch Demos page'
   await page.goBack();
   await card.getByRole('link', { name: 'Photo markers' }).click();
   await expect(page.locator('#runtime')).toContainText('Ready');
+  if (released) {
+    await expect(page).toHaveURL(/\/demos\/photo-markers\/(index\.html)?$/);
+    await page.locator('#photo').setInputFiles(path.resolve(__dirname, '../../initiatives/photo-markers/work/pipeline/test/brisbane.heic'));
+    await expect(page.locator('#title')).toHaveValue('AUS');
+    await expect(page.locator('#calendar')).toHaveValue('2026-01-02');
+    await expect(page.locator('#time')).toHaveValue('01:23:45');
+    await expect(page.locator('#timezone')).toHaveValue('+10:00');
+    await expect(page.locator('#draft')).toHaveAccessibleName(/AUS/);
+  }
   await page.getByRole('link', { name: 'CSV batch' }).click();
   await expect(page.locator('#batch-runtime')).toContainText('Ready');
 });

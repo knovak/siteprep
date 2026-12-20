@@ -6,10 +6,11 @@
 
 ## Done
 
-- The Demos preview links to the editor and a step-by-step user guide.
-- Type a date or pick one from a calendar. Type a city or browse timezones.
+- Make a JPEG marker with a shape, colors and a title. Choose a photo to
+  fill in the date, time and country, or type them yourself.
 - Switch to CSV batch to copy a sample row with your settings. Return to
   One marker in the same tab to keep editing your design.
+- The user guide explains how to check timestamps and save JPEGs or ZIPs.
 
 ## Optional later
 

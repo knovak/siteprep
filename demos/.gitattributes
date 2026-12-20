@@ -1,0 +1,4 @@
+# Preserve the standalone Photo markers build and its third-party notices verbatim.
+photo-markers/** -text linguist-generated=true
+photo-markers/*.js whitespace=-blank-at-eol
+photo-markers/notices/** whitespace=-blank-at-eol

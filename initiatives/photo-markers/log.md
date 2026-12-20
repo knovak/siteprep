@@ -203,3 +203,11 @@ shows a copyable CSV row on the batch page. The package now contains
 ## 2026-12-20 — Compare the main branch preview with the tested release package after merge
 
 Compared merged PR #812 with a clean npm ci and standalone build. All 23 shipped files matched byte for byte; four standalone tests passed. Production release still requires user approval.
+
+## 2026-12-20 — Release
+
+Released to production — Demo, `3e8c284`. <https://knovak.github.io/siteprep/demos/photo-markers/> See releases.md.
+
+## 2026-12-20 — Graduate the verified application to the demo collection
+
+The first release includes local photo import, the single and batch editors and the user guide. All 100 browser-free tests and four package checks passed. All 31 demo files match the committed standalone build.

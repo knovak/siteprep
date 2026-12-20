@@ -1,3 +1,4 @@
+import { readPhoto } from "./photo.mjs";
 import { setupDateControls } from './date-controls.mjs';
 import { readMarker, rememberMarker } from './marker-session.mjs';
 import { prepareTools } from './preparation.mjs';
@@ -7,6 +8,7 @@ import { filenameFor } from "./filenames.mjs";
 const $ = (id) => document.getElementById(id);
 const form = $("editor");
 let ready = false, busy = false, revision = 0, generation = 0, result = null, frozen = null;
+let readingPhoto = false;
 let draftBusy = false, draftTimer, fontSequence = 0;
 const pipeline = new ExportPipeline({ onProgress: ({ stage, runId }) => {
   if (busy && runId === frozen?.run.id) $("progress").textContent = `${stage[0].toUpperCase() + stage.slice(1)}…`;
@@ -110,8 +112,9 @@ function updateColorVisibility() {
 }
 form.addEventListener("focusin", updateColorVisibility);
 function changed(event) {
-  if (event?.target.id === "local-font") return;
+  if (["local-font", "photo"].includes(event?.target.id)) return;
   if (["date", "time", "timezone"].includes(event?.target.id)) $("occurrence").value = "";
+  if (["date", "time", "timezone", "title"].includes(event?.target.id)) $("photo-status").textContent = "";
   revision++; clearError(); currentLabel();
   // A correction may have revealed a color unused by the current shape.
   // Preserve the field (and the caret) until the user leaves its controls.
@@ -140,7 +143,9 @@ async function drawDraft() {
 }
 function controls() {
   const focused = document.activeElement;
-  $("generate").disabled = !ready || busy; $("cancel").hidden = !busy;
+  $("photo").disabled = busy || readingPhoto;
+  $("generate").disabled = !ready || busy || readingPhoto; $("cancel").hidden = !busy;
+  $("retry").disabled = readingPhoto;
   $("retry").hidden = busy || !frozen || !frozen.failed;
   $("local-font").disabled = busy || !ready;
   if (busy && (focused === $("generate") || focused === $("retry"))) $("cancel").focus();
@@ -156,7 +161,7 @@ function discard() {
   $("download").removeAttribute("href"); $("result").hidden = true;
 }
 async function generate(retry = false) {
-  if (busy || !ready) return;
+  if (busy || !ready || readingPhoto) return;
   clearError();
   if (!retry) {
     try {
@@ -211,6 +216,43 @@ $("discard").addEventListener("click", () => {
     $("progress").textContent = "JPEG discarded. Generate a new one to download it.";
     $("frozen").textContent = "";
     $("generate").focus();
+  }
+});
+$("photo").addEventListener("change", async ({ target }) => {
+  const file = target.files[0];
+  if (!file) return;
+  target.value = ""; // Release the file selection and allow choosing it again.
+  const status = $("photo-status");
+  const before = revision;
+  readingPhoto = true;
+  controls();
+  status.textContent = "Reading photo details…";
+  try {
+    const { fields, country } = await readPhoto(file);
+    if (revision !== before) {
+      status.textContent = "Kept your latest edits. Choose the photo again to use its details.";
+      return;
+    }
+    if (!fields.date && !country) {
+      status.textContent = "No capture time or country found. Your settings are unchanged.";
+      return;
+    }
+    for (const [key, value] of Object.entries(fields)) $(key).value = value;
+    // Use the same update as typing so calendar, repeated hour, draft, CSV
+    // sample and any previously verified result all reflect one edit.
+    $(fields.date ? "date" : "title").dispatchEvent(new Event("input", { bubbles: true }));
+    const clock = !fields.date ? "No capture time found. Kept your date and time."
+      : fields.timezone ? "Used the photo’s date, time and UTC offset."
+      : "Used the photo’s date and time. Check the timezone because the photo has no offset.";
+    const place = !country ? "No country found. Kept your title."
+      : country === fields.title ? "Title set to " + country + "."
+      : "Used " + fields.title + " for " + country + ".";
+    status.textContent = clock + " " + place;
+  } catch {
+    status.textContent = "Couldn’t read this photo. Try an original JPEG or HEIC. Your settings are unchanged.";
+  } finally {
+    readingPhoto = false;
+    controls();
   }
 });
 $("local-font").addEventListener("change", async (event) => {
