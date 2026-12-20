@@ -731,3 +731,15 @@ phone widths. Check that the current member keeps focus on an enabled
 button and cancellation returns focus to the opener. Save only on the
 local fixture. The receipt distinguishes those checks from the remaining
 hosted and independent-account work.
+
+## December 19 member coordination across D1 restarts
+
+[The T1, T2, T6, T7, T11 and T12 checks](https://github.com/knovak/siteprep/blob/6effe6299a532a28d73d9d385afcb782e71f6a43/initiatives/flings/notes/member-restart-20261219.md)
+use the same fictional member in two gatherings. Run
+`node --experimental-strip-types initiatives/flings/notes/verify-member-restart-20261219.mjs`
+after installing the app dependencies. Check each post's author and scope,
+the vote, concurrent partial payment reports, the saved backup and both
+memberships after restart. Revoke one link and test the other at its
+separate link and session expiry boundaries. These local checks passed.
+The four public GETs verified signed-out behavior only. Repeat the two
+membership journeys on Test before counting them as hosted acceptance.
