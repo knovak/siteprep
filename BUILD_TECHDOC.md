@@ -64,6 +64,14 @@ coordinates; using the unadjusted point taps below the route. The tests still
 use real mouse/touch input and assert selection, deselection, highlight and
 the cumulative travel time.
 
+## Festival Calendar
+
+After copying decks, the build validates the Festival Calendar CSV, joins
+the map coordinates and writes the published calendar JSON with Python 3.9+
+and the standard library. It copies the locked Leaflet files and license from
+`node_modules` to the deck. See [Festival Calendar](FESTIVAL_CALENDAR_TECHDOC.md)
+for the source fields, monthly planner and tests.
+
 ## Crawler directives
 
 Every build copies `robots.txt` to the output and runs `scripts/robots.mjs`

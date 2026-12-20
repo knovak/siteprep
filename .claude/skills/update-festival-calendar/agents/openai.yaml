@@ -1,0 +1,4 @@
+interface:
+  display_name: "Update Festival Calendar"
+  short_description: "Refresh the 13-month world arts festival calendar"
+  default_prompt: "Use $update-festival-calendar to check the rolling 13-month festival calendar and prepare a review PR."

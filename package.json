@@ -4,7 +4,8 @@
   "description": "Interactive Web Deck System - Static Site Generator",
   "private": true,
   "dependencies": {
-    "@neaps/tide-predictor": "0.11.0"
+    "@neaps/tide-predictor": "0.11.0",
+    "leaflet": "1.9.4"
   },
   "scripts": {
     "test": "playwright test",

@@ -19,6 +19,7 @@ This repository holds experimental deck content and a simple static build pipeli
 - **ecuador** – Future planning for Ecuador, beginning with boat-based exploration of the Galápagos Islands.
 - **peru** – June 2027 planning for Lima, Cuzco, Machu Picchu and Puno on Lake Titicaca.
 - **chile** – Option deck for Santiago, May 15–21, 2027. Its deck assets use the standard blue stylesheet and the same service-worker, SiteNav and CollapsibleTopics loader as Peru. Both decks use StandardMap for location maps and EventDateFilter on their dated city pages.
+- **festival-calendar** – Option deck with a world map of arts festivals, a sortable calendar and CSV downloads. Filter by month, location, art form and date status.
 - **tip-sheets** – Option deck of travel ideas kept by region rather than by trip: places to go, food, tips and recurring events, each item numbered and credited to its source.
 
 
@@ -124,6 +125,7 @@ conventions they follow.
 - [`tag-bookmarks`](.claude/skills/tag-bookmarks/SKILL.md) — Read a Bookmark Sorter export and write an importable file that adds vocabulary tags to those bookmarks, judging each item from its title, URL, note, and existing tags.
 - [`tag-newsletter-stories`](.claude/skills/tag-newsletter-stories/SKILL.md) — Add theme tags, event clusters, and cluster paraphrases to a Newsletter Story Harvester JSON store.
 - [`update-deck-events`](.claude/skills/update-deck-events/SKILL.md) — Refresh the Events topic of every current or future deck page that has a date range, by searching for festivals, fairs, religious celebrations, concerts, and theater happening in that place during that window and reconciling them against the events already on the page and on its reject page.
+- [`update-festival-calendar`](.claude/skills/update-festival-calendar/SKILL.md) — Refresh the Festival Calendar Option deck with worldwide arts festivals for the current month and the next 12 months.
 - [`write-brief`](.claude/skills/write-brief/SKILL.md) — Write or refresh an initiative's brief - the short "where this stands" summary shown at the top of its overview page, covering what is done, what others owe, what work remains, and what is deferred.
 
 <!-- END GENERATED SKILLS INDEX -->
