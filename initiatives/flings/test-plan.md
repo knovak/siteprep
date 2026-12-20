@@ -816,3 +816,14 @@ Check both the cleaned session URL and a fresh exchange after revocation
 and replacement. Keep the gathering intact during the checks. Confirm
 that canceling preserves the session and that a newly issued link works.
 These checks passed on Test. Timed expiry on the host remains open.
+
+## December 19 Firefox text zoom and stale-tab retry
+
+Follow the [two-member walkthrough](https://github.com/knovak/siteprep/blob/29d4fbcebb4c38affdf8887f2dcd7ff446cbe5cb/initiatives/flings/notes/firefox-retry-20261219.md)
+at 200% text-only zoom. Confirm that a stale draft disappears when another
+member opens the same gathering. Check Back and Forward for stale content.
+On both the member denial and the signed-out organizer page, press Enter
+twice on Reload. Each failure must leave the button focused and enabled.
+Check the next control with Tab and return with Shift-Tab. Both hosted
+retries passed in Firefox. Keep spoken feedback and narrow layout checks
+separate.
