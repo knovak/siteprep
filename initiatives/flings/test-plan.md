@@ -731,3 +731,29 @@ phone widths. Check that the current member keeps focus on an enabled
 button and cancellation returns focus to the opener. Save only on the
 local fixture. The receipt distinguishes those checks from the remaining
 hosted and independent-account work.
+
+## December 19 member coordination across D1 restarts
+
+[The T1, T2, T6, T7, T11 and T12 checks](https://github.com/knovak/siteprep/blob/6effe6299a532a28d73d9d385afcb782e71f6a43/initiatives/flings/notes/member-restart-20261219.md)
+use the same fictional member in two gatherings. Run
+`node --experimental-strip-types initiatives/flings/notes/verify-member-restart-20261219.mjs`
+after installing the app dependencies. Check each post's author and scope,
+the vote, concurrent partial payment reports, the saved backup and both
+memberships after restart. Revoke one link and test the other at its
+separate link and session expiry boundaries. These local checks passed.
+The four public GETs verified signed-out behavior only. Repeat the two
+membership journeys on Test before counting them as hosted acceptance.
+
+## December 19 backup keyboard checks
+
+[The version 22 check](https://github.com/knovak/siteprep/blob/67fed57b3c0465d4573014144aa7f45dcde60f0a/initiatives/flings/notes/backup-keyboard-20261219.md)
+found that pressing Enter on Check or Clear dropped keyboard focus.
+Repeat the three broken references and the original backup by keyboard.
+Verify that Check retains focus on success and failure. Press Tab and
+activate Clear. The empty file picker should now have focus.
+
+The local browser test also holds the response open. While waiting,
+verify that Check cannot submit again and Tab reaches Clear. Leave
+focus there for one response and activate Clear before another response
+arrives. The late response should leave focus on the chosen control
+and a cleared file should stay empty.

@@ -78,26 +78,32 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
             typeof value === 'string' ? value : JSON.stringify(value),
           ),
         });
+      const checkByKeyboard = async () => {
+        await button.focus();
+        await page.keyboard.press('Enter');
+      };
       await upload('{bad');
-      await button.click();
+      await checkByKeyboard();
       await expect(panel.getByRole('alert')).toContainText(
         'not valid UTF-8 JSON',
       );
+      await expect(button).toBeFocused();
       const bad = structuredClone(fixture);
       bad.records.events[0].activity = 'missing';
       await upload(bad);
-      await button.click();
+      await checkByKeyboard();
       await expect(panel).toContainText('/records/events/0/activity');
       await expect(panel).not.toContainText('File checks passed.');
+      await expect(button).toBeFocused();
       const edited = structuredClone(fixture);
       edited.records.members[0].name = 'Changed fictional name';
       edited.records.events[0].title = 'Edited dinner';
       edited.migration_notes = 'Preserved original; edited a separate copy.';
       await upload(edited);
-      await button.focus();
-      await page.keyboard.press('Enter');
+      await checkByKeyboard();
       await expect(panel).toContainText('File checks passed.');
       await expect(panel).toContainText('46 records');
+      await expect(button).toBeFocused();
       assert.deepEqual(await snapshot(), before);
       await panel.getByText('Records in this file', { exact: true }).click();
       await expect(panel).toContainText('members: 2');
@@ -106,7 +112,9 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
           () => document.documentElement.scrollWidth <= innerWidth,
         ),
       );
-      await clear.click();
+      await clear.focus();
+      await page.keyboard.press('Enter');
+      await expect(input).toBeFocused();
       await expect(input).toHaveValue('');
       await expect(button).toBeDisabled();
       await expect(panel).not.toContainText('File checks passed.');
@@ -117,30 +125,40 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
       });
       await expect(button).toBeDisabled();
       await expect(panel.getByRole('alert')).toContainText('8 MiB');
-      // Replacing or clearing a file invalidates its in-flight response.
-      let release, received;
-      const hold = new Promise((r) => {
-          release = r;
-        }),
-        inFlight = new Promise((r) => {
-          received = r;
+      // A delayed response must respect both clearing and intentional Tab.
+      for (const clearPending of [true, false]) {
+        let release;
+        const hold = new Promise((resolve) => {
+          release = resolve;
         });
-      await page.route('**/organizer/recovery/check', async (route) => {
-        const response = await route.fetch();
-        received();
-        await hold;
-        await route.fulfill({ response });
-      });
-      await upload(edited);
-      await button.click();
-      await inFlight;
-      await clear.click();
-      release();
-      await page.unrouteAll({ behavior: 'wait' });
-      await expect(panel).not.toContainText('File checks passed.');
-      await upload(edited);
-      await button.click();
-      await expect(panel).toContainText('File checks passed.');
+        await page.route('**/organizer/recovery/check', async (route) => {
+          const response = await route.fetch();
+          await hold;
+          await route.fulfill({ response });
+        });
+        await upload(edited);
+        const sent = page.waitForRequest('**/organizer/recovery/check');
+        await checkByKeyboard();
+        await sent;
+        try {
+          const pending = panel.getByRole('button', { name: 'Checking file…' });
+          await expect(pending).toBeFocused();
+          await expect(pending).toBeDisabled();
+          await page.keyboard.press('Tab');
+          await expect(clear).toBeFocused();
+          if (clearPending) await page.keyboard.press('Enter');
+        } finally {
+          release();
+          await page.unrouteAll({ behavior: 'wait' });
+        }
+        if (clearPending) {
+          await expect(panel).not.toContainText('File checks passed.');
+          await expect(input).toBeFocused();
+        } else {
+          await expect(panel).toContainText('File checks passed.');
+          await expect(clear).toBeFocused();
+        }
+      }
       if (engine === 'chromium' && viewport.width === 1280) {
         await mkdir('.wrangler/qa', { recursive: true });
         await context.storageState({
@@ -191,8 +209,10 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
           'valid edited copy',
           'malformed JSON',
           'record-level parent error',
-          'keyboard submit',
-          'clear file',
+          'keyboard focus after valid and invalid checks',
+          'pending check stays focused and disabled',
+          'Tab away during check keeps focus on Clear',
+          'clear file returns focus to file input',
           '8 MiB browser limit',
           'late cleared response',
           'late organizer response',
@@ -208,7 +228,8 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
   }
 }
 await writeFile(
-  'test/evidence/recovery-check-browser-20260914.json',
+  process.env.FLINGS_EVIDENCE ||
+    'test/evidence/recovery-check-browser-20261219.json',
   JSON.stringify({ at: new Date().toISOString(), receipts }, null, 2) + '\n',
 );
 console.log(JSON.stringify({ journeys: receipts.length, passed: true }));

@@ -7,20 +7,20 @@
 ## Done
 
 - Organizers manage events, invitations, discussions, polls and payments.
-  Keyboard focus follows an invitee when the organizer changes the order.
-- One organizer restored a 46-record fictional backup. The copy preserved
-  the order, responses and payment history without granting access to
-  imported organizers. After removal, all 25 checked tables matched their
-  original counts and checksums.
-- All 191 application tests passed. Local restart and migration recovery
-  passed, as did desktop and phone-width Chrome checks of the revised form.
+  One organizer restored a 46-record fictional backup and removed the copy.
+  All 25 checked tables matched their original counts and checksums.
+- In local tests, one member used two gatherings across database restarts.
+  Each kept its own posts. Two simultaneous reports of the same partial
+  payment produced one entry. Revoking one link left the other usable.
+- The backup checker keeps keyboard focus during validation. Clearing a
+  file returns focus to the file picker. All 191 application tests passed.
 
 ## Remaining work
 
-Verify a second organizer, multiple memberships, link expiry and revocation
-and signed-out discussion, poll and payment changes. Finish Firefox,
-screen-reader and text zoom checks, hosted restart, migration and managed
-backup recovery before the pilot.
+Verify a second organizer on the host. Repeat the two memberships,
+discussion, vote, payment report, revocation and expiry checks there.
+Finish Firefox, screen-reader and text zoom checks, hosted restart,
+migration and managed backup recovery before the pilot.
 
 ## Optional later
 
