@@ -21,14 +21,6 @@
       "effort": "medium",
       "advances_stage": true,
       "blocked_by": "permission:Approve the first release to demos/photo-markers/ after trying the preview."
-    },
-    {
-      "id": "verify-main-preview",
-      "title": "Compare the main branch preview with the tested release package after merge",
-      "state": "actionable",
-      "value": "medium",
-      "effort": "small",
-      "advances_stage": false
     }
   ],
   "brief": {

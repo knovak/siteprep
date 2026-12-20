@@ -199,3 +199,7 @@ calendar and typed date stay in sync. Both timezone fields offer a full
 list and filter as you type. The tab remembers One marker values and
 shows a copyable CSV row on the batch page. The package now contains
 23 files including the guide and demo manifest.
+
+## 2026-12-20 — Compare the main branch preview with the tested release package after merge
+
+Compared merged PR #812 with a clean npm ci and standalone build. All 23 shipped files matched byte for byte; four standalone tests passed. Production release still requires user approval.
