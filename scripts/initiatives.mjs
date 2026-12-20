@@ -957,12 +957,13 @@ function isDeployed(entry, env, slug) {
  * Entries whose source cannot be published are skipped; `validate` is what
  * reports those, and a broken deployment must not fail the whole build.
  */
-export function deploymentPreviews() {
+export function deploymentPreviews({ unreleasedOnly = false } = {}) {
   const rows = [];
   for (const record of loadAll()) {
     if (record.error) continue;
     for (const entry of deploymentList(record.data)) {
       if (!entry || entry.kind !== 'demo' || !entry.source) continue;
+      if (unreleasedOnly && (!entry.destination || entry.prod || existsSync(join(ROOT, 'demos', entry.destination)))) continue;
       if (checkDeploymentSource(record.slug, 'preview', entry).length) continue;
       rows.push({
         slug: record.slug,

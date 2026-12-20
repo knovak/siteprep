@@ -1071,31 +1071,167 @@ var require_jsbi_umd = __commonJS({
   }
 });
 
-// preparation.mjs
-function prepareTools(pipeline2, status, retry, readyText, onReady) {
-  retry.setAttribute("aria-describedby", status.id);
-  status.tabIndex = -1;
-  async function prepare() {
-    if (retry.hasAttribute("aria-disabled")) return;
-    retry.setAttribute("aria-disabled", "true");
-    status.textContent = "Preparing the local image tools\u2026";
-    try {
-      await pipeline2.ready();
-    } catch (error) {
-      status.textContent = error.message;
-      retry.hidden = false;
-      if (document.activeElement === document.body) retry.focus();
-      return;
-    } finally {
-      retry.removeAttribute("aria-disabled");
-    }
-    status.textContent = readyText;
-    if (document.activeElement === retry) status.focus();
-    retry.hidden = true;
-    onReady();
+// date-controls.mjs
+function choose(input2, value) {
+  if (input2.value === value) return;
+  input2.value = value;
+  input2.dispatchEvent(new Event("input", { bubbles: true }));
+}
+function setupDateControls(detectedZone) {
+  const date = document.getElementById("date");
+  const calendar = document.getElementById("calendar");
+  function syncDate() {
+    calendar.value = date.value >= calendar.min && date.value <= calendar.max ? date.value : "";
   }
-  retry.addEventListener("click", prepare);
-  return prepare();
+  syncDate();
+  date.addEventListener("input", syncDate);
+  calendar.addEventListener("input", (event) => {
+    event.stopPropagation();
+    if (calendar.validity.valid) choose(date, calendar.value);
+  });
+  function openCalendar() {
+    try {
+      calendar.showPicker?.();
+    } catch {
+    }
+  }
+  calendar.addEventListener("click", openCalendar);
+  calendar.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openCalendar();
+    }
+  });
+  setupTimezone(document.getElementById("timezone"), detectedZone);
+}
+function availableZones() {
+  try {
+    return Intl.supportedValuesOf("timeZone");
+  } catch {
+    return [
+      "Africa/Johannesburg",
+      "America/Chicago",
+      "America/Denver",
+      "America/Guayaquil",
+      "America/Los_Angeles",
+      "America/New_York",
+      "Asia/Kolkata",
+      "Asia/Tokyo",
+      "Australia/Brisbane",
+      "Australia/Sydney",
+      "Europe/London",
+      "Europe/Paris",
+      "Pacific/Auckland"
+    ];
+  }
+}
+function setupTimezone(input2, detectedZone) {
+  const prefix = input2.id === "timezone" ? "" : "batch-";
+  const wrapper = document.createElement("div");
+  wrapper.className = "picker";
+  const toggle = document.createElement("button");
+  toggle.id = prefix + "zone-toggle";
+  toggle.type = "button";
+  toggle.className = "zone-toggle";
+  toggle.setAttribute("aria-label", "Browse all timezones");
+  toggle.setAttribute("aria-haspopup", "listbox");
+  const list = document.createElement("div");
+  list.id = prefix + "zones";
+  list.className = "zone-options";
+  list.setAttribute("role", "listbox");
+  list.setAttribute("aria-label", "Timezones");
+  input2.before(wrapper);
+  wrapper.append(input2, toggle, list);
+  input2.autocomplete = "off";
+  input2.setAttribute("role", "combobox");
+  input2.setAttribute("aria-autocomplete", "list");
+  for (const control of [input2, toggle]) control.setAttribute("aria-controls", list.id);
+  const zones = [...new Set(["UTC", detectedZone, ...availableZones()].filter(Boolean))];
+  let index = -1;
+  let filtered = false;
+  function expand(open) {
+    list.hidden = !open;
+    for (const control of [input2, toggle]) control.setAttribute("aria-expanded", String(open));
+    if (!open) {
+      index = -1;
+      input2.removeAttribute("aria-activedescendant");
+    }
+  }
+  function highlight(next) {
+    list.children[index]?.setAttribute("aria-selected", "false");
+    index = next;
+    const option = list.children[index];
+    if (!option) return;
+    option.setAttribute("aria-selected", "true");
+    input2.setAttribute("aria-activedescendant", option.id);
+    list.scrollTop = option.offsetTop - (list.clientHeight - option.offsetHeight) / 2;
+  }
+  function show(query = "") {
+    filtered = Boolean(query);
+    const matches = zones.filter((zone2) => zone2.toLowerCase().includes(query));
+    expand(false);
+    list.replaceChildren(...matches.map((zone2, i2) => {
+      const option = document.createElement("div");
+      option.id = list.id + "-" + i2;
+      option.textContent = zone2;
+      option.setAttribute("role", "option");
+      option.setAttribute("aria-selected", "false");
+      return option;
+    }));
+    if (matches.length) {
+      const rect = input2.getBoundingClientRect();
+      const top = window.visualViewport?.offsetTop ?? 0;
+      const above = rect.top - top;
+      const below = top + (window.visualViewport?.height ?? window.innerHeight) - rect.bottom;
+      const upward = below < 270 && above > below;
+      list.classList.toggle("opens-up", upward);
+      list.style.maxHeight = `min(16rem, ${Math.max(46, (upward ? above : below) - 12)}px)`;
+      expand(true);
+      list.scrollTop = 0;
+      highlight(matches.indexOf(input2.value));
+    }
+  }
+  function select(option) {
+    choose(input2, option.textContent);
+    expand(false);
+    input2.focus();
+  }
+  expand(false);
+  input2.addEventListener("input", () => {
+    const query = input2.value.trim().toLowerCase().replaceAll(" ", "_");
+    if (zones.includes(input2.value)) expand(false);
+    else show(query);
+  });
+  input2.addEventListener("keydown", (event) => {
+    if (event.isComposing) return;
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (list.hidden) show();
+      const count = list.children.length;
+      highlight(event.key === "ArrowDown" ? (index + 1) % count : index <= 0 ? count - 1 : index - 1);
+    } else if (!list.hidden && event.key === "Escape") {
+      event.preventDefault();
+      expand(false);
+    } else if (!list.hidden && event.key === "Enter" && (index >= 0 || filtered)) {
+      event.preventDefault();
+      select(list.children[Math.max(0, index)]);
+    }
+  });
+  toggle.addEventListener("mousedown", (event) => event.preventDefault());
+  toggle.addEventListener("click", () => {
+    input2.focus();
+    if (list.hidden || filtered) {
+      input2.select();
+      show();
+    } else expand(false);
+  });
+  list.addEventListener("mousedown", (event) => event.preventDefault());
+  list.addEventListener("click", (event) => {
+    if (event.target.parentNode === list) select(event.target);
+  });
+  wrapper.addEventListener("focusout", (event) => {
+    if (!wrapper.contains(event.relatedTarget)) expand(false);
+  });
 }
 
 // node_modules/@js-temporal/polyfill/dist/index.esm.js
@@ -5322,6 +5458,86 @@ function resolveSettings(input2, run = captureRun()) {
   return freeze({ ...style, timestamp: t2, capturedNow: run.now, timezoneFallback: run.fallback });
 }
 
+// filenames.mjs
+function filenameFor(settings, id = "0001") {
+  let stem = settings.title.normalize("NFKC").trim().toLowerCase().replace(/[\u0000-\u001f\u007f-\u009f/\\:*?"<>|]/g, "-").replace(/\s+/g, "-").replace(/^[. -]+|[. -]+$/g, "").slice(0, 80).replace(/[. -]+$/g, "") || "marker";
+  if (/^(con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\.|$)/i.test(stem)) stem = `marker-${stem}`.slice(0, 80);
+  const [date, time] = settings.timestamp.local.split(" ");
+  return `${stem}-${date.replaceAll(":", "")}-${time.replaceAll(":", "")}-${id}.jpg`;
+}
+
+// csv.mjs
+var columns = Object.freeze([
+  "title",
+  "date",
+  "time",
+  "timezone",
+  "occurrence",
+  "shape",
+  "background_color",
+  "shape_color",
+  "center_color",
+  "text_color",
+  "outline_color",
+  "size",
+  "font",
+  "outline_width",
+  "filename"
+]);
+var limits = Object.freeze({ csv: 1024 * 1024, rows: 100, payload: 25 * 1024 * 1024, retained: 50 * 1024 * 1024 });
+
+// marker-session.mjs
+function draftKey(url) {
+  return "photo-markers:one:v1:" + new URL(".", url).pathname;
+}
+var fields = columns.filter((name) => name !== "filename");
+function readMarker(tab = window) {
+  try {
+    const draft = JSON.parse(tab.sessionStorage.getItem(draftKey(tab.location.href)));
+    if (draft && fields.every((key) => typeof draft[key] === "string")) {
+      return Object.fromEntries(fields.map((key) => [key, draft[key]]));
+    }
+  } catch {
+  }
+  return null;
+}
+function rememberMarker(values, tab = window) {
+  try {
+    const draft = Object.fromEntries(fields.map((key) => [key, String(values[key] ?? "")]));
+    tab.sessionStorage.setItem(draftKey(tab.location.href), JSON.stringify(draft));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// preparation.mjs
+function prepareTools(pipeline2, status, retry, readyText, onReady) {
+  retry.setAttribute("aria-describedby", status.id);
+  status.tabIndex = -1;
+  async function prepare() {
+    if (retry.hasAttribute("aria-disabled")) return;
+    retry.setAttribute("aria-disabled", "true");
+    status.textContent = "Preparing the local image tools\u2026";
+    try {
+      await pipeline2.ready();
+    } catch (error) {
+      status.textContent = error.message;
+      retry.hidden = false;
+      if (document.activeElement === document.body) retry.focus();
+      return;
+    } finally {
+      retry.removeAttribute("aria-disabled");
+    }
+    status.textContent = readyText;
+    if (document.activeElement === retry) status.focus();
+    retry.hidden = true;
+    onReady();
+  }
+  retry.addEventListener("click", prepare);
+  return prepare();
+}
+
 // client.mjs
 var ExportPipeline = class {
   constructor({
@@ -5541,14 +5757,6 @@ var ExportPipeline = class {
   }
 };
 
-// filenames.mjs
-function filenameFor(settings, id = "0001") {
-  let stem = settings.title.normalize("NFKC").trim().toLowerCase().replace(/[\u0000-\u001f\u007f-\u009f/\\:*?"<>|]/g, "-").replace(/\s+/g, "-").replace(/^[. -]+|[. -]+$/g, "").slice(0, 80).replace(/[. -]+$/g, "") || "marker";
-  if (/^(con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\.|$)/i.test(stem)) stem = `marker-${stem}`.slice(0, 80);
-  const [date, time] = settings.timestamp.local.split(" ");
-  return `${stem}-${date.replaceAll(":", "")}-${time.replaceAll(":", "")}-${id}.jpg`;
-}
-
 // editor.mjs
 var $2 = (id) => document.getElementById(id);
 var form = $2("editor");
@@ -5601,12 +5809,29 @@ for (const value of Object.keys(friendlyColors)) $2("friendly-colors").append(ne
 var detected = captureRun();
 $2("timezone").value = detected.timezone;
 $2("zone-help").textContent = detected.fallback ? "Timezone detection failed. Using UTC; you can choose another zone." : `Detected ${detected.timezone}. You can choose another zone.`;
-var zones = [];
-try {
-  zones = Intl.supportedValuesOf("timeZone");
-} catch {
+var saved = readMarker();
+if (saved) {
+  for (const [key, value] of Object.entries(saved)) {
+    if (key === "occurrence") continue;
+    if (key === "font" && value !== defaults.font) {
+      $2("advanced").open = true;
+      $2("font-help").textContent = "Load your local font again. The bundled font is selected until you do.";
+      continue;
+    }
+    $2(key).value = value;
+    if (key.endsWith("_color")) {
+      try {
+        $2(key).previousElementSibling.value = color(value, key);
+      } catch {
+      }
+    }
+  }
+  if (saved.occurrence) {
+    describeTime();
+    if (!$2("repeated").hidden) $2("occurrence").value = saved.occurrence;
+  }
 }
-for (const value of /* @__PURE__ */ new Set(["UTC", detected.timezone, ...zones])) $2("zones").append(new Option(value.replaceAll("_", " "), value));
+setupDateControls(detected.timezone);
 function input() {
   return Object.fromEntries(new FormData(form));
 }
@@ -5695,6 +5920,9 @@ function changed(event) {
   $2("draft").hidden = true;
   $2("draft-status").textContent = "Updating draft\u2026";
   describeTime();
+  if (!rememberMarker(input())) {
+    $2("zone-help").textContent = "Browser storage is unavailable. Settings may be lost when you switch pages.";
+  }
   scheduleDraft();
 }
 function scheduleDraft() {

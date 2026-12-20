@@ -2,8 +2,13 @@
 
 Phase 4 adds `work/pipeline/batch.html` alongside the single-image editor. Both
 pages use the existing serial WASM pipeline and strict settings/time resolver.
-The mode links navigate between pages: save output and settings first. There
-is no backend, project persistence, deployment declaration or graduation here.
+Save output and export batch settings before navigating. In the same tab,
+**Column names & inheritance** shows a copyable CSV header and row from
+One marker, including hidden colors and any repeated-hour choice.
+`marker-session.mjs` builds the sample from the importer’s column list,
+omitting the optional filename. It quotes commas and doubles quotes.
+The sample is read-only. It never changes defaults or imported rows.
+Copy falls back to selecting the text if clipboard access is unavailable.
 
 ## Reproduce
 

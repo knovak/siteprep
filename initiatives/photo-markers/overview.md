@@ -1,5 +1,11 @@
 ## Try the editors
 
+[Read the user guide](../../preview/initiatives/photo-markers/guide.html)
+for date and timezone choices, sample rows and download instructions.
+One marker remembers your settings when you visit CSV batch and return
+in this tab. Under **Column names & inheritance**, choose **Copy sample
+CSV** to reuse your marker in a batch.
+
 [Make one marker](../../preview/initiatives/photo-markers/index.html).
 Enter a short title, pick a shape and choose a date. When the tools are
 ready, select **Generate JPEG** and check the time below the preview.

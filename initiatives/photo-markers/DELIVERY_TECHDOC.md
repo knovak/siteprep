@@ -16,7 +16,7 @@ delivery server and Safari test serve the package directly. The core
 verification harness still needs the separate probe under `dist/`.
 
 See the [build instructions](work/pipeline/README.md) and
-[user guide](work/pipeline/USING.md). The three package checks verify the
+[user guide](work/pipeline/USING.md). The four package checks verify the
 links and bytes, the library notices and the guide's CSV example. In
 addition to the license files, the build keeps the decoder and wrapper
 headers and the MIT license of the copy of tiny-inflate inside OpenType.
@@ -30,18 +30,15 @@ directory and review the diff before committing. Keep the test harness,
 fixtures, developer modules and evidence out of the snapshot. All five
 Photo markers jobs check that the committed files match the build.
 
-From All Versions, choose the branch, then **Browse all initiatives**,
-**Photo markers**, and **Test** under Deployments. Try both editors before
-release. The branch build copies the snapshot to
-`preview/initiatives/photo-markers/`. The site adds its robots tag to HTML.
+From All Versions, choose the branch, then **Browse all demos**.
+The **Photo markers** title opens the editor. **User guide** and **CSV
+batch** open the other two pages. The same preview is available through the
+initiative’s **Test** link. The site adds its robots tag to HTML.
 
 For an approved first release, use `release-initiative` with the committed
-snapshot. The Demo TOC title is **Photo markers**. Use the description
-“Make a timestamped JPEG to separate groups of photos. Create one marker
-or import a CSV batch. Your data stays in the browser.” Link **CSV batch**
-to `batch.html`. The title opens `index.html`. Set the manifest's
-`initiative` to `photo-markers` and check both links in the built Demo TOC.
-Record the release and output only when the demo is added.
+snapshot. Use the title, description, root and links from `work/site/demo.json`.
+Keep the manifest’s `initiative` set to `photo-markers` and check all three
+links in the built Demo TOC. Record the release and output when the demo is added.
 
 ## Unattended checks
 

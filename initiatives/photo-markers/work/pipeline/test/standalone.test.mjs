@@ -11,7 +11,7 @@ const read = file => readFile(resolve(output, file), 'utf8');
 
 test('standalone copy contains only release files and the exact tested runtime', async () => {
   const manifest = JSON.parse(await readFile(resolve(root, 'build-inputs.json'), 'utf8'));
-  const runtime = ['index.html', 'batch.html', 'editor.js', 'batch-ui.js', 'editor.css',
+  const runtime = ['index.html', 'batch.html', 'guide.html', 'demo.json', 'editor.js', 'batch-ui.js', 'editor.css',
     'worker.js', 'mozjpeg_enc.wasm', 'NotoSans-Bold.ttf'];
   assert.deepEqual((await readdir(output)).sort(), [...runtime, 'notices', 'USING.md'].sort());
   for (const file of runtime) {
@@ -22,7 +22,8 @@ test('standalone copy contains only release files and the exact tested runtime',
     assert.doesNotMatch(text, /initiatives\//);
     if (file.endsWith('.html')) {
       for (const [, ref] of text.matchAll(/(?:href|src)="([^"]+)"/g)) {
-        assert.ok(runtime.some(name => ref === './' + name), ref);
+        if (ref.startsWith('#')) assert.ok(text.includes(`id="${ref.slice(1)}"`), ref);
+        else assert.ok(runtime.some(name => ref === './' + name), ref);
       }
     }
   }
@@ -54,4 +55,17 @@ test('the shipped guide covers every column and imports with the intended local 
     ['2026:10:23 00:00:00', '-05:00'],
     ['2026:11:01 01:30:00', '-08:00'],
   ]);
+});
+
+test('the Demos entry reaches both editors and a local guide with a working example', async () => {
+  const demo = JSON.parse(await read('demo.json'));
+  assert.equal(demo.initiative, 'photo-markers');
+  assert.equal(demo.root, 'index.html');
+  assert.ok(demo.description.trim());
+  assert.deepEqual(demo.links.map(link => link.href).sort(), ['batch.html', 'guide.html']);
+  for (const page of ['index.html', 'batch.html']) assert.match(await read(page), /href="\.\/guide\.html"/);
+  const guide = await read('guide.html');
+  for (const page of ['index.html', 'batch.html']) assert.ok(guide.includes(`href="./${page}"`));
+  const sample = guide.match(/<pre[^>]*><code>([^<]+)<\/code>/)[1];
+  assert.equal(sample, (await read('USING.md')).match(/```csv\n([\s\S]*?)\n```/)[1]);
 });

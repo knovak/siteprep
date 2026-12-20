@@ -139,3 +139,12 @@ The user asked for a release-ready PR and will test it from All Versions.
 Use the same standalone package for the branch preview and the eventual
 demo. The first release to the demo collection and the merge remain
 separate decisions.
+
+## 2026-12-19 — Make the preview discoverable and reuse a marker
+
+The user requested an entry on Demos with a description, a link to the
+editor and a user-facing guide. Show those links on the branch for testing.
+The user also asked to keep typed dates alongside a calendar, offer a
+timezone list and preserve One marker settings across mode switches.
+Use those values for a CSV example without silently applying them to
+unrelated rows. File imports and downloads remain local to each editor.

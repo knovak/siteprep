@@ -191,3 +191,11 @@ Registered the standalone editors as a demo source for branch testing.
 The 21 files match the December 19 desktop acceptance package byte for byte.
 The preview includes both editors, the font and encoder, the guide and all
 twelve notices. The first release to the demo collection awaits approval.
+
+## 2026-12-20 — Link the preview from Demos and keep marker settings
+
+The branch Demos card links both editors and a new HTML guide. The
+calendar and typed date stay in sync. Both timezone fields offer a full
+list and filter as you type. The tab remembers One marker values and
+shows a copyable CSV row on the batch page. The package now contains
+23 files including the guide and demo manifest.

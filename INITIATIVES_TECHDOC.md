@@ -505,6 +505,10 @@ with what is published:
 The overview links to the test preview as soon as the source is declared.
 Until the first release is recorded, the Production row says “not released
 yet”. The plan still reports the destination URL for release preparation.
+For a Demos entry on a branch before the first release, include a demo
+manifest with the preview files. See [Demos publishing](DEMOS_TECHDOC.md).
+The `unreleasedOnly` option on `deploymentPreviews` excludes destinations
+that already exist or have a release record.
 
 **The preview directory is why a demo has a test environment at all.** Before
 it, a demo's test URL was `demos/<destination>/` under the branch preview — but
