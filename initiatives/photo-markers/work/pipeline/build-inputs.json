@@ -15,24 +15,32 @@
       "sha256": "32f56e636c7287205cc4db2d7961c67e8df474c92baf4ddcf77a30f53740225e"
     },
     "editor.js": {
-      "bytes": 265856,
-      "sha256": "a16dc58916ae5f218f37adf346b30bfbf6ba6450bcaee7d08b432d41b31bc4c9"
+      "bytes": 273356,
+      "sha256": "1cbb4642cc302e2222648ac34549b7841ad8667cb9804687768c086047da552a"
     },
     "batch-ui.js": {
-      "bytes": 304547,
-      "sha256": "590d8f1ec11ceb2786868d9fdc56c67d052bbc129cdb97881caba0ced4d6f407"
+      "bytes": 310806,
+      "sha256": "93a8878a528c89ff6af46caebef97819bc9685504ac76fa947fe20ba3e6d2b2c"
     },
     "batch.html": {
-      "bytes": 5557,
-      "sha256": "8349888551f279388fd151974dae402039774f7ad3e3fb56ce8815c3c3b6012e"
+      "bytes": 5994,
+      "sha256": "2ff62769dc34ea596a66d6c23eea458f8181474827910d9335fba583fcd3845d"
+    },
+    "guide.html": {
+      "bytes": 9771,
+      "sha256": "9b33dd9ade5be1895dda5dbef9a945bc31aa12584278ac8ddf86c14326d796b6"
+    },
+    "demo.json": {
+      "bytes": 393,
+      "sha256": "63bdd44360cf5113f15d625b81c8a061f4b09ec476162de5cd7a838b8629bfb7"
     },
     "index.html": {
-      "bytes": 5619,
-      "sha256": "6f9917aaeb2b2a02526ad33be59c2b1a2a9e14b38f6913950d122c218f2b8b97"
+      "bytes": 6307,
+      "sha256": "f07a028e48eaf5ea25f23aa0037aac33131b4d640277d6180f648b1a28bd2569"
     },
     "editor.css": {
-      "bytes": 4677,
-      "sha256": "32bad6b0f5d2bd79b3b1dd974197b103ddcdd484d7ca285b8b788b1d0c81e7db"
+      "bytes": 6517,
+      "sha256": "0bfb5ecf1fb07c6822c0afbe2504d01c180513eaf379f6e9b56892b07c7f3d2c"
     },
     "mozjpeg_enc.wasm": {
       "bytes": 251524,

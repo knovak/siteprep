@@ -83,6 +83,20 @@ cut its link to the initiative that produced it. Set either field by editing
 - an additional "Prompt history" link when the demo directory contains a top-level `prompts.txt` file; when a formatted `prompts.html` is also present, the main link opens that page and a parenthetical "text" link opens the original text file
 
 
+## Branch previews before the first release
+
+An unreleased demo can include a `demo.json` in its deployment source to
+show a **Preview** card on the Demos page of branch builds. For example,
+Photo markers links to the editor, [user guide](initiatives/photo-markers/work/site/guide.html)
+and CSV batch inside the current branch. The title always opens the declared
+entry page. The preview lists all additional links below the description.
+
+`scripts/demo_metadata.mjs preview-cards` uses the existing demo validator
+and checks that the manifest's initiative and entry page match the deployment.
+The build skips these cards on main. A production record or a demo folder
+at the destination suppresses the preview card so the release appears once.
+The preview files stay under `preview/initiatives/<slug>/`.
+
 ## Validation
 
 `scripts/build_tests.sh` includes build-time checks that verify:

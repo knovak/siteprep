@@ -15,7 +15,7 @@ await build({
   legalComments: "eof",
 });
 await copyFile("node_modules/@jsquash/jpeg/codec/enc/mozjpeg_enc.wasm", "dist/mozjpeg_enc.wasm");
-for (const file of ["index.html", "batch.html", "editor.css"]) await copyFile(file, "dist/" + file);
+for (const file of ["index.html", "batch.html", "guide.html", "demo.json", "editor.css"]) await copyFile(file, "dist/" + file);
 const commit = "ffebf8c1ee449e544955a7e813c54f9b73848eac";
 for (const [name, source, expected] of [
   [
@@ -78,6 +78,8 @@ for (const file of [
   "editor.js",
   "batch-ui.js",
   "batch.html",
+  "guide.html",
+  "demo.json",
   "index.html",
   "editor.css",
   "mozjpeg_enc.wasm",
@@ -99,7 +101,7 @@ const output = "dist/standalone";
 await rm(output, { recursive: true, force: true });
 await mkdir(output);
 for (const file of [
-  "index.html", "batch.html", "editor.css", "editor.js", "batch-ui.js",
+  "index.html", "batch.html", "guide.html", "demo.json", "editor.css", "editor.js", "batch-ui.js",
   "worker.js", "mozjpeg_enc.wasm", "NotoSans-Bold.ttf",
   ...notices,
 ]) {

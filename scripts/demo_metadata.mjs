@@ -43,7 +43,7 @@ function webUrl(value, label) {
   return url;
 }
 
-function loadManifest(demoDir, demoName) {
+function loadManifest(demoDir, demoName, repoRoot = path.resolve(demoDir, "..", "..")) {
   const manifestPath = path.join(demoDir, "demo.json");
   let manifest;
   try {
@@ -78,7 +78,6 @@ function loadManifest(demoDir, demoName) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(initiative)) {
       stop(`${demoName} initiative must be a lowercase slug`);
     }
-    const repoRoot = path.resolve(demoDir, "..", "..");
     if (!fs.statSync(path.join(repoRoot, "initiatives", initiative, "initiative.json"), { throwIfNoEntry: false })?.isFile()) {
       stop(`${demoName} initiative does not exist: ${initiative}`);
     }
@@ -217,8 +216,35 @@ function orderedDemoNames(demosDir, repoRoot) {
     .map((entry) => entry.name);
 }
 
-function main() {
+// An unreleased demo can opt in to a Demos card on branch builds. Its
+// manifest and assets stay together in the preview until the first release.
+async function previewCards(root) {
+  const { deploymentPreviews } = await import("./initiatives.mjs");
+  for (const preview of deploymentPreviews({ unreleasedOnly: true })) {
+    const dir = path.join(root, preview.source);
+    if (!fs.existsSync(path.join(dir, "demo.json"))) continue;
+    const manifest = loadManifest(dir, preview.slug, root);
+    if (manifest.initiative !== preview.slug || manifest.root !== preview.root_html) {
+      stop(`${preview.slug}: preview manifest must match the initiative and entry page`);
+    }
+    const base = `../${encodePath(preview.path)}/`;
+    const links = manifest.links.map(({ label, href, localPath }) => {
+      const target = localPath ? base + encodePath(localPath) + href.slice(localPath.length) : href;
+      return `<a href="${escapeHtml(target)}">${escapeHtml(label)}</a>`;
+    });
+    console.log(`        <li class="toc-item">
+          <a href="${base}${encodePath(manifest.root)}" class="toc-link">
+            <h3>${escapeHtml(manifest.title)}</h3>
+          </a>
+          <p>${escapeHtml(manifest.description)}</p>
+          <p class="meta">${["Preview", ...links].join(" · ")}</p>
+        </li>`);
+  }
+}
+
+async function main() {
   const [command, demoDir, demoName, field] = process.argv.slice(2);
+  if (command === "preview-cards") return previewCards(path.resolve(demoDir));
   if (command === "order") {
     if (!demoDir || !demoName) {
       stop("usage: demo_metadata.mjs order DEMOS_DIR REPO_ROOT");
@@ -269,7 +295,7 @@ function main() {
 }
 
 try {
-  main();
+  await main();
 } catch (error) {
   console.error(`demo metadata: ${error.message}`);
   process.exitCode = 1;

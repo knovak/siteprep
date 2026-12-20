@@ -1,0 +1,4 @@
+# Preserve the exact standalone build, including third-party source and notices.
+site/** -text linguist-generated=true
+site/*.js whitespace=-blank-at-eol
+site/notices/** whitespace=-blank-at-eol

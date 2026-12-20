@@ -4,7 +4,9 @@ Make a square JPEG to mark a chapter in your photos. Use desktop Chrome
 or Safari. The browser makes and checks the files locally. You need no
 account and no original photos.
 
-Save your files before switching pages, closing the tab or reloading.
+This tab remembers your One marker settings between pages. Save downloads
+and export batch settings before switching pages, closing the tab or
+reloading. Reload custom font files when returning to an editor.
 To work offline, open each page you intend to use in its own tab and wait
 for **Ready** on each. Reconnect before reloading or opening another page.
 If startup fails, restore the connection and select **Retry preparation**.
@@ -14,7 +16,9 @@ If startup fails, restore the connection and select **Retry preparation**.
 1. Choose Donut, Star or Solid color. Try a short title or leave it blank.
    Choose colors and check the draft. **Size, font & outline** offers image
    sides from 256 to 4096 pixels. Start with the default 2000.
-2. Check the timezone and effective time below the fields. For example,
+2. Type a date or use the calendar next to Date. Type a city to search
+   for its timezone or click the arrow for all choices. Check the effective
+   time below the fields. For example,
    a marker at 09:00 in Quito uses `America/Guayaquil`, even if you are
    creating it in another timezone.
 3. Choose **Generate JPEG**. Check the verified preview, time and filename,
@@ -32,6 +36,10 @@ instead of the date your computer assigns to the download. Photo apps may
 sort files differently.
 
 ## CSV batch
+
+If you started in One marker, **Column names & inheritance** shows a
+sample with your settings. Choose **Copy sample CSV** to reuse the header
+and row. This leaves the batch defaults and imported list unchanged.
 
 Use **Download CSV template** or try **Paste CSV instead** with these rows,
 then choose **Review pasted CSV**.

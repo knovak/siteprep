@@ -1,3 +1,5 @@
+import { setupTimezone } from './date-controls.mjs';
+import { readMarker, markerCSV } from './marker-session.mjs';
 import { prepareTools } from './preparation.mjs';
 import { ExportPipeline, captureRun } from './client.mjs';
 import { defaults } from './settings.mjs';
@@ -18,9 +20,36 @@ for(const key of [...Object.keys(defaults).filter(k=>k!=='title'),'timezone']){
   if(key==='shape')for(const value of ['donut','star','solid'])input.append(new Option(value,value));
   input.value=key==='timezone'?detected.timezone:defaults[key];
   if(key==='size'){input.type='number';input.min=256;input.max=4096;}
-  if(key==='timezone'){input.setAttribute('list','batch-zones');const list=document.createElement('datalist');list.id='batch-zones';let zones=[];try{zones=Intl.supportedValuesOf('timeZone');}catch{}for(const zone of new Set(['UTC',detected.timezone,...zones]))list.append(new Option(zone,zone));wrap.append(list);}
   wrap.append(label,input);$('default-fields').append(wrap);
 }
+setupTimezone($('batch-timezone'), detected.timezone);
+
+function showExample() {
+  const draft = readMarker();
+  $('single-example').hidden = !draft;
+  $('copy-status').textContent = '';
+  $('example-csv').value = draft ? markerCSV(draft) : '';
+  if (draft) {
+    $('columns').open = true;
+    $('example-help').textContent = draft.font === defaults.font
+      ? 'Copy this header and row to start a CSV. They do not change your batch defaults. Blank date and time fields use the instant you generate the batch.'
+      : 'Load the local font again in this editor and check its key in the sample before importing.';
+  }
+}
+showExample();
+window.addEventListener('pageshow', event => { if (event.persisted) showExample(); });
+$('copy-example').addEventListener('click', async () => {
+  const example = $('example-csv');
+  try {
+    await navigator.clipboard.writeText(example.value);
+    $('copy-status').textContent = 'Copied header and row.';
+  } catch {
+    example.focus();
+    example.select();
+    $('copy-status').textContent = 'Sample selected. Use Copy on your device.';
+  }
+});
+
 if(detected.fallback)$('batch-timezone').setAttribute('aria-description','Timezone detection failed. Using UTC.');
 for(const key of columns)$('edit-field').append(new Option(key,key));
 function shared(){return Object.fromEntries(new FormData($('batch-defaults')));}

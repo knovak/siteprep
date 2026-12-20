@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'initiatives/photo-markers/work/pipeline/**'
+      - 'initiatives/photo-markers/work/site/**'
       - '!initiatives/photo-markers/work/pipeline/evidence/**'
       - '.github/workflows/photo-markers.yml'
       - 'package-lock.json'
@@ -52,6 +53,7 @@ jobs:
           npm ci --ignore-scripts
           npm run build
           cp build-inputs.json evidence/
+          diff -qr dist/standalone ../site
           python3 -m pip install --only-binary=:all: Pillow==13.0.0
       - name: Run settings and batch tests
         if: matrix.suite == 'browser'

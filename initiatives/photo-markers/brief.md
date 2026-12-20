@@ -6,13 +6,10 @@
 
 ## Done
 
-- Chrome and Safari saved 26 verified JPEGs after the server stopped.
-  Both preserved the two occurrences of the same Los Angeles clock time.
-- All 665 image checks from the five hosted jobs passed independent
-  verification. Chrome and WebKit each delivered 100 records in five ZIP
-  parts and met the desktop timing targets.
-- Two builds produced the same 21-file standalone package with usage
-  instructions and notices. All 92 browser-free checks passed.
+- The Demos preview links to the editor and a step-by-step user guide.
+- Type a date or pick one from a calendar. Type a city or browse timezones.
+- Switch to CSV batch to copy a sample row with your settings. Return to
+  One marker in the same tab to keep editing your design.
 
 ## Optional later
 

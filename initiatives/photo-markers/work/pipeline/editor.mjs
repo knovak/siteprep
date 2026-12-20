@@ -1,3 +1,5 @@
+import { setupDateControls } from './date-controls.mjs';
+import { readMarker, rememberMarker } from './marker-session.mjs';
 import { prepareTools } from './preparation.mjs';
 import { ExportError, ExportPipeline, captureRun, resolveSettings } from "./client.mjs";
 import { defaults, friendlyColors, color } from "./settings.mjs";
@@ -23,8 +25,26 @@ for (const [key, label] of colors) {
 for (const value of Object.keys(friendlyColors)) $("friendly-colors").append(new Option(value, value));
 const detected = captureRun(); $("timezone").value = detected.timezone;
 $("zone-help").textContent = detected.fallback ? "Timezone detection failed. Using UTC; you can choose another zone." : `Detected ${detected.timezone}. You can choose another zone.`;
-let zones = []; try { zones = Intl.supportedValuesOf("timeZone"); } catch {}
-for (const value of new Set(["UTC", detected.timezone, ...zones])) $("zones").append(new Option(value.replaceAll("_", " "), value));
+const saved = readMarker();
+if (saved) {
+  for (const [key, value] of Object.entries(saved)) {
+    if (key === "occurrence") continue; // Options depend on the restored date, time and zone.
+    if (key === "font" && value !== defaults.font) {
+      $("advanced").open = true;
+      $("font-help").textContent = "Load your local font again. The bundled font is selected until you do.";
+      continue;
+    }
+    $(key).value = value;
+    if (key.endsWith("_color")) {
+      try { $(key).previousElementSibling.value = color(value, key); } catch { /* Keep the invalid text editable. */ }
+    }
+  }
+  if (saved.occurrence) {
+    describeTime();
+    if (!$("repeated").hidden) $("occurrence").value = saved.occurrence;
+  }
+}
+setupDateControls(detected.timezone);
 function input() { return Object.fromEntries(new FormData(form)); }
 function timestamp(s) { const t = s.timestamp; return `${t.local} ${t.offset} · ${t.timezone} · ${t.instant}${t.occurrence ? ` · ${t.occurrence} occurrence` : ""}`; }
 function currentLabel() { if (result) $("result-state").textContent = result.revision === revision ? "Verified · current settings" : "Previous settings · still available"; }
@@ -97,7 +117,11 @@ function changed(event) {
   // Preserve the field (and the caret) until the user leaves its controls.
   updateColorVisibility();
   $("draft").hidden = true; $("draft-status").textContent = "Updating draft…";
-  describeTime(); scheduleDraft();
+  describeTime();
+  if (!rememberMarker(input())) {
+    $("zone-help").textContent = "Browser storage is unavailable. Settings may be lost when you switch pages.";
+  }
+  scheduleDraft();
 }
 function scheduleDraft() { clearTimeout(draftTimer); draftTimer = setTimeout(drawDraft, 100); }
 async function drawDraft() {

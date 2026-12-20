@@ -390,6 +390,24 @@ if [ -d "$ROOT_DIR/demos" ]; then
 '      <p>Browse standalone demo directories published alongside SitePrep decks.</p>
       <p><a href="../index.html">Return to SitePrep home</a></p>'
 
+  if [[ "$BRANCH_NAME" != main && -d "$ROOT_DIR/initiatives" ]]; then
+    preview_cards=$(node "$DEMO_METADATA_SCRIPT" preview-cards "$ROOT_DIR")
+    if [ -n "$preview_cards" ]; then
+      cat >> "$OUTPUT_DIR/demos/index.html" <<EOF_PREVIEWS
+  <main class="card" aria-labelledby="demo-previews">
+    <div class="card-header">
+      <h2 id="demo-previews">Demo previews</h2>
+    </div>
+    <div class="card-content">
+      <ul class="toc-grid">
+${preview_cards}
+      </ul>
+    </div>
+  </main>
+EOF_PREVIEWS
+    fi
+  fi
+
   cat >> "$OUTPUT_DIR/demos/index.html" <<'EOF_DEMOS'
   <main class="card" aria-labelledby="demo-list">
     <div class="card-header">

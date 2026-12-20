@@ -3,16 +3,17 @@
 The Phase 3 editor is `work/pipeline/index.html`, `editor.mjs` and `editor.css`.
 It uses the existing locked pipeline package; `npm run build` there bundles
 the UI, workers and local assets into ignored `dist/`. Serve that directory
-over localhost, including under a nested path. Nothing has graduated or been
-published to a test/production Site.
+over localhost, including under a nested path. The static preview uses the verified copy in `work/site/`.
 
 ## Time and settings
 
 Controls map to the pipeline's strict settings resolver. Color text accepts
 hex and the inherited friendly names; paired pickers keep valid text in sync.
-Switching shapes hides unused fields without erasing them. A timezone datalist
-lists browser-supported IANA identifiers, with UTC and the detected zone
-always available. Detection failure explicitly selects UTC. Invalid values
+Switching shapes hides unused fields without erasing them. `date-controls.mjs` keeps a native calendar in sync with the typed ISO
+date. The timezone button opens the full list of IANA identifiers even
+when the field already has a value. Typing filters that list. Arrow keys
+move between choices, Enter selects one and Escape closes the list.
+The batch default timezone uses the same control. Detection failure explicitly selects UTC. Invalid values
 remain errors rather than silently normalized settings.
 
 The effective-time display resolves a provisional current instant. Generate
@@ -40,7 +41,13 @@ generation replaces the previous result, while failures and cancellation keep
 it obtainable. Download is a deliberate link action and is never taken as
 proof that a file was saved. Discard revokes the URL and removes availability.
 Page exit cleans up resources except when the browser retains the page in its
-back/forward cache. Reload intentionally loses tab-only settings/results/fonts.
+back/forward cache. `marker-session.mjs` keeps only editable One marker field values in
+`sessionStorage`, keyed by the app directory. This separates previews from
+production and stores blank date/time values without freezing the clock.
+Restore rebuilds color swatches and the options for a repeated hour before
+applying the saved choice. File bytes and generated images stay in memory.
+Local fonts require reselection. If storage is disabled the editor still
+works and warns that settings may be lost.
 
 The single-result admission check counts retained compressed output plus the
 new bytes and Blob allocation against 50 MiB. It is not a bound on decoded

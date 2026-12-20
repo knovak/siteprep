@@ -745,6 +745,17 @@ test('the overview page shows every deployment, both environments each', () => {
   assert.match(page, /version 2/);
 });
 
+test('a demo links its preview immediately and its production page only after release', () => {
+  const demo = { kind: 'demo', source: DEMO_SOURCE, destination: 'Fixture Demo', root_html: 'main.html' };
+  const preview = run(['page', 'healthy'], scratch([demo]));
+  assert.match(preview, /Test — <a href="[^"]+\/preview\/initiatives\/healthy\/main\.html"/);
+  assert.match(preview, /Production — <em>not released yet<\/em>/);
+  assert.doesNotMatch(preview, /href="[^"]+\/demos\/Fixture%20Demo\//);
+  assert.doesNotMatch(preview, /main is on test|current with main/);
+  const released = run(['page', 'healthy'], scratch([{ ...demo, prod: {} }]));
+  assert.match(released, /Production — <a href="[^"]+\/demos\/Fixture%20Demo\/"/);
+});
+
 test('an environment with nothing deployed still gets a row', () => {
   const page = run(['page', 'healthy'], scratch([staticSite({
     test: { slug: 'healthy-test', url: 'https://healthy-test.example.chatgpt.site/' }
