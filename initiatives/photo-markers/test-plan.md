@@ -221,3 +221,9 @@ The seven ten-row batches repeat the same images. Compare earlier JPEG
 and preview bytes separately from the latest batch at each idle sample,
 then check all 70 again after the 100-row run. A constant total alone
 cannot tell which batch the browser still has in memory.
+
+[The hosted results](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/batch-release-20261219.md)
+satisfy the T8 repeated-discard check and the T11 desktop timing and
+memory measurements for the tested Chrome and WebKit builds. No earlier
+batch contributed observable JPEG or preview bytes by the next idle
+sample. The full native T9 accessibility checks remain open.

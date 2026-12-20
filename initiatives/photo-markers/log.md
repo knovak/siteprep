@@ -126,3 +126,13 @@ and moved focus to the updated part status. The downloaded report showed
 zero retained bytes. The saved JPEG matched its recorded hash and all
 six EXIF time fields. The page fit four tested widths. A new test using
 identical buffer sizes brought the local total to 77 passing tests.
+
+## 2026-12-19 — Check which batch still had visible buffers
+
+[All five hosted jobs](https://github.com/knovak/siteprep/actions/runs/50570892346)
+passed on f09276b0f. All 374 JPEG hashes matched independent records.
+In Chrome and WebKit, each two-second sample showed zero JPEG and
+preview bytes from earlier batches. The following 100-row run confirmed
+this for all 70 preceding exports per browser. The latest batch could
+still have visible buffers. Both engines met the desktop timing targets.
+Phase 5 remains open for native keyboard, zoom and screen-reader checks.
