@@ -1,16 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Push the current gh-pages checkout to origin, retrying when another
-# deployment pushed first. Deployments for different branches run
-# concurrently and each one commits to gh-pages, so a plain push can be
-# rejected as non-fast-forward.
-#
-# Deployments touch disjoint directories (the site root for main, one
-# branch/<name> directory per preview), so replaying this commit on top of the
-# other deployment is safe. The only shared file is the generated
-# index-versions.html; conflicts there resolve in favour of this deployment and
-# the next deployment regenerates the file from the directories that exist.
+# Deploy and cleanup share the gh-pages-writers queue. A branch with an
+# older workflow can still push outside it, so keep the deployment retry.
+# On rebase, -X theirs favors the replayed deployment for conflicting hunks
+# in files such as index-versions.html.
 
 ATTEMPTS="${GH_PAGES_PUSH_ATTEMPTS:-5}"
 

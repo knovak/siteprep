@@ -20,6 +20,14 @@ workflow also removes a preview immediately when GitHub emits a branch deletion
 event; deployment-time reconciliation covers deletions whose events were missed
 or which predate that workflow.
 
+The `deploy` and `cleanup` jobs share the `gh-pages-writers` concurrency group.
+Each job checks out `gh-pages` after the previous writer finishes, so its push
+and its version index include earlier changes. GitHub's default queue replaces
+the pending job each time another arrives. [`queue: max`](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency)
+keeps up to 100 jobs waiting when several branches merge or disappear together.
+Builds and tests still run in parallel across branches. Deployment verification
+holds the same slot because recovery can push another commit.
+
 ## Crawler access
 
 Crawlers following the Robots Exclusion Protocol read
@@ -48,12 +56,10 @@ never reaches the live site while the deploy job stays green.
 
 Two scripts make the deployment recover from this:
 
-- `scripts/push_gh_pages.sh` pushes the `gh-pages` checkout, replaying the
-  deployment commit onto the branch and retrying when a deployment for another
-  branch pushed first. Deployments touch disjoint directories, so the only file
-  that can conflict is the generated `index-versions.html`; the conflict is
-  resolved in favour of the deployment being pushed and the next deployment
-  regenerates the file.
+- `scripts/push_gh_pages.sh` pushes the `gh-pages` checkout. If a writer outside
+  the queue (such as a branch with an older workflow) pushes first, the script
+  rebases the deployment commit and retries. A conflict in `index-versions.html`
+  favors the deployment being pushed. The next deployment regenerates the file.
 - `scripts/wait_for_pages_deployment.sh` waits for the Pages deployment of the
   commit that was just pushed. A failed deployment is recovered by pushing an
   empty commit to `gh-pages`, which makes the Pages service start a fresh
