@@ -87,3 +87,23 @@ test('observe export buffers without counting drafts, progress or errors', () =>
     assert.throws(() => scope.deliveryBuffers(boundary), /Invalid previous export count/);
   }
 });
+
+test('equal byte totals can come from different batches', () => {
+  function measure(detachIndex) {
+    const scope = { Worker: class extends EventTarget {} };
+    watchExportBuffers(scope);
+    const worker = new scope.Worker();
+    const replies = [0, 1].map(() => ({
+      bytes: new Uint8Array(12),
+      preview: { data: new Uint8ClampedArray(8) },
+    }));
+    for (const result of replies) worker.dispatchEvent(new MessageEvent('message', { data: { result } }));
+    // Detach one pair deterministically, independent of garbage collection.
+    const { bytes, preview } = replies[detachIndex];
+    structuredClone(null, { transfer: [bytes.buffer, preview.data.buffer] });
+    return scope.deliveryBuffers(1);
+  }
+  const total = { received: 2, jpegBytes: 12, previewBytes: 8 };
+  assert.deepEqual(measure(0), { ...total, earlier: { received: 1, jpegBytes: 0, previewBytes: 0 } });
+  assert.deepEqual(measure(1), { ...total, earlier: { received: 1, jpegBytes: 12, previewBytes: 8 } });
+});

@@ -118,3 +118,11 @@ browser time.
 Extended the delivery test to distinguish old buffers from new copies of
 the same images. Phase 5 remains open for the new browser results and
 the remaining keyboard, zoom and screen-reader checks.
+
+## 2026-12-19 — Verify a saved JPEG after discarding its ZIP
+
+[Chrome retained the first save acknowledgement](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/batch-release-20261219.md)
+and moved focus to the updated part status. The downloaded report showed
+zero retained bytes. The saved JPEG matched its recorded hash and all
+six EXIF time fields. The page fit four tested widths. A new test using
+identical buffer sizes brought the local total to 77 passing tests.
