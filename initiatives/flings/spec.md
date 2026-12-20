@@ -448,8 +448,9 @@ Closed flings remain retained until an organizer deletes them under the recorded
 policy. Export/delete includes posts, contact details and payment history;
 delivered messages and copied prompts cannot be recalled. Concurrent edits use
 revision checks instead of silently overwriting another organizer's work.
-Loading, empty, denied, failed and retry states must work by keyboard and on a
-narrow phone display.
+Loading, empty, denied, failed and retry states must work on a narrow
+phone display. The [December 19 decision](decisions.html) makes keyboard
+navigation optional and removes spoken walkthroughs from acceptance.
 
 The plan and test plan map every objective to a full journey: the three gathering
 fixtures; multiple organizer and ordinary-member roles across flings; member

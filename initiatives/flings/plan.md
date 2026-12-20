@@ -55,7 +55,7 @@ phase complete early. Nothing below authorizes a real recipient message.
 | 3 / `build-coordination` | Discussions, polls and attributed payment ledger; T6-T7 pass, including concurrency and stale tabs. | Phase 2 |
 | 4 / `build-message-handoff` | Reviewed audience resolution, exact prompt export, one optional discussion post and reported outcomes; simulated T8-T10 pass. | Phase 3 |
 | 5 / `build-recovery` | Documented versioned JSON export, edited-file validation and isolated restore to a new fling; T11 passes without sends or old credentials. | Phase 4 |
-| 6 / `verify-hosted-test` | Private fictional-data test deployment, real managed organizer identity, hosted authorization and recovery checks, responsive/keyboard evidence; T1-T12 pass where automatable. | Phase 5 and test-host prerequisites |
+| 6 / `verify-hosted-test` | Private fictional-data test deployment, real managed organizer identity, hosted authorization and recovery checks, responsive layouts and the [current T12 criteria](test-plan.html). T1–T12 pass where automatable. | Phase 5 and test-host prerequisites |
 | 7 / `run-authorized-pilot` | Authorized organizers and test recipients complete email/text receipt and representative use; T13 evidence records actual setup, failures and limits. | Phase 6 and live-pilot prerequisites |
 
 The [September 10 critique](notes/plan-critique-20260910.html) completes Phase 0.
@@ -733,3 +733,23 @@ existing unlimited activities and answers; enforce capacity in protected D1
 transactions, carry the policy through recovery files, verify desktop/phone
 journeys, and refresh only the existing test deployment in a reviewable PR.
 The separate Phase 6 acceptance item remains actionable.
+
+## December 19 · Remaining Phase 6 evidence
+
+The automated portion of `verify-hosted-test` now has separate
+[local browser results](https://github.com/knovak/siteprep/blob/main/initiatives/flings/notes/local-acceptance-20261219.md),
+[restart and rollback checks](https://github.com/knovak/siteprep/blob/main/initiatives/flings/notes/approval-recovery-20261219.md)
+and [hosted evidence](https://github.com/knovak/siteprep/blob/main/initiatives/flings/notes/hosted-acceptance-20261219.md).
+Phase 6 remains open. Two checks require different evidence.
+
+- `verify-independent-organizer` requires the second organizer’s own
+  sign-in and a check of the gatherings available to that account.
+- `verify-managed-recovery` requires an isolated hosted rehearsal for
+  failure, restart, time-based expiry and managed recovery. Record the
+  provider’s applicable retention and deletion procedures. The local
+  failure tests and the expired records seen on Test cover only part of
+  this requirement.
+
+Review the package advisories before handling real data. The next phase,
+`run-authorized-pilot`, retains the activation requirements above. No
+test in this review authorized sending or production deployment.

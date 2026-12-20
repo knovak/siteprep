@@ -6,18 +6,37 @@
   "outputs": [],
   "todo": [
     {
-      "id": "verify-hosted-test",
-      "title": "Verify native ChatGPT organizer sign-in, hosted acceptance and simple backup recovery",
-      "state": "actionable",
+      "id": "verify-independent-organizer",
+      "title": "Verify the second organizer’s own sign-in and assigned gatherings",
+      "state": "blocked",
+      "value": "high",
+      "effort": "medium",
+      "advances_stage": false,
+      "blocked_by": "external:Lucas must sign in independently and confirm that he can see only his assigned gatherings"
+    },
+    {
+      "id": "run-authorized-pilot",
+      "title": "Run the live email and text pilot after Phase 6",
+      "state": "blocked",
       "value": "high",
       "effort": "large",
-      "advances_stage": false
+      "advances_stage": false,
+      "blocked_by": "permission:after hosted acceptance and dependency review, approve the sending setup, consenting recipients, exact test batch and any charges"
+    },
+    {
+      "id": "verify-managed-recovery",
+      "title": "Verify managed recovery, restart, rollback and member-link expiry",
+      "state": "blocked",
+      "value": "high",
+      "effort": "large",
+      "advances_stage": false,
+      "blocked_by": "upstream:Sites must provide a supported isolated test for Worker restart, failed migration and approval, timed link rejection and backup recovery, plus retention and erasure details"
     }
   ],
   "brief": {
-    "generated_at": "2026-12-20T06:13:14Z",
-    "commit": "1376eeaba2f79e2d102a797d1d7ea63d6ca6787b",
-    "digest": "a133aeb02994378d51ebe9aa30539298bf8bb00b"
+    "generated_at": "2026-12-20T06:52:53Z",
+    "commit": "e67750780d77aa840cfb44c403d65b4f403f67da",
+    "digest": "345e2e5785be5aca964d6364a559641e1883a75f"
   },
   "deployments": [
     {
@@ -28,10 +47,10 @@
         "slug": "flings-test",
         "url": "https://flings-test.ken-novak.chatgpt.site",
         "access": "public",
-        "deployed_at": "2026-12-20T06:03:06Z",
-        "version": 27,
-        "commit": "505ace42f6665e99417d8a494684742164b7459c",
-        "tree": "874c5a490bd4644f7ade9bd033580cfae2bc5d36"
+        "deployed_at": "2026-12-20T06:39:30Z",
+        "version": 28,
+        "commit": "7f9ffcaf82ef07cdf4420a41a011bd6ad4e20909",
+        "tree": "c475a630476fa6fd35d7d314608464c12dacdb2d"
       }
     }
   ]

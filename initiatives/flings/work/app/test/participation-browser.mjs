@@ -118,6 +118,7 @@ for (const [engine, launcher] of Object.entries({
         page.getByRole('button', { name: 'Cancel participation edit' }),
       ).toHaveCount(0);
       let data = await get();
+      assert.equal(data.activities[0].id, activity.id);
       assert.deepEqual(JSON.parse(data.activities[0].invitation_order), [
         members[0].id,
         members[2].id,

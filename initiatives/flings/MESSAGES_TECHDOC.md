@@ -308,3 +308,27 @@ not end-to-end duplicate-send prevention or independently verified account check
 Run `npm test` and `node test/message-retries-browser.mjs` against `dev:local`.
 The dated receipt records fictional local evidence; the later authorized pilot
 still supplies real account, sender and recipient observations.
+
+## Recovering an interrupted approval
+
+After installing the locked application dependencies, run this from the
+repository root.
+
+```sh
+node --experimental-strip-types initiatives/flings/notes/verify-restart-20261219.mjs
+```
+
+The sixth check uses a separate local D1 database, two simulated
+organizers and a controlled clock. A temporary trigger rejects the
+approval audit insert after the discussion writes. Compare all tables
+immediately and after reopening the database. Drop the trigger and
+retry with the original organizer. The other organizer cannot approve
+or copy the review.
+
+A second restart tests repeated approval and copying one millisecond
+before the sending deadline. At the deadline, the only expected changes
+are removal of the recoverable code and message contents. A third
+restart checks that the approval and discussion survive, the outcome is
+still unknown and another copy is unavailable. The driver compares the
+two copies in memory, reports elapsed times and discards the database.
+It never invokes a sender or prints the prompt.

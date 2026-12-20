@@ -101,7 +101,10 @@ coverage remains unverified and is recorded as unavailable in the receipt.
 
 ## Keyboard focus
 
-Opening the editor focuses **Limit participation**. Moving a member keeps
+The organizer must open **Manage participation** before React mounts the
+form. The existing `autoFocus` on **Limit participation** then replaces
+the removed opener as the focus target. Its lint exception applies only
+to this field. Moving a member keeps
 focus on that member's move button. When the member reaches the first or
 last position, the button becomes disabled, so the editor focuses the
 opposite direction in the same row. A one-time focus request runs after
