@@ -643,3 +643,12 @@ and an existing session while the gathering remained open. The replacement
 worked. All 25 table counts and checksums matched after cleanup. All 194
 application tests passed. Hosted expiry, a second organizer and managed
 recovery still need verification.
+
+## 2026-12-19 — Preserve keyboard focus on both retry buttons
+
+[Firefox at 200% text zoom](https://github.com/knovak/siteprep/blob/29d4fbcebb4c38affdf8887f2dcd7ff446cbe5cb/initiatives/flings/notes/firefox-retry-20261219.md)
+lost focus on failed organizer and member retries. Both controls now
+stay mounted. Each retained focus through two denials on Test version 26.
+The stale member tab exposed neither profile after switching, and history
+navigation kept the draft hidden. All 25 table checksums matched after
+cleanup. Phase 6 remains open for the rest of the hosted acceptance checks.

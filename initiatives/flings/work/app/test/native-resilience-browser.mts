@@ -2,7 +2,7 @@
 // This does not prove an independent real ChatGPT login or hosted dispatch.
 import assert from 'node:assert/strict';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
-import { chromium, firefox, webkit } from '@playwright/test';
+import { chromium, expect, firefox, webkit } from '@playwright/test';
 import { Miniflare } from 'miniflare';
 import { handle, type Bindings } from '../lib/http.ts';
 const base = process.env.FLINGS_BROWSER_URL || 'http://localhost:5187';
@@ -138,10 +138,44 @@ try {
           0,
         );
         failure = '';
-        await retry.click();
+        // Deny just the next organizer read. Hold it until the pending state
+        // has been checked, then recover via Enter without moving focus.
+        const pending = Promise.withResolvers<void>();
+        const path = '**/api/flings/*/organizer';
+        const denial = 'Sign in with ChatGPT to open your organizer workspace.';
+        await page.route(
+          path,
+          async (route) => {
+            await pending.promise;
+            await route.fulfill({ status: 401, json: { error: denial } });
+          },
+          { times: 1 },
+        );
+        try {
+          await retry.focus();
+          await Promise.all([
+            page.waitForRequest(path),
+            page.keyboard.press('Enter'),
+          ]);
+          await expect(page.getByRole('alert')).toContainText(
+            'Reloading workspace…',
+          );
+          await expect(retry).toBeDisabled();
+          await expect(retry).toBeFocused();
+        } finally {
+          pending.resolve();
+        }
+        await expect(page.getByRole('alert')).toContainText(denial);
+        await expect(retry).toBeEnabled();
+        await expect(retry).toBeFocused();
+        await expect(
+          page.getByRole('button', { name: 'Add activity', exact: true }),
+        ).toHaveCount(0);
+        await page.keyboard.press('Enter');
         await page
           .getByRole('button', { name: 'Add activity', exact: true })
           .waitFor();
+        await expect(page.getByRole('alert')).toHaveCount(0);
         await page
           .getByRole('link', { name: 'Organizer workspace', exact: true })
           .click();
@@ -240,6 +274,7 @@ try {
           passed: true,
           checks: [
             'initial network failure offers retry',
+            'keyboard retry retains focus through a pending request and denial, then recovers',
             'gathering failure clears controls and retry restores them',
             'network, 503, invalid JSON and invalid status shape clear stale account and records',
             'retry restores same account without document reload',

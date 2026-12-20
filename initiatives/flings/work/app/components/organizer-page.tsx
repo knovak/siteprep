@@ -274,9 +274,10 @@ export default function OrganizerPage({ fling }: { fling?: string }) {
       window.removeEventListener('focus', recheck);
     };
   }, [fling, refresh]);
-  async function act(action: () => Promise<void>) {
+  async function act(action: () => Promise<void>, pendingAlert = '') {
     setBusy(true);
-    setError('');
+    // A retry keeps the alert and its focused button mounted until success.
+    setError(pendingAlert);
     setNotice('');
     try {
       await action();
@@ -332,8 +333,9 @@ export default function OrganizerPage({ fling }: { fling?: string }) {
           <Button
             ref={reloadButton}
             variant="outline"
+            focusableWhenDisabled
             disabled={busy || initializing}
-            onClick={() => void act(refresh)}
+            onClick={() => void act(refresh, 'Reloading workspace…')}
           >
             Reload workspace
           </Button>

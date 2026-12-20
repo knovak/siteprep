@@ -88,6 +88,7 @@ export default function MemberPage({
     [error, setError] = useState(''),
     [notice, setNotice] = useState(''),
     [saving, setSaving] = useState(false),
+    [canRetry, setCanRetry] = useState(false),
     [reloading, setReloading] = useState(false);
   const credentials = useRef<Credentials | null>(null),
     started = useRef(false),
@@ -142,6 +143,7 @@ export default function MemberPage({
       // document so the normal entry path exchanges/scrubs the link and no
       // previous member credentials, drafts or pending reads can carry over.
       credentials.current = null;
+      setCanRetry(false);
       apply(null);
       window.location.reload();
     };
@@ -181,6 +183,7 @@ export default function MemberPage({
           if (!r.ok) throw new Error(result.error);
           credentials.current = result;
         } else credentials.current = await call<Credentials>('session');
+        setCanRetry(true);
         await refresh();
       } catch (e) {
         apply(null);
@@ -324,7 +327,8 @@ export default function MemberPage({
   async function reloadMember() {
     if (reloading || !credentials.current) return;
     setReloading(true);
-    setError('');
+    // Keep the focused retry button mounted even if the same denial returns.
+    setError('Reloading member page…');
     try {
       // Keep the original membership; do not adopt a different session actor.
       await refresh();
@@ -352,8 +356,9 @@ export default function MemberPage({
           <p>{error}</p>
           {!data && (
             <div className="actions">
-              {credentials.current && (
+              {canRetry && (
                 <Button
+                  focusableWhenDisabled
                   disabled={reloading}
                   onClick={() => void reloadMember()}
                 >
@@ -412,8 +417,10 @@ export default function MemberPage({
                       </p>
                     )}
                     {a.is_full === 1 && a.invitation !== 'accepted' && (
-                      <p role="status">
-                        <strong>Closed — all places have been filled.</strong>
+                      <p>
+                        <output>
+                          <strong>Closed — all places have been filled.</strong>
+                        </output>
                       </p>
                     )}
                     {a.timed_out === 1 && a.invitation !== 'accepted' && (
