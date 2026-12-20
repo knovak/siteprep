@@ -1,27 +1,31 @@
 {
   "title": "Photo markers",
   "summary": "Create square JPEG photo markers with EXIF timestamps, interactive shapes and colors, and single or batch downloads using WASM in the browser.",
-  "stage": "building",
+  "stage": "dormant",
+  "display_group": "stable",
+  "display_order": 50,
   "value": "medium",
-  "outputs": [],
+  "outputs": [
+    {
+      "kind": "demo",
+      "path": "demos/photo-markers",
+      "status": "published"
+    }
+  ],
   "deployments": [
     {
       "kind": "demo",
       "source": "initiatives/photo-markers/work/site",
       "destination": "photo-markers",
-      "root_html": "index.html"
+      "root_html": "index.html",
+      "prod": {
+        "deployed_at": "2026-12-20T19:02:00Z",
+        "commit": "3e8c28458b020577e8405336beba3b94bbe35226",
+        "tree": "af1563766a77bd32691f01da207bebb4e32e99c0"
+      }
     }
   ],
-  "todo": [
-    {
-      "id": "graduate-static-demo",
-      "title": "Graduate the verified application to the demo collection",
-      "state": "actionable",
-      "value": "high",
-      "effort": "medium",
-      "advances_stage": true
-    }
-  ],
+  "todo": [],
   "brief": {
     "generated_at": "2026-12-20T10:44:17Z",
     "commit": "d901726e47a94c25237c215caace55d96a54a0b5",
