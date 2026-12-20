@@ -6,19 +6,18 @@
 
 ## Done
 
-- One organizer restored two fictional gatherings with the same contacts.
-  Posts and votes stayed separate. Two competing payment reports saved once.
-- Organizers can inspect and manage links on each member card. Revoking
-  or replacing a link ended the existing session and blocked reuse of the
-  old link. The replacement worked.
-- Three downloaded backups passed verification. Local recovery tests
-  covered interruption, repeated restores and a server restart.
+- Restored two fictional gatherings with matching contacts. Posts and
+  votes stayed separate. Three downloaded backups passed verification.
+- Revoking or replacing a member link ended existing sessions. Opening
+  a different member's link cleared the first member's unsaved draft.
+- In Firefox at 200% text zoom, both reload buttons kept keyboard focus
+  through two consecutive denials. Back and Forward kept stale data hidden.
 
 ## Remaining work
 
-Verify a second organizer, timed expiry, restart, migration and managed
-backup recovery on the host. Finish Firefox, screen-reader and text zoom
-checks before the pilot.
+Verify another organizer, timed expiry, restart, migration and managed
+backup recovery on the host. Finish narrow Firefox, keyboard, text zoom
+and spoken screen-reader checks before the pilot.
 
 ## Optional later
 
