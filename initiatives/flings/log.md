@@ -535,3 +535,16 @@ organizers out of the access list. Canceling the participation changes
 left the existing fictional gathering unlimited after reload.
 No hosted restore, message, deployment or audience change took place.
 Phase 6 and `verify-hosted-test` remain open.
+
+## 2026-12-19 — Restore a limited gathering and keep keyboard focus
+
+[Hosted checks](https://github.com/knovak/siteprep/blob/4d96c4f55f125a54a1f9dd6891a5bcea59ee07c4/initiatives/flings/notes/hosted-participation-20261219.md)
+confirmed the invitation order, responses, history and organizer access
+after restoring a fictional backup. Removing just the copy returned 25
+database tables to their original counts and checksums.
+
+The participation editor now keeps keyboard focus with the moved member
+and returns it to Manage participation after cancel or save. TypeScript,
+191 application tests and the app build passed. Flings Test version 22
+kept public access. Chrome passed entry, moves and cancel at desktop and
+phone widths on the host, plus save locally. Phase 6 remains open.
