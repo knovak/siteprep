@@ -579,3 +579,13 @@ The unchanged and missing-poll files passed the revised keyboard path
 locally. On Flings Test version 23, all four validation results matched
 version 22. Each Check retained focus and each Clear returned it to the
 empty file picker. See the [retest](notes/backup-keyboard-20261219.md).
+
+## 2026-12-19 — Retry a restore after a database interruption
+
+[Three local runs](notes/interrupted-restore-20261219.md) each tested
+two fictional organizers across three D1 restarts. All 28 tables matched
+after rollback. Only the importer could see the restored copy. After
+deletion, the original confirmation could not recreate it. A new restore
+removed the expired confirmation entry. TypeScript, lint on the changed
+script and all 191 application tests passed. The second organizer's
+hosted sign-in and managed recovery remain open.

@@ -757,3 +757,13 @@ verify that Check cannot submit again and Tab reaches Clear. Leave
 focus there for one response and activate Clear before another response
 arrives. The late response should leave focus on the chosen control
 and a cleared file should stay empty.
+
+## December 19 interrupted backup restore
+
+Run the [local D1 checks](RECOVERY_TECHDOC.md#local-restart-and-migration-checks).
+The [interrupted restore](notes/interrupted-restore-20261219.md) covers
+T1, T11 and T12. Force a late import failure, reopen the database and
+retry with each of two simulated organizers. After a successful retry,
+find the copy from the workspace alone. Check that a repeated confirmation
+cannot duplicate the copy before or after deletion. At the ten-minute
+deadline verify expiration, then review again and check cleanup.
