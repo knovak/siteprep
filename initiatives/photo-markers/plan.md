@@ -152,3 +152,11 @@ decoded files. It keeps WebKit offline-emulated file I/O distinct from HTTP
 denial and native stopped-origin results. In October, physical iOS, real
 screen-reader use, native keyboard and zoom coverage, and total process memory
 were still open. See the [December 19 decisions](decisions.html) for the current scope.
+
+## Phases 5 and 6 — December 19, 2026
+
+The [desktop acceptance record](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/standalone-20261219.md)
+maps T1–T12 to the tested source, performance samples and file checks.
+The standalone folder reproduced byte for byte. It contains the two editors,
+worker, encoder, font, styles, guide and notices. Keep it under development
+until the user authorizes graduation to the demo collection and release.

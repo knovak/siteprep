@@ -264,3 +264,14 @@ Press Enter on Retry with the encoder still missing and again after
 restoring it. Check the next Tab stop in both editors. Load a valid
 list before each failed replacement and check that its records survive.
 Verify that correcting a file clears only the relevant error.
+
+## T12 package checks, December 19
+
+Build a fresh copy from the locked dependencies. Compare the resulting
+`dist/standalone` folder with a rebuild that starts with a stale file in
+that folder. Check all eight runtime hashes, the page links, bundled
+notices and the guide's CSV example. The delivery and Safari jobs must
+serve this folder without access to the internal probe. The
+[acceptance record](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/standalone-20261219.md)
+identifies the exact source and which browser observations used the same
+runtime before it was packaged.
