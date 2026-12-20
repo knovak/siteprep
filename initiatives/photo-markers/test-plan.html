@@ -98,6 +98,8 @@
 <h3>December 19 release checks for T8 and T11</h3>
 <p>The <a href="https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/linux-delivery-20261219.md">first two Linux runs</a> showed increasing WebKit resident memory immediately after three successive ten-row discards. For each repeat, compare live JPEG and ZIP object URLs with the downloaded ZIP and its members. Require zero live output URLs and zero retained bytes in the matching report after discard. Check for unreleased URLs after acknowledging all 100 records and discarding a cancelled run too.</p>
 <p>Compare the immediate and two-second idle RSS samples on the same host. If the increase persists despite complete output release, extend the run and profile allocations before attributing the rise to retained references.</p>
+<h3>Checking the idle export queue</h3>
+<p>The <a href="https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/discard-memory-20261219.md">discard measurements</a> found one worker result outside the batch accounting. Check that the idle queue retains no result after a real export and that the next task still runs after a rejection. Compare seven ten-row discards per browser. Pair the idle memory readings with weak references to the transferred JPEG and preview buffers. Record any surviving bytes separately from live download URLs and the batch report. Collection timing varies by browser.</p>
     </div>
   </main>
   <footer class="site-footer" data-version="main" data-root="../../">

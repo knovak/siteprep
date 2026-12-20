@@ -70,7 +70,7 @@
           <li>Verify native ChatGPT organizer sign-in, hosted acceptance and simple backup recovery</li>
         </ul></dd>
         <dt>Done</dt>
-        <dd><ul><li>Organizers manage events, invitations, discussions, polls and payments. One organizer restored a 46-record fictional backup and removed the copy. All 25 checked tables matched their original counts and checksums.</li><li>In local tests, one member used two gatherings across database restarts. Each kept its own posts. Two simultaneous reports of the same partial payment produced one entry. Revoking one link left the other usable.</li><li>The backup checker keeps keyboard focus during validation. Clearing a file returns focus to the file picker. All 191 application tests passed.</li></ul></dd>
+        <dd><ul><li>Organizers manage events, invitations, discussions, polls and payments. One organizer restored a 46-record fictional backup and removed the copy. All 25 checked tables matched their original counts and checksums.</li><li>In Chrome, both restore preview buttons kept focus during and after each request. Moving focus away also worked. All 191 application tests passed.</li><li>An interrupted local restore left all 28 tables unchanged. After a retry, only the importer saw the copy. Repeating the confirmation after deletion could not recreate it.</li></ul></dd>
         <dt>Remaining work</dt>
         <dd><p>Verify a second organizer on the host. Repeat the two memberships, discussion, vote, payment report, revocation and expiry checks there. Finish Firefox, screen-reader and text zoom checks, hosted restart, migration and managed backup recovery before the pilot.</p></dd>
         <dt>Optional later</dt>
@@ -86,7 +86,7 @@
     <div class="card-content">
       <p><strong>ChatGPT Site</strong></p>
       <ul>
-        <li>Test — <a href="https://flings-test.ken-novak.chatgpt.site">https://flings-test.ken-novak.chatgpt.site</a> <em>(public, version 23, deployed 2026-12-20)</em></li>
+        <li>Test — <a href="https://flings-test.ken-novak.chatgpt.site">https://flings-test.ken-novak.chatgpt.site</a> <em>(public, version 24, deployed 2026-12-20)</em></li>
         <li>Production — <em>not released yet</em></li>
       </ul>
       <ul class="currency">
