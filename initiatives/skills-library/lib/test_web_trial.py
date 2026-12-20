@@ -79,6 +79,27 @@ class WebTrial(unittest.TestCase):
         self.run_trial("check", self.source, self.output, "--custom")
         self.run_trial("check", self.source, self.output, success=False)
 
+    def test_observed_claude_filename(self):
+        with ZipFile(ARCHIVE) as archive:
+            archive.extractall(self.root)
+        vocab = self.attempt / "1234abcd-custom.txt"
+        vocab.write_bytes((self.attempt / "custom.txt").read_bytes())
+        choices = self.root / "choices.json"
+        choices.write_text('[{"ref":"b0001","tags":["water_policy"]}]')
+        subprocess.run(["node", self.root / NAME / HELPER, "apply", self.source, choices,
+                        "--vocabulary", vocab, "--quiet", "-o", self.output], check=True)
+        check = ("check", self.source, self.output)
+        self.run_trial(*check, "--custom", "--staged-name", vocab.name)
+        self.run_trial(*check, "--custom", success=False)
+        self.run_trial(*check, "--staged-name", vocab.name, success=False)
+        for wrong in ("abcdef12-custom.txt", "../1234abcd-custom.txt", str(vocab), "other.txt"):
+            with self.subTest(name=wrong):
+                self.run_trial(*check, "--custom", "--staged-name", wrong, success=False)
+        result = json.loads(self.output.read_bytes())
+        result["items"][0]["note"] = "unexpected"
+        self.output.write_text(json.dumps(result))
+        self.run_trial(*check, "--custom", "--staged-name", vocab.name, success=False)
+
 
 if __name__ == "__main__":
     unittest.main()

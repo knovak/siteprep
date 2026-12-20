@@ -49,3 +49,7 @@ See [the trial record](notes/chatgpt-trial-20261219.md).
 ## 2026-12-20 — Test the temporary skill in ChatGPT web and verify cleanup (P4a)
 
 All six ChatGPT web cases passed on the renamed pilot. Four downloads matched local replays. Automatic selection was inferred from the only installed bookmark skill and its activity. After removal both skill lists matched their original state. See [the second attempt](notes/chatgpt-trial-20261219.md). Claude web is next.
+
+## 2026-12-20 — After ChatGPT passes, test Claude web and verify cleanup (P4b)
+
+All six Claude web cases passed in fresh chats. Four downloads matched local replays, including the upload name observed in both custom vocabulary commands. Removed the temporary copy and verified the original list. See [Claude results](notes/claude-trial-20261219.md).

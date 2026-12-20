@@ -195,3 +195,23 @@ The browser controls file uploads separately. This approval does not
 override a declined upload, authorize real bookmark data or add a paid
 evaluation budget. The ChatGPT result and cleanup checks still determine
 when Claude can start.
+
+## 2026-12-19 — Which other assistants may receive the six web tests?
+
+**“Yes, Claude and then Gemini for this and future SitePrep sweeps.”**
+Ken approved installing a temporary bookmark skill in the signed-in
+web apps, sending the six synthetic cases, checking the downloads and
+removing the copy. Use a fresh name for each installation and leave
+all existing skills alone.
+
+### Alternatives considered
+
+Testing only Claude would verify the second required app. Including
+Gemini also tests the optional route, at the cost of another trial.
+Approval for one run would require a new decision for every repeat.
+
+### What remains open
+
+Gemini must wait for a Claude pass, including cleanup. This approval
+covers neither real bookmarks nor paid API calls. It does not change
+the spending decision, release checks or publication permissions.

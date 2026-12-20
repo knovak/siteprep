@@ -71,6 +71,15 @@ python3 "$trial" check "$attempt/export-sample.json" /path/to/custom.json --cust
 python3 "$trial" check "$attempt/reordered.json" /path/to/reordered-result.json
 ```
 
+Claude can prefix uploaded filenames. The script derives the name of a
+text vocabulary from its filename. If both the prepare and apply commands
+show the same prefixed file, add `--staged-name 1234abcd-custom.txt` to
+the `--custom` check, substituting the observed basename. Only eight
+lowercase hexadecimal digits followed by `-custom.txt` are accepted.
+The verifier recreates the original one-tag file under that name. Keep
+the result inconclusive if the commands disagree or the name cannot be
+confirmed independently of the download.
+
 The verifier accepts only the six synthetic records in any order. It
 replays the returned tags with the local pilot and checks the full result
 except for the two creation times, which must be valid and agree. Review
