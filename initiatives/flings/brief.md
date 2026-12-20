@@ -9,11 +9,11 @@
 - Organizers manage events, invitations, discussions, polls and payments.
   One organizer restored a 46-record fictional backup and removed the copy.
   All 25 checked tables matched their original counts and checksums.
-- In local tests, one member used two gatherings across database restarts.
-  Each kept its own posts. Two simultaneous reports of the same partial
-  payment produced one entry. Revoking one link left the other usable.
-- The backup checker keeps keyboard focus during validation. Clearing a
-  file returns focus to the file picker. All 191 application tests passed.
+- In local tests, one member kept separate posts in two gatherings across
+  restarts. Reporting the same payment twice at once produced one entry.
+- An interrupted local restore left all 28 tables unchanged. After a
+  retry, only the importer saw the copy. Repeating the confirmation
+  after deletion could not recreate it.
 
 ## Remaining work
 
