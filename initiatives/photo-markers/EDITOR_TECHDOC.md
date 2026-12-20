@@ -58,6 +58,18 @@ when needed. A color error targets the exact color field, including Outline
 color, which has a separate Outline width control. Fields remain editable
 and previous results stay available.
 
+Validation and drawing failures identify the control in `details.field`.
+The worker forwards this key so changes to the wording cannot redirect
+focus. A fit failure at the minimum font size checks both dimensions
+again without the outline. If the title alone fits, review opens Outline
+width. Otherwise it opens Title. A failed file upload returns to the file
+chooser, while a missing glyph points to Font.
+
+The affected control has `aria-invalid` and an `aria-errormessage` link
+to the message text. The next edit or generation clears both attributes.
+A revealed color stays visible through edits while its text field or picker
+has focus. Moving to the next group hides an unused color again.
+
 Keyboard focus follows Generate or Retry to Cancel and, on success, to
 Download JPEG. If the user moves to another field while rendering, a
 successful export leaves focus there. Discarding a result removes the

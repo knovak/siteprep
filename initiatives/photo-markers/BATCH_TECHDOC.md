@@ -57,6 +57,11 @@ other retries. The UI tracks each skipped row by its object in the frozen run.
 A new run makes new objects even when it reuses the same record numbers.
 Retry controls are disabled during processing.
 
+Chrome can scroll to the first caret and leave the bottom of the empty
+CSV input offscreen. On focus, the input requests the nearest scroll
+position that also shows its lower edge. The browser test checks the
+outline before typing and when returning to several lines of text.
+
 Activating an invalid row moves focus to Field to change. Its accessible
 description includes the record number and source-line error. The error
 appears once in the detail panel. Recomputing the list while someone edits
