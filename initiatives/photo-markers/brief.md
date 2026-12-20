@@ -6,13 +6,14 @@
 
 ## Done
 
+- Make one marker or try the two-row CSV example in the “In detail”
+  section below. The build checks all 21 files against the standalone
+  package before the browser tests.
 - Chrome and Safari saved 26 verified JPEGs after the server stopped.
   Both preserved the two occurrences of the same Los Angeles clock time.
 - All 665 image checks from the five hosted jobs passed independent
   verification. Chrome and WebKit each delivered 100 records in five ZIP
-  parts and met the desktop timing targets.
-- Two builds produced the same 21-file standalone package with usage
-  instructions and notices. All 92 browser-free checks passed.
+  parts and met the desktop timing targets. All 92 browser-free checks passed.
 
 ## Optional later
 
