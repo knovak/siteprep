@@ -99,25 +99,72 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
         await check.click();
         await expect(parent).toContainText('File checks passed.');
       };
+      const delayed = async () => {
+        let release,
+          requests = 0;
+        const path = '**/organizer/recovery/restore-preview';
+        const flight = page.waitForRequest(path);
+        const hold = new Promise((r) => {
+          release = r;
+        });
+        await page.route(path, async (route) => {
+          requests++;
+          const response = await route.fetch();
+          await hold;
+          await route.fulfill({ response });
+        });
+        return { flight, release, requests: () => requests };
+      };
+      const first = panel.getByLabel('Account for historical organizer 1');
+      const last = panel.getByLabel('Account for historical organizer 3');
+      const keyboardRequest = async (button, label, tabAway = false) => {
+        const pending = await delayed();
+        try {
+          await button.focus();
+          await page.keyboard.press('Enter');
+          await pending.flight;
+          const active = panel.getByRole('button', {
+            name: label,
+            exact: true,
+          });
+          await expect(active).toBeDisabled();
+          await expect(active).toHaveAttribute('aria-busy', 'true');
+          await expect(active).toBeFocused();
+          await page.keyboard.press('Enter');
+          if (tabAway) {
+            await page.keyboard.press('Shift+Tab');
+            await expect(last).toBeFocused();
+          }
+        } finally {
+          pending.release();
+          await page.unrouteAll({ behavior: 'wait' });
+        }
+        await expect(button).toBeEnabled();
+        assert.equal(pending.requests(), 1);
+        await expect(button).toHaveAttribute('aria-busy', 'false');
+        await expect(tabAway ? last : button).toBeFocused();
+      };
       const choose = async () => {
-        await load.click();
+        await keyboardRequest(load, 'Loading organizer choices…');
         await expect(review).toBeDisabled();
-        await panel
-          .getByLabel('Account for historical organizer 1')
-          .selectOption('account:a');
+        await page.keyboard.press('Tab');
+        await expect(first).toBeFocused();
+        await first.selectOption('account:a');
         await panel
           .getByLabel('Account for historical organizer 2')
           .selectOption('history');
         await expect(review).toBeDisabled();
-        const archived = panel.getByLabel('Account for historical organizer 3');
-        await expect(archived.locator('option')).toHaveCount(2);
-        await archived.selectOption('history');
+        await expect(last.locator('option')).toHaveCount(2);
+        await last.selectOption('history');
       };
       await upload();
       await choose();
-      await review.focus();
-      await page.keyboard.press('Enter');
+      await keyboardRequest(review, 'Preparing preview…');
       await expect(proposed).toBeVisible();
+      await page.keyboard.press('Tab');
+      await expect(
+        panel.getByText('Proposed record additions', { exact: true }),
+      ).toBeFocused();
       await expect(panel).toContainText('47 imported records');
       await expect(panel).toContainText(
         'Organizer accounts with proposed access: Casey',
@@ -135,25 +182,6 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
         ),
       );
       // Changing a mapping hides the old plan immediately, including late responses.
-      const delayed = async () => {
-        let received, release;
-        const flight = new Promise((r) => {
-            received = r;
-          }),
-          hold = new Promise((r) => {
-            release = r;
-          });
-        await page.route(
-          '**/organizer/recovery/restore-preview',
-          async (route) => {
-            const response = await route.fetch();
-            received();
-            await hold;
-            await route.fulfill({ response });
-          },
-        );
-        return { flight, release };
-      };
       let pending = await delayed();
       await review.click();
       await pending.flight;
@@ -163,7 +191,7 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
       pending.release();
       await page.unrouteAll({ behavior: 'wait' });
       await expect(proposed).toHaveCount(0);
-      await review.click();
+      await keyboardRequest(review, 'Preparing preview…', true);
       await expect(proposed).toBeVisible();
       await expect(panel).toContainText(
         'Organizer accounts with proposed access: Casey',
@@ -233,7 +261,9 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
           'prototype-like identifier',
           'importer retained',
           'new gathering inventory',
-          'keyboard preview',
+          'busy load and review keep focus and reject activation',
+          'Tab reaches first account and proposed additions',
+          'late preview respects Shift+Tab to an organizer choice',
           'text-only uploaded names',
           'active gathering unchanged',
           'late changed mapping',
@@ -251,7 +281,8 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
   }
 }
 await writeFile(
-  'test/evidence/recovery-preview-browser-20260914.json',
+  process.env.FLINGS_EVIDENCE ||
+    'test/evidence/recovery-preview-browser-20261219.json',
   JSON.stringify({ at: new Date().toISOString(), receipts }, null, 2) + '\n',
 );
 console.log(JSON.stringify({ journeys: receipts.length, passed: true }));

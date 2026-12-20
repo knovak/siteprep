@@ -370,3 +370,20 @@ JSON, an invalid relationship and a valid backup. It holds a validation
 response to check the busy button and Tab to Clear, then tests both clearing
 and leaving focus on Clear as the response arrives. Set `FLINGS_EVIDENCE`
 to choose a fresh receipt path on a browser test runner.
+
+## Keyboard focus during restore preview
+
+`work/app/components/recovery-preview-panel.tsx` tracks which request is
+pending. While loading organizer choices or preparing a preview, the
+button that started the request uses Base UI's `focusableWhenDisabled`
+and reports `aria-busy`. This keeps the button in the tab order while
+preventing a second activation. The other actions stay disabled. The
+response never moves focus back from a field the organizer has reached
+by pressing Tab or Shift+Tab. Changing a mapping still clears the plan
+and confirmation.
+
+`work/app/test/recovery-preview-browser.mjs` holds each response to check
+focus and request count after a repeated Enter. It checks the next Tab
+stop after each successful request and moves back to a selector while
+waiting for a later preview. Set `FLINGS_EVIDENCE` to a fresh output
+path when running it on a browser test runner.
