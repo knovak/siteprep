@@ -830,7 +830,7 @@ separate.
 
 ## December 19 recovery in an empty workspace
 
-For T11 and T12, use the [empty workspace rehearsal](notes/empty-workspace-20261219.md)
+For T11 and T12, use the [empty workspace rehearsal](https://github.com/knovak/siteprep/blob/f44e7693e6443a85dac9cac2f5661c31a52da6ee/initiatives/flings/notes/empty-workspace-20261219.md)
 with the example and a downloaded fictional export. The rejected review
 must leave all tables unchanged. After a fresh review, remove the temporary
 gathering in the local database and compare the surviving gathering's
