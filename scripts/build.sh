@@ -128,6 +128,13 @@ mkdir -p "$OUTPUT_DIR"
 
 # Copy source assets and decks
 cp -r "$ROOT_DIR/decks" "$OUTPUT_DIR/decks"
+# Keep the Festival Calendar map and its data on the same origin as the page.
+festival="$OUTPUT_DIR/decks/festival-calendar"
+leaflet="$ROOT_DIR/node_modules/leaflet"
+python3 "$ROOT_DIR/scripts/festival_calendar.py" --output "$festival/calendar.json"
+mkdir -p "$festival/assets/leaflet"
+cp -R "$leaflet/dist/images" "$leaflet/dist/leaflet.css" "$leaflet/dist/leaflet.js" \
+  "$leaflet/LICENSE" "$festival/assets/leaflet/"
 node "$ROOT_DIR/scripts/render_eclipse_research.mjs"
 node "$ROOT_DIR/scripts/render_machu_picchu_packages.mjs"
 if [ -d "$ROOT_DIR/demos" ]; then
