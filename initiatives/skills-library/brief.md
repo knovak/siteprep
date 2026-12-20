@@ -11,12 +11,13 @@ on the web. Eight downloads matched local replays and both temporary
 copies were removed. Gemini rejected the Node.js module during upload.
 
 Two pilot rebuilds matched the original ZIP. All ten altered copies
-failed before extraction. Four local catalog examples cover independent
-updates and a rollback that preserves the second skill's newer version.
+failed before extraction. Local retries recovered from four interruptions
+and stopped on five conflicts. Restoring one skill kept the other at
+its newer version and preserved all four downloads.
 
 ## Remaining work
 
-Test retries after interrupting a local update to the mirror.
+Prepare HTML samples and link checks for desktop and phone.
 A separate PR will update the original skill and add an empty catalog.
 Rebuild and retest the final ZIP under its original name before publication.
 

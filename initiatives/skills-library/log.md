@@ -65,3 +65,7 @@ Verified that the staged transfer reproduced all 12 pilot files and kept the con
 ## 2026-12-20 — Prepare synthetic R1 archive and R2 recovery fixtures inside the initiative for the integration PR
 
 Both pilot rebuilds matched the original ZIP. Ten damaged copies failed before extraction. The [test plan](test-plan.html) documents four synthetic catalog states, three invalid selections and the local source and mirror histories. All five fixture tests passed. The next rehearsal covers interruption and retry without touching a real mirror.
+
+## 2026-12-20 — Rehearse R2 interruptions before and after the local mirror update, retry matching downloads and reject conflicts using synthetic fixtures
+
+All five [local recovery tests](test-plan.html) passed. The catalog kept the earlier selection through four interruptions. Retries reused verified files, rejected five conflicts and preserved a rollback after the second skill advanced. All four ZIPs matched the pinned files. No publication occurred.

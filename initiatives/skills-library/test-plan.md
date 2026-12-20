@@ -205,8 +205,46 @@ On December 19, 2026, all five fixture tests passed on SitePrep
 `b33fd5527` plus these changes with Python 3.9.6 and Git 2.42.1. The
 pilot checks P1–P3 and four offline web verifier tests also passed with
 Node.js 23.11.0. The fixtures establish the inputs and expected results.
-Interruption and retry, catalog rendering and exact release tests remain
-open.
+
+### R2 interruption and retry rehearsal
+
+From the repository root, run the following command with Python 3.9+
+and Git 2.28+.
+
+```bash
+python3 -B initiatives/skills-library/lib/test_recovery.py -v
+```
+
+The rehearsal uses the four JSON files above as expected results. Each
+test creates a fresh, local Git repository for the attempted update.
+A file containing a commit ID represents each tag. The test raises an
+exception between completed steps and reads the state from disk on
+retry. It makes no network requests and uses no publication credentials.
+
+| Stop during the show-alpha update | Mirror commits | New tag file | New ZIP | Selected show-alpha |
+| --- | --- | --- | --- | --- |
+| Before the mirror update | 2 | Absent | Absent | 1.0.0 |
+| After committing the folder | 3 | Absent | Absent | 1.0.0 |
+| After writing the tag file | 3 | Present | Absent | 1.0.0 |
+| After writing the ZIP | 3 | Present | Present | 1.0.0 |
+| After retry and verification | 3 | Present | Present | 1.1.0 |
+
+All five rehearsal tests passed on December 19, 2026, with Python 3.9.6
+and Git 2.42.1. The retry preserved matching files and their modification
+times. Repeating it left the catalog unchanged. A conflicting tag, a
+truncated ZIP, a same-size byte change, an incorrect history hash and
+an unexpected mirror revision each stopped the attempt without changing
+the recorded state.
+
+An edit to the source README stayed out of the selected download.
+After advancing show-bravo to 1.1.0, a new mirror commit restored only
+show-alpha to 1.0.0. Replaying its earlier update left the rollback
+intact. All four downloads matched their pinned files, sizes and hashes.
+Show-charlie stayed absent.
+
+These results cover interruptions between local steps. Actual GitHub
+delivery, catalog rendering and verification of the final package remain
+open. Repeat the scenarios against the implementation in the integration PR.
 
 ## As each extension is tried
 
