@@ -174,3 +174,24 @@ whether the released wording helps the assistant select the skill.
 - CLI installs and Antigravity are optional. The [test plan](test-plan.html)
   defines success for each product. Paid evaluations and publication
   still require separate authorization.
+
+## 2026-12-19 — May a sweep send the six synthetic test prompts to ChatGPT web?
+
+**“Yes, for this and future SitePrep sweeps.”** Ken approved using the
+signed-in ChatGPT web account for the six synthetic bookmark checks,
+with one disposable copy and removal of that copy after the trial.
+
+### Alternatives considered
+
+| Choice | Benefit | Limit |
+| --- | --- | --- |
+| This and future sweeps | Allows the same checks to be repeated on later candidates | Each run still depends on account and upload access |
+| This sweep alone | Limits the trial to one occasion | Requires a new decision for each rerun |
+| Offline only | Keeps the samples local | Cannot test product selection or actual downloads |
+
+### What remains open
+
+The browser controls file uploads separately. This approval does not
+override a declined upload, authorize real bookmark data or add a paid
+evaluation budget. The ChatGPT result and cleanup checks still determine
+when Claude can start.

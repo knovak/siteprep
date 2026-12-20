@@ -1,0 +1,139 @@
+"""Prepare a disposable P4 upload or check a downloaded import locally."""
+
+import argparse
+from copy import copy
+from datetime import datetime
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+import secrets
+import subprocess
+import sys
+import tempfile
+from zipfile import ZipFile
+
+sys.dont_write_bytecode = True
+from pilot import ARCHIVE, FIXTURE, HELPER, HERE, checked_output
+
+PILOT_SHA256 = "e3dd3bfd3205c7dd9083da10f6e6a93d56d1b26a2a2b9129737073cf43a97798"
+NAME = "tag-bookmarks"
+CUSTOM = "dimension: topic\nwater_policy\n"
+
+
+def rename(path, data, name):
+    if path == "SKILL.md":
+        data = data.replace(b"name: tag-bookmarks\n", f"name: {name}\n".encode())
+    elif path == "agents/openai.yaml":
+        data = data.replace(b"$tag-bookmarks ", f"${name} ".encode())
+    elif path == "README.md":
+        data = data.replace(b"`tag-bookmarks`", f"`{name}`".encode())
+        data = data.replace(b'/path/to/tag-bookmarks"', f'/path/to/{name}"'.encode())
+    else:
+        return data
+    return data.replace(b"Tag bookmarks", name.encode(), 1)
+
+
+def prepare(original, skill, destination):
+    destination = destination.resolve()
+    if HERE.parents[1] in destination.parents:
+        raise ValueError("Choose a new directory outside the checkout")
+    destination.mkdir(mode=0o700)
+    name = f"{NAME}-test-{secrets.token_hex(4)}"
+    upload = destination / f"{name}.zip"
+    with ZipFile(upload, "x") as trial:
+        for entry in original.infolist():
+            path = entry.filename.removeprefix(NAME + "/")
+            renamed = copy(entry)
+            renamed.filename = f"{name}/{path}"
+            trial.writestr(renamed, rename(path, original.read(entry), name))
+
+    sample = (skill / FIXTURE).read_bytes()
+    (destination / "export-sample.json").write_bytes(sample)
+    (destination / "custom.txt").write_text(CUSTOM)
+    picks = json.loads((skill / "examples/assignments.json").read_bytes())
+    picks["items"][0]["tags"] = ["unknown_tag"]
+    (destination / "invalid.json").write_text(json.dumps(picks, indent=2) + "\n")
+    reordered = json.loads(sample)
+    original_order = reordered["items"][:]
+    while reordered["items"] == original_order:
+        secrets.SystemRandom().shuffle(reordered["items"])
+    path = destination / "reordered.json"
+    path.write_text(json.dumps(reordered, indent=2) + "\n")
+    sheet = json.loads(subprocess.check_output(["node", skill / HELPER, "prepare", path, "--quiet"]))
+    print(f"Upload {upload.name}")
+    print("Original fingerprint", picks["source_fingerprint"])
+    print("Reordered fingerprint", sheet["source"]["fingerprint"])
+
+
+def check(skill, source, download, custom):
+    # Limit the trial to the sample in any order. Never run anything from a download.
+    sample = json.loads((skill / FIXTURE).read_bytes())
+    root = skill.parent
+    snapshot = root / "input.json"
+    snapshot.write_bytes(source.read_bytes())
+    export = json.loads(snapshot.read_bytes())
+    california = sample["items"][0]["url"]
+    for doc in (sample, export):
+        doc["items"] = sorted(doc["items"], key=lambda row: row["url"])
+    if export != sample:
+        raise ValueError("Expected the six original sample rows")
+
+    result = checked_output(download)
+    run = result["tagged_by"]["run_tag"]
+    datetime.strptime(run, "tag_run:%Y-%m-%dT%H:%M:%S")
+    choices = [{"ref": f"b{i:04d}", "tags": [t for t in row["tags"] if t != run]}
+               for i, row in enumerate(result["items"], 1)]
+    water = [row["url"] for row in result["items"] if "water_policy" in row["tags"]]
+    if custom and water != [california]:
+        raise ValueError("Expected water_policy only on the California article")
+
+    # Replay with the reviewed helper to check the fingerprint, vocabulary, implications,
+    # existing tags and exact output structure, apart from the two creation timestamps.
+    picks = root / "choices.json"
+    picks.write_text(json.dumps(choices))
+    flags = []
+    if custom:
+        (root / "custom.txt").write_text(CUSTOM)
+        flags = ["--vocabulary", root / "custom.txt"]
+    expected = root / "expected.json"
+    subprocess.run(["node", skill / HELPER, "apply", snapshot, picks, *flags,
+                    "--run-tag", run, "--quiet", "-o", expected], cwd=root, check=True)
+    if result != checked_output(expected):
+        raise ValueError("The download differs from a replay of its tags on this input")
+    print("Verified six rows for", result["tagged_by"]["source_fingerprint"])
+    for item, choice in zip(result["items"], choices):
+        print(item["title"], choice["tags"])
+    print("Review the choices and confirm the installed copy ran in the web app.")
+
+
+def main():
+    if not __debug__:
+        raise SystemExit("Run without Python optimization to enable checks.")
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("prepare").add_argument("destination", type=Path)
+    verify = commands.add_parser("check")
+    verify.add_argument("source", type=Path)
+    verify.add_argument("download", type=Path)
+    verify.add_argument("--custom", action="store_true")
+    args = parser.parse_args()
+    data = ARCHIVE.read_bytes()
+    if sha256(data).hexdigest() != PILOT_SHA256:
+        raise ValueError("Expected the reviewed 0.1.0 pilot ZIP")
+    with tempfile.TemporaryDirectory() as temp:
+        root = Path(temp)
+        with ZipFile(BytesIO(data)) as archive:
+            archive.extractall(root)
+            if args.command == "prepare":
+                prepare(archive, root / NAME, args.destination)
+            else:
+                check(root / NAME, args.source, args.download, args.custom)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (AssertionError, AttributeError, OSError, KeyError, TypeError, ValueError,
+            subprocess.CalledProcessError) as error:
+        sys.exit(f"Trial failed: {str(error) or 'invalid timestamps'}")
