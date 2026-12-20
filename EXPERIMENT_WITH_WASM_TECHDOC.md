@@ -36,7 +36,7 @@ The initiative package pins sql.js and esbuild in its own lockfile. `npm ci` at 
 
 `npm run test:browser` opens the committed single file with network access disabled. It exercises visible import/paging/verdict/undo/select/tag/export controls, persistence across reload, local pictures, full backup/restore, phone behavior, conflicts between actual browser tabs and missing WASM/storage failures. A mixed legacy HTML fixture reproduces the former whole-file rejection and checks that every entry survives; its non-web titles create no links, execute no bookmarklet and open no extra page, including after reload and JSON reimport. Integration coverage also checks full backup/restore and malformed-URL rollback.
 
-`.github/workflows/wasm-standalone.yml` installs the two lockfiles, rebuilds and checks the committed distribution for drift, then runs both suites. It is scoped to changes in this initiative, this technical document or that workflow. It does not deploy. The repository's normal build remains separately required. Screenshots are generated after that final build under `screenshots/` as described in BUILD_TECHDOC.md.
+`.github/workflows/wasm-standalone.yml` runs on Ubuntu 24.04 because the repository pins Playwright 1.57.0, which cannot install Chromium dependencies on Ubuntu 26.04. The workflow installs the two lockfiles, rebuilds and checks the committed distribution for drift, then runs both suites. It is scoped to changes in this initiative, this technical document or that workflow. It does not deploy. The repository's normal build remains separately required. Screenshots are generated after that final build under `screenshots/` as described in BUILD_TECHDOC.md.
 
 ## Tide Here conversion
 
