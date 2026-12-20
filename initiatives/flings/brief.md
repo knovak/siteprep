@@ -6,18 +6,22 @@
 
 ## Done
 
-- Restored two fictional backups into empty local workspaces. All 22
-  collections in each recovered export matched across a restart.
-- An expired restore left all 25 checked tables unchanged. Keyboard focus
-  stayed on **Reload workspace** until the organizer pressed Enter.
-- Revoking or replacing a member link ended existing sessions. Switching
-  members cleared the previous member’s unsaved draft.
+- Chrome, Safari and Firefox each passed 90 checks across two widths.
+  Eighteen automated accessibility scans found no violations.
+- Local recovery preserved all 22 backup collections after restart.
+  A failed approval rolled back and retry created just one post.
+- The October member’s expired link and 13 sessions stayed out of the
+  active list after refresh.
+
+## Waiting on others
+
+The second organizer must sign in independently. The provider needs to
+support an isolated recovery exercise and clarify retention and erasure.
 
 ## Remaining work
 
-Check a second organizer, timed member-link expiry, restart, migration and
-provider backup recovery on the host. Finish the browser, zoom, keyboard
-and spoken screen-reader checks before the pilot.
+Verify hosted failure recovery and timed link rejection. Review dependency
+advisories and compatible updates before using real data.
 
 ## Optional later
 
