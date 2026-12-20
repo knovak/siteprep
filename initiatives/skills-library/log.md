@@ -53,3 +53,7 @@ All six ChatGPT web cases passed on the renamed pilot. Four downloads matched lo
 ## 2026-12-20 — After ChatGPT passes, test Claude web and verify cleanup (P4b)
 
 All six Claude web cases passed in fresh chats. Four downloads matched local replays, including the upload name observed in both custom vocabulary commands. Removed the temporary copy and verified the original list. See [Claude results](notes/claude-trial-20261219.md).
+
+## 2026-12-20 — Only after Claude passes, try Gemini web and record a pass or reason for omission (P4c)
+
+Omit Gemini for this pilot. Gemini web rejected the bundled .mjs helper before installation. No prompts ran and the original inventory matched after cancellation. See [Gemini results](notes/gemini-trial-20261219.md). The next task identifies the changes for a separate integration PR.

@@ -15,10 +15,10 @@
       "blocked_by": "cost:user authorization of the model/service and per-run spending ceiling before any paid skill evaluations; no paid evaluation is authorized by the sweep"
     },
     {
-      "id": "try-gemini",
-      "title": "Only after Claude passes, try Gemini web and record a pass or reason for omission (P4c)",
+      "id": "prepare-integration",
+      "title": "Identify the canonical skill, catalog, build and CI changes for the separate integration PR in plan section 3, within the initiative only",
       "state": "actionable",
-      "value": "low",
+      "value": "high",
       "effort": "medium",
       "advances_stage": false
     }
