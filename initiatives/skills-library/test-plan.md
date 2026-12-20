@@ -34,6 +34,76 @@ Expect that tag and the run tag on the first item, and just the run tag on
 each other item. Repeat P2 with the defaults and compare the package files
 with their original bytes.
 
+### README transfer rehearsal
+
+Run this check from the repository root with full Git history, Python 3.9+
+and Node.js 23.11.0. It uses Node’s built-in SQLite support. The test
+extracts the verified pilot to a temporary directory. It sends synthetic
+files directly to the Bookmark Sorter worker with an in-memory database.
+It opens no port, contacts no service and leaves the pilot unchanged.
+
+```bash
+node --test initiatives/skills-library/lib/test_readme_transfer.mjs
+```
+
+On December 19, 2026, the test passed on SitePrep `fb12e0a04` plus these
+changes with Python 3.9.6 and Node.js 23.11.0. The Bookmark Sorter source
+tree matched production version 8. This checks the request handlers and
+stored records. It does not exercise the browser controls or a live account.
+
+#### Batch example for the guide
+
+Use a fresh working folder and the extracted pilot. Set `SKILL` to the
+absolute path of the extracted `tag-bookmarks` folder. Use only the six
+sample bookmarks for these commands.
+
+```bash
+INPUT="$SKILL/test/fixtures/export-sample.json"
+TOOL="$SKILL/scripts/tag-bookmarks.mjs"
+node "$TOOL" prepare "$INPUT" --offset 0 --limit 3 -o first.json
+node "$TOOL" prepare "$INPUT" --offset 3 --limit 3 -o second.json
+```
+
+Both worksheets have fingerprint `16f1e8b342c24050`. Make two copies
+of `examples/assignments.json`. Keep the first copy as `batch-0.json`
+with `california` on `b0001`. In `batch-3.json`, change the ref to
+`b0005` and the tag to `ai`. Use both files in one command.
+
+```bash
+node "$TOOL" apply "$INPUT" batch-0.json batch-3.json --run-tag 2026-09-07T20:55:59 -o tagged.json
+```
+
+All six rows receive the run tag. The first also gains `california` and
+`usa`. The fifth gains only `ai` because it already has `technology`.
+For a real pass, keep the original export and omit the fixed timestamp.
+
+#### Check the import and reverse it safely
+
+Start with a disposable collection containing only the six original
+bookmarks. Check the open collection before choosing **Import** and
+**Import files** for `tagged.json`. Each of two imports added zero
+bookmarks and merged six. The second left the exported items unchanged.
+
+**Undo does not reverse an import.** It can undo an earlier action in the
+same session. To reverse the sample, open **Select and tag**, enable all
+five verdicts and clear any marked cards. For each row below, choose
+**Open selection** and verify the count and URLs first. Enter the listed
+tags, choose **Untag items** from the arrow beside **Tag items** and apply
+the removal. With no cards marked, it affects the entire selection.
+
+| Selection | Count | Tags to remove |
+| --- | --- | --- |
+| `tag_run:2026-09-07T20:55:59 and california` | 1 | `california, usa` |
+| `tag_run:2026-09-07T20:55:59 and ai` | 1 | `ai` |
+| `tag_run:2026-09-07T20:55:59` | 6 | `tag_run:2026-09-07T20:55:59` |
+
+Undo immediately after an untag restored that removal. The three removals
+above restored all six exported records exactly, including the old
+`technology` tag, note and verdict. For other files compare the original
+export and tagged output per URL first. A run tag identifies the group.
+It cannot tell you which tags each bookmark already had. Remove only
+verified additions on the right cards, and remove the run tag last.
+
 ## P4. Test the web apps in order
 
 After P1–P3, run P4a **ChatGPT**, then P4b **Claude**, then P4c **Gemini**

@@ -73,3 +73,7 @@ All five [local recovery tests](test-plan.html) passed. The catalog kept the ear
 ## 2026-12-20 — Prepare local R1 examples for displaying HTML as text and checking catalog links on desktop and phone in the integration PR
 
 Prepared empty and populated catalogs and link expectations for two selected versions. Three [offline checks](test-plan.html) verified the ZIPs, escaped HTML and eight pilot README destinations. Desktop and Pixel 5 checks await the separate integration PR.
+
+## 2026-12-20 — Rehearse the original bookmark README’s batch, import and undo steps with synthetic data before the separate integration PR
+
+The [README rehearsal](test-plan.html) combined two batches, imported the result twice with zero new bookmarks and restored all six original records. Undo reverses an untag action. It does not reverse an import. The pilot and the original skill files stayed unchanged.
