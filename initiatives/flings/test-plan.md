@@ -803,7 +803,7 @@ records and access intact after restart.
 
 [The hosted results](https://github.com/knovak/siteprep/blob/39f95d677761f8d0fe55c3fbac19ac3680d5734d/initiatives/flings/notes/hosted-pair-20261219.md)
 cover T1, T2, T6, T7, T11 and T12. Follow the
-[paired gathering walkthrough](COORDINATION_TECHDOC.md#verify-two-hosted-memberships-from-local-files).
+[paired gathering walkthrough](https://github.com/knovak/siteprep/blob/39f95d677761f8d0fe55c3fbac19ac3680d5734d/initiatives/flings/COORDINATION_TECHDOC.md#verify-two-hosted-memberships-from-local-files).
 Check that the same contact can post separately in both gatherings,
 change one vote and save just one of two competing reports. After deleting
 one gathering, check its stale draft and original link. The other gathering
