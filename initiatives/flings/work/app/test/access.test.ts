@@ -315,6 +315,72 @@ void test('first use is immutable; day-34 exchange creates independent session v
   now++;
   await rejects(store.projection(actor, 'outing', 'alex-outing'));
 });
+void test('revocable links include only metadata, newest first, until both link and sessions expire', async () => {
+  const issued = now;
+  const first = await member();
+  now += 14 * DAY;
+  const next = await store.issue(org, 'outing', 'alex-outing');
+  const list = () => store.memberLinks(org, 'outing', 'alex-outing');
+  const unused = {
+    id: next.id,
+    issued: now,
+    first_used: null,
+    send_until: next.sendUntil,
+    expires: next.expires,
+    active_sessions: 0,
+  };
+  const used = {
+    id: first.link.id,
+    issued,
+    first_used: issued,
+    send_until: first.link.sendUntil,
+    expires: first.link.expires,
+    active_sessions: 1,
+  };
+  assert.deepEqual(await list(), { links: [unused, used] });
+  now = first.link.expires - DAY;
+  const late = await store.exchange('outing', first.link.code);
+  await store.exchange('outing', first.link.code);
+  now = first.link.expires; // The first session has also expired.
+  await store.q("UPDATE flings SET state='closed' WHERE id='outing'").run();
+  assert.deepEqual(await list(), {
+    links: [unused, { ...used, active_sessions: 2 }],
+  });
+  await store.revoke(org, 'outing', 'alex-outing', first.link.id);
+  await rejects(store.currentMember('outing', await digest(late.token)));
+  assert.deepEqual(await list(), { links: [unused] });
+  now = next.expires;
+  assert.deepEqual(await list(), { links: [] });
+  await rejects(store.revoke(org, 'outing', 'alex-outing', next.id));
+});
+void test('link access requires an assigned organizer and an active member in this fling', async () => {
+  const a = await member();
+  const preview: Actor = { kind: 'preview', id: 'a', member: 'alex-outing' };
+  for (const actor of [a.actor, preview, orgB]) {
+    await rejects(store.memberLinks(actor, 'outing', 'alex-outing'));
+    await rejects(store.revoke(actor, 'outing', 'alex-outing', a.link.id));
+  }
+  await rejects(store.memberLinks(org, 'wedding', 'alex-outing'));
+  await rejects(store.revoke(org, 'outing', 'another-outing', a.link.id));
+  assert.deepEqual(await store.memberLinks(org, 'outing', 'another-outing'), {
+    links: [],
+  });
+  const replacement = await store.issue(org, 'outing', 'alex-outing', true);
+  await rejects(store.revoke(org, 'outing', 'alex-outing', a.link.id));
+  assert.deepEqual(
+    (await store.memberLinks(org, 'outing', 'alex-outing')).links.map(
+      (l) => l.id,
+    ),
+    [replacement.id],
+  );
+  await store.removeMember(org, 'outing', 'alex-outing');
+  await rejects(store.memberLinks(org, 'outing', 'alex-outing'));
+  await rejects(store.revoke(org, 'outing', 'alex-outing', replacement.id));
+  assert.deepEqual(
+    await rows("SELECT * FROM audit WHERE action='revoke-link'"),
+    [],
+  );
+});
 void test('single revocation kills only its sessions; emergency replacement kills all old generations', async () => {
   const a = await member();
   now += 14 * DAY;
@@ -567,6 +633,48 @@ void test('HTTP binds cookie to fling AND expected member; no shared-cache reuse
     'Alex Morgan',
   );
 });
+void test('HTTP lists links privately and concurrent revocations end the session with one audit entry', async () => {
+  const a = await httpMember();
+  const path = 'outing/organizer/alex-outing/';
+  const memberHeaders = { Cookie: a.cookie };
+  const list = (headers: Record<string, string>) =>
+    api(request(path + 'links', 'GET', undefined, headers));
+  assert.equal((await list(memberHeaders)).status, 401);
+  const organizer = await api(
+    request(
+      'local/organizer',
+      'POST',
+      { organizer: 'a' },
+      { 'x-flings-local': '1' },
+    ),
+  );
+  const Cookie = organizer.headers.get('set-cookie')!.split(';')[0];
+  const { csrf } = (await organizer.json()) as { csrf: string };
+  const headers = { Cookie, 'x-flings-csrf': csrf };
+  const response = await list(headers);
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('cache-control')!, /no-store/);
+  const { links } = (await response.json()) as { links: { id: string }[] };
+  assert.equal(links[0].id, a.link.id);
+  const revoke = (h: Record<string, string>) =>
+    api(request(path + 'revoke', 'POST', { codeId: links[0].id }, h));
+  assert.equal((await revoke({ Cookie })).status, 403);
+  const results = await Promise.all([revoke(headers), revoke(headers)]);
+  assert.deepEqual(
+    results.map((r) => r.status).sort((a, b) => a - b),
+    [200, 409],
+  );
+  assert.deepEqual(await (await list(headers)).json(), { links: [] });
+  assert.equal(
+    (await api(request('outing/session', 'GET', undefined, memberHeaders)))
+      .status,
+    401,
+  );
+  assert.deepEqual(
+    await rows("SELECT object FROM audit WHERE action='revoke-link'"),
+    [{ object: a.link.id }],
+  );
+});
 void test('HTTP requires origin and session CSRF; rejects preview mutations even with organizer cookie', async () => {
   const a = await httpMember();
   const path = 'outing/member/alex-outing',
@@ -624,6 +732,19 @@ void test('HTTP requires origin and session CSRF; rejects preview mutations even
     Cookie: oc,
     'x-flings-csrf': csrf,
   };
+  assert.equal(
+    (
+      await api(
+        request(
+          'outing/organizer/alex-outing/links',
+          'GET',
+          undefined,
+          previewHeaders,
+        ),
+      )
+    ).status,
+    403,
+  );
   assert.equal(
     (await api(request(path, 'GET', undefined, previewHeaders))).status,
     200,

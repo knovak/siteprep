@@ -633,3 +633,13 @@ B still accepted one. Three downloaded backups passed local verification.
 Both temporary copies were removed. All 25 table counts returned to their
 initial values. Two checksums changed consistently with expired sending
 data being cleared. Independent organizer and managed recovery work remains.
+
+## 2026-12-19 — Verify organizer link controls on Flings Test
+
+Organizers can list, prepare, copy, revoke and replace links on a member
+card. [The hosted check](https://github.com/knovak/siteprep/blob/efa30c6e5d3d43661f2dbc5d566abd45a7bc1c0e/initiatives/flings/notes/member-links-20261219.md)
+confirmed that revocation and replacement each stopped both the old link
+and an existing session while the gathering remained open. The replacement
+worked. All 25 table counts and checksums matched after cleanup. All 194
+application tests passed. Hosted expiry, a second organizer and managed
+recovery still need verification.

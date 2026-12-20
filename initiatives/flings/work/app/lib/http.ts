@@ -516,6 +516,13 @@ export async function handle(req: Request, env: Bindings) {
         else await store.setState(actor, fling, input);
         return json({ ok: true });
       }
+      if (
+        member &&
+        sub === 'links' &&
+        parts.length === 4 &&
+        req.method === 'GET'
+      )
+        return json(await store.memberLinks(actor, fling, member));
       if (sub === 'preview' && req.method === 'POST') {
         await store.projection(actor, fling, member);
         const token = await ticket(env.FLINGS_SECRET, {

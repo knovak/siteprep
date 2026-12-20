@@ -126,6 +126,17 @@ export function completeProfile(p: Row) {
     (p.preference === 'email' || !!p.phone)
   );
 }
+
+// Sessions can outlive the link that opened them. Use the same eligibility
+// rule for the list and for the guard inside the revocation transaction.
+const revocableLinks = `SELECT c.id,c.issued,c.first_used,c.send_until,c.expires,
+    count(s.code) AS active_sessions
+  FROM codes c JOIN members m ON m.id=c.member AND m.fling=c.fling
+  LEFT JOIN sessions s ON s.code=c.id AND s.generation=c.generation AND s.expires>?
+  WHERE c.member=? AND c.fling=? AND m.state='active'
+    AND c.generation=m.generation AND c.revoked IS NULL
+  GROUP BY c.id HAVING c.expires>? OR count(s.code)>0`;
+
 export class AccessStore {
   db: D1Database;
   secret: string;
@@ -450,22 +461,56 @@ export class AccessStore {
     );
     return this.projection(actor, fling, member);
   }
+  async memberLinks(actor: Actor, fling: string, member: string) {
+    if (actor.kind !== 'organizer')
+      throw new AccessError(403, 'Organizer access is required.');
+    const g = crypto.randomUUID(),
+      now = this.clock();
+    const result = await this.batch(actor, fling, [
+      this.guard(
+        g,
+        "EXISTS(SELECT 1 FROM members WHERE id=? AND fling=? AND state='active')",
+        [member, fling],
+      ),
+      this.q(
+        revocableLinks + ' ORDER BY c.issued DESC, c.id DESC',
+        now,
+        member,
+        fling,
+        now,
+      ),
+      this.q('DELETE FROM guards WHERE id=?', g),
+    ]);
+    return {
+      links: result[1].results as {
+        id: string;
+        issued: number;
+        first_used: number | null;
+        send_until: number;
+        expires: number;
+        active_sessions: number;
+      }[],
+    };
+  }
   async revoke(actor: Actor, fling: string, member: string, codeId: string) {
     if (actor.kind !== 'organizer')
       throw new AccessError(403, 'Organizer access is required.');
-    const g = crypto.randomUUID();
+    const g = crypto.randomUUID(),
+      now = this.clock();
     await this.batch(
       actor,
       fling,
       [
-        this.guard(
-          g,
-          'EXISTS(SELECT 1 FROM codes WHERE id=? AND member=? AND fling=?)',
-          [codeId, member, fling],
-        ),
+        this.guard(g, `EXISTS(SELECT 1 FROM (${revocableLinks}) WHERE id=?)`, [
+          now,
+          member,
+          fling,
+          now,
+          codeId,
+        ]),
         this.q(
           'UPDATE codes SET revoked=?,ciphertext=NULL WHERE id=? AND member=? AND fling=?',
-          this.clock(),
+          now,
           codeId,
           member,
           fling,
