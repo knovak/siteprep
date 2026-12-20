@@ -57,3 +57,7 @@ All six Claude web cases passed in fresh chats. Four downloads matched local rep
 ## 2026-12-20 — Only after Claude passes, try Gemini web and record a pass or reason for omission (P4c)
 
 Omit Gemini for this pilot. Gemini web rejected the bundled .mjs helper before installation. No prompts ran and the original inventory matched after cancellation. See [Gemini results](https://github.com/knovak/siteprep/blob/0eea043d2f6d6b71d5fc99ed8b985d0904f83ed6/initiatives/skills-library/notes/gemini-trial-20261219.md). The next task identifies the changes for a separate integration PR.
+
+## 2026-12-20 — Identify the canonical skill, catalog, build and CI changes for the separate integration PR in plan section 3, within the initiative only
+
+Verified that the staged transfer reproduced all 12 pilot files and kept the contributor index current. The [integration checklist](https://github.com/knovak/siteprep/blob/8b63c05673fec1c03a5f9d221f1ff78ba0485331/initiatives/skills-library/notes/integration-20261219.md) identifies the canonical changes, pilot cleanup, catalog, build and CI checks for a separate PR. The Pages workflow already fetches full history. Next, prepare local R1 and R2 fixtures. No release or account changed.
