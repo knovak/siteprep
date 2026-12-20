@@ -57,3 +57,44 @@ hosted database, real account or provider access. The printed response
 counts include expected errors for refused requests and one concurrent save.
 See the [December 19 results](notes/member-restart-20261219.md) for the
 separate public GET checks.
+
+## Verify two hosted memberships from local files
+
+The [pair verifier](notes/verify-hosted-pair.mjs) prepares fictional files
+and checks exports locally. It makes no network calls. Use the pinned app
+dependencies above. Run from the repository root and keep the temporary
+directory outside the checkout.
+
+```sh
+pair=initiatives/flings/notes/verify-hosted-pair.mjs
+run=$(date +%Y%m%d-%H%M)
+folder=$(mktemp -d)
+node --experimental-strip-types "$pair" prepare "$run" "$folder"
+```
+
+1. In a fictional gathering on Test, restore each generated file separately.
+   Keep both historical names as history only. In each new copy, review one
+   email to the accepted member of **Movie & dinner**. Stop before approval.
+   Use the personal link from the review only in a signed-out browser.
+2. Open A and B in separate tabs in the same browser. Use the last four
+   digits of the run tag for `HHMM`. Post `Fictional dinner A · member rehearsal HHMM`
+   to Dinner A and the corresponding B text to Dinner B. In A, change the
+   vote to Soup. Open A's clean member address in a third tab. Submit the
+   same fictional 400-unit report from both A tabs with reference
+   `Fictional A only · no transfer HHMM`. Reload the losing tab.
+3. Export the two new gatherings as `A.json` and `B.json`. Leave a draft
+   open in A. Remove only the temporary A copy. Try to save the stale
+   draft and reopen the old link. Reload B and post
+   `Fictional B still available after A · HHMM` to Dinner B. Export B again
+   as `B-after.json`. Remove the temporary B copy. Verify the workspace
+   count and the unavailable member page.
+4. Put the three unedited exports in the temporary directory and run the
+   comparison below. It checks the app's recovery rules, distinct memberships
+   with matching contacts, post attribution, vote history, ledger amounts,
+   unapproved reviews and every collection in the two B exports. Check
+   actual browser behavior separately. Keep the exports private.
+
+```sh
+node --experimental-strip-types "$pair" verify "$run" \
+  "$folder/A.json" "$folder/B.json" "$folder/B-after.json"
+```
