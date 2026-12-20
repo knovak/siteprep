@@ -1,3 +1,4 @@
+import '../../../scripts/guard_browser_script.cjs';
 // Anonymous hosted interruption/retry receipt. Run from the repository root.
 import { chromium, webkit } from '../../../node_modules/playwright/index.mjs';
 import { writeFile } from 'node:fs/promises';

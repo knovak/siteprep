@@ -114,16 +114,34 @@ For research and visual checks, use the managed browser tool. To inspect a
 local build, serve just the output directory on loopback with
 `python3 -m http.server 8000 --bind 127.0.0.1 --directory gh-pages` and open
 the page at `http://127.0.0.1:8000/`. Capture the changed pages there and
-stop the server after inspection. Report any checks or screenshots that
-could not be completed. CI does not automatically capture every changed page.
+stop the server after inspection. CI does not automatically capture every
+changed page or run every initiative test.
 
-`scripts/check_browser_launch.cjs` checks the platform and Codex environment
-before the root Playwright test configuration starts workers and before
-`npm run screenshot` invokes the CLI. A blocked command exits nonzero.
-`npm test -- --list` still lists tests. Ordinary Mac terminals and other
-platforms keep their existing behavior. Standalone scripts and the direct
-Playwright screenshot CLI bypass the project configuration, so the same
-no-launch rule applies to them. BUILD-24 tests the guard without a browser.
+If a test cannot run, verify as much of the behavior as possible another
+way. For example, test file parsing with a fixture, then check the file
+picker in a managed browser. Report the alternatives used and identify any
+remaining gaps, such as a download that was never saved to disk. Distinguish
+pending CI results from completed checks.
+
+The root and initiative Playwright configurations call
+`scripts/check_browser_launch.cjs` before starting workers. The screenshot
+command checks before invoking the CLI. A blocked command exits nonzero.
+Use `npm test -- --list` at the root to list tests without starting a browser.
+Ordinary Mac terminals and Linux runners keep their existing behavior.
+
+Standalone test scripts bypass Playwright configuration. Import
+`scripts/guard_browser_script.cjs` first using a relative path from the
+script, or call `checkBrowserLaunch()` before any setup. Keep these
+test helpers in the checkout when running the scripts. The tide comparison
+checks when it loads Playwright so it can still compare existing data.
+The Atlas Python tests use `initiatives/migration-atlas/lib/browser_guard.py`
+before importing Playwright.
+
+BUILD-24 simulates the platform and shell conditions and checks source files
+for missing guards. It never launches a browser. The checks cover repository
+entry points only. A one-off Node or Python command, a browser version probe
+or a direct Playwright CLI invocation can still bypass them. In Codex on
+macOS, use the managed browser or a separate test runner for these tasks.
 
 ## Photo markers checks
 

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """T3/T4 smoke verification of the built single-file app."""
+from browser_guard import check_browser_launch
+check_browser_launch()
+
 import asyncio, json, os
 from playwright.async_api import async_playwright
 

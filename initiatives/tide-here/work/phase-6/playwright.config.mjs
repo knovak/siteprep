@@ -1,4 +1,6 @@
+import checkBrowserLaunch from '../../../../scripts/check_browser_launch.cjs';
 import { defineConfig, devices } from '@playwright/test';
+checkBrowserLaunch({ testArgs: process.argv.slice(2) });
 
 // Chromium can request more modules at once than Python's default five queued
 // connections. Keep source-module tests independent of that local server limit.

@@ -1,3 +1,4 @@
+import '../../../../../scripts/guard_browser_script.cjs';
 // Fictional dispatcher simulation: real app UI + handle() + actual local D1.
 // This does not prove an independent real ChatGPT login or hosted dispatch.
 import assert from 'node:assert/strict';

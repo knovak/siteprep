@@ -1,3 +1,4 @@
+import '../../../../../scripts/guard_browser_script.cjs';
 import { chromium, firefox, webkit, expect } from '@playwright/test';
 import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';

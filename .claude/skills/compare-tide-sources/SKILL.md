@@ -16,6 +16,10 @@ or on no particular occasion, to see whether the answers still hold.
 
 ## Running it
 
+In Codex on macOS, run the browser collectors on a separate supported
+runner. The local launch check stops before loading Playwright. You can
+still compare saved readings locally with `compare.mjs`.
+
 ```bash
 npm ci                                                  # once per checkout
 node .claude/skills/compare-tide-sources/scripts/run.mjs
