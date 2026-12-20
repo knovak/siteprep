@@ -62,9 +62,9 @@
           <li>Verify browser delivery, offline operation, performance and accessibility</li>
         </ul></dd>
         <dt>Done</dt>
-        <dd><ul><li>The editor and CSV tool generate three JPEG designs with verified timestamps. Desktop Safari produced 11 verified images after the local server stopped.</li><li>Chrome and WebKit met every desktop timing target. All 374 JPEG hashes matched the independent checks. Only the latest batch still had visible buffers after repeated discards.</li><li>Chrome showed complete focus rings at 150 editor and 252 batch stops across six layouts. Safari generated a repeated-hour marker at 200% zoom and discarded it at 300%.</li></ul></dd>
+        <dd><ul><li>The editor and CSV tool generate three JPEG designs with verified timestamps. Desktop Safari produced 11 verified images after the local server stopped.</li><li>Chrome and WebKit met every desktop timing target. All 374 JPEG hashes matched the independent checks. Only the latest batch still had visible buffers after repeated discards.</li><li>At 400% zoom in Chrome, four editor errors led to the right fields. The full CSV input stayed visible and three verified JPEGs went into one ZIP.</li></ul></dd>
         <dt>Remaining work</dt>
-        <dd><p>Check the revision at native 400% zoom, finish keyboard testing for error cases and run the spoken screen-reader journey before preparing the standalone release.</p></dd>
+        <dd><p>Check keyboard recovery from file and runtime errors. Use a screen reader through generation, row errors, progress, cancellation and download before preparing the standalone release.</p></dd>
         <dt>Optional later</dt>
         <dd><p>Desktop Safari satisfies the current iOS testing requirement. Physical iPhone testing, more designs, saved projects and photo-library integration remain optional.</p></dd>
       </dl>

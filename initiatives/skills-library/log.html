@@ -60,6 +60,8 @@
 <p>Verified that the staged transfer reproduced all 12 pilot files and kept the contributor index current. The <a href="https://github.com/knovak/siteprep/blob/8b63c05673fec1c03a5f9d221f1ff78ba0485331/initiatives/skills-library/notes/integration-20261219.md">integration checklist</a> identifies the canonical changes, pilot cleanup, catalog, build and CI checks for a separate PR. The Pages workflow already fetches full history. Next, prepare local R1 and R2 fixtures. No release or account changed.</p>
 <h3>2026-12-20 — Prepare synthetic R1 archive and R2 recovery fixtures inside the initiative for the integration PR</h3>
 <p>Both pilot rebuilds matched the original ZIP. Ten damaged copies failed before extraction. The <a href="test-plan.html">test plan</a> documents four synthetic catalog states, three invalid selections and the local source and mirror histories. All five fixture tests passed. The next rehearsal covers interruption and retry without touching a real mirror.</p>
+<h3>2026-12-20 — Rehearse R2 interruptions before and after the local mirror update, retry matching downloads and reject conflicts using synthetic fixtures</h3>
+<p>All five <a href="test-plan.html">local recovery tests</a> passed. The catalog kept the earlier selection through four interruptions. Retries reused verified files, rejected five conflicts and preserved a rollback after the second skill advanced. All four ZIPs matched the pinned files. No publication occurred.</p>
     </div>
   </main>
   <footer class="site-footer" data-version="main" data-root="../../">
