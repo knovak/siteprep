@@ -123,7 +123,38 @@ for (const [engine, launcher] of Object.entries({
         exact: true,
       });
       await expect(retry).toBeEnabled();
-      await retry.click();
+      // Delay one rejected projection before returning to the real member
+      // endpoint. The second Enter must work without refocusing the button.
+      const pending = Promise.withResolvers();
+      const path = `**/api/flings/${fling}/member/${member}`;
+      const denial = 'Access or the record changed. Reload and try again.';
+      await page.route(
+        path,
+        async (route) => {
+          await pending.promise;
+          await route.fulfill({ status: 409, json: { error: denial } });
+        },
+        { times: 1 },
+      );
+      try {
+        await retry.focus();
+        await Promise.all([
+          page.waitForRequest(path),
+          page.keyboard.press('Enter'),
+        ]);
+        await expect(page.getByRole('alert')).toContainText(
+          'Reloading member page…',
+        );
+        await expect(retry).toBeDisabled();
+        await expect(retry).toBeFocused();
+      } finally {
+        pending.resolve();
+      }
+      await expect(page.getByRole('alert')).toContainText(denial);
+      await expect(retry).toBeEnabled();
+      await expect(retry).toBeFocused();
+      await expect(page.getByLabel('Name', { exact: true })).toHaveCount(0);
+      await page.keyboard.press('Enter');
       await expect(
         page.getByText(
           'This fling is closed. You can still correct your contact details.',
@@ -198,6 +229,7 @@ for (const [engine, launcher] of Object.entries({
         passed: true,
         checks: [
           'stale-closed-vote-error',
+          'keyboard-retry-focus-pending-denied-recovered',
           'same-member-retry',
           'poll-unchanged',
           'closed-profile-correction',

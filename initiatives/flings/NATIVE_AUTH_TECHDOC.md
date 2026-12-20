@@ -109,3 +109,27 @@ refresh path. The resilience matrix asserts the actionable text across all
 three engines. `FLINGS_EVIDENCE` selects a new receipt path without overwriting
 historical browser evidence. The anonymous hosted probe and its exact limits
 are documented in `notes/hosted-public-retry-20261021.md`.
+
+## Keeping keyboard focus on failed retries
+
+The workspace and member page each put a reload button in an alert.
+Clearing the alert at the start of a retry used to remove the focused
+button. Another denial then created a new button with no focus.
+
+Keep the alert in place with a pending message. Use Base UI's
+`focusableWhenDisabled` while the existing busy flag blocks repeated
+activation. A repeated denial changes only the message. Success clears
+the alert. Neither path calls focus after the response, so a user who
+tabbed away can stay at the next control.
+
+The member page records whether a retry is available after it obtains
+credentials. The credentials themselves stay in a ref. The retry uses
+the original membership until a new link starts a new document. A
+denial leaves profile and coordination controls unavailable.
+
+In `work/app/test/native-resilience-browser.mts` and
+`work/app/test/member-recovery-browser.mjs`, hold one response after
+Enter, check that focus stays on the disabled button, then return a
+401 or 409 respectively. Verify that the button regains its enabled
+state with focus intact and that a second Enter reaches the normal
+endpoint. These delayed responses are local test fixtures.
