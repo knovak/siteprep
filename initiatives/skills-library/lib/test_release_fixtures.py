@@ -99,9 +99,13 @@ def write_version(repo, folder, name, version):
     files = {
         "SKILL.md": f'---\nname: {name}\ndescription: Show a sample.\nmetadata:\n  version: "{version}"\n---\n',
         "README.md": f"# {name} {version}\n\n[Result](examples/result.html)\n",
-        "examples/result.html": f"<b>{name} {version}</b>\n",
-        "LICENSE": "Synthetic fixture for local tests only.\n",
-        "CHANGELOG.md": f"# {version} · 2026-12-19\n",
+        # If a preview renders this markup, it changes only its own page.
+        "examples/result.html": (
+            f'<b data-example="{name}">{name} &amp; {version}</b>\n'
+            '<script>document.documentElement.dataset.sampleRan = "yes"</script>\n'
+        ),
+        "LICENSE": f"Synthetic {name} {version} fixture for local tests only.\n",
+        "CHANGELOG.md": f"# {name} {version} · 2026-12-19\n",
     }
     for path, text in files.items():
         (target / path).parent.mkdir(parents=True, exist_ok=True)

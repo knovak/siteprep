@@ -15,8 +15,8 @@
       "blocked_by": "cost:user authorization of the model/service and per-run spending ceiling before any paid skill evaluations; no paid evaluation is authorized by the sweep"
     },
     {
-      "id": "prepare-sample-link-fixtures",
-      "title": "Prepare local R1 examples for displaying HTML as text and checking catalog links on desktop and phone in the integration PR",
+      "id": "rehearse-readme-transfer",
+      "title": "Rehearse the original bookmark README’s batch, import and undo steps with synthetic data before the separate integration PR",
       "state": "actionable",
       "value": "medium",
       "effort": "medium",
