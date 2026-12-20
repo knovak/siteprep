@@ -215,7 +215,11 @@ try {
       await field("title").fill('Arrival, "late"');
       await field("shape_color").fill("light blue");
       await field("center_color").fill("orange");
+      // selectOption alone leaves focus in the color field. Match a user's
+      // focus change so the unused center disappears before the next click.
+      await field("shape").focus();
       await field("shape").selectOption("star");
+      assert(await field("center_color").isHidden());
       await nav.locator("#advanced summary").click();
       await field("size").fill("1024");
       await field("outline_width").fill("3");
