@@ -15,21 +15,12 @@
       "blocked_by": "cost:user authorization of the model/service and per-run spending ceiling before any paid skill evaluations; no paid evaluation is authorized by the sweep"
     },
     {
-      "id": "test-chatgpt",
-      "title": "Test the temporary skill in ChatGPT web and verify cleanup (P4a)",
+      "id": "test-claude",
+      "title": "After ChatGPT passes, test Claude web and verify cleanup (P4b)",
       "state": "actionable",
       "value": "high",
       "effort": "medium",
       "advances_stage": false
-    },
-    {
-      "id": "test-claude",
-      "title": "After ChatGPT passes, test Claude web and verify cleanup (P4b)",
-      "state": "blocked",
-      "value": "high",
-      "effort": "medium",
-      "advances_stage": false,
-      "blocked_by": "todo:test-chatgpt"
     },
     {
       "id": "try-gemini",
@@ -42,8 +33,8 @@
     }
   ],
   "brief": {
-    "generated_at": "2026-12-20T00:30:04Z",
-    "commit": "76e24c2b6675c3e0171da5e0e924cf591ff40bff",
-    "digest": "f30e679077e5e3c2ce7d225ea0ebf137eca66b4b"
+    "generated_at": "2026-12-20T02:14:17Z",
+    "commit": "5de1042a68e4b837602efb8e354d6b454ff27489",
+    "digest": "f13392360b076af35415a4a3b4c22d8cd06f1309"
   }
 }
