@@ -6,23 +6,22 @@
 
 ## Done
 
-- The editor and CSV batch tool generate three marker designs with verified
-  JPEG timestamps.
-- Unattended Safari, Chromium and WebKit tests passed in GitHub Actions.
-  Desktop Safari also produced 14 verified images locally, including 11
-  saved after the local server stopped.
-- At 200% in Safari and 400% in Chrome, activating an invalid CSV record
-  now focuses its correction field. Both browsers cleared download prompts
-  after discard. All 69 local tests passed.
+- The editor and CSV tool generate three JPEG designs with verified
+  timestamps. Desktop Safari produced 11 verified images after the
+  local server stopped.
+- Chrome and WebKit met every timing target on two Linux hosts. All 588
+  downloaded images matched their verification records.
+- All 71 local tests passed, including repeated batch discards.
 
 ## Remaining work
 
-Review the Linux browser memory samples. Finish the desktop keyboard,
-zoom and screen-reader checks before preparing the standalone release.
-Desktop Safari satisfies the current testing requirement for iOS.
+WebKit used more memory after each discard. Check whether JPEG and ZIP
+links are released and how memory changes after two idle seconds.
+Finish desktop keyboard, zoom and screen-reader checks before preparing
+the standalone release.
 
 ## Optional later
 
-Physical iPhone tests could establish touch, Files, offline and memory
-behavior. More designs, saved projects and photo-library integration are
-outside the current release.
+Desktop Safari satisfies the current iOS testing requirement. Physical
+iPhone testing, more designs, saved projects and photo-library integration
+remain optional.
