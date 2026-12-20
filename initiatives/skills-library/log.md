@@ -45,3 +45,7 @@ Repeated P1–P3 and tested disposable ZIP preparation and download
 verification. The browser declined the upload before installation.
 The visible inventory was unchanged. All six web cases remain open.
 See [the trial record](notes/chatgpt-trial-20261219.md).
+
+## 2026-12-20 — Test the temporary skill in ChatGPT web and verify cleanup (P4a)
+
+All six ChatGPT web cases passed on the renamed pilot. Four downloads matched local replays. Automatic selection was inferred from the only installed bookmark skill and its activity. After removal both skill lists matched their original state. See [the second attempt](notes/chatgpt-trial-20261219.md). Claude web is next.
