@@ -250,3 +250,12 @@ at desktop, portrait and landscape widths. Verify the focused field,
 the link to its error message and continued typing in a hidden color.
 Test focus on the first Tab into an empty CSV box as well as on return
 to pasted text. Record native zoom separately from viewport overrides.
+
+## December 19 preparation and file recovery
+
+Repeat the [startup and import checks](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/input-retry-20261219.md).
+Press Enter on Retry with the encoder still missing and again after
+restoring it. Check the next Tab stop in both editors. Load a valid
+list before each failed replacement and check that its records survive.
+Verify that correcting a file clears only the relevant error. Repeat
+with a screen reader and record the announcements separately.

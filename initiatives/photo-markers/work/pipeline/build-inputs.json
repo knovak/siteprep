@@ -15,24 +15,24 @@
       "sha256": "32f56e636c7287205cc4db2d7961c67e8df474c92baf4ddcf77a30f53740225e"
     },
     "editor.js": {
-      "bytes": 265354,
-      "sha256": "bc2434be13bb6a5d93a00aad5d495787d8facac7cd31d9510c69f3da2d818c4c"
+      "bytes": 265856,
+      "sha256": "a16dc58916ae5f218f37adf346b30bfbf6ba6450bcaee7d08b432d41b31bc4c9"
     },
     "batch-ui.js": {
-      "bytes": 302732,
-      "sha256": "e66cc69d7c05219bdbc0f22382c1fc6a25cbd5d581ed0d8e58e0448e09d4c9ba"
+      "bytes": 304547,
+      "sha256": "590d8f1ec11ceb2786868d9fdc56c67d052bbc129cdb97881caba0ced4d6f407"
     },
     "batch.html": {
-      "bytes": 5360,
-      "sha256": "2e62d67df0d3c38f35d122a0228442e1a01ee9d756cb550e94e6a6409608ed99"
+      "bytes": 5557,
+      "sha256": "8349888551f279388fd151974dae402039774f7ad3e3fb56ce8815c3c3b6012e"
     },
     "index.html": {
       "bytes": 5619,
       "sha256": "6f9917aaeb2b2a02526ad33be59c2b1a2a9e14b38f6913950d122c218f2b8b97"
     },
     "editor.css": {
-      "bytes": 4481,
-      "sha256": "dd8cd9d20523e90da49db98210d05227123f6489ad9d35f3aba5ed5a5767c8a0"
+      "bytes": 4677,
+      "sha256": "32bad6b0f5d2bd79b3b1dd974197b103ddcdd484d7ca285b8b788b1d0c81e7db"
     },
     "mozjpeg_enc.wasm": {
       "bytes": 251524,

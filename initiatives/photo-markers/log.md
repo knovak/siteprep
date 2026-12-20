@@ -167,3 +167,12 @@ uses the failing field and keeps a revealed color editable. At native
 12 pixels clear of the window edge. Three JPEGs passed verification
 and packaging at that zoom. All 86 local tests passed. Phase 5 remains
 open for spoken screen-reader testing and other keyboard error paths.
+
+## 2026-12-19 — Recover from missing tools and failed imports
+
+[Chrome keyboard checks](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/input-retry-20261219.md)
+confirmed that Retry retained focus in both editors. After recovery,
+Tab reached the first control. CSV and font errors returned focus to
+their own fields. A corrected batch produced two verified JPEGs in one
+part. All 88 browser-free tests passed. Phase 5 stays open for spoken
+screen-reader testing and remaining browser checks.
