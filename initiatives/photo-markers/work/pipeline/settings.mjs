@@ -104,13 +104,18 @@ export function normalizeStyle(input) {
     s[key] = color(s[key], key);
   return s;
 }
+export function isFixedOffset(value) {
+  return typeof value === "string" && /^[+-](?:(?:0\d|1[0-3]):[0-5]\d|14:00)$/.test(value) && value !== "-00:00";
+}
 function zone(value) {
-  if (typeof value !== "string" || !value || value.length > 100 || /^[+-]/.test(value))
-    fail("Choose an IANA timezone or UTC.", { field: "timezone" });
+  // A camera can record an exact UTC offset without an IANA city.
+  if (typeof value !== "string" || !value || value.length > 100 ||
+      (/^[+-]/.test(value) && !isFixedOffset(value)))
+    fail("Choose a timezone, UTC or a signed HH:MM offset.", { field: "timezone" });
   try {
     Temporal.Instant.fromEpochMilliseconds(0).toZonedDateTimeISO(value);
   } catch {
-    fail("Choose a valid IANA timezone or UTC.", { field: "timezone" });
+    fail("Choose a valid timezone, UTC or a signed HH:MM offset.", { field: "timezone" });
   }
   return value;
 }

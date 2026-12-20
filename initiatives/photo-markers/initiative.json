@@ -16,11 +16,10 @@
     {
       "id": "graduate-static-demo",
       "title": "Graduate the verified application to the demo collection",
-      "state": "blocked",
+      "state": "actionable",
       "value": "high",
       "effort": "medium",
-      "advances_stage": true,
-      "blocked_by": "permission:Approve the first release to demos/photo-markers/ after trying the preview."
+      "advances_stage": true
     }
   ],
   "brief": {

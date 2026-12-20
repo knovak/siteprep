@@ -13,6 +13,18 @@ If startup fails, restore the connection and select **Retry preparation**.
 
 ## One marker
 
+Choose **Use a photo** to start from a JPEG or HEIC. The editor reads the
+capture date and time, including the UTC offset when available. It looks
+for a country tag, then checks GPS coordinates against a local map.
+It keeps names of up to eight letters, such as Sri Lanka, and uses a
+three-letter country code for longer names, such as AUS for Australia.
+You can edit every value. Missing details leave existing fields unchanged.
+
+Check the country near borders and the timezone if the photo has no offset.
+A fixed offset such as +10:00 stays the same if you change the date.
+Choose a city to apply its daylight saving rules. The photo stays on this
+device. The marker contains no original photo or GPS coordinates.
+
 1. Choose Donut, Star or Solid color. Try a short title or leave it blank.
    Choose colors and check the draft. **Size, font & outline** offers image
    sides from 256 to 4096 pixels. Start with the default 2000.
@@ -98,3 +110,7 @@ pixels. Physical iOS downloads and memory limits remain unverified.
 
 This software is based in part on the work of the Independent JPEG Group.
 The `notices` folder contains the font, codec and library notices.
+
+Photo imports use [ExifReader 4.58.0 source](https://registry.npmjs.org/exifreader/-/exifreader-4.58.0.tgz)
+under [MPL 2.0](notices/exifreader/LICENSE). Country lookup uses
+[Country Coder](https://github.com/rapideditor/country-coder) under the ISC license.

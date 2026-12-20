@@ -48,6 +48,14 @@ for (const name of [
   "@js-temporal/polyfill",
   "@jsquash/jpeg",
   "exifr",
+  "exifreader",
+  "@xmldom/xmldom",
+  "@rapideditor/country-coder",
+  "@types/geojson",
+  "which-polygon",
+  "lineclip",
+  "quickselect",
+  "rbush",
   "jpeg-js",
   "opentype.js",
   "jsbi",
@@ -57,8 +65,9 @@ for (const name of [
   await mkdir("dist/" + dest, { recursive: true });
   for (const file of await readdir("node_modules/" + name)) {
     if (!/^(license|copying|notice)/i.test(file)) continue;
-    await copyFile("node_modules/" + name + "/" + file, "dist/" + dest + "/" + file);
-    notices.push(dest + "/" + file);
+    const notice = dest + "/" + file.replace(/^LICENSE\.(md|txt)$/i, "LICENSE");
+    await copyFile("node_modules/" + name + "/" + file, "dist/" + notice);
+    notices.push(notice);
   }
 }
 for (const file of await readdir("node_modules/@jsquash/jpeg/codec")) {

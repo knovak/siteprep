@@ -100,3 +100,26 @@ The dated receipt identifies exact source hashes, tools and remaining browser,
 device, zoom, performance and batch coverage. The [December 19 decision](decisions.md)
 makes physical iOS checks optional. See the [delivery guide](DELIVERY_TECHDOC.md)
 for the automated desktop checks.
+
+## Importing one photo
+
+`work/pipeline/photo.mjs` uses ExifReader 4.58.0 for local files, including
+HEIC images with a nonzero base offset. The export verifier still uses
+exifr. Read EXIF original capture time before XMP and IPTC creation fields,
+then digitization time. Keep wall-clock seconds as text. Validate calendar
+values independently of the browser zone. A recorded UTC offset supplies a
+fixed timezone, also accepted in CSV and rechecked by the worker. Without
+one, retain the current zone and prompt the user to check it.
+
+Look up explicit XMP and IPTC country tags first. For untagged photos,
+Country Coder 6.0.0 matches signed GPS coordinates to a bundled boundary
+map. Use a short English name or the ISO alpha-3 code above eight letters.
+The picker clears its file selection immediately. Only editable settings
+enter the draft, CSV sample and session storage. A later edit cancels
+application of pending metadata. The original pixels and GPS coordinates
+stay out of the export.
+
+`test/photo.test.mjs` uses synthetic JPEGs and a 96-pixel HEIC with
+Brisbane coordinates. The editor browser suite checks offline imports,
+partial metadata, repeat selection and a verified JPEG. The site test
+imports the HEIC through the released Demos link.

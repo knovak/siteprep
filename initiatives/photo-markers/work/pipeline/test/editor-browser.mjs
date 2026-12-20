@@ -6,6 +6,7 @@ import { createServer } from "node:http";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { resolve, extname } from "node:path";
 import { createHash } from "node:crypto";
+import { photo } from "./photo-fixture.mjs";
 checkBrowserLaunch();
 const root = resolve(import.meta.dirname, "..");
 const evidence = resolve(root, "evidence/editor"); await mkdir(evidence, { recursive: true });
@@ -166,6 +167,35 @@ try {
       let attempts = 0; await context.route(/^https?:\/\//, route => { attempts++; return route.abort(); }); await context.setOffline(true);
       await page.locator("#shape").selectOption("solid"); await page.locator("#title").fill(""); await waitDraft(); await generate(); await download("offline", "2026:10:22 00:00:00", "+10:00");
       assert.equal(attempts, 0); row.cases.push("Offline editing, local-font rendering, verification and retrieved JPEG with no HTTP attempts");
+      const importPhoto = async buffer => {
+        await page.locator("#photo").setInputFiles({ name: "sample.jpg", mimeType: "image/jpeg", buffer });
+        await page.locator("#photo:enabled").waitFor({ state: "attached" });
+      };
+      const trip = photo({
+        timestamp: { local: "2026:05:09 08:24:17", offset: "+10:00" },
+        xmp: 'photoshop:Country="Australia"',
+      });
+      await importPhoto(trip);
+      for (const [id, value] of Object.entries({
+        title: "AUS", date: "2026-05-09", calendar: "2026-05-09", time: "08:24:17",
+        timezone: "+10:00", shape: "solid", photo: "",
+      })) assert.equal(await page.locator("#" + id).inputValue(), value);
+      assert.match(await page.locator("#result-state").innerText(), /Previous settings/);
+      await waitDraft();
+      await generate();
+      assert.match(await page.locator("#result-name").innerText(), /^aus-20260509-082417-/);
+      assert.match(await page.locator("#result-summary").innerText(), /2026:05:09 08:24:17 \+10:00/);
+      await importPhoto(photo());
+      assert.match(await page.locator("#photo-status").innerText(), /unchanged/);
+      assert.match(await page.locator("#result-state").innerText(), /current settings/);
+      await importPhoto(photo({ gps: [["S", 0, 13, 12], ["W", 78, 30, 0]] }));
+      assert.equal(await page.locator("#title").inputValue(), "Ecuador");
+      assert.equal(await page.locator("#time").inputValue(), "08:24:17");
+      await page.locator("#title").fill("Edited");
+      await importPhoto(trip);
+      assert.equal(await page.locator("#title").inputValue(), "AUS");
+      assert.equal(attempts, 0);
+      row.cases.push("Offline photo import, editable fields, partial metadata, repeated selection and verified export");
       for (const width of [1280, 430, 320]) {
         await page.setViewportSize({ width, height: 900 });
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
@@ -191,6 +221,7 @@ try {
       await rp.waitForFunction(() => !document.getElementById("generate").disabled);
       assert.equal(await rp.locator(":focus").getAttribute("id"), "runtime");
       await rp.keyboard.press("Tab");
+      if (await rp.locator(":focus").getAttribute("id") === "photo") await rp.keyboard.press("Tab");
       assert.equal(await rp.locator(":focus").getAttribute("id"), "title");
       row.cases.push("Missing startup asset disables Generate; explicit Retry recovers"); await recovery.close();
       const nav = await browser.newPage({ timezoneId: "America/New_York", viewport: { width: 430, height: 900 } });
