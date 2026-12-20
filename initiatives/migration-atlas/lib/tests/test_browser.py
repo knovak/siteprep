@@ -5,7 +5,13 @@ Usage:
   python3 tests/test_browser.py --update-goldens   # regenerate golden images
   python3 tests/test_browser.py                    # run all gates
 """
-import asyncio, os, sys, json
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from browser_guard import check_browser_launch
+check_browser_launch()
+
+import asyncio, os, json
 import numpy as np
 from PIL import Image
 from playwright.async_api import async_playwright

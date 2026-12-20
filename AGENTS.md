@@ -111,12 +111,18 @@ ones to follow while working; go there for what each command does and why.
   or as a probe. This applies to scheduled updates and separate checkouts.
   This includes Playwright tests and screenshots, one-off research scripts,
   initiative tools, and retries with Chrome, Firefox, Chromium or WebKit.
+  Avoid browser version probes and direct launches from a bundled runtime
+  or a temporary script. When adding a browser test, include the startup
+  check from the Codex on macOS section of `BUILD_TECHDOC.md`.
   Run the build and browser-free checks locally. Use GitHub Actions for the
   site Playwright suite. For research and visual checks use the managed
   browser tool, serving the built site on loopback if needed. Capture and
-  show screenshots there when possible. Report any missing checks or images
-  without retrying a local launch. This rule takes precedence over local
-  browser instructions below and in individual workflows.
+  show screenshots there when possible. If a test cannot run, use the
+  closest available alternative. In the final reply, say what ran, which
+  tests or screenshots were unavailable and what remains unverified. A
+  queued CI job or a list of discovered tests is not a passing test.
+  This rule takes precedence over local browser instructions below and in
+  individual workflows.
 - Elsewhere, use `npm run setup:browsers` only if Chromium is missing.
 - When a visible web page changes, take a screenshot after the final build.
   Use `npm run screenshot` where local launches are supported. Save it under

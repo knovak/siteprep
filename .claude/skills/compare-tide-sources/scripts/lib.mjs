@@ -9,6 +9,7 @@ export const OFFLINE_REPO_COPY = 'demos/experiment-with-wasm/tide-here/index.htm
 // Playwright lives in the repository root, not in the skill directory.
 export function loadPlaywright(repoRoot) {
   const require = createRequire(`${repoRoot}/package.json`);
+  require('./scripts/check_browser_launch.cjs')();
   return require('playwright');
 }
 

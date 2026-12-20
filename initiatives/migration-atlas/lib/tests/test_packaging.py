@@ -3,6 +3,12 @@
 
 No golden updates. Does not claim manual screen-reader or other-OS acceptance.
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from browser_guard import check_browser_launch
+check_browser_launch()
+
 import asyncio
 import functools
 import hashlib
@@ -10,7 +16,6 @@ import http.server
 import io
 import json
 import os
-from pathlib import Path
 import platform
 import threading
 

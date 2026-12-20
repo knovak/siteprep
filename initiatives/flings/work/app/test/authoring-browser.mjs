@@ -1,3 +1,4 @@
+import '../../../../../scripts/guard_browser_script.cjs';
 import {
   chromium,
   firefox,

@@ -1,3 +1,4 @@
+import '../../../../../scripts/guard_browser_script.cjs';
 // Explicit live evidence collector; excluded from the deterministic test suite.
 // Run from this directory's package root: node test/live-coasts.mjs <output.json>
 import {chromium, firefox} from '@playwright/test';

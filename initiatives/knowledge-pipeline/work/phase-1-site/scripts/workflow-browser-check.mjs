@@ -1,3 +1,4 @@
+import '../../../../../scripts/guard_browser_script.cjs';
 import { chromium, expect } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { performance } from 'node:perf_hooks';

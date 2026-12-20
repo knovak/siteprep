@@ -1,4 +1,6 @@
+import checkBrowserLaunch from '../../../../scripts/check_browser_launch.cjs';
 import { defineConfig, devices } from '@playwright/test';
+checkBrowserLaunch({ testArgs: process.argv.slice(2) });
 
 export default defineConfig({
   testDir: './test',

@@ -3,7 +3,8 @@
 function checkBrowserLaunch({ platform = process.platform, env = process.env, testArgs = [] } = {}) {
   if (platform !== 'darwin') return;
   const inCodex = env.CODEX_SHELL === '1' || env.CODEX_THREAD_ID ||
-    env.CODEX_SESSION_ID || env.CODEX_SANDBOX === 'seatbelt';
+    env.CODEX_SESSION_ID || env.CODEX_SANDBOX === 'seatbelt' ||
+    env.CODEX_APP_TOOLS_PIPE_PATH || env.CODEX_TOOL_CALL_ID;
   if (!inCodex) return;
 
   // Require --list first so it cannot be the value of another option.

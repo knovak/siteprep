@@ -1,3 +1,4 @@
+import '../../../../../scripts/guard_browser_script.cjs';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {createServer} from 'node:http';

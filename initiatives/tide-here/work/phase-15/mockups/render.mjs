@@ -1,3 +1,4 @@
+import '../../../../../scripts/guard_browser_script.cjs';
 // Renders the extremity mockups to PNG. Run from this directory after
 // build-data.mjs: node render.mjs
 import {readFileSync} from 'node:fs';

@@ -1,3 +1,4 @@
+import '../../../../../scripts/guard_browser_script.cjs';
 // Organizer page orientation: section order and navigation, button variants,
 // and keeping the scroll position and keyboard focus across a re-check.
 // Run against `npm run dev:local`. Set FLINGS_BROWSER to run one engine.

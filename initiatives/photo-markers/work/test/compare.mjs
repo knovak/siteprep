@@ -1,3 +1,4 @@
+import '../../../../scripts/guard_browser_script.cjs';
 import { chromium, webkit } from '../../../../node_modules/playwright/index.mjs';
 import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
