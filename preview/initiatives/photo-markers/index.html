@@ -20,6 +20,17 @@
     <div class="workspace">
       <form id="editor" novalidate>
         <section class="card"><h2>01 <span>Design your marker</span></h2>
+          <div class="from-photo">
+            <label class="photo-picker">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M3 18l5-5 4 4 4-6 5 6"/>
+              </svg>
+              Use a photo
+              <input id="photo" type="file" accept="image/jpeg,image/heic,image/heif,image/png,image/tiff,image/avif,image/webp,.heic,.heif" aria-describedby="photo-hint photo-status">
+            </label>
+            <span class="hint" id="photo-hint">Fill in the date, time and country title from a photo on this device.</span>
+          </div>
+          <p id="photo-status" class="hint" role="status"></p>
           <label for="title">Title <span class="hint">optional · one line</span></label>
           <input id="title" name="title" type="text" placeholder="A new chapter" autocomplete="off">
           <label for="shape">Shape</label><select id="shape" name="shape"><option value="donut">Donut</option><option value="star">Star</option><option value="solid">Solid color</option></select>

@@ -1,0 +1,10 @@
+{
+  "title": "Photo markers",
+  "description": "Create a JPEG chapter marker for your photo library. Choose a photo to fill in its capture time and country, or make a batch from a CSV file. Everything stays in your browser.",
+  "initiative": "photo-markers",
+  "root": "index.html",
+  "links": [
+    { "label": "User guide", "href": "guide.html" },
+    { "label": "CSV batch", "href": "batch.html" }
+  ]
+}

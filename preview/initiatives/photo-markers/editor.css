@@ -51,3 +51,20 @@ nav { flex-wrap: wrap; row-gap: 0; }
 .zone-options [role=option] { padding: 10px 12px; cursor: pointer; }
 .zone-options [role=option]:hover { background: #eef2e8; }
 .zone-options [role=option][aria-selected=true] { background: #254c34; color: white; }
+
+.from-photo {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+  padding-bottom: 16px; border-bottom: 1px solid #d5dbcf;
+}
+.from-photo .hint { flex: 1 1 175px; }
+.photo-picker {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  margin: 0; min-height: 44px; padding: 9px 14px; border-radius: 6px;
+  background: #eef2e8; border: 1px solid #798679; color: #254c34;
+}
+.photo-picker:hover { background: #254c34; color: white; }
+.photo-picker:focus-within { outline: 3px solid #9a4b11; outline-offset: 3px; }
+#photo { position: absolute; inset: 0; opacity: 0; cursor: pointer; height: 100%; }
+#photo:disabled { cursor: wait; }
+#photo-status:empty { margin: 0; }
+#photo-status { color: #254c34; }
