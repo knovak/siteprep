@@ -41,8 +41,8 @@ function button(label, handler, disabled = false) {
     const summary = document.activeElement === b && b.getAttribute('aria-describedby');
     try {
       await handler();
-      // Releasing a ZIP may redraw the list once for each member. Focus its
-      // final status after the original action disappears, not between redraws.
+      // Releasing a file redraws the list. Focus its updated status when
+      // the original button disappears.
       if (summary && !b.isConnected) $(summary)?.focus();
     } catch (e) { error(e); }
   });

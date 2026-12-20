@@ -9,16 +9,17 @@
 - The editor and CSV tool generate three JPEG designs with verified
   timestamps. Desktop Safari produced 11 verified images after the
   local server stopped.
-- After the queue fix, Chrome and WebKit met the timing targets. All
-  374 images matched the independent checks. All 14 batch discards
-  released every download link. All 74 local tests passed.
+- Chrome and WebKit met every desktop timing target. All 374 JPEG
+  hashes matched the independent checks. Only the latest batch still
+  had visible buffers after repeated discards.
+- In a 100-row test, two release actions triggered two list updates
+  instead of 105. Chrome preserved the save acknowledgement for an
+  individual JPEG when the ZIP was discarded.
 
 ## Remaining work
 
-Browser memory varied across seven discards. One batch of JPEG buffers
-was still visible after two idle seconds. Check longer-term memory use
-and finish desktop keyboard, zoom and screen-reader checks before the
-standalone release.
+Finish the desktop keyboard, zoom and spoken screen-reader checks
+before preparing the standalone release.
 
 ## Optional later
 

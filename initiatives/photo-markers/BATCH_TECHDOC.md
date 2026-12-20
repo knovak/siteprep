@@ -64,7 +64,7 @@ a value leaves focus in place.
 
 Keyboard focus follows Generate, Resume or Package to Cancel, then returns
 to Resume when Cancel disappears. Download keeps the same button in place.
-Release moves focus to the updated availability after all redraws finish.
+Release moves focus to the updated availability after the list redraws.
 Each download, release and retry control names its row or part summary via
 `aria-describedby`.
 
@@ -115,6 +115,13 @@ remain in the final report. An excluded/ungenerated row is never relabeled as
 a successfully saved or discarded binary. Releasing the last file replaces
 the download prompt with instructions for queued rows, retries or the final
 report. Discard all leaves earlier save acknowledgements intact.
+
+Releasing an idle ZIP or discarding all remaining files calls the page's
+change handler once, after removing every affected URL and byte array.
+This avoids rebuilding the entire list with each member and prevents a
+part from appearing released while the page still offers its JPEGs.
+Cancellation during generation reports the cancellation separately.
+An individual release leaves any existing ZIP available.
 
 Each immutable part manifest contains run ID, timestamp, part number and only
 that part's verified filenames/settings/time/hashes. Later retries produce new

@@ -3,6 +3,17 @@ import { captureRun, freeze } from './settings.mjs';
 import { limits, reviewRows } from './csv.mjs';
 const encoder=new TextEncoder();
 const pause=()=>new Promise(resolve=>setTimeout(resolve,0));
+// Drop each owned copy once. A later bulk release must preserve a previous
+// acknowledgement, and rows that never produced a file have nothing to drop.
+function releaseOutput(item, reason) {
+  if (!item?.bytes && !item?.url) return false;
+  if (item.url) URL.revokeObjectURL(item.url);
+  delete item.url;
+  delete item.bytes;
+  item.availability = reason;
+  return true;
+}
+
 export class BatchRun {
   constructor(pipeline,{onChange=()=>{},budget=limits.retained,partTarget=limits.payload,
     pack=files=>zipSync(files,{level:0,mtime:new Date(1980,0,1)}),
@@ -121,16 +132,23 @@ export class BatchRun {
     if(!item.url){this.record(item.size);item.url=URL.createObjectURL(new Blob([item.bytes],{type}));this.record();}
     return item.url;
   }
-  releaseRow(id,reason) {
-    const row=this.rows.find(r=>r.id===id);if(!row||(!row.bytes&&!row.url))return;
-    if(row.url) URL.revokeObjectURL(row.url);delete row.url;delete row.bytes;row.availability=reason;this.notify();
+  releaseRow(id, reason) {
+    if (releaseOutput(this.rows.find(row => row.id === id), reason)) this.notify();
   }
-  releasePart(number,reason) {
-    const part=this.parts.find(p=>p.number===number);if(!part?.bytes)return;
-    if(part.url)URL.revokeObjectURL(part.url);delete part.url;delete part.bytes;part.availability=reason;
-    for(const id of part.rows)this.releaseRow(id,reason);this.notify();
+  releasePart(number, reason) {
+    if (!releaseOutput(this.parts.find(part => part.number === number), reason)) return;
+    for (const row of this.rows) {
+      if (row.part === number) releaseOutput(row, reason);
+    }
+    this.notify();
   }
-  discardAll(){if(this.active)this.cancel();for(const p of this.parts)this.releasePart(p.number,'discarded');for(const r of this.rows)this.releaseRow(r.id,'discarded');}
+  discardAll() {
+    if (this.active) this.cancel();
+    if (!this.retained) return;
+    for (const part of this.parts) releaseOutput(part, 'discarded');
+    for (const row of this.rows) releaseOutput(row, 'discarded');
+    this.notify();
+  }
   report(){return {schema:'photo-markers-run-v1',runId:this.id,createdAt:this.created,reportedAt:new Date().toISOString(),captured:this.captured,
     retainedBytes:this.retained,peakAccountedBytes:this.peak,budgetBytes:this.budget,message:this.message,
     rows:this.rows.map(({job,bytes,url,...row})=>row),parts:this.parts.map(({bytes,url,manifest,...part})=>part)};}

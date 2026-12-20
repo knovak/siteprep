@@ -64,7 +64,15 @@ On Linux, `watchExportBuffers` observes replies from the batch worker.
 It keeps weak references to the JPEG and preview buffers transferred to
 the page. Each `buffersAfterIdle` reading gives the cumulative number of
 received exports and the accessible byte counts for both types of buffer.
-Missing replies fail the test. A positive byte count alone cannot establish
+The `earlier` counts within the reading cover only replies from previous
+batches. Compare them with the cumulative totals to tell whether any of
+the observed JPEGs and previews predate the last ten exports. The delivery
+job checks again at `worst100.buffersAfterRelease`, after acknowledging
+all 100 rows. There, `earlier` covers the preceding 70 exports. All these
+fixtures run serially without errors or retries, so the reply count gives
+the batch boundary. Missing replies fail the test.
+
+A positive byte count alone cannot establish
 that the page still owns a reference. A browser may defer collection.
 ZIPs, Blob storage and the worker's own allocations lie outside this sample.
 
