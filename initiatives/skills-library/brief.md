@@ -6,20 +6,20 @@
 
 ## Done
 
-The bookmark pilot passed all six cases in both ChatGPT and Claude
-on the web. Eight downloads matched local replays and both temporary
-copies were removed. Gemini rejected the Node.js module during upload.
+ChatGPT and Claude passed six bookmark cases each on the web.
+Gemini rejected the Node.js helper during upload.
 
-Two pilot rebuilds matched the original ZIP. All ten altered copies
-failed before extraction. Local retries recovered from four interruptions
-and stopped on five conflicts. Restoring one skill kept the other at
-its newer version and preserved all four downloads.
+Two builds reproduced the pilot ZIP. Ten damaged copies failed before
+extraction. Local retries recovered from four interruptions and stopped
+on five conflicts. The catalog examples check two selected versions,
+HTML shown as text and eight bookmark README destinations.
 
 ## Remaining work
 
-Prepare HTML samples and link checks for desktop and phone.
-A separate PR will update the original skill and add an empty catalog.
-Rebuild and retest the final ZIP under its original name before publication.
+Rehearse the batch, import and undo steps before transferring the
+bookmark guide. The separate integration PR will add an empty catalog
+and check navigation on desktop and phone. Rebuild and retest the
+final ZIP under its original name before publication.
 
 ## Optional later
 
