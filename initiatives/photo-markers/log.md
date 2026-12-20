@@ -136,3 +136,13 @@ preview bytes from earlier batches. The following 100-row run confirmed
 this for all 70 preceding exports per browser. The latest batch could
 still have visible buffers. Both engines met the desktop timing targets.
 Phase 5 remains open for native keyboard, zoom and screen-reader checks.
+
+## 2026-12-19 — Keep keyboard focus visible on a selected CSV record
+
+[Desktop Chrome](https://github.com/knovak/siteprep/blob/main/initiatives/photo-markers/notes/review-focus-20261219.md)
+showed the same green outline on a selected record with and without
+keyboard focus. Selection now appears inside the button. The outer
+focus ring followed the keyboard through review and all 15 output
+controls for a three-record batch. Field borders now have 3.78 to 1
+contrast against the card. All 77 local tests passed. Phase 5 remains
+open for native keyboard, zoom and spoken screen-reader checks.
