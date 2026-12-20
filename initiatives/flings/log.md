@@ -589,3 +589,17 @@ deletion, the original confirmation could not recreate it. A new restore
 removed the expired confirmation entry. TypeScript, lint on the changed
 script and all 191 application tests passed. The second organizer's
 hosted sign-in and managed recovery remain open.
+
+## 2026-12-19 — Keep keyboard focus in the restore preview
+
+[Flings Test version 23](https://github.com/knovak/siteprep/blob/11c0a6da0e71514f7848e275ba81092b53d87afc/initiatives/flings/notes/preview-keyboard-20261219.md)
+accepted the 46-record example and proposed access for the importer
+alone. In Chrome, both loading organizer choices and preparing the
+preview dropped focus. Changing one choice removed the preview and
+clearing the file returned focus to the picker. No restore was confirmed.
+
+Each action now keeps its own button focusable while busy. The browser
+test checks the next Tab stop, a second Enter while waiting and focus
+after moving back to an organizer choice. TypeScript, lint on the changed
+app files, all 191 application tests and the app build passed. The
+three-engine browser test was not run on this Mac.
