@@ -9,11 +9,14 @@
 The bookmark pilot passed all six cases in both ChatGPT and Claude
 on the web. Eight downloads matched local replays and both temporary
 copies were removed. Gemini rejected the Node.js module during upload.
-A local copy of the proposed skill matched all 12 files in the pilot ZIP.
+
+Two pilot rebuilds matched the original ZIP. All ten altered copies
+failed before extraction. Four local catalog examples cover independent
+updates and a rollback that preserves the second skill's newer version.
 
 ## Remaining work
 
-Prepare sample archives and recovery cases for the integration tests.
+Test retries after interrupting a local update to the mirror.
 A separate PR will update the original skill and add an empty catalog.
 Rebuild and retest the final ZIP under its original name before publication.
 

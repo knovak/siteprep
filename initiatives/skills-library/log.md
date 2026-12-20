@@ -61,3 +61,7 @@ Omit Gemini for this pilot. Gemini web rejected the bundled .mjs helper before i
 ## 2026-12-20 — Identify the canonical skill, catalog, build and CI changes for the separate integration PR in plan section 3, within the initiative only
 
 Verified that the staged transfer reproduced all 12 pilot files and kept the contributor index current. The [integration checklist](https://github.com/knovak/siteprep/blob/8b63c05673fec1c03a5f9d221f1ff78ba0485331/initiatives/skills-library/notes/integration-20261219.md) identifies the canonical changes, pilot cleanup, catalog, build and CI checks for a separate PR. The Pages workflow already fetches full history. Next, prepare local R1 and R2 fixtures. No release or account changed.
+
+## 2026-12-20 — Prepare synthetic R1 archive and R2 recovery fixtures inside the initiative for the integration PR
+
+Both pilot rebuilds matched the original ZIP. Ten damaged copies failed before extraction. The [test plan](test-plan.html) documents four synthetic catalog states, three invalid selections and the local source and mirror histories. All five fixture tests passed. The next rehearsal covers interruption and retry without touching a real mirror.
