@@ -12,15 +12,15 @@
 - Chrome and WebKit met every desktop timing target. All 374 JPEG
   hashes matched the independent checks. Only the latest batch still
   had visible buffers after repeated discards.
-- Chrome showed complete focus rings at 150 editor and 252 batch
-  stops across six layouts. Safari generated a repeated-hour marker
-  at 200% zoom and discarded it at 300%.
+- At 400% zoom in Chrome, four editor errors led to the right
+  fields. The full CSV input stayed visible and three verified
+  JPEGs went into one ZIP.
 
 ## Remaining work
 
-Check the revision at native 400% zoom, finish keyboard testing for
-error cases and run the spoken screen-reader journey before preparing
-the standalone release.
+Check keyboard recovery from file and runtime errors. Use a screen
+reader through generation, row errors, progress, cancellation and
+download before preparing the standalone release.
 
 ## Optional later
 
