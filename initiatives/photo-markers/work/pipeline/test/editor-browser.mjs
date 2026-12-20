@@ -167,9 +167,13 @@ try {
       let attempts = 0; await context.route(/^https?:\/\//, route => { attempts++; return route.abort(); }); await context.setOffline(true);
       await page.locator("#shape").selectOption("solid"); await page.locator("#title").fill(""); await waitDraft(); await generate(); await download("offline", "2026:10:22 00:00:00", "+10:00");
       assert.equal(attempts, 0); row.cases.push("Offline editing, local-font rendering, verification and retrieved JPEG with no HTTP attempts");
+      // Like the delivery suite, keep HTTP(S) blocked and counted on both
+      // engines. WebKit's offline emulation also blocks local File reads.
+      if (engine === "webkit") await context.setOffline(false);
       const importPhoto = async buffer => {
         await page.locator("#photo").setInputFiles({ name: "sample.jpg", mimeType: "image/jpeg", buffer });
         await page.locator("#photo:enabled").waitFor({ state: "attached" });
+        assert.doesNotMatch(await page.locator("#photo-status").innerText(), /Couldn’t read/);
       };
       const trip = photo({
         timestamp: { local: "2026:05:09 08:24:17", offset: "+10:00" },
@@ -195,7 +199,7 @@ try {
       await importPhoto(trip);
       assert.equal(await page.locator("#title").inputValue(), "AUS");
       assert.equal(attempts, 0);
-      row.cases.push("Offline photo import, editable fields, partial metadata, repeated selection and verified export");
+      row.cases.push("Photo import with no HTTP attempts, editable fields, partial metadata, repeated selection and verified export");
       for (const width of [1280, 430, 320]) {
         await page.setViewportSize({ width, height: 900 });
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);

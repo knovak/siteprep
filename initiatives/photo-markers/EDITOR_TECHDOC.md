@@ -120,6 +120,8 @@ application of pending metadata. The original pixels and GPS coordinates
 stay out of the export.
 
 `test/photo.test.mjs` uses synthetic JPEGs and a 96-pixel HEIC with
-Brisbane coordinates. The editor browser suite checks offline imports,
-partial metadata, repeat selection and a verified JPEG. The site test
-imports the HEIC through the released Demos link.
+Brisbane coordinates. The editor browser suite checks partial metadata,
+repeat selection and a verified JPEG. It blocks HTTP(S) and asserts zero
+requests during import. Chromium also emulates offline mode. As in the
+delivery suite, WebKit needs that emulation off for local File reads.
+The site test imports the HEIC through the released Demos link.
