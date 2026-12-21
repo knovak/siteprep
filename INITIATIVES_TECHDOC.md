@@ -31,6 +31,14 @@ dependency. That is fine for flat string fields and does not survive nested
 `todo[]` and `outputs[]` arrays, so this part of the build is Node. It uses only
 `node:` built-ins - no new npm dependency.
 
+The script runs a command only when Node starts it as the entry file.
+The Repo Guide can therefore import its constants without running a command.
+The script resolves symbolic links in both the entry path and the module URL
+before comparing them. On macOS, a test can invoke the script through
+`/var/folders/…` while Node loads it from `/private/var/folders/…`.
+`tests/initiatives-sweep.test.mjs` checks that both paths produce the same
+nonempty `list` output and that importing the module still works.
+
 | Subcommand | Output |
 |---|---|
 | `validate` | Warnings on stdout, errors on stderr; exit 1 if any error |

@@ -48,7 +48,7 @@
  * See INITIATIVES_TECHDOC.md.
  */
 
-import { readFileSync, readdirSync, existsSync, statSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve, dirname, relative } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -3459,10 +3459,14 @@ function renderDoc(slug, file) {
 // repo guide's generator does, to read the constants above rather than keep a
 // second copy of them - must not run a command or exit the process.
 //
+// Node can keep a symlink in argv[1] while resolving it in the module URL
+// (for example, /var and /private/var on macOS). Imports may have no entry file.
+//
 // The `switch` is the body of the `if` without braces, deliberately: wrapping it
 // would re-indent every case below and bury the change in whitespace.
 const RUN_AS_CLI = process.argv[1] !== undefined
-  && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+  && existsSync(process.argv[1])
+  && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
 
 const [command, ...args] = process.argv.slice(2);
 
