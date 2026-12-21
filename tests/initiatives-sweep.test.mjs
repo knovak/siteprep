@@ -13,7 +13,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, cpSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, cpSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve, join } from 'node:path';
@@ -576,6 +576,21 @@ test('allows a declared output, which is the point of declaring it', () => {
     dir
   );
   assert.match(output, /within scope/);
+});
+
+test('the CLI lists initiatives through a symlinked directory', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'initiatives-cli-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const alias = join(dir, 'scripts');
+  symlinkSync(dirname(SCRIPT), alias, 'junction');
+
+  const output = execFileSync(process.execPath, [join(alias, 'initiatives.mjs'), 'list'], {
+    cwd: ROOT,
+    encoding: 'utf8',
+    env: { ...process.env, INITIATIVES_DIR: FIXTURES }
+  });
+  assert.match(output, /^healthy$/m);
+  assert.equal(output, run(['list']));
 });
 
 /**
