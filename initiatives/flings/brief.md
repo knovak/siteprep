@@ -6,24 +6,28 @@
 
 ## Done
 
-- Chrome, Safari and Firefox each passed 90 checks across two widths.
-  Eighteen automated accessibility scans found no violations.
-- Local recovery preserved all 22 backup collections after restart.
-  A failed approval rolled back and retry created just one post.
-- The October member’s expired link and 13 sessions stayed out of the
-  active list after refresh.
+The December 19 local acceptance record reports 90 browser checks in each of
+Chrome, Safari and Firefox across two widths, plus 18 automated accessibility
+scans with no violations. Local restart and rollback exercises preserved backup
+collections and prevented duplicate approval posts; hosted checks covered
+scoped memberships, link revocation/replacement and export, without establishing
+managed-host recovery or timed link rejection ([log.md](log.html)).
 
 ## Waiting on others
 
-The second organizer must sign in independently. The provider needs to
-support an isolated recovery exercise and clarify retention and erasure.
+The second organizer must sign in independently and confirm assigned-gathering
+access. The provider must support an isolated recovery exercise and clarify
+retention and erasure ([plan.md](plan.html), Phase 6).
 
 ## Remaining work
 
-Verify hosted failure recovery and timed link rejection. Review dependency
-advisories and compatible updates before using real data.
+Finish the hosted restart, failed migration/approval, backup recovery and timed
+link-rejection checks when the provider supports them. Review dependency
+advisories and compatible updates before using real data; Phase 6 remains open
+([plan.md](plan.html)).
 
 ## Optional later
 
-Direct email and SMS delivery, in-app drafting and encrypted exports
-remain deferred. Organizers can draft and send messages manually.
+Email and SMS API adapters, an in-app model and encrypted exports remain
+deferred. The existing workflow supports manual drafting and sending
+([spec.md](spec.html)).
