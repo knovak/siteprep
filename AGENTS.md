@@ -49,14 +49,22 @@ A scheduled check-in costs money every time it fires, whether or not anything
 changed, and it fires while nobody is at the machine. This repo allows two per
 pull request, and no recurring schedule at all.
 
-In ChatGPT, use the built-in **Automations** scheduler for both one-time
-check-ins. Include the PR URL and check-in number in the task. Do not call
-`codex_app.automation_update` for PR check-ins. It can prompt for approval
-on every call. Before retrying or scheduling after another push, check for
-an existing task for that PR and skip any duplicate. The two-check limit
-applies across pushes. If scheduling is unavailable, report the missing check-in.
+These rules apply to every agent:
 
-After opening a pull request or pushing to one:
+- The two-check limit covers the life of the pull request. A later push does
+  not add check-ins.
+- Before scheduling one, look for earlier check-ins for the same pull request.
+  Count those that have already fired, which some task lists hide by default.
+- Put the pull request URL and the check-in number in the task.
+- If scheduling is unavailable, report the missing check-in.
+
+In ChatGPT or Codex, schedule check-ins with the built-in **Automations**
+scheduler. Do not call `codex_app.automation_update` for them, because it can
+prompt for approval on every call. Other agents use their own one-time
+scheduler.
+
+After opening a pull request, or pushing to one that has not used its two
+check-ins:
 
 1. Schedule one check-in about 30 minutes out.
 2. When it fires, look at the pull request once - CI on the current head, merge
