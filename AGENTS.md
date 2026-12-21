@@ -43,40 +43,39 @@ production, update the PR to record the deployment, and merge the PR if the
 GitHub Actions required for merging succeed. DUM authorizes all three steps,
 in that order.
 
-### Check-in schedule after opening a pull request
+### Check-in after opening a pull request
 
 A scheduled check-in costs money every time it fires, whether or not anything
-changed, and it fires while nobody is at the machine. This repo allows two per
-pull request, and no recurring schedule at all.
+changed, and it fires while nobody is at the machine. Most pull requests need
+none, no pull request gets more than one, and nothing recurs.
 
-These rules apply to every agent:
+**Schedule no check-in** when any of these is true:
 
-- The two-check limit covers the life of the pull request. A later push does
-  not add check-ins.
-- Before scheduling one, look for earlier check-ins for the same pull request.
-  Count those that have already fired, which some task lists hide by default.
-- Put the pull request URL and the check-in number in the task.
-- If scheduling is unavailable, report the missing check-in.
+- The session receives the pull request's events, as Claude Code does after
+  `subscribe_pr_activity`. CI results and reviews already wake it.
+- It is a `sweep/*` pull request. The run that opened it handles its CI, and
+  the next sweep run looks at it again.
+- CI on the current head has passed and there is nothing left to act on.
+- The pull request has already had a check-in. A later push does not add one.
+  Count check-ins that have already fired, which some task lists hide by
+  default.
 
-In ChatGPT or Codex, schedule check-ins with the built-in **Automations**
-scheduler. Do not call `codex_app.automation_update` for them, because it can
-prompt for approval on every call. Other agents use their own one-time
-scheduler.
+**Otherwise schedule one**, about 30 minutes out, with the pull request URL in
+the task. In ChatGPT or Codex, use the built-in **Automations** scheduler. Do
+not call `codex_app.automation_update` for it, because it can prompt for
+approval on every call. Other agents use their own one-time scheduler. If
+scheduling is unavailable, report the missing check-in.
 
-After opening a pull request, or pushing to one that has not used its two
-check-ins:
+When it fires, look at the pull request once - CI on the current head, merge
+state, open review threads - and act on whatever it turns up. Then stop:
+schedule nothing further unless the user asks. If the check-in pushed a fix,
+say that CI on the fix has not been checked.
 
-1. Schedule one check-in about 30 minutes out.
-2. When it fires, look at the pull request once - CI on the current head, merge
-   state, open review threads - and act on whatever it turns up.
-3. If the pull request is still open after that, schedule exactly one more
-   check-in about 24 hours out.
-4. When the 24-hour check-in fires, act on what it turns up, then stop. Do not
-   schedule a third one, and never re-arm an hourly or other recurring cycle.
+Keep notifications down as well:
 
-Say in the reply to the 24-hour check-in that scheduled checking has stopped
-and what state the pull request is in. Resume it only when the user asks, on
-the same two check-ins.
+- If the pull request merges or closes first, delete the pending check-in.
+- A check-in that finds nothing to do replies in one line. It posts no comment
+  on the pull request and sends no push notification or email.
 
 These limits are on scheduled check-ins, not on the work:
 
