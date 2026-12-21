@@ -6,30 +6,24 @@
 
 ## Done
 
-The collection contains 140 distinct studies: 60 Feldenkrais, 60 yoga and 20
-Alexander Technique, with a compact searchable picker, tradition/body-region
-filters, and smaller-range and mirrored displays (`work/phase-6/site/data/collection.json`).
-All 140 animate on desktop and phone; the expansion passed 44 data/geometry
-tests, 28 collection browser checks, six bundle checks and four framing checks
-as recorded in [log.md](log.html).
-
-The shared rig provides surface, skeleton and muscle layers, six anatomy views,
-playback/camera controls and separate flag-and-export reports. Axial and foot
-corrections include mobile vertebrae, rib pairs, moving clavicles, attached
-muscle surfaces and planted-foot constraints; geometry and movement claims
-remain explicitly unreviewed (`work/phase-3/ANATOMY-AUDIT.md`).
+The collection has 140 studies: 60 Feldenkrais, 60 yoga and 20 Alexander
+Technique, with search, tradition/body-region filters, smaller-range and
+mirrored displays. The shared rig supplies surface, skeleton and muscle layers,
+six anatomy views, playback and camera controls, and separate review-report
+exports; the recorded expansion checks cover every study on desktop and phone
+([log.md](log.html)).
 
 ## Remaining work
 
-The Phase 6 workflow in [plan.md](plan.html) traces each received report to its
-movement and claim, corrects geometry, wording or attribution, records the
-outcome as reviewed or disputed, and reruns the affected checks. The approved
-140-study expansion is implemented; its completion does not establish
-practitioner acceptance.
+Apply received reports to the affected movement and claim, correct geometry,
+wording or attribution, and rerun the affected checks ([plan.md](plan.html),
+Phase 6). Software and display checks do not establish anatomical or
+tradition-specific acceptance; the source records remain unreviewed.
 
 ## Optional later
 
-Replacing fitted reference anatomy with subject-specific clinical data would
-be a separate product with different claims ([plan.md](plan.html) §5).
-Measured forces, muscle activation and individualized biomechanical inference
-remain outside the illustrative model ([spec.md](spec.html)).
+Detailed anatomical meshes are a future option, not an active implementation
+item; the current viewer uses simplified, project-authored geometry
+([notes.md](notes.html)). Subject-specific anatomy, measured forces, muscle
+activation and individualized biomechanical inference remain outside the
+illustrative model ([plan.md](plan.html) §5 and [spec.md](spec.html)).
