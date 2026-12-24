@@ -1,0 +1,15 @@
+# Keep Prometheus on the lab host. Replace this example key path with a protected file.
+global:
+  scrape_interval: 30s
+  evaluation_interval: 30s
+rule_files:
+  - alerts.yml
+scrape_configs:
+  - job_name: cluster-lab
+    scheme: http
+    metrics_path: /metrics
+    authorization:
+      type: Bearer
+      credentials_file: /run/cluster-lab/metrics.key
+    static_configs:
+      - targets: ['127.0.0.1:8765']

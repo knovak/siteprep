@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b3337">
+<title>Overview · Private AI compute cluster</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="overview.js"></script>
+</head>
+<body class="index">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+<div class="wrap">
+<a href="index.html" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Cluster guide</a>
+<nav aria-label="Main"><a href="index.html" aria-current="page">Overview</a><a href="guide.html">Field guide</a><a href="lab.html">Lab</a><a href="benchmarks.html">Benchmarks</a><a href="talks.html">Briefings</a></nav>
+</div>
+</header>
+<main id="main">
+<div class="wrap hero">
+<div>
+<div class="eyebrow"><b></b> Systems field guide &nbsp; / &nbsp; 01</div>
+<h1>Private AI<br>compute cluster</h1>
+<p>How to share four GPUs across teams, keep sensitive work local and decide which model earns a place on the cluster.</p>
+<div class="actions">
+<a class="btn" href="guide.html">Read the field guide <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H17M11 4L17 10L11 16"/></svg></a>
+<a class="btn outline" href="lab.html#balanced">Run a simulation</a>
+</div>
+</div>
+<figure><img src="assets/rack.jpg" width="1254" height="1254" alt="Illustration of a locked rack with four teal server modules connected to a switch."></figure>
+</div>
+<div class="dark">
+<div class="wrap flow">
+<div class="eyebrow">Request path &nbsp; / &nbsp; Interactive</div>
+<h2>Where does a ticket go?</h2>
+<p>Follow one example from sign-in to a recorded decision. Select a step to inspect what crosses each boundary.</p>
+<div id="stages" role="group" aria-label="Request steps">
+<button aria-pressed="true"><small>01</small>Identity</button>
+<button aria-pressed="false"><small>02</small>Skill policy</button>
+<button aria-pressed="false"><small>03</small>GPU worker</button>
+<button aria-pressed="false"><small>04</small>Result</button>
+<button aria-pressed="false"><small>05</small>Audit</button>
+</div>
+<div class="explain" aria-live="polite">
+<h3 id="stepTitle">Alice submits a private ticket</h3>
+<div><p id="stepText">The gateway verifies Alice’s session and looks up her Atlas membership. It assigns a request ID and treats the text as private, even when the caller labels it public.</p><a id="stepLink" href="guide.html#access">Read the access rules →</a></div>
+</div>
+</div>
+</div>
+<div class="wrap feature">
+<div><div class="eyebrow">The pilot decision</div>
+<h2>Two workers for each model</h2>
+<p>Trial vLLM on two hosts, each with a quick model and a larger review model. A shared service checks the user, skill version and project budget. Keep review capacity only if the larger model improves results.</p>
+<a href="guide.html#survey">Compare the alternatives →</a>
+<p><a href="readiness.html">Open the pilot checklist →</a></p></div>
+<div class="finding">
+<div class="eyebrow">Simulated outage &nbsp; / &nbsp; 950 requests</div>
+<p>Share completed with a first token in 10 seconds</p>
+<div class="barlabel">Three quick, one review <strong>90.5%</strong></div><div class="bar"><i style="width:90.526%"></i></div>
+<div class="barlabel">Two quick, two review <strong>98.4%</strong></div><div class="bar teal"><i style="width:98.421%"></i></div>
+<small>One review GPU fails for 15 minutes, followed by a 45-second reload. The ranking changes under a burst. <a href="lab.html#outage">Replay this trace</a>.</small>
+</div>
+</div>
+<div class="wrap contents">
+<div class="eyebrow">In the guide</div>
+<h2>From first install to recovery</h2>
+<div class="directory">
+<a href="guide.html#survey"><span>01</span><div>Existing designs<small>What to reuse and what the team still owns</small></div></a>
+<a href="guide.html#decision"><span>02</span><div>The pilot decision<small>Where a pair of two-GPU hosts is enough</small></div></a>
+<a href="guide.html#layout"><span>03</span><div>Software and hardware<small>Worker placement, data paths and driver compatibility</small></div></a>
+<a href="guide.html#skills"><span>04</span><div>Skills and requests<small>Release a skill and follow a ticket through the service</small></div></a>
+<a href="guide.html#access"><span>05</span><div>Access and isolation<small>Who can see data, call tools or change policy</small></div></a>
+<a href="guide.html#external"><span>06</span><div>External AI review<small>How an exception leaves the private network</small></div></a>
+<a href="guide.html#models"><span>07</span><div>Model evaluation<small>Choose weights, size memory and test quality</small></div></a>
+<a href="guide.html#operations"><span>08</span><div>Monitoring and audit<small>From a slow request to a verifiable record</small></div></a>
+<a href="guide.html#recovery"><span>09</span><div>Failure and recovery<small>Contain a fault and restore clean state</small></div></a>
+<a href="guide.html#money"><span>10</span><div>Cost recovery<small>Meter usage and reconcile a month of costs</small></div></a>
+<a href="guide.html#simulation"><span>11</span><div>Capacity experiments<small>Reproduce the queue model and interpret an outage</small></div></a>
+<a href="guide.html#pilot"><span>12</span><div>Rollout and growth<small>Acceptance tests, upgrades and expansion triggers</small></div></a>
+<a href="guide.html#home"><span>13</span><div>Home cluster appendix<small>What changes for one owner and one machine</small></div></a>
+<a href="guide.html#sources"><span>14</span><div>Primary references<small>Documentation, model cards and reproduction files</small></div></a>
+</div>
+</div>
+<div class="pale"><div class="wrap more">
+<div><div class="eyebrow">Try it locally</div><h2>Run the multiuser harness</h2>
+<p>The downloadable Python service includes three skills, five test identities and a dry run of external review. It works offline with synthetic responses or local model servers.</p>
+<a class="btn" href="kit.zip" download>Download the kit ↓</a> <a href="guide.html#skills">Read the walkthrough</a></div>
+<div><div class="eyebrow">Measured on CPU</div><h2>Inspect the answers</h2>
+<p>Compare four open-weight models on 24 synthetic tickets. Check the original inputs, exact answers and timing for each model.</p>
+<a href="benchmarks.html">Open the benchmark results →</a>
+</div>
+</div></div>
+
+</main>
+<footer><div class="wrap"><strong>Private AI compute cluster</strong>
+<a href="guide.html#sources">Sources and methods</a>
+<a href="kit.zip" download>Download Python kit</a>
+<a href="guide.pdf">Read the PDF</a>
+<a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

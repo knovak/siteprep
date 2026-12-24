@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="siteprep-version-root" content="../../">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Specification — Skills Library</title>
+  <link rel="stylesheet" href="../../shared/site_base/site_base.css">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../shared_assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../shared_assets/icon-192.png">
+  <meta name="theme-color" content="#1e3a8a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="SitePrep">
+  <script defer src="../../shared/site_base/site_base.js" data-nav-current="initiatives"></script>
+</head>
+<body>
+  <header class="card">
+    <div class="card-header">
+      <p class="tag">Initiative Document</p>
+      <h1>Specification — Skills Library</h1>
+    </div>
+    <div class="card-content">
+      <p><a href="./index.html">Back to Skills Library</a></p>
+    </div>
+  </header>
+  <main class="card" aria-labelledby="doc-body">
+    <div class="card-header">
+      <h2 id="doc-body">Specification</h2>
+    </div>
+    <div class="card-content">
+<h2>Skills Library specification</h2>
+<p><strong>Maintain each skill once and ship a complete folder.</strong> A plugin can group related skills for one install. Changing the packaging should leave the instructions, examples and tests usable on their own.</p>
+<h3>What a reader tries first</h3>
+<p>The proposed <code>tag-bookmarks</code> README opens with <strong>See the result</strong>, a link to a tagged Bookmark Sorter file. Beside it are the synthetic input, the prompt and a file of sample tag choices. The reader can replay the example offline or ask an assistant to choose the tags.</p>
+<p>For example, assign <code>california</code> to the first bookmark about California water rules. The vocabulary also adds <code>usa</code>. All six bookmarks get the run tag, including the five without a choice. The original file stays untouched. An assistant can reasonably choose more tags. The supplied choices let a reader check the software independently of that judgment.</p>
+<h3>One download</h3>
+<p>The ZIP opens into one folder named after the skill. The pilot uses its existing files and adds the minimum needed to share it.</p>
+<div class="table-scroll"><table><thead><tr><th>Inside <code>tag-bookmarks/</code></th><th>What it provides</th></tr></thead><tbody><tr><td><code>SKILL.md</code></td><td>A verb-first name matching the folder, a short description of when to use it, instructions and a version string in <code>metadata.version</code></td></tr><tr><td><code>README.md</code></td><td>Result first, then how to install, run, customize and update, with limitations and tested versions</td></tr><tr><td><code>scripts/</code> and <code>vocabularies/</code></td><td>The command and its default vocabulary</td></tr><tr><td><code>examples/</code> and <code>test/</code></td><td>Prompt, synthetic files, reviewed output and rerunnable checks. Link to an existing fixture where possible</td></tr><tr><td><code>LICENSE</code> and <code>CHANGELOG.md</code></td><td>Redistribution terms, credits, version history and compatibility changes</td></tr></tbody></table></div>
+<p>Resolve resources from the installed skill folder, even when the user starts in another directory. Write results to the user&#39;s chosen workspace. Document runtime versions, dependencies, network access, connectors, permissions and file changes before the first command. Pin external dependencies. The pilot needs Node.js and local files. Someone working in a text-only chat can read the tagging rules, but generating and checking the import file requires the script.</p>
+<h4>What counts as support</h4>
+<p>Start with one ZIP. Use the <a href="test-plan.html">ordered web tests</a> on ChatGPT, then Claude, then optionally Gemini. Test the actual upload, selection, script execution, download and removal in each client. Record the date, product, version if visible, install method, permissions and limitations. Use a separate package only if a reproducible incompatibility requires it. Generate it from the same source and identify exactly which file passed.</p>
+<p>Use temporary names for repeat trials. Keep scripts, vocabulary and the default description unchanged. Test other descriptions separately. Before advertising a release, verify its unchanged ZIP on each claimed route when the original name is free. If an existing installation would be replaced, leave it alone and report the exact install as unverified. The <a href="background.html">compatibility review</a> distinguishes app uploads, desktop clients, project folders and managed workspaces.</p>
+<h3>Where changes go</h3>
+<ul><li>Edit <code>.claude/skills/&lt;name&gt;/</code> in siteprep. Keep the list flat. Use the existing <code>.agents/skills/&lt;name&gt;</code> symlink convention for Codex discovery. Never ship a symlink or require the checkout.</li><li>The build uses <code>skills/releases.json</code> to generate the top-level catalog at <code>skills/index.html</code>. Each entry links to a rendered README, sample outputs, version history and ZIP. The <code>knovak/skills</code> mirror holds real <code>skills/&lt;name&gt;/</code> folders for selected releases only.</li><li>All of siteprep is public, including unreleased work. Keep confidential originals, recovery copies, personal settings, credentials and real data outside it. An unreleased skill needs no public documentation suite.</li></ul>
+<h3>When two skills belong together</h3>
+<p>Try a skills-only plugin. Give the bundle a version and list the exact release of each member. Put those complete folders under <code>skills/&lt;name&gt;/</code>. Generate the smallest manifest the chosen installer accepts. Test each skill alone and in the bundle. Reuse one archive wherever it passes. Publish or update a bundle only on request. Releasing a member separately leaves the bundle unchanged.</p>
+<p>For example, “Add the January statement” and “Build last year&#39;s workbook” call for different rental accounting skills. Manual entries and closing a period could follow. Keep the workbook schema, formulas, transaction writer and occupancy rules in one library. Copy the needed files from a pinned revision into each dependent skill&#39;s <code>scripts/</code> before testing and releasing it. Record that revision and verify the copies match. Keep real workbooks and settings private. A helper change ships with a new skill version.</p>
+<h3>How a release works</h3>
+<p>Start with a manual checklist. A normal PR records changes under <code>Unreleased</code>. Neither a development merge nor the automated sweep can mark a release, tag a version or publish to the mirror.</p>
+<ol><li>On Ken&#39;s request, choose a reviewed source commit with the version and dated changelog already set. Use <code>major.minor.patch</code> for breaking changes, compatible additions and fixes. Build the ZIP from that commit and verify the unpacked example, license, permissions and required ChatGPT and Claude web results. Include Gemini only if it passed.</li><li>Update only the chosen skill in <code>knovak/skills</code>. Tag the mirror commit <code>skill-&lt;name&gt;-v&lt;version&gt;</code> and attach <code>&lt;name&gt;-&lt;version&gt;.zip</code> to that release. Fetch the files and compare them to the tested folder and ZIP hash.</li><li>In a follow-up PR, record the verified release in <code>skills/releases.json</code>. For each name keep a <code>current</code> version and a history keyed by version. Each history entry permanently records the full siteprep and mirror commits, ZIP URL, byte count and SHA-256. Check the version against the pinned <code>SKILL.md</code>. Omit skills with no entry or a null <code>current</code> from the current catalog.</li><li>Render each page and example from its recorded siteprep commit. Fail if the commit is missing. Check the served page, tag and download agree before declaring success.</li></ol>
+<p>If delivery stops, report the last verified step. Keep the previous published page until the new record lands. Reuse matching files on retry and stop on a conflicting tag or hash. Never overwrite a release. For a requested rollback, restore only that skill in a new mirror commit and point the catalog at its earlier record. Keep other skills and all historical tags intact.</p>
+<h3>Bringing in another skill</h3>
+<p>Inspect a permitted folder, export or repository in private staging before copying anything to siteprep. Check archive paths and sizes before extracting. Run no imported code during review. Back up the original, confirm usage rights, replace personal values with placeholders and create synthetic examples. Stop on unresolved findings or unavailable source. Keep only reviewed, shareable provenance.</p>
+<p>Import the generic copy through a PR. On a later import compare the last reviewed copy, the new source and library edits. Preserve independent changes and show conflicting edits or deletions for review. State which copy is in use. Switching an installed copy needs explicit direction and a tested restore path. Use the same comparison for a reader&#39;s customized install.</p>
+<h3>Alternatives considered</h3>
+<div class="table-scroll"><table><thead><tr><th>Choice</th><th>Decision</th></tr></thead><tbody><tr><td>One skill for many tasks</td><td>Give distinct requests their own names, descriptions and examples. A single long description makes selection hard to test.</td></tr><tr><td>A helper skill or a library beside the skills</td><td>A plugin can provide shared files. Extracting one member loses access to those files. Bundle each skill&#39;s dependencies with it.</td></tr><tr><td>A second editable repository or separate vendor copies</td><td>Keep the <a href="decisions.html">agreed mirror</a> for distribution. Generate any plugin manifests from the same released folders. This avoids editing two versions of the instructions.</td></tr><tr><td>A release flag on the latest source</td><td>Pin the commit so that even a README edit waits for a requested release.</td></tr></tbody></table></div>
+<p>The <a href="plan.html">roadmap</a> describes when to try each extension. The first example needs no plugin, installer service or new metadata format.</p>
+    </div>
+  </main>
+  <footer class="site-footer" data-version="demos/private-ai-cluster" data-root="../../">
+    <script src="../../shared/site_footer/site_footer.js"></script>
+  </footer>
+</body>
+</html>

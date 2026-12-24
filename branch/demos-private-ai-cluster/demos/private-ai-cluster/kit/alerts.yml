@@ -1,0 +1,29 @@
+# Local demonstration. Tune windows and escalation ownership before adoption.
+groups:
+  - name: private-ai-lab
+    interval: 30s
+    rules:
+      - alert: ClusterOutcomeUncertain
+        expr: cluster_lab_uncertain_jobs{job="cluster-lab"} > 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: Verify worker receipts before retrying or correcting a charge.
+      - alert: ClusterBudgetNearLimit
+        expr: |
+          (cluster_lab_spent_credits{job="cluster-lab"}
+           + cluster_lab_held_credits{job="cluster-lab"})
+           / cluster_lab_limit_credits{job="cluster-lab"} >= 0.8
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: Check project spend and unsettled reservations.
+      - alert: ClusterMonitorLost
+        expr: up{job="cluster-lab"} == 0 or absent(up{job="cluster-lab"})
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: Verify the service, scrape key and monitoring route.
