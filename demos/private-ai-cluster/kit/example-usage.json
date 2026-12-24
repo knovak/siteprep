@@ -1,0 +1,19 @@
+{
+  "period": "example-730-hours",
+  "seconds": 2628000,
+  "rate_version": "illustration-1",
+  "currency": "USD",
+  "local_cents": 456059,
+  "projects": ["atlas", "birch"],
+  "devices": ["a0", "a1", "b0", "b1"],
+  "intervals": [
+    {"device": "a0", "start": 0, "end": 873810, "weights": {"atlas": 3, "birch": 2}},
+    {"device": "a1", "start": 0, "end": 873810, "weights": {"atlas": 3, "birch": 2}},
+    {"device": "b0", "start": 0, "end": 873810, "weights": {"atlas": 3, "birch": 2}},
+    {"device": "b1", "start": 0, "end": 873810, "weights": {"atlas": 3, "birch": 2}}
+  ],
+  "provider_receipts": [
+    {"id": "external-001", "project": "atlas", "cents": 15000},
+    {"id": "external-002", "project": "birch", "cents": 3000}
+  ]
+}
