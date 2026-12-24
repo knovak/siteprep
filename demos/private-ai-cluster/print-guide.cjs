@@ -1,5 +1,6 @@
 // Run from a full repository checkout with its local Playwright installation.
-require('../../scripts/guard_browser_script.cjs');
+const checkBrowserLaunch = require('../../scripts/check_browser_launch.cjs');
+checkBrowserLaunch();
 const { chromium } = require('playwright');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
