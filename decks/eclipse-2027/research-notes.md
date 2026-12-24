@@ -101,14 +101,14 @@ Public selections repeated without traveler information or agreement/payment sub
 
 | ID | 24 December selection | Limit |
 | --- | --- | --- |
-| {716} | General, four travelers, €6,760; cleared | Two rooms/beds unassigned; language/property/site/duration conflicts persist |
-| {270} | Two Land Packages/four guests US$9,476; initial card US$2,928 | Final private hotel rooms/beds unconfirmed |
-| {214} | Two Nile Deck cabins/four guests US$27,960; initial card US$8,640 | Guesthouse/train rooms/beds unconfirmed |
-| {555} | Two double packages/four guests US$13,960; initial card US$4,314 | Hotel/train assignments/beds unconfirmed |
-| {403} | Four Classic Double Middle Deck travelers US$47,996 | Final private-room/cabin assignments unconfirmed |
-| {972} | One E ocean-view cabin/two guests US$12,008 | Second cabin untested together; required extras unresolved |
-| {891} | One Standard Cabin/two guests US$9,200 | Second cabin untested together; programme/fee discrepancy remains |
-| {880} | One Classic Cabin/two guests US$8,850 | Second cabin untested together; end-date/fee conflicts remain |
+| {716} | General, four travelers, €6,760; cleared | Two rooms / beds unassigned; language / property / site / duration conflicts persist |
+| {270} | Two Land Packages / four guests US$9,476; initial card US$2,928 | Final private hotel rooms / beds unconfirmed |
+| {214} | Two Nile Deck cabins / four guests US$27,960; initial card US$8,640 | Guesthouse / train rooms / beds unconfirmed |
+| {555} | Two double packages / four guests US$13,960; initial card US$4,314 | Hotel / train assignments / beds unconfirmed |
+| {403} | Four Classic Double Middle Deck travelers US$47,996 | Final private-room / cabin assignments unconfirmed |
+| {972} | One E ocean-view cabin / two guests US$12,008 | Second cabin untested together; required extras unresolved |
+| {891} | One Standard Cabin / two guests US$9,200 | Second cabin untested together; programme / fee discrepancy remains |
+| {880} | One Classic Cabin / two guests US$8,850 | Second cabin untested together; end-date / fee conflicts remain |
 
 META remains 30/30/40 on confirmation/5 February/5 March, non-refundable, 3% on card payments. Insight participation selectors remained zero and no Continue booking step was submitted. Royal {234} still 20/20 but shared gîtes fail the private-room brief; Joe {592} still five places and now a dated Morocco card; Eclipse Travel Tangier {488} Available/from US$4,440; RJ Oran {750} Available/16/US$2,490; New Scientist Valentin {519} categories/fares unchanged; Mara Hathor {284} explicitly open index/Junior Suites sold; SOAR {271} Available Now remains a five-cabin pricing tier, not remaining inventory. Temple World {722} still Good twin/double/£6,195; linked Cambridge page now 404, operator page accessible.
 
