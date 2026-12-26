@@ -279,12 +279,31 @@ change or skip each of these.
 
 ### What remains open
 
-- Someone else who installs the plugin gets Ken's default sheet and folder
-  names. The skills then ask for a source or skip the copy. Whether a public
-  release should start with neutral defaults is Ken's choice.
 - The plugin has not been tried in Claude or ChatGPT, and no release was
   requested. The catalog cannot list a plugin yet.
 - The shared copies come from the installed skills. A newer working copy, if
   there is one, has not been compared.
 - The first version of years-planner was based on an earlier calendar artifact.
   Confirm it can be redistributed before a release.
+
+## 2026-12-26 — Should a public release of the calendar plugin use neutral defaults?
+
+**No. "Keep my defaults."** A public release keeps the `home stuff` sheet, the
+`Calendar makers` folder, the two always-current copies and the Sunday cleanup
+as its defaults.
+
+### Alternatives considered
+
+Neutral defaults, such as the current folder and no cloud copies, would suit a
+new user without any changes. Ken would then have to set his own locations
+again.
+
+### Consequences
+
+- Someone else who installs the plugin and names no locations is asked for a
+  source of events, because they do not have the sheet. A default folder that
+  they do not have is skipped or replaced by the session's working folder.
+- Google Drive's `My Drive` folder is common. A new user who has it connected
+  gets a `weeks-planner.pdf` or `years-planner.pdf` there unless they say
+  otherwise. The plugin's guides list this default and how to turn it off.
+- This does not request a release.
