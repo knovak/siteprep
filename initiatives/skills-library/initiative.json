@@ -12,6 +12,15 @@
       "value": "high",
       "effort": "large",
       "advances_stage": false
+    },
+    {
+      "id": "trial-calendar-plugin",
+      "title": "Try the calendar-makers plugin ZIP in Claude with made-up events (G1 in test-plan.md), then remove it and record the results",
+      "state": "blocked",
+      "value": "high",
+      "effort": "small",
+      "advances_stage": false,
+      "blocked_by": "permission:approval to install the plugin in Ken's Claude account, where weeks-planner and years-planner are already installed separately and would compete with it"
     }
   ],
   "brief": {

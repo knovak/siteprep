@@ -111,6 +111,33 @@ model, an assistant account, a mirror checkout or publication credentials.
   as text, even for HTML. Missing objects and broken links fail the build.
   Uncommitted edits cannot change a selected version.
 
+### Plugin bundles
+
+A plugin puts related skills in one ZIP. Each bundle is a folder in
+`initiatives/skills-library/work/` with two files. `bundle.json` gives the
+plugin's name, version, description and the exact version of each member.
+`README.md` is the guide at the top of the ZIP.
+
+`initiatives/skills-library/lib/plugin_bundle.py` copies the complete member
+folders from `.claude/skills/` at `HEAD`, adds the root license and generates
+`.claude-plugin/plugin.json`. Commit the files first, because working edits are
+ignored. It refuses a member whose version, license or frontmatter does not
+match, as well as links, hooks, unsafe paths, broken README links, home folder
+paths and email addresses.
+
+```bash
+lib=initiatives/skills-library/lib
+scratch="$(mktemp -d)"
+digest="$(python3 -B "$lib/plugin_bundle.py" calendar-makers --build "$scratch/calendar-makers.zip")"
+python3 -B "$lib/plugin_bundle.py" calendar-makers --archive "$scratch/calendar-makers.zip" --sha256 "$digest"
+```
+
+The second command compares every entry with the commit, then runs each
+skill's own tests inside the plugin and in a separate copy. PDF tests are
+skipped when `reportlab` is not installed, as on the build runner. Run the
+command where it is installed before a release. The catalog lists single
+skills only. Publishing a plugin there needs a new record type.
+
 ### Release procedure
 
 Use only free skills and zero-cost evaluations. Skip any check whose cost
@@ -135,7 +162,8 @@ release a skill.
    commit and select its earlier record. Never overwrite a tag or download.
 
 BUILD-25 checks the built catalog, synthetic selections and rollbacks,
-unsafe archives, local trial verifier and interrupted updates. The browser
+unsafe archives, local trial verifier, interrupted updates and the plugin
+bundle. The browser
 tests in `tests/e2e/navigation.spec.js` serve temporary selections and ZIPs
 through request interception on desktop and Pixel 5. They also exercise a
 branch prefix. The synthetic repositories and downloads stay outside the

@@ -1,0 +1,15 @@
+# Made-up travel calendar, spring 2027.
+# title <TAB> start <TAB> end (leave out for a one-day event) <TAB> colors (optional)
+# Years are written out on purpose. A bare M/D means its next occurrence within
+# 10 months, so a sample with bare dates changes as time passes.
+Warsaw	2027-04-08	2027-04-11	orange red
+Ana/Ben in Porto	2027-04-17	2027-04-18	purple brown
+Ana/Ben in Braga	2027-04-18	2027-04-20	purple brown
+Ana/Ben in Faro	2027-04-20	2027-04-23	purple brown
+Cleo/Dev in Lapland	2027-04-12	2027-04-18	blue green
+Dev/Cleo in Oslo	2027-04-19	2027-04-22	blue green
+Lakeside Home Exchange	2027-04-18	2027-04-24	teal
+Opera	2027-04-16	blue
+London?	4/29/27	5/1/27
+Garden show 5/3/27-5/5/27
+Trade fair, 5/6/27, 5/8/27, orange

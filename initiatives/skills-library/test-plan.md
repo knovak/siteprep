@@ -410,6 +410,19 @@ release can verify actual GitHub delivery.
   Changing one standalone release must leave the existing bundle intact.
   Verify local edits survive or trigger review. For a CLI, verify the
   selected name and mirror commit.
+  For `calendar-makers`, run the two commands under Plugin bundles in the
+  [build guide](https://github.com/knovak/siteprep/blob/main/BUILD_TECHDOC.md#plugin-bundles)
+  with `reportlab` installed, unzip the file and run
+  `claude plugin validate --strict` on the folder. Then try these requests in
+  Claude with made-up events, one per fresh chat.
+
+  | Request | Expected result |
+  |---|---|
+  | "Make a weeks planner from these events" with a pasted list, "save it as trips.pdf" | weeks-planner runs. One file, `trips.pdf`, and no other output. |
+  | "Make a years planner for 2027 from this file" with a CSV attached | years-planner runs and reads the attached file. |
+  | "Make a weeks planner" with no events, where no `home stuff` sheet is available | It asks for events or another source. |
+  | The same request as a user who has the default sheet and folders | Every default input and output is used, as before the plugin. |
+
 - **G2. Share a helper.** Compare the helper version and bytes in each
   extracted skill. Test against disposable workbooks with no plugin parent.
   Reimport the same source reference and verify one set of rows, correct

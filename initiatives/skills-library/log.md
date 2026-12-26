@@ -85,3 +85,7 @@ Ken excluded paid skills and paid evaluations. The entire initiative has a $0 bu
 ## 2026-12-25 — Transfer the bookmark skill and add the empty Skills catalog in a separate integration PR
 
 Transferred the 12-file bookmark example to the canonical skill and retired the temporary sources and archive. Added the empty Skills catalog, navigation and offline and browser tests. Two local ZIP builds matched. P1–P3, the import rehearsal and local recovery checks passed. The unchanged ZIP still needs no-charge web checks from the merged revision. No skill was released.
+
+## 2026-12-26 — Prepare the calendar-makers plugin from weeks-planner and years-planner
+
+Imported generic copies of both skills at Ken's request, with every input and output location open to the user and the current defaults kept. Added tests, made-up examples and a packager that builds the plugin from committed files. Two builds matched, both skills passed alone and inside the plugin, and rendered output matched the installed versions. No assistant trial or release took place. See [decisions](decisions.html).

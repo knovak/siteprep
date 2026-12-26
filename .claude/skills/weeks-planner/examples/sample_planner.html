@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang='en'><head><meta charset='utf-8'>
+<title>Weeks Planner</title>
+<style>
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f4f6f9;
+      color: #1f2d3d;
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 24px 40px;
+    }
+    .title {
+      background: #e9edf2;
+      border-radius: 6px 6px 0 0;
+      padding: 14px 20px;
+      border-bottom: 1px solid #c7cdd6;
+    }
+    .title h1 { margin: 0; font-size: 18px; }
+    .title .sub { color: #667083; font-size: 12px; margin-top: 3px; }
+
+    .cal {
+      border: 1px solid #c7cdd6;
+      border-top: 0;
+      border-radius: 0 0 6px 6px;
+      background: white;
+      overflow: hidden;
+    }
+
+    .day-header, .week {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+    }
+    .day-header {
+      background: #e9edf2;
+      border-bottom: 1px solid #c7cdd6;
+    }
+    .day-header .dn {
+      padding: 6px 0;
+      text-align: center;
+      font-weight: 700;
+      font-size: 11px;
+      color: #4a5560;
+      border-right: 1px solid #c7cdd6;
+    }
+    .day-header .dn:last-child { border-right: 0; }
+
+    .week {
+      position: relative;
+      height: 88px;
+      border-bottom: 1px solid #dde1e7;
+    }
+    .week:last-child { border-bottom: 0; }
+
+    .day {
+      border-right: 1px solid #dde1e7;
+      padding: 4px 5px 0;
+      font-size: 11px;
+      color: #334050;
+      position: relative;
+    }
+    .day:last-child { border-right: 0; }
+    .day.first-of-month { font-weight: 700; }
+
+    .bars {
+      position: absolute;
+      left: 0; right: 0;
+      top: 22px;
+      bottom: 0;
+      pointer-events: none;
+    }
+    .bar {
+      position: absolute;
+      height: 18px;
+      border-radius: 4px;
+      --cap: 9.0px;
+      padding: 0 6px;
+      display: flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #ffffff;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    /* Pill the real start/end edges only; a week-continuation edge stays
+       square so a multi-week bar reads as one thing across the break. */
+    .bar.cap-l { border-top-left-radius: var(--cap); border-bottom-left-radius: var(--cap); padding-left: 11px; }
+    .bar.cap-r { border-top-right-radius: var(--cap); border-bottom-right-radius: var(--cap); padding-right: 11px; }
+    .bar.flat-l { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+    .bar.flat-r { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+    
+</style>
+</head><body><div class='wrap'>
+<div class='title'>
+<h1>Weeks Planner</h1>
+<div class='sub'>Apr 4, 2027 – May 8, 2027</div>
+</div>
+<div class='cal'>
+<div class='day-header'>
+<div class='dn'>Sun</div>
+<div class='dn'>Mon</div>
+<div class='dn'>Tue</div>
+<div class='dn'>Wed</div>
+<div class='dn'>Thu</div>
+<div class='dn'>Fri</div>
+<div class='dn'>Sat</div>
+</div>
+<div class='week'>
+<div class='day'>Apr 4</div>
+<div class='day'>5</div>
+<div class='day'>6</div>
+<div class='day'>7</div>
+<div class='day'>8</div>
+<div class='day'>9</div>
+<div class='day'>10</div>
+<div class='bars'>
+<div class='bar cap-l flat-r' style='left:65.336%;width:34.664%;top:2.0px;background:#e67e22;' title='Warsaw'>Warsaw</div>
+</div>
+</div>
+<div class='week'>
+<div class='day'>Apr 11</div>
+<div class='day'>12</div>
+<div class='day'>13</div>
+<div class='day'>14</div>
+<div class='day'>15</div>
+<div class='day'>16</div>
+<div class='day'>17</div>
+<div class='bars'>
+<div class='bar flat-l cap-r' style='left:0.000%;width:6.093%;top:2.0px;background:#e67e22;' title='Warsaw'></div>
+<div class='bar cap-l flat-r' style='left:93.907%;width:6.093%;top:24.0px;background:#7d3c98;' title='Ana/Ben in Porto'>Ana/Ben in Porto</div>
+<div class='bar cap-l flat-r' style='left:22.479%;width:77.521%;top:2.0px;background:#2471a3;' title='Cleo/Dev in Lapland'>Cleo/Dev in Lapland</div>
+<div class='bar cap-l cap-r' style='left:72.479%;width:12.186%;top:24.0px;background:#2471a3;' title='Opera'>Opera</div>
+</div>
+</div>
+<div class='week'>
+<div class='day'>Apr 18</div>
+<div class='day'>19</div>
+<div class='day'>20</div>
+<div class='day'>21</div>
+<div class='day'>22</div>
+<div class='day'>23</div>
+<div class='day'>24</div>
+<div class='bars'>
+<div class='bar flat-l cap-r' style='left:0.000%;width:6.093%;top:24.0px;background:#7d3c98;' title='Ana/Ben in Porto'></div>
+<div class='bar cap-l cap-r' style='left:8.193%;width:26.471%;top:24.0px;background:#7d3c98;' title='Ana/Ben in Braga'>Ana/Ben in Braga</div>
+<div class='bar cap-l cap-r' style='left:36.764%;width:40.757%;top:24.0px;background:#7d3c98;' title='Ana/Ben in Faro'>Ana/Ben in Faro</div>
+<div class='bar flat-l cap-r' style='left:0.000%;width:6.093%;top:2.0px;background:#2471a3;' title='Cleo/Dev in Lapland'></div>
+<div class='bar cap-l cap-r' style='left:22.479%;width:40.757%;top:46.0px;background:#27ae60;' title='Dev/Cleo in Oslo'>Dev/Cleo in Oslo</div>
+<div class='bar cap-l cap-r' style='left:8.193%;width:83.614%;top:2.0px;background:#16a085;' title='Lakeside Home Exchange'>Lakeside Home Exchange</div>
+</div>
+</div>
+<div class='week'>
+<div class='day'>Apr 25</div>
+<div class='day'>26</div>
+<div class='day'>27</div>
+<div class='day'>28</div>
+<div class='day'>29</div>
+<div class='day'>30</div>
+<div class='day first-of-month'>May 1</div>
+<div class='bars'>
+<div class='bar cap-l cap-r' style='left:65.336%;width:26.471%;top:2.0px;background:#3498db;' title='London?'>London?</div>
+</div>
+</div>
+<div class='week'>
+<div class='day'>May 2</div>
+<div class='day'>3</div>
+<div class='day'>4</div>
+<div class='day'>5</div>
+<div class='day'>6</div>
+<div class='day'>7</div>
+<div class='day'>8</div>
+<div class='bars'>
+<div class='bar cap-l cap-r' style='left:22.479%;width:26.471%;top:2.0px;background:#e67e22;' title='Garden show'>Garden show</div>
+<div class='bar cap-l cap-r' style='left:65.336%;width:26.471%;top:2.0px;background:#e67e22;' title='Trade fair'>Trade fair</div>
+</div>
+</div>
+</div>
+</div></body></html>

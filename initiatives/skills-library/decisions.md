@@ -247,3 +247,44 @@ The catalog starts with no selections. The bookmark example remains
 unreleased. This decision leaves mirror setup, publication credentials,
 tagging and release outside the integration. The original-name ZIP still
 needs its own no-charge compatibility checks before any release.
+
+## 2026-12-26 — What may a user of the calendar plugin change, and which defaults stay?
+
+**Every input and output location can be changed, and the current defaults
+stay.** Ken asked for one plugin with years-planner and weeks-planner. "I'd
+like to be sure that all input and output file locations are open to
+definition by the user (including supplying data in a session without having
+a separate input file), but retaining the current default inputs and outputs."
+
+### What the check found
+
+The two scripts already read any file or standard input and write to any path.
+The instructions did not allow the same for outputs. They fixed the output
+folder, two always-current copies and the Sunday cleanup, and years-planner
+preferred a script in a separate folder. The shared copies now let the user
+change or skip each of these.
+
+### Consequences
+
+- Naming an output replaces all the default outputs. A one-off planner no
+  longer overwrites the always-current copies or triggers the cleanup.
+- A new output folder is never cleaned. The cleanup deletes files, so it runs
+  only in the default folder or one the user names for it.
+- The default cloud copies are written as `~` paths with the Google account
+  left out. They lead to the same places without publishing an email address.
+- The examples, changelogs and code comments held real names and plans. The
+  shared copies use made-up events.
+- The two names stay as they are, although new skills here start with a verb.
+  Existing requests and scheduled tasks use them.
+
+### What remains open
+
+- Someone else who installs the plugin gets Ken's default sheet and folder
+  names. The skills then ask for a source or skip the copy. Whether a public
+  release should start with neutral defaults is Ken's choice.
+- The plugin has not been tried in Claude or ChatGPT, and no release was
+  requested. The catalog cannot list a plugin yet.
+- The shared copies come from the installed skills. A newer working copy, if
+  there is one, has not been compared.
+- The first version of years-planner was based on an earlier calendar artifact.
+  Confirm it can be redistributed before a release.

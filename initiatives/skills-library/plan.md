@@ -89,7 +89,7 @@ a PR and verify the original download stays unchanged.
 | When | Next experiment | What to learn |
 |---|---|---|
 | A second shareable skill is available | Try Newsletter Reader with exported synthetic messages first. Rehearse import and reimport (I1). Then test optional Gmail access with the recipient's own authorization. | Can a reader get useful output offline and a clear explanation when access is missing? |
-| Two related skills work independently | Try Calendar Maker with weekly and yearly planners. Package the same tested folders together (G1). Keep scheduled jobs separate. | Does one install simplify setup while both requests still select the right skill? |
+| Two related skills work independently | Try the `calendar-makers` plugin with weeks-planner and years-planner. The [local checks](test-plan.html) pass. Trying it in Claude is next (G1). Keep scheduled jobs separate. | Does one install simplify setup while both requests still select the right skill? |
 | Several workflows need the same code | Try rental accounting with fictional properties and statements (G2). | Do separate importers use identical workbook rules and replace rows by `SourceRef` without duplicating them? |
 | An actual recipient wants another route | Try the built-in Mac import, a product-specific plugin upload, or a pinned `skills` CLI install from the mirror. Test one route at a time (G1). | Which steps transfer, which need sign-in, and how do updates arrive? |
 | Repeated work or model changes warrant automation | Automate proven release and recovery steps. Compare results with and without the skill (E1). | Which manual steps fail repeatedly, and does the skill still help? |
