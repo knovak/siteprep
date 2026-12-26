@@ -182,6 +182,7 @@ When adding a deck or section, it will usually refer to an area, such as a count
   - a very brief history, including the founding date, with a link to the Wikipedia page for more information
   - one short item stating whether crime poses a danger in the location and, if so, how severe that danger is
   - if air or water quality poses an issue in the location, note it telling how severe the danger is, and what is commonly done to deal with it
+  - for a city or town, check current local tipping practices and link the source in one short, unnumbered **Tipping** item. Say where tips are rare, customary or required. Give typical percentages or amounts in local currency, with units such as per bag or per person per day. Cover dining and relevant services such as taxis, hotels and guides. Explain any automatic service charge and whether an extra tip is expected.
 - an Attractions topic with a few popular tourist attractions, including a modern art museum or national park if nearby; provide location info for each attraction
 - if the area is a city, a Neighborhoods topic listing the neighborhoods that are walkable or important for visitors
 
@@ -267,7 +268,7 @@ The Tip Sheets deck (`decks/tip-sheets/`) keeps ideas for future travel, organiz
 - To start a page, copy an existing one, such as `sections/panama/overview.html`, and replace its content. Keep the header card's `← Tip Sheets` link and the `Tip sheet · <region>` meta line. Then add the page's card and map marker to the index, and add it to the "Nearby tip sheets" line of the pages next to it.
 
 **Topics on a place page**, in this order, leaving out any that would be empty:
-1. **Basic Info**, not numbered: what the page covers; nearby tip sheets; links to every trip deck page that covers the same area, near the top, linking the section pages themselves and not only the deck index; the population in one sentence; altitude and climate; a brief history with a Wikipedia link; safety; air and water. Leave out the date-range parts of the usual Basic Info list.
+1. **Basic Info**, not numbered: what the page covers; nearby tip sheets; links to every trip deck page that covers the same area, near the top, linking the section pages themselves and not only the deck index; the population in one sentence; altitude and climate; a brief history with a Wikipedia link; safety; air and water. For a city or town, include the [tipping guidance](#new-decks-and-sections). Leave out the date-range parts of the usual Basic Info list.
 2. **Places to go**: towns, parks, sights, day trips. A page with lodging items adds **Places to stay** after it.
 3. **Food and drink**.
 4. **Tips**: advice not tied to one location, such as booking lead times, routes, passes, apps, guides and drivers.
