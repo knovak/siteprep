@@ -3,7 +3,6 @@
 import argparse
 from copy import copy
 from datetime import datetime
-from hashlib import sha256
 from io import BytesIO
 import json
 from pathlib import Path
@@ -15,9 +14,8 @@ import tempfile
 from zipfile import ZipFile
 
 sys.dont_write_bytecode = True
-from pilot import ARCHIVE, FIXTURE, HELPER, HERE, checked_output
+from pilot import FIXTURE, HELPER, HERE, candidate, checked_output, extract
 
-PILOT_SHA256 = "e3dd3bfd3205c7dd9083da10f6e6a93d56d1b26a2a2b9129737073cf43a97798"
 NAME = "tag-bookmarks"
 CUSTOM = "dimension: topic\nwater_policy\n"
 
@@ -120,6 +118,8 @@ def main():
     if not __debug__:
         raise SystemExit("Run without Python optimization to enable checks.")
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive", required=True, type=Path, help="the original committed candidate ZIP")
+    parser.add_argument("--sha256", required=True, help="independently recorded SHA-256 for that candidate")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("prepare").add_argument("destination", type=Path)
     verify = commands.add_parser("check")
@@ -128,17 +128,14 @@ def main():
     verify.add_argument("--custom", action="store_true")
     verify.add_argument("--staged-name", help="Claude's observed upload basename, e.g. 1234abcd-custom.txt")
     args = parser.parse_args()
-    data = ARCHIVE.read_bytes()
-    if sha256(data).hexdigest() != PILOT_SHA256:
-        raise ValueError("Expected the reviewed 0.1.0 pilot ZIP")
+    data = args.archive.read_bytes()
     with tempfile.TemporaryDirectory() as temp:
-        root = Path(temp)
-        with ZipFile(BytesIO(data)) as archive:
-            archive.extractall(root)
-            if args.command == "prepare":
-                prepare(archive, root / NAME, args.destination)
-            else:
-                check(root / NAME, args.source, args.download, args.custom, args.staged_name)
+        skill = extract(candidate(), data, args.sha256, Path(temp) / "copy")
+        if args.command == "prepare":
+            with ZipFile(BytesIO(data)) as archive:
+                prepare(archive, skill, args.destination)
+        else:
+            check(skill, args.source, args.download, args.custom, args.staged_name)
 
 
 if __name__ == "__main__":

@@ -3,6 +3,7 @@
 from hashlib import sha256
 from html import escape
 from html.parser import HTMLParser
+from io import BytesIO
 import json
 from pathlib import Path
 import re
@@ -102,7 +103,7 @@ class CatalogSamples(unittest.TestCase):
             self.assertNotEqual(Sample(f"<pre>{double}</pre>").text, raw)
 
     def test_pilot_readme_destinations(self):
-        with ZipFile(pilot.ARCHIVE) as archive:
+        with ZipFile(BytesIO(pilot.build(pilot.candidate()))) as archive:
             readme = archive.read("tag-bookmarks/README.md").decode()
             links = re.findall(r"\[([^\]]+)\]\(([^)]+)\)", readme)
             self.assertEqual(links[0], ("See the result", "examples/tagged.json"))

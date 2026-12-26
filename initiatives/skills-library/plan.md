@@ -18,9 +18,9 @@ temporary names. Gemini rejected the Node.js helper during upload.
    changed, review its differences first. Run P1–P3 outside siteprep. Move
    to `building` with this first implementation.
 
-Keep prototype work within `initiatives/skills-library/` and put dated
-results in `notes/`. The candidate is disposable. No registry, publication
-simulator or paid comparison is needed to try it.
+The steps above describe the original pilot. After integration, use the
+committed canonical folder and the [test plan](test-plan.html) to build
+a fresh candidate outside the repository. Keep dated results in `notes/`.
 
 ## 2. Test the recipient's workflow
 
@@ -49,10 +49,10 @@ real bookmarks, assistant CLIs or publishing credentials are needed.
 Keep account tests out of routine builds. If a scheduled run lacks access
 to a signed-in app, record the pending step for an interactive session.
 
-Involve Ken only for a sign-in or account action the agent cannot complete,
-a permission only he can grant, or a separately billed test. Before spending
-anything extra, obtain approval of the service and an enforceable per-run
-limit. An unavailable optional product can be omitted.
+Involve Ken only for a sign-in or account action the agent cannot complete
+or a permission only he can grant. Use only free skills. All evaluations,
+including retries and comparisons, have a combined budget of $0. Skip
+paid or uncertain routes and record what remains unverified.
 
 Check desktop apps separately before claiming desktop support. Defer
 Antigravity and developer CLIs until there is demand for those routes.
@@ -61,22 +61,25 @@ See the [upload findings](background.html) and [decision](decisions.html).
 ## 3. Share one version and improve it
 
 Use the [integration checklist](https://github.com/knovak/siteprep/blob/8b63c05673fec1c03a5f9d221f1ff78ba0485331/initiatives/skills-library/notes/integration-20261219.md)
-for the separate, authorized integration PR. Transfer the reviewed changes
-to the canonical skill and remove the temporary copy. Add an empty release
-list, the catalog, index links and technical documentation. Preserve the
-full history checkout in the Pages workflow. The sweep cannot edit the
-canonical skill, build, navigation or CI. The catalog must work without
-anything under `initiatives/`.
+for the separate integration PR. The canonical skill replaces the
+temporary copy. The reader catalog starts empty and uses only the release
+list and committed skill files. Preserve full history in the Pages workflow.
+The sweep cannot edit the canonical skill, release list, build, navigation
+or CI.
 
 The [local tests](test-plan.html) cover R1 archive checks, catalog examples
 and R2 recovery. The examples include HTML to display as text and expected
 link destinations for desktop and phone. Keep synthetic releases out of
 the public catalog. The README rehearsal verified two batches, repeated
-imports and selective removal against Bookmark Sorter. Carry the tested
-steps into the guide during integration. Preserve the pilot until then.
+imports and selective removal against Bookmark Sorter. The canonical
+guide includes those steps.
 
-Rebuild and retest the exact candidate from the final source commit. Rehearse
-R1–R2 locally. Setting up `knovak/skills` and publication credentials needs
+After integration, rebuild the unchanged ZIP from the merged commit.
+Repeat P1–P3, then check the original name on ChatGPT and Claude in
+order, only where the trial is free and the name is available. Record
+results and cleanup in the initiative. Omit Gemini for this version.
+
+Setting up `knovak/skills` and publication credentials needs
 separate authorization. Release only on request and check actual delivery
 with R3. Then reproduce one problem with fake data, improve the skill through
 a PR and verify the original download stays unchanged.

@@ -5,6 +5,10 @@ download it once, run it on fake data and change it to suit their needs.
 Ken should be able to improve the original without changing anyone's
 published version.
 
+Only free skills belong in this library. The budget for acquiring, using
+and evaluating skills is $0. Skip any route that requires payment or has
+an uncertain cost. A skipped check remains unverified.
+
 ## First working example
 
 Start with **tag-bookmarks**. A reader can try it with six sample bookmarks

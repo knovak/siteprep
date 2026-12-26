@@ -77,3 +77,11 @@ Prepared empty and populated catalogs and link expectations for two selected ver
 ## 2026-12-20 — Rehearse the original bookmark README’s batch, import and undo steps with synthetic data before the separate integration PR
 
 The [README rehearsal](test-plan.html) combined two batches, imported the result twice with zero new bookmarks and restored all six original records. Undo reverses an untag action. It does not reverse an import. The pilot and the original skill files stayed unchanged.
+
+## 2026-12-25 — Exclude paid skills and paid evaluations
+
+Ken excluded paid skills and paid evaluations. The entire initiative has a $0 budget. Use only free skills and no-charge checks. Skip uncertain costs. The budget question is closed.
+
+## 2026-12-25 — Transfer the bookmark skill and add the empty Skills catalog in a separate integration PR
+
+Transferred the 12-file bookmark example to the canonical skill and retired the temporary sources and archive. Added the empty Skills catalog, navigation and offline and browser tests. Two local ZIP builds matched. P1–P3, the import rehearsal and local recovery checks passed. The unchanged ZIP still needs no-charge web checks from the merged revision. No skill was released.

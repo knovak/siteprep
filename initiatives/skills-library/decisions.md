@@ -215,3 +215,35 @@ Approval for one run would require a new decision for every repeat.
 Gemini must wait for a Claude pass, including cleanup. This approval
 covers neither real bookmarks nor paid API calls. It does not change
 the spending decision, release checks or publication permissions.
+
+## 2026-12-25 — Which skills and evaluations can the library use?
+
+**Free skills and zero-cost evaluations only.** Ken ruled out supporting
+or using any paid skill or paid skill evaluation. The maximum spend is
+$0 across the initiative, including retries.
+
+### Alternatives considered
+
+A positive spending limit would allow metered comparisons and require
+billing controls. A zero limit keeps the examples reproducible without a
+purchase. Ken chose the zero limit and excluded paid skills themselves.
+
+### Consequences
+
+Do not import, list, recommend, install, run or evaluate a paid skill.
+Skip any trial that requires payment, paid credits or a separately billed
+service. If the cost is unclear, leave the result unverified. Use offline
+checks or a confirmed no-charge route. This supersedes the earlier request
+for a service and spending ceiling. There is no outstanding budget decision.
+
+## 2026-12-25 — May the integration change files outside the initiative?
+
+**Yes, in a separate integration PR.** Ken authorized transferring
+`tag-bookmarks` to its canonical folder, creating the empty catalog and
+connecting the build, navigation and tests. These changes cross the
+sweep's normal write boundaries. Those boundaries remain in place.
+
+The catalog starts with no selections. The bookmark example remains
+unreleased. This decision leaves mirror setup, publication credentials,
+tagging and release outside the integration. The original-name ZIP still
+needs its own no-charge compatibility checks before any release.

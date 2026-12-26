@@ -4,9 +4,18 @@
 related skills for one install. Changing the packaging should leave the
 instructions, examples and tests usable on their own.
 
+## Cost and eligibility
+
+Support, use and distribute only free skills. The total budget for skills
+and evaluations is $0, including retries and comparisons. Check the terms
+before importing a skill or running an evaluation. Exclude paid skills,
+paid APIs, billable tests and flows that require a purchase. If a route
+cannot be verified as free, skip it and record the gap. The catalog has
+no pricing or billing options.
+
 ## What a reader tries first
 
-The proposed `tag-bookmarks` README opens with **See the result**, a link to
+The `tag-bookmarks` README opens with **See the result**, a link to
 a tagged Bookmark Sorter file. Beside it are the synthetic input, the prompt
 and a file of sample tag choices. The reader can replay the example offline
 or ask an assistant to choose the tags.
@@ -19,8 +28,8 @@ reader check the software independently of that judgment.
 
 ## One download
 
-The ZIP opens into one folder named after the skill. The pilot uses its
-existing files and adds the minimum needed to share it.
+The ZIP opens into one folder named after the skill. Build the bookmark
+example from the committed `.claude/skills/tag-bookmarks/` folder.
 
 | Inside `tag-bookmarks/` | What it provides |
 |---|---|
@@ -117,7 +126,7 @@ earlier record. Keep other skills and all historical tags intact.
 
 ## Bringing in another skill
 
-Inspect a permitted folder, export or repository in private staging before
+Inspect a free skill from a permitted folder, export or repository in private staging before
 copying anything to siteprep. Check archive paths and sizes before extracting.
 Run no imported code during review. Back up the original, confirm usage rights,
 replace personal values with placeholders and create synthetic examples.

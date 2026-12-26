@@ -1,8 +1,9 @@
-"""Build (--build) or check the one unreleased bookmark pilot. Requires full Git history."""
+"""Build or check the unreleased bookmark ZIP from the committed skill at HEAD."""
 
 import argparse
 from datetime import datetime
-import hashlib
+from hashlib import sha256
+from io import BytesIO
 import json
 import os
 from pathlib import Path
@@ -12,10 +13,7 @@ import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 HERE = Path(__file__).resolve().parents[1]
-WORK = HERE / "work"
-BASE = "0399cc57a16b17ccfabeca99119a9eb6d76040b3"
 VERSION = "0.1.0"
-ARCHIVE = WORK / f"tag-bookmarks-{VERSION}.zip"
 STAMP = "2026-09-07T20:55:59"
 FIXTURE = "test/fixtures/export-sample.json"
 TESTS = "test/tag-bookmarks.test.mjs"
@@ -23,29 +21,45 @@ HELPER = "scripts/tag-bookmarks.mjs"
 
 
 def candidate():
-    # Only the reviewed files go into the ZIP. Keep a single executable source.
-    def pinned(path):
-        return subprocess.check_output(["git", "show", f"{BASE}:{path}"], cwd=HERE)
+    """Read exactly the reviewed files from a single Git tree, ignoring working edits."""
+    expected = {HELPER, FIXTURE, TESTS, "agents/openai.yaml", "vocabularies/default.json",
+                "README.md", "SKILL.md", "CHANGELOG.md", "LICENSE", "examples/prompt.md",
+                "examples/assignments.json", "examples/tagged.json"}
 
-    files = {"LICENSE": pinned("LICENSE")}
-    for path in (HELPER, FIXTURE, TESTS, "agents/openai.yaml", "vocabularies/default.json"):
-        files[path] = pinned(".claude/skills/tag-bookmarks/" + path)
-    for path in ("README.md", "SKILL.md.in", "CHANGELOG.md", "examples/prompt.md",
-                 "examples/assignments.json", "examples/tagged.json"):
-        source = WORK / "source" / path
-        if source.is_symlink() or not source.is_file():
-            raise ValueError(f"Expected a regular file at {source}")
-        files[path.removesuffix(".in")] = source.read_bytes()
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=HERE)
+
+    commit = git("rev-parse", "HEAD").decode().strip()
+    entries = git("ls-tree", "--full-tree", "-rz", f"{commit}:.claude/skills/tag-bookmarks")
+    files = {}
+    for entry in entries.rstrip(b"\0").split(b"\0"):
+        meta, path = entry.decode().split("\t", 1)
+        mode, kind, oid = meta.split()
+        if mode != "100644" or kind != "blob" or path not in expected:
+            raise ValueError(f"Unexpected file or permissions: {path}")
+        files[path] = git("cat-file", "blob", oid)
+    if expected != set(files) or files["LICENSE"] != git("show", f"{commit}:LICENSE"):
+        raise ValueError("Incomplete skill or changed license")
+    frontmatter = files["SKILL.md"].decode().split("---\n", 2)
+    if (len(frontmatter) != 3 or frontmatter[0] or not frontmatter[1].startswith("name: tag-bookmarks\n")
+            or not frontmatter[1].endswith(f'metadata:\n  version: "{VERSION}"\n')):
+        raise ValueError("Expected tag-bookmarks with the reviewed version")
+    links = set(re.findall(r"\]\(([^)]+)\)", files["README.md"].decode()))
+    required_links = {FIXTURE, "examples/prompt.md", "examples/tagged.json", "examples/assignments.json"}
+    if not required_links <= links <= expected:
+        raise ValueError("Missing or broken README links")
     return {"tag-bookmarks/" + path: data for path, data in sorted(files.items())}
 
 
 def build(files):
-    with ZipFile(ARCHIVE, "w") as archive:
-        for name, data in files.items():
+    output = BytesIO()
+    with ZipFile(output, "w") as archive:
+        for name, data in sorted(files.items()):
             entry = ZipInfo(name, date_time=(2026, 12, 19, 0, 0, 0))
             entry.create_system = 3
             entry.external_attr = 0o100644 << 16
             archive.writestr(entry, data, compress_type=ZIP_DEFLATED)
+    return output.getvalue()
 
 
 def snapshot(root):
@@ -53,26 +67,30 @@ def snapshot(root):
             for p in root.rglob("*") if p.is_file()}
 
 
-def extract(files, destination):
-    with ZipFile(ARCHIVE) as archive:
-        assert archive.namelist() == list(files), "Unexpected or missing ZIP entries"
+def extract(files, data, expected_sha256, destination):
+    """Verify the supplied bytes and every entry before creating a fresh directory."""
+    if sha256(data).hexdigest() != expected_sha256:
+        raise ValueError("ZIP SHA-256 differs from the independently recorded digest")
+    with ZipFile(BytesIO(data)) as archive:
+        if archive.namelist() != list(files):
+            raise ValueError("Unexpected or missing ZIP entries")
         for entry in archive.infolist():
-            data = files[entry.filename]
-            assert entry.external_attr >> 16 == 0o100644, entry.filename
-            assert entry.file_size == len(data) and archive.read(entry) == data, entry.filename
+            source = files[entry.filename]
+            if (entry.orig_filename != entry.filename or entry.external_attr >> 16 != 0o100644
+                    or entry.file_size != len(source) or archive.read(entry) != source):
+                raise ValueError(f"Entry differs from committed source: {entry.filename}")
+        destination.mkdir()
         archive.extractall(destination)
-    assert snapshot(destination) == files
-    skill = destination / "tag-bookmarks"
-    header = (skill / "SKILL.md").read_text().split("---\n")[1]
-    assert header.splitlines()[0] == "name: tag-bookmarks"
-    assert f'metadata:\n  version: "{VERSION}"' in header
-    links = set(re.findall(r"\]\(([^)]+)\)", (skill / "README.md").read_text()))
-    assert {FIXTURE, "examples/prompt.md", "examples/tagged.json", "examples/assignments.json"} <= links
-    assert all(f"tag-bookmarks/{path}" in files for path in links)
-    print(f"P1: {len(files)} files, {ARCHIVE.stat().st_size} bytes compressed, "
-          f"{sum(map(len, files.values()))} unpacked, {len(links)} local links")
-    print(f"SHA-256: {hashlib.sha256(ARCHIVE.read_bytes()).hexdigest()}")
-    return skill
+    if snapshot(destination) != files:
+        raise ValueError("Extracted files differ from committed source")
+    return destination / "tag-bookmarks"
+
+
+def test_copy(destination):
+    """For offline unit tests only, verify a second build against the first."""
+    files = candidate()
+    digest = sha256(build(files)).hexdigest()
+    return extract(files, build(files), digest, destination)
 
 
 def checked_output(path):
@@ -154,15 +172,29 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without Python optimization to enable checks.")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--build", action="store_true", help="replace the pilot ZIP before checking")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--build", type=Path, help="write a new ZIP outside the checkout")
+    mode.add_argument("--archive", type=Path, help="verify a previously built ZIP and run P1–P3")
+    parser.add_argument("--sha256", help="digest recorded independently at build time")
+    args = parser.parse_args()
+    if (args.archive is None) != (args.sha256 is None):
+        parser.error("--archive and --sha256 must be supplied together")
     files = candidate()
-    if parser.parse_args().build:
-        build(files)
+    if args.build:
+        if HERE.parents[1] in args.build.resolve().parents:
+            parser.error("Choose a new ZIP outside the checkout")
+        data = build(files)
+        with args.build.open("xb") as output:
+            output.write(data)
+        print(sha256(data).hexdigest())
+        raise SystemExit(0)
     with tempfile.TemporaryDirectory(prefix="bookmark pilot ") as tmp:
         root = Path(tmp)
         folder = root / "empty"
-        folder.mkdir()
-        skill = extract(files, folder)
+        data = args.archive.read_bytes()
+        skill = extract(files, data, args.sha256, folder)
+        print(f"P1: {len(files)} files, {len(data)} bytes compressed, "
+              f"{sum(map(len, files.values()))} unpacked")
         replay(skill, root / "original")
         replay(skill, root / "custom", custom=True)
         replay(skill, root / "restored")
