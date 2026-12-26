@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8">
+  <meta name="siteprep-version-root" content="../../">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Implementation plan — Skills Library</title>
+  <link rel="stylesheet" href="../../shared/site_base/site_base.css">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../shared_assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../shared_assets/icon-192.png">
+  <meta name="theme-color" content="#1e3a8a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="SitePrep">
+  <script defer src="../../shared/site_base/site_base.js" data-nav-current="initiatives"></script>
+</head>
+<body>
+  <header class="card">
+    <div class="card-header">
+      <p class="tag">Initiative Document</p>
+      <h1>Implementation plan — Skills Library</h1>
+    </div>
+    <div class="card-content">
+      <p><a href="./index.html">Back to Skills Library</a></p>
+    </div>
+  </header>
+  <main class="card" aria-labelledby="doc-body">
+    <div class="card-header">
+      <h2 id="doc-body">Implementation plan</h2>
+    </div>
+    <div class="card-content">
+<h2>Skills Library implementation plan</h2>
+<p>The first deliverable is a ZIP that another person can try. Use the <a href="spec.html">specification</a> and <a href="test-plan.html">test plan</a> for acceptance. The pilot passed the offline tests and both required web trials under temporary names. Gemini rejected the Node.js helper during upload.</p>
+<h3>1. Prove the example locally</h3>
+<ol><li><strong>Review the pilot</strong> (<code>critique-plan</code>). The <a href="https://github.com/knovak/siteprep/blob/9afc904f5f53f88ea934cf34e4b307a0d155841c/initiatives/skills-library/notes/pilot-review-20261219.md">December 19 review</a> identifies the seven source files and the repository MIT notice. It also records the fixes needed for paths, titles and the example&#39;s period tag.</li><li><strong>Prepare the ZIP</strong> (<code>prepare-portable-pilot</code>). Take the tracked <code>tag-bookmarks</code> folder and root <code>LICENSE</code> from the reviewed revision. Copy the license unchanged into the candidate under <code>work/</code>. Correct the instructions, link to the existing input fixture and add the prompt, assignments, reviewed output, version and changelog. If the source has changed, review its differences first. Run P1–P3 outside siteprep. Move to <code>building</code> with this first implementation.</li></ol>
+<p>The steps above describe the original pilot. After integration, use the committed canonical folder and the <a href="test-plan.html">test plan</a> to build a fresh candidate outside the repository. Keep dated results in <code>notes/</code>.</p>
+<h3>2. Test the recipient&#39;s workflow</h3>
+<p>Use the web apps in order, one at a time. Start each row only when the previous required check has passed, including cleanup. The <a href="test-plan.html">test plan</a> defines each check. Use the same candidate and six synthetic bookmarks.</p>
+<div class="table-scroll"><table><thead><tr><th>Order</th><th>Task</th><th>When to run</th></tr></thead><tbody><tr><td>1. ChatGPT web</td><td>P4a · <code>test-chatgpt</code></td><td>Start after P1–P3. Ken has the most usage available here. Fix packaging and instructions before trying Claude.</td></tr><tr><td>2. Claude web</td><td>P4b · <code>test-claude</code></td><td>Start after ChatGPT passes. If Claude stalls, record the obstacle. Gemini can be dropped entirely, even if Claude later recovers.</td></tr><tr><td>3. Gemini web</td><td>P4c · <code>try-gemini</code></td><td>Start only after Claude passes. If the ZIP, script or output has major problems, document the failure and drop Gemini from this release.</td></tr></tbody></table></div>
+<p>Keep a failed required task open. If Gemini is dropped, record why and retire the optional task without marking the product as supported. If the candidate changes, repeat affected checks in order, starting with the offline tests and ChatGPT for any shared change. Never carry a pass across an untested package change.</p>
+<h4>Who does the work</h4>
+<p>The agent prepares the examples, inventories existing skills, uploads a uniquely named copy, runs fresh chats, checks the downloaded files and removes the copy. Repeat with the existing accounts. No extra accounts, real bookmarks, assistant CLIs or publishing credentials are needed. Keep account tests out of routine builds. If a scheduled run lacks access to a signed-in app, record the pending step for an interactive session.</p>
+<p>Involve Ken only for a sign-in or account action the agent cannot complete or a permission only he can grant. Use only free skills. All evaluations, including retries and comparisons, have a combined budget of $0. Skip paid or uncertain routes and record what remains unverified.</p>
+<p>Check desktop apps separately before claiming desktop support. Defer Antigravity and developer CLIs until there is demand for those routes. See the <a href="background.html">upload findings</a> and <a href="decisions.html">decision</a>.</p>
+<h3>3. Share one version and improve it</h3>
+<p>Use the <a href="https://github.com/knovak/siteprep/blob/8b63c05673fec1c03a5f9d221f1ff78ba0485331/initiatives/skills-library/notes/integration-20261219.md">integration checklist</a> for the separate integration PR. The canonical skill replaces the temporary copy. The reader catalog starts empty and uses only the release list and committed skill files. Preserve full history in the Pages workflow. The sweep cannot edit the canonical skill, release list, build, navigation or CI.</p>
+<p>The <a href="test-plan.html">local tests</a> cover R1 archive checks, catalog examples and R2 recovery. The examples include HTML to display as text and expected link destinations for desktop and phone. Keep synthetic releases out of the public catalog. The README rehearsal verified two batches, repeated imports and selective removal against Bookmark Sorter. The canonical guide includes those steps.</p>
+<p>After integration, rebuild the unchanged ZIP from the merged commit. Repeat P1–P3, then check the original name on ChatGPT and Claude in order, only where the trial is free and the name is available. Record results and cleanup in the initiative. Omit Gemini for this version.</p>
+<p>Setting up <code>knovak/skills</code> and publication credentials needs separate authorization. Release only on request and check actual delivery with R3. Then reproduce one problem with fake data, improve the skill through a PR and verify the original download stays unchanged.</p>
+<h3>4. Expand when an example needs it</h3>
+<div class="table-scroll"><table><thead><tr><th>When</th><th>Next experiment</th><th>What to learn</th></tr></thead><tbody><tr><td>A second shareable skill is available</td><td>Try Newsletter Reader with exported synthetic messages first. Rehearse import and reimport (I1). Then test optional Gmail access with the recipient&#39;s own authorization.</td><td>Can a reader get useful output offline and a clear explanation when access is missing?</td></tr><tr><td>Two related skills work independently</td><td>Try Calendar Maker with weekly and yearly planners. Package the same tested folders together (G1). Keep scheduled jobs separate.</td><td>Does one install simplify setup while both requests still select the right skill?</td></tr><tr><td>Several workflows need the same code</td><td>Try rental accounting with fictional properties and statements (G2).</td><td>Do separate importers use identical workbook rules and replace rows by <code>SourceRef</code> without duplicating them?</td></tr><tr><td>An actual recipient wants another route</td><td>Try the built-in Mac import, a product-specific plugin upload, or a pinned <code>skills</code> CLI install from the mirror. Test one route at a time (G1).</td><td>Which steps transfer, which need sign-in, and how do updates arrive?</td></tr><tr><td>Repeated work or model changes warrant automation</td><td>Automate proven release and recovery steps. Compare results with and without the skill (E1).</td><td>Which manual steps fail repeatedly, and does the skill still help?</td></tr></tbody></table></div>
+<p>For future <a href="https://www.skills.sh/docs/faq">skills.sh discovery</a>, check the installer against an actual mirror commit before documenting the command. Leave siteprep-specific workflows here. Defer signing, a custom domain and broad migration. A new distribution format needs a working example before it becomes a dependency.</p>
+    </div>
+  </main>
+  <footer class="site-footer" data-version="codex/update-deck-events-20261226" data-root="../../">
+    <script src="../../shared/site_footer/site_footer.js"></script>
+  </footer>
+</body>
+</html>
