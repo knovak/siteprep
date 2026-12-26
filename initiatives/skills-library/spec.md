@@ -83,6 +83,10 @@ Try a skills-only plugin. Give the bundle a version and list the exact
 release of each member. Put those complete folders under `skills/<name>/`.
 Generate the smallest manifest the chosen installer accepts. Test each
 skill alone and in the bundle. Reuse one archive wherever it passes.
+Gemini web rejected the nested calendar plugin. For Gemini, package each
+validated member with `SKILL.md` at the ZIP root. Use the same files as the
+plugin, including its tests. Check both review archives against the committed
+sources in BUILD-25.
 Publish or update a bundle only on request. Releasing a member separately
 leaves the bundle unchanged.
 

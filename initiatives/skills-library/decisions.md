@@ -247,3 +247,63 @@ The catalog starts with no selections. The bookmark example remains
 unreleased. This decision leaves mirror setup, publication credentials,
 tagging and release outside the integration. The original-name ZIP still
 needs its own no-charge compatibility checks before any release.
+
+## 2026-12-26 — What may a user of the calendar plugin change, and which defaults stay?
+
+**Every input and output location can be changed, and the current defaults
+stay.** Ken asked for one plugin with years-planner and weeks-planner. "I'd
+like to be sure that all input and output file locations are open to
+definition by the user (including supplying data in a session without having
+a separate input file), but retaining the current default inputs and outputs."
+
+### What the check found
+
+The two scripts already read any file or standard input and write to any path.
+The instructions did not allow the same for outputs. They fixed the output
+folder, two always-current copies and the Sunday cleanup, and years-planner
+preferred a script in a separate folder. The shared copies now let the user
+change or skip each of these.
+
+### Consequences
+
+- Naming an output replaces all the default outputs. A one-off planner no
+  longer overwrites the always-current copies or triggers the cleanup.
+- A new output folder is never cleaned. The cleanup deletes files, so it runs
+  only in the default folder or one the user names for it.
+- The default cloud copies are written as `~` paths with the Google account
+  left out. They lead to the same places without publishing an email address.
+- The examples, changelogs and code comments held real names and plans. The
+  shared copies use made-up events.
+- The two names stay as they are, although new skills here start with a verb.
+  Existing requests and scheduled tasks use them.
+
+### What remains open
+
+- The plugin has not been tried in Claude or ChatGPT, and no release was
+  requested. The catalog cannot list a plugin yet.
+- The shared copies come from the installed skills. A newer working copy, if
+  there is one, has not been compared.
+- The first version of years-planner was based on an earlier calendar artifact.
+  Confirm it can be redistributed before a release.
+
+## 2026-12-26 — Should a public release of the calendar plugin use neutral defaults?
+
+**No. "Keep my defaults."** A public release keeps the `home stuff` sheet, the
+`Calendar makers` folder, the two always-current copies and the Sunday cleanup
+as its defaults.
+
+### Alternatives considered
+
+Neutral defaults, such as the current folder and no cloud copies, would suit a
+new user without any changes. Ken would then have to set his own locations
+again.
+
+### Consequences
+
+- Someone else who installs the plugin and names no locations is asked for a
+  source of events, because they do not have the sheet. A default folder that
+  they do not have is skipped or replaced by the session's working folder.
+- Google Drive's `My Drive` folder is common. A new user who has it connected
+  gets a `weeks-planner.pdf` or `years-planner.pdf` there unless they say
+  otherwise. The plugin's guides list this default and how to turn it off.
+- This does not request a release.
