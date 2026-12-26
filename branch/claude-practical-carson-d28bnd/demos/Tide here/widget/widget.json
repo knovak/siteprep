@@ -1,0 +1,35 @@
+{
+  "name": "Tide Here Arrow",
+  "prompt": "Show the tide arrow of the Tide Here website for the coast nearest to me. In the small size a tall arrow, and beside it Rising or Falling and the time that is left, like High in 3h14m or Low in 1h01m. Heights in feet in the US and in meters in other countries.",
+  "look": {
+    "level": 3,
+    "style": "Tide arrow at night",
+    "idea": "Rising or falling, and when the tide turns",
+    "hero": "The arrow of the Tide Here site, up or down, filled with aqua by progress, beside the time of the next tide",
+    "archetype": "level",
+    "palette": "deep navy, white ink, 1 aqua accent, a lighter panel under the arrow, blue and amber edges for extreme tides; deeper in dark mode",
+    "type": "default, bold number, semibold over regular"
+  },
+  "hosts": [
+    "tide-here-five-coast-local-days.ken-novak.chatgpt.site",
+    "api.tidesandcurrents.noaa.gov",
+    "api-sine.dfo-mpo.gc.ca",
+    "nominatim.openstreetmap.org"
+  ],
+  "location": true,
+  "input": true,
+  "settings": [],
+  "connector": null,
+  "updates": [
+    {
+      "kind": "poll",
+      "origin": "inferred",
+      "minutes": 60
+    },
+    {
+      "kind": "clock",
+      "origin": "inferred",
+      "every": 5
+    }
+  ]
+}
