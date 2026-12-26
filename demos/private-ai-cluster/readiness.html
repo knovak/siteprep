@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b3337">
+<title>Pilot review · Private AI compute cluster</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="readiness.js"></script>
+</head>
+<body class="readiness">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+<div class="wrap">
+<a href="index.html" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Cluster guide</a>
+<nav aria-label="Main"><a href="index.html">Overview</a><a href="guide.html">Field guide</a><a href="lab.html">Lab</a><a href="benchmarks.html">Benchmarks</a><a href="talks.html">Briefings</a></nav>
+</div>
+</header>
+<main id="main">
+<div class="wrap">
+<div class="intro">
+<div class="eyebrow">Acceptance worksheet &nbsp; / &nbsp; Private to this session</div>
+<h1>Pilot review</h1>
+<p>Choose the shared cluster or a home system. Record the outcome of each test and a reference to the evidence. A pass counts only when it has a reference.</p>
+</div>
+<noscript>The interactive worksheet uses JavaScript. See the <a href="guide.html#pilot">pilot plan</a> or the <a href="guide.html#home">home appendix</a> for a written checklist.</noscript>
+<div class="tabs" role="group" aria-label="System to assess">
+<button data-profile="team" aria-pressed="true">Shared cluster</button>
+<button data-profile="home" aria-pressed="false">Home system</button>
+</div>
+<div class="worksheet">
+<aside class="review-summary">
+<h2 id="systemName"></h2>
+<div aria-live="polite" id="progress"></div>
+<progress id="coverage" aria-label="Checks passed with evidence" max="12" value="0"></progress>
+<p id="decision"></p>
+<div class="sheet-actions">
+<button class="btn" id="export">Save progress ↓</button>
+<button id="resume">Open saved review</button>
+<input id="import" hidden type="file" accept="application/json,.json">
+<button id="printReview">Print review</button>
+<small id="sheetNotice" role="status"></small>
+</div>
+</aside>
+<div>
+<div class="callout">
+<strong>Use evidence IDs only.</strong>
+<p>Keep names, credentials, ticket text and raw logs out of this page. Save a local JSON file before leaving. The file includes both profiles. Printing includes the current profile only.</p>
+</div>
+<div id="checks"></div>
+<p class="limits">These entries are self-reported. A human reviewer still needs to verify the evidence, weigh residual risks and decide whether to proceed.</p>
+</div>
+</div>
+</div>
+
+</main>
+<footer><div class="wrap"><strong>Private AI compute cluster</strong>
+<a href="guide.html#sources">Sources and methods</a>
+<a href="kit.zip" download>Download Python kit</a>
+<a href="guide.pdf">Read the PDF</a>
+<a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>
