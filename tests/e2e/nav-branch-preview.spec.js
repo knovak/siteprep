@@ -47,6 +47,7 @@ async function routeBranchPreview(page, baseURL) {
 const PAGES = [
   { path: '/index.html', name: 'root deck index' },
   { path: '/demos/index.html', name: 'demos index' },
+  { path: '/skills/index.html', name: 'skills catalog' },
   { path: '/decks/india1/index.html', name: 'deck index' }
 ];
 
@@ -58,6 +59,12 @@ test.describe('nav bar on a branch preview', () => {
 
       const nav = page.locator('nav.tag-nav');
       await expect(nav).toBeVisible();
+
+      const skills = nav.getByRole('link', { name: /Skills/ });
+      await expect(skills).toHaveAttribute('href', new URL(`${BRANCH_PREFIX}/skills/index.html`, baseURL).href);
+      if (target.path === '/skills/index.html') {
+        await expect(skills).toHaveAttribute('aria-current', 'page');
+      }
 
       const links = nav.locator('a');
       expect(await links.count()).toBeGreaterThan(0);
@@ -95,7 +102,8 @@ test.describe('nav bar on the main deployment', () => {
       '⬆️ Top of deck',
       '🔺 Documents',
       '🧪 Demos',
-      '🧭 Initiatives'
+      '🧭 Initiatives',
+      '🧩 Skills'
     ]);
   });
 
@@ -106,7 +114,7 @@ test.describe('nav bar on the main deployment', () => {
       .locator('nav.tag-nav a')
       .evaluateAll((els) => els.map((el) => el.textContent.trim()));
 
-    expect(labels).toEqual(['🏠 Home', '🔺 Documents', '🧪 Demos', '🧭 Initiatives']);
+    expect(labels).toEqual(['🏠 Home', '🔺 Documents', '🧪 Demos', '🧭 Initiatives', '🧩 Skills']);
   });
 
   test('internal nav links open in the same tab', async ({ page }) => {

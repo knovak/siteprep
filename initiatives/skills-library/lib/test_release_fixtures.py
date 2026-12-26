@@ -59,25 +59,25 @@ def damaged_archives(files):
 class PilotArchives(unittest.TestCase):
     def test_rebuild_twice(self):
         files = pilot.candidate()
-        expected = pilot.ARCHIVE.read_bytes()
+        first = pilot.build(files)
+        expected = sha256(first).hexdigest()
+        second = pilot.build(pilot.candidate())
+        self.assertEqual(first, second)
         with tempfile.TemporaryDirectory() as temp:
-            for n in (1, 2):
-                path = Path(temp) / f"pilot{n}.zip"
-                with patch.object(pilot, "ARCHIVE", path):
-                    pilot.build(files)
-                    self.assertEqual(path.read_bytes(), expected)
-                    pilot.extract(files, Path(temp) / f"copy{n}")
+            pilot.extract(files, second, expected, Path(temp) / "copy")
 
     def test_reject_changes_before_extraction(self):
         files = pilot.candidate()
-        with tempfile.TemporaryDirectory() as temp:
-            path = Path(temp) / "damaged.zip"
+        with tempfile.TemporaryDirectory() as temp, \
+                patch.object(ZipFile, "extractall", side_effect=RuntimeError("extracted")):
+            destination = Path(temp) / "unused"
+            with self.assertRaisesRegex(ValueError, "SHA-256"):
+                pilot.extract(files, pilot.build(files), "0" * 64, destination)
             for case, data in damaged_archives(files):
-                with self.subTest(case=case), patch.object(pilot, "ARCHIVE", path), \
-                        patch.object(ZipFile, "extractall", side_effect=RuntimeError("extracted")):
-                    path.write_bytes(data)
-                    with self.assertRaises(AssertionError):
-                        pilot.extract(files, Path(temp) / "unused")
+                # Even an otherwise matching digest cannot admit unreviewed entries.
+                with self.subTest(case=case), self.assertRaises(ValueError):
+                    pilot.extract(files, data, sha256(data).hexdigest(), destination)
+            self.assertFalse(destination.exists())
 
 
 A, B, C = "show-alpha", "show-bravo", "show-charlie"

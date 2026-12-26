@@ -102,6 +102,11 @@ Create a `deck.json` file in your deck's root directory (e.g., `/decks/india1/de
 
 ## Skills
 
+The [Skills catalog](https://knovak.github.io/siteprep/skills/index.html)
+shows free skills released for readers. Each release includes a guide,
+sample output, change history, license and ZIP. The contributor index
+below also includes unreleased workflows.
+
 A skill is a reusable workflow, invoked by name while working anywhere in this
 repository. Every skill lives in one immediate subdirectory of `.claude/skills/`,
 which is where both Claude Code and Codex discover them. See `AGENTS.md` for the

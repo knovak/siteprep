@@ -1,3 +1,6 @@
+const { createHash } = require('node:crypto');
+const { readFileSync } = require('node:fs');
+const { routeCatalog } = require('../helpers/skills-catalog');
 const { test, expect } = require('@playwright/test');
 const { checkForBrokenLinks } = require('../helpers/test-utils');
 
@@ -207,7 +210,7 @@ test.describe('Navigation Tests', () => {
 
     await expect(back).toHaveText('◀');
     await expect(forward).toHaveText('▶');
-    await expect(nav.locator(':scope > :nth-last-child(3)')).toHaveText('🧭 Initiatives');
+    await expect(nav.locator(':scope > :nth-last-child(3)')).toHaveText('🧩 Skills');
     await expect(nav.locator(':scope > :nth-last-child(2)')).toHaveAccessibleName('Back');
     await expect(nav.locator(':scope > :last-child')).toHaveAccessibleName('Forward');
 
@@ -324,4 +327,88 @@ test.describe('Navigation Tests', () => {
     const currentUrl = page.url();
     expect(currentUrl).toContain('decks/india1');
   });
+});
+
+// Keep these in navigation.spec.js so the Pixel 5 project exercises them too.
+test.describe('Skills catalog', () => {
+  test.use({ serviceWorkers: 'block' });
+
+  for (const prefix of ['/', '/branch/simulated-preview/']) {
+    for (const selection of ['empty', 'selected']) {
+      test(`${selection} catalog under ${prefix}`, async ({ page, baseURL }, testInfo) => {
+        const root = new URL(prefix, baseURL);
+        const scratch = testInfo.outputPath('catalog');
+        const { expected, unexpected } = await routeCatalog(page, root, scratch, selection);
+        const index = new URL('skills/index.html', root).href;
+        const nav = page.locator('nav.tag-nav');
+        const skills = nav.getByRole('link', { name: /Skills/ });
+
+        async function follow(link) {
+          const [response] = await Promise.all([
+            page.waitForResponse(r => r.request().isNavigationRequest()),
+            link.click()
+          ]);
+          expect(response.ok(), response.url()).toBe(true);
+          await expect(skills).toHaveAttribute('href', index);
+          await expect(skills).toHaveAttribute('aria-current', 'page');
+          expect(await page.evaluate(() => window.SiteNav.versionRoot())).toBe(root.href);
+          expect(await page.evaluate(() => {
+            const html = document.documentElement;
+            return html.scrollWidth <= html.clientWidth;
+          }), page.url()).toBe(true);
+        }
+
+        await page.goto(new URL('index.html', root).href);
+        const browse = page.getByRole('link', { name: 'Browse all skills', exact: true });
+        await expect(browse).toBeVisible();
+        await expect(skills).toHaveAttribute('href', index);
+        await follow(selection === 'empty' ? browse : skills);
+        await expect(page).toHaveURL(index);
+        await expect(nav.locator(':scope > :nth-last-child(2)')).toHaveAccessibleName('Back');
+        await expect(nav.locator(':scope > :last-child')).toHaveAccessibleName('Forward');
+        if (selection === 'empty') {
+          await expect(page.getByText('No skills released yet.', { exact: true })).toBeVisible();
+          await expect(page.locator('[data-skill], a[href$=".zip"]')).toHaveCount(0);
+          expect(unexpected).toEqual([]);
+          return;
+        }
+
+        await expect(page.locator('[data-skill]')).toHaveCount(Object.keys(expected).length);
+        await expect(page.locator('body')).not.toContainText(/show-charlie|Unreleased edit|tag-bookmarks/);
+        const doc = page.locator('.doc-body');
+        async function checkSample(row) {
+          expect(await doc.locator('pre').textContent()).toBe(row.sampleText);
+          await expect(doc.locator('b, script')).toHaveCount(0);
+          await expect(page.locator('html[data-sample-ran]')).toHaveCount(0);
+        }
+
+        for (const [name, row] of Object.entries(expected)) {
+          const card = page.locator(`[data-skill="${name}"]`);
+          const link = label => card.getByRole('link', { name: label, exact: true });
+          await expect(card.locator('h2')).toHaveText(row.heading);
+          await follow(link('README'));
+          await expect(doc).toContainText(row.heading);
+          await follow(doc.getByRole('link', { name: row.readmeLink, exact: true }));
+          await checkSample(row);
+          await follow(skills);
+
+          for (const [label, text] of [['History', row.historyText], ['License', row.licenseText],
+            ['Sample', row.sampleText]]) {
+            await follow(link(label));
+            if (label === 'Sample') await checkSample(row);
+            else expect(await doc.locator('pre').textContent()).toBe(text);
+            await follow(skills);
+            await expect(page).toHaveURL(index);
+          }
+
+          const zip = link('Download ZIP');
+          await expect(zip).toHaveAttribute('href', row.zipUrl);
+          const [download] = await Promise.all([page.waitForEvent('download'), zip.click()]);
+          const bytes = readFileSync(await download.path());
+          expect(createHash('sha256').update(bytes).digest('hex')).toBe(row.sha256);
+        }
+        expect(unexpected).toEqual([]);
+      });
+    }
+  }
 });

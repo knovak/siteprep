@@ -1,7 +1,7 @@
 # SiteNav - shared header navigation bar
 
 Renders the header pill row - `🏠 Home`, `⬆️ Top of deck`, `🔺 Documents`,
-`🧪 Demos`, `🧭 Initiatives`, `◀`, `▶` - by replacing the page's `.card-header .tag` element.
+`🧪 Demos`, `🧭 Initiatives`, `🧩 Skills`, `◀`, `▶` - by replacing the page's `.card-header .tag` element.
 
 This was previously a `buildHeaderTags()` function copied byte-for-byte into all
 fifteen decks' `assets/scripts.js`, with its `.tag-nav` rules copied into all
@@ -44,16 +44,21 @@ when the page has no mount point.
 
 | Option | Default | Meaning |
 |---|---|---|
-| `buttons` | `['home', 'top', 'documents', 'demos', 'initiatives', 'back', 'forward']` | Which buttons, in order |
+| `buttons` | `['home', 'top', 'documents', 'demos', 'initiatives', 'skills', 'back', 'forward']` | Which buttons, in order |
 | `current` | none | Button id to mark with `.is-current` and `aria-current="page"` |
 | `docsHref` | the footer's Google Drive link | Override the Documents target |
 | `mount` | `.card-header .tag` | Selector for the element to replace |
 
-Available button ids: `home`, `top`, `documents`, `demos`, `initiatives`, `back`, `forward`.
+Available button ids: `home`, `top`, `documents`, `demos`, `initiatives`, `skills`, `back`, `forward`.
 
 `top` renders only when the page is **inside** a collection entry - it points at
 `decks/<deck>/index.html` from a deck page, and reads "Top of deck". On a TOC
 page it is skipped, because it would duplicate Home.
+
+`skills` links to `skills/index.html` under the current deployment root.
+The Skills catalog and its pages set `data-nav-current="skills"` on the
+site script, which calls `SiteNav.render({ current: 'skills' })`. From
+a skill page, this same link returns to the catalog within the preview.
 
 `back` and `forward` are icon-only native buttons after the navigation links.
 They call `window.history.back()` and `window.history.forward()` so the same

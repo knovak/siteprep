@@ -6,19 +6,15 @@
 
 ## Done
 
-ChatGPT and Claude passed six bookmark cases each on the web.
-Gemini rejected the Node.js helper during upload.
-
-Offline tests reproduced the ZIP, recovered interrupted updates and
-checked catalog examples. Bookmark Sorter merged two batches twice
-without duplicates. Removing only the new tags restored all six original
-records, including the existing technology tag.
+The bookmark example now lives in one skill folder. Two ZIP builds
+matched, and the offline tests covered tagging, reimport and removing
+only the new tags. The Skills catalog has no releases.
 
 ## Remaining work
 
-Transfer the bookmark guide, add an empty catalog and check navigation
-on desktop and phone. Rebuild and retest the final ZIP under its
-original name before publication.
+Rebuild from the merged commit. Verify the unchanged ZIP under its
+original name in ChatGPT and then Claude at zero cost. Earlier web tests
+used temporary names. Gemini rejected the Node.js helper.
 
 ## Optional later
 

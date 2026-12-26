@@ -222,7 +222,7 @@ fi
 pass "BUILD-08 service worker registration code available"
 
 # BUILD-16: Shared nav bar reaches every page that should have one.
-for toc_page in "index.html" "demos/index.html"; do
+for toc_page in "index.html" "demos/index.html" "skills/index.html"; do
   toc_path="$OUTPUT_DIR/$toc_page"
   [ -f "$toc_path" ] || continue
   if ! grep -q "site_base.js" "$toc_path"; then
@@ -491,6 +491,22 @@ if ! node "$ROOT_DIR/scripts/skills_index.mjs" --check >/dev/null; then
   fail "BUILD-15 README skills index is stale; run: node scripts/skills_index.mjs"
 fi
 pass "BUILD-15 README skills index matches .claude/skills"
+
+# BUILD-25: The public catalog is separate from the contributor index.
+if ! grep -Fq 'href="./skills/index.html"' "$OUTPUT_DIR/index.html" ||
+   ! grep -Fq 'data-nav-current="skills"' "$OUTPUT_DIR/skills/index.html"; then
+  fail "BUILD-25 missing Skills home link or catalog navigation"
+fi
+if find "$OUTPUT_DIR/skills" -type f ! -name '*.html' -print -quit | grep -q .; then
+  fail "BUILD-25 unexpected file in Skills catalog"
+fi
+node --test "$ROOT_DIR/scripts/skills_catalog.test.mjs" "$ROOT_DIR/tests/skills-site.test.mjs" ||
+  fail "BUILD-25 Skills catalog or page checks failed"
+for suite in test_release_fixtures test_catalog_samples test_recovery test_web_trial; do
+  python3 -B "$ROOT_DIR/initiatives/skills-library/lib/$suite.py" ||
+    fail "BUILD-25 $suite failed"
+done
+pass "BUILD-25 Skills catalog, archive, local trial and recovery checks passed"
 
 # BUILD-12: Clean build capability
 # This test verifies build can work from clean state

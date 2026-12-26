@@ -5,8 +5,9 @@ commands, versions, date, results and limitations for each check. Keep private
 paths and transcripts out of public reports. These are planned checks.
 The [December checks](background.html) covered the existing script and
 the availability of upload menus.
-Any paid test, including P4, needs the user's approval of the service and
-an enforceable per-run spending limit first.
+Use only free skills and zero-cost evaluations. The budget is $0, including
+P4, retries and interrupted work. Skip a route if it requires payment or
+you cannot verify that the trial is free. Record the untested case.
 
 ## First working example
 
@@ -34,12 +35,41 @@ Expect that tag and the run tag on the first item, and just the run tag on
 each other item. Repeat P2 with the defaults and compare the package files
 with their original bytes.
 
+### Build twice and check the candidate
+
+Run from a checkout of the reviewed source commit. The packager reads
+only the twelve files committed in `.claude/skills/tag-bookmarks/` at
+`HEAD`. The license must match the root MIT license at the same revision.
+Use Python 3.9+ and Node.js (tested with 23.11.0). Run the block in one
+shell. Keep the source revision, Python and compression versions and
+first digest with the review record, independently of the ZIP.
+
+```bash
+lib=initiatives/skills-library/lib
+scratch="$(mktemp -d)"
+archive="$scratch/tag-bookmarks-0.1.0.zip"
+git rev-parse HEAD
+python3 -c 'import sys, zlib; print(sys.version, zlib.ZLIB_RUNTIME_VERSION)'
+digest="$(python3 -B "$lib/pilot.py" --build "$archive")"
+echo "$digest"
+python3 -B "$lib/pilot.py" --build "$scratch/rebuild.zip" &&
+  cmp "$archive" "$scratch/rebuild.zip" &&
+  python3 -B "$lib/pilot.py" --archive "$scratch/rebuild.zip" --sha256 "$digest"
+```
+
+Stop on any failure. Both ZIPs must match. Each check requires the
+original digest and compares all entries with the reviewed commit before
+extraction. Never derive the expected digest from a ZIP being checked.
+The [previous pilot](https://github.com/knovak/siteprep/tree/927372b8743469ea63f5936988248c6964265e50/initiatives/skills-library/work)
+and its two-source build remain available in Git history.
+
 ### README transfer rehearsal
 
 Run this check from the repository root with full Git history, Python 3.9+
 and Node.js 23.11.0. It uses Node’s built-in SQLite support. The test
-extracts the verified pilot to a temporary directory. It sends synthetic
-files directly to the Bookmark Sorter worker with an in-memory database.
+rebuilds and verifies the committed skill in a temporary directory.
+It sends synthetic files directly to the Bookmark Sorter worker with an
+in-memory database.
 It opens no port, contacts no service and leaves the pilot unchanged.
 
 ```bash
@@ -106,39 +136,41 @@ verified additions on the right cards, and remove the run tag last.
 
 ## P4. Test the web apps in order
 
-After P1–P3, run P4a **ChatGPT**, then P4b **Claude**, then P4c **Gemini**
-if Claude passes. Finish cleanup before switching products. Stop on a
-failed or inconclusive required check. If Claude stalls, skip Gemini.
-A major Gemini error can end P4c. Record the reason and omit Gemini from
-the supported clients. The [plan](plan.html) covers retries and who acts.
+After P1–P3, run P4a **ChatGPT**, then P4b **Claude**. Omit P4c **Gemini**
+for this pilot because it rejected the Node.js helper. Finish cleanup
+before switching products. Stop on a failed or inconclusive required
+check. The [plan](plan.html) covers retries and who acts.
 
 ### Prepare and check files offline
 
-Run these commands from the repository root with Python 3.9 or later and
-Node.js. Keep the attempt folder outside the checkout. Use a new folder
-for each attempt.
+Continue in the same shell after the two builds and P1–P3. For a later
+trial, restore `archive`, `lib` and the independently recorded `digest` at
+the same source commit. Keep each attempt outside the checkout.
 
 ```bash
-python3 initiatives/skills-library/lib/pilot.py
-python3 initiatives/skills-library/lib/test_web_trial.py
-trial=initiatives/skills-library/lib/web_trial.py
+python3 -B "$lib/test_web_trial.py"
+bookmark_trial() {
+  python3 -B "$lib/web_trial.py" --archive "$archive" --sha256 "$digest" "$@"
+}
 attempt="$(mktemp -d)/trial"
-python3 "$trial" prepare "$attempt"
+bookmark_trial prepare "$attempt"
 ```
 
-The helper checks the reviewed ZIP's SHA-256 and generates a randomly
-named copy. It saves the sample, a shuffled copy, a one-tag vocabulary
-and an invalid assignment alongside the ZIP. It prints both fingerprints.
-Upload only the ZIP during installation. Attach the appropriate examples
-to each chat separately.
+The helper verifies the ZIP digest and committed entries before creating
+a randomly named copy. It saves the sample, a shuffled copy, a one-tag
+vocabulary and an invalid assignment alongside the ZIP. It prints both
+fingerprints.
+Use that copy for a temporary-name trial. For R1, upload the original
+verified ZIP unchanged, only when its name is available. Attach the
+appropriate examples to each chat separately.
 
 Use the following commands with the actual download paths. The first
 command also applies to the automatic choice case with its own download.
 
 ```bash
-python3 "$trial" check "$attempt/export-sample.json" /path/to/explicit.json
-python3 "$trial" check "$attempt/export-sample.json" /path/to/custom.json --custom
-python3 "$trial" check "$attempt/reordered.json" /path/to/reordered-result.json
+bookmark_trial check "$attempt/export-sample.json" /path/to/explicit.json
+bookmark_trial check "$attempt/export-sample.json" /path/to/custom.json --custom
+bookmark_trial check "$attempt/reordered.json" /path/to/reordered-result.json
 ```
 
 Claude can prefix uploaded filenames. The script derives the name of a
@@ -243,7 +275,7 @@ the pilot to compare ZIP bytes. All files go into temporary directories.
 python3 -B initiatives/skills-library/lib/test_release_fixtures.py -v
 ```
 
-**R1.** Two rebuilds must match the committed pilot byte for byte.
+**R1.** Two builds from the same commit must match byte for byte.
 `damaged_archives(files)` yields ten ZIP variants for the pilot's reviewed
 file list. They cover traversal, an absolute path, duplicate and case-only
 names, a hook, an extra file, a missing license, a link, a bad version and
@@ -296,9 +328,9 @@ The directory contains the R2 repositories and ZIPs plus three files.
 | `selected.json` | Show show-alpha 1.0.0 and show-bravo 1.1.0. Omit show-charlie because its current version is null. Ignore the uncommitted README. |
 | `expected.json` | The expected heading, sample link label, source text, escaped example, history, license, ZIP URL and hash for each selected skill. |
 
-In the integration PR, render each input against the temporary `source/`
-repository. Serve only the generated site. Use both Chromium and Mobile
-Chrome (Pixel 5) in `tests/e2e/navigation.spec.js` on GitHub Actions.
+Render each input against the temporary `source/` repository. Serve only
+the generated site. Use both Chromium and Mobile Chrome (Pixel 5) in
+`tests/e2e/navigation.spec.js` on GitHub Actions.
 Repeat under the branch preview prefix to catch links that lose the prefix.
 
 1. Open **Skills** from the home page. Check the empty and populated
@@ -322,8 +354,8 @@ Repeat under the branch preview prefix to catch links that lose the prefix.
 On December 19, 2026, the three offline tests passed on SitePrep
 `80cd7995c` plus these changes with Python 3.9.6 and Git 2.42.1.
 They compared the selected files and hashes with the ZIPs, parsed an
-escaped sample as text and checked the pilot links. The site renderer
-and both browser checks still belong to the integration PR.
+escaped sample as text and checked the pilot links. These offline tests
+alone cannot confirm what a reader sees in a browser.
 
 ### R2 interruption and retry rehearsal
 
@@ -361,9 +393,9 @@ show-alpha to 1.0.0. Replaying its earlier update left the rollback
 intact. All four downloads matched their pinned files, sizes and hashes.
 Show-charlie stayed absent.
 
-These results cover interruptions between local steps. Actual GitHub
-delivery, catalog rendering and verification of the final package remain
-open. Repeat the scenarios against the implementation in the integration PR.
+These results cover interruptions between local steps. Check the
+rendered catalog against each selection separately. Only a requested
+release can verify actual GitHub delivery.
 
 ## As each extension is tried
 
@@ -384,5 +416,5 @@ open. Repeat the scenarios against the implementation in the integration PR.
   formulas and unchanged unrelated entries.
 - **E1. Measure model behavior.** Use repeated, matched trials with and
   without the skill. Keep grading answers out of both workspaces. Record
-  model, tools, cases, failures, ties and cost. Count retries and interrupted
-  work against the approved spending limit.
+  model, tools, cases, failures and ties. Run only checks that cannot incur
+  a charge. Exclude paid skills and paid evaluations.

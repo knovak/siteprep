@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Moved the pilot into the main skill folder. Added a two-batch example,
+  instructions for checking an import and steps to reverse just its additions.
+
 ### 0.1.0 pilot · December 19, 2026
 
 - Added an offline example with six synthetic bookmarks and one fixed

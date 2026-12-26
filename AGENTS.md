@@ -147,13 +147,14 @@ ones to follow while working; go there for what each command does and why.
 
 ## Content organization
 
-You will often be asked by the user to add content. There are three top-level
+You will often be asked by the user to add content. There are four top-level
 content areas, each with its own vocabulary and its own section below:
 
 - **`decks/`** - decks and sections, the main content. See Decks and sections.
 - **`demos/`** - standalone examples. See Demos.
 - **`initiatives/`** - work in progress and the documents describing it. See
   Initiatives.
+- **`skills/`** - the release list for the reader catalog. See Skills.
 
 Content is generally organized as a web page that contains a series of "topics".
 Each topic has a title followed by a body. The body can combine any of the
@@ -545,6 +546,17 @@ Rules that hold whatever the kind:
   and changes only when someone releases.
 
 ## Skills
+
+For the Skills Library, support and use only free skills. All evaluations
+and retries must cost $0. Skip any paid or uncertain route. Do not add
+payment options or ask a sweep to authorize a budget.
+
+The reader catalog at `skills/index.html` is generated from
+`skills/releases.json`. It starts empty. List a version only after an
+explicit release request and verification of the mirror and download.
+A normal PR or sweep cannot publish a skill. Keep the release list and
+canonical skill outside sweep scope. See [the build and release
+procedure](BUILD_TECHDOC.md#skills-catalog).
 
 A skill is a reusable workflow invoked by name by a user working interactively.
 It has to be discoverable to be invoked at all, and that is what the rules below

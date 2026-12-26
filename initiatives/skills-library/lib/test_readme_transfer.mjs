@@ -16,7 +16,7 @@ test('merge two worksheets, import twice, and reverse only this pass', async t =
   t.after(() => rmSync(root, {recursive: true, force: true}));
   // Validate against the reviewed files before running the extracted helper.
   execFileSync('python3', ['-B', '-c',
-    'import sys, pilot; from pathlib import Path; pilot.extract(pilot.candidate(), Path(sys.argv[1]))',
+    'import sys, pilot; from pathlib import Path; pilot.test_copy(Path(sys.argv[1]))',
     join(root, 'copy')], {cwd: new URL('.', import.meta.url), env: {PATH: process.env.PATH}});
   const skill = join(root, 'copy', 'tag-bookmarks');
   const source = join(skill, 'test', 'fixtures', 'export-sample.json');

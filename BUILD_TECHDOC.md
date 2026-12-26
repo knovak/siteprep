@@ -76,6 +76,72 @@ and the standard library. It copies the locked Leaflet files and license from
 `node_modules` to the deck. See [Festival Calendar](FESTIVAL_CALENDAR_TECHDOC.md)
 for the source fields, monthly planner and tests.
 
+## Skills catalog
+
+Use a full Git checkout, including all recorded source commits. The Pages
+workflow already sets `fetch-depth: 0`. The build needs Git 2.28+, Python
+3.9+ and the normal Node.js dependencies. None of these steps needs a
+model, an assistant account, a mirror checkout or publication credentials.
+
+- `scripts/skills_index.mjs` maintains the contributor index in README.
+  BUILD-15 checks every discoverable skill, including unreleased work.
+- `scripts/toc_page.sh` supplies the shared page shell and a temporary
+  Skills template. `scripts/build.sh` links the home page to
+  `skills/index.html`, runs `scripts/skills_catalog.mjs` with that template
+  and then adds the normal footer and robots metadata.
+- `skills/releases.json` selects free releases for readers. An empty object
+  produces “No skills released yet.” Omit an entry or leave its `current`
+  absent or null to keep it out of the catalog. Preserve any existing
+  history. Neither the release list nor source folders are copied into
+  the output.
+- Each entry uses a skill name as its key. Its `current` string selects a
+  `major.minor.patch` key in `history`. Each version records exactly
+  `siteprep` and `mirror` (full commit IDs), `url` (the mirror release ZIP),
+  `bytes` (a positive integer) and `sha256` (64 lowercase hex digits).
+  The build compares earlier records on the first-parent Git history.
+  Changing an existing version or deleting it fails validation.
+- The generator reads the selected `.claude/skills/<name>/` tree directly
+  from Git. The release format expects `SKILL.md` frontmatter in this
+  order, with no other fields. Put `name` and `description` on one line
+  each, followed by `metadata` with a double-quoted `version` indented two
+  spaces. The name and version must match the selection. Use local README
+  links to files in the same folder, with the
+  sample output as the first link into `examples/`. The guide renders as
+  Markdown. The sample, license, changelog and other linked files display
+  as text, even for HTML. Missing objects and broken links fail the build.
+  Uncommitted edits cannot change a selected version.
+
+### Release procedure
+
+Use only free skills and zero-cost evaluations. Skip any check whose cost
+cannot be confirmed. A development PR, ordinary build or sweep does not
+release a skill.
+
+1. On an explicit release request, review a source commit with a version,
+   dated changelog, redistribution rights, guide and synthetic examples.
+   Build its archive twice and verify the files, checksums and offline
+   replay. Complete the unchanged ZIP tests in ChatGPT and then Claude
+   at no cost. A renamed copy proves only the trial under that name.
+2. Mirror setup and credentials require separate authorization. For a
+   requested release copy only the reviewed folder to `knovak/skills`,
+   tag `skill-<name>-v<version>` and attach `<name>-<version>.zip`.
+   Fetch the mirror tree and download to verify their contents, size and
+   SHA-256 against the tested package. The offline site build validates
+   the record format and source, without contacting the mirror.
+3. Only after that verification add the history entry and select it in a
+   follow-up PR. Check the served guide and download. If interrupted, keep
+   the previous selection until verification succeeds. Reuse only matching
+   files on retry. For rollback restore just that folder in a new mirror
+   commit and select its earlier record. Never overwrite a tag or download.
+
+BUILD-25 checks the built catalog, synthetic selections and rollbacks,
+unsafe archives, local trial verifier and interrupted updates. The browser
+tests in `tests/e2e/navigation.spec.js` serve temporary selections and ZIPs
+through request interception on desktop and Pixel 5. They also exercise a
+branch prefix. The synthetic repositories and downloads stay outside the
+site. The [Skills Library test plan](initiatives/skills-library/test-plan.md)
+has separate instructions for the offline bookmark example and client trials.
+
 ## Crawler directives
 
 Every build copies `robots.txt` to the output and runs `scripts/robots.mjs`
@@ -90,7 +156,9 @@ for the separate host-level rule required to discourage fetching.
 
 ## What the build publishes beyond `decks/` and `demos/`
 
-Three directories in `gh-pages/` have no counterpart in the repository:
+The build also generates these directories in `gh-pages/`:
+
+- `skills/` - the [Skills catalog](#skills-catalog), generated only from recorded releases.
 
 - `initiatives/` - the Initiative TOC, one overview page per initiative, and a
   rendered page per initiative document, all from `scripts/initiatives.mjs`.
