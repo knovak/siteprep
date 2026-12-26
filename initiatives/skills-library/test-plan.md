@@ -423,6 +423,16 @@ release can verify actual GitHub delivery.
   | "Make a weeks planner" with no events, where no `home stuff` sheet is available | It asks for events or another source. |
   | The same request as a user who has the default sheet and folders | Every default input and output is used, as before the plugin. |
 
+  **Gemini web, separate planner ZIPs.** Follow the
+  [Task mode guide](https://github.com/knovak/siteprep/tree/main/initiatives/skills-library/work/gemini-planners)
+  using only the two synthetic examples. Install the original ZIPs separately
+  in a session without existing copies. Reload and confirm both names. Select
+  each skill by name in a fresh Task with Helium. Compare all four downloads
+  with a local run from the same commit. Check all three weekly labels and
+  the annual PDF season. Allow font differences in PDFs and a missing final
+  newline in exported HTML. Remove only the test copies and restore the
+  prior mode and model. Record this separately from the Claude plugin trial.
+
 - **G2. Share a helper.** Compare the helper version and bytes in each
   extracted skill. Test against disposable workbooks with no plugin parent.
   Reimport the same source reference and verify one set of rows, correct

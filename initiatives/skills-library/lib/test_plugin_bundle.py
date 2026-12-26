@@ -36,6 +36,32 @@ class PluginBundleTest(unittest.TestCase):
             self.assertEqual(len(results), 4, results)
             self.assertEqual(plugin_bundle.snapshot(scratch / "plugin"), self.files)
 
+    def test_gemini_archives_match_the_committed_skills(self):
+        review = plugin_bundle.HERE / "work/gemini-planners"
+        with tempfile.TemporaryDirectory() as temp:
+            scratch = Path(temp)
+            output = scratch / "gemini"
+            plugin_bundle.write_gemini(self.files, output)
+            with self.assertRaises(FileExistsError):
+                plugin_bundle.write_gemini(self.files, output)
+            self.assertEqual({p.stem for p in output.glob("*.zip")}, set(self.members))
+            for name, member in self.members.items():
+                with self.subTest(skill=name):
+                    generated = (output / f"{name}.zip").read_bytes()
+                    self.assertEqual(generated, build(member))
+                    # Compression can differ across systems. Compare every unpacked
+                    # entry, path and permission in the actual review downloads.
+                    data = (review / f"{name}.zip").read_bytes()
+                    root = plugin_bundle.extract(member, data, sha256(data).hexdigest(), scratch / name)
+                    self.assertTrue((root / "SKILL.md").is_file())
+                    self.assertEqual(plugin_bundle.snapshot(root), member)
+
+    def test_gemini_rejects_links_that_need_the_other_skill(self):
+        files = dict(self.files)
+        files["calendar-makers/skills/weeks-planner/README.md"] = b"[sibling](../years-planner/SKILL.md)"
+        with self.assertRaisesRegex(ValueError, "broken link"):
+            plugin_bundle.gemini_members(files)
+
     def test_manifest_matches_the_bundle(self):
         manifest = json.loads(self.files["calendar-makers/.claude-plugin/plugin.json"])
         self.assertEqual(manifest, {key: value for key, value in self.bundle.items() if key != "skills"})

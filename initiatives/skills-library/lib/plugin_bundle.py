@@ -51,6 +51,12 @@ def committed(commit, path):
     return files
 
 
+def check_links(path, data, files):
+    for link in re.findall(r"\]\(([^)]+)\)", data.decode()):
+        target = os.path.normpath(os.path.join(os.path.dirname(path), link)).replace(os.sep, "/")
+        require(target in files, f"{path}: broken link {link}")
+
+
 def assemble(bundle, readme, license_text, members):
     """Return the plugin's files after checking every member against bundle.json."""
     require(set(bundle) == {"name", "version", "description", "author", "license", "skills"},
@@ -82,9 +88,7 @@ def assemble(bundle, readme, license_text, members):
         text = PDF_STREAM.sub(b"", data) if path.endswith(".pdf") else data
         require(not PERSONAL.search(text), f"{path}: possible personal data")
         if parts[-1] == "readme.md":
-            for link in re.findall(r"\]\(([^)]+)\)", data.decode()):
-                target = os.path.normpath(os.path.join(os.path.dirname(path), link)).replace(os.sep, "/")
-                require(target in files, f"{path}: broken link {link}")
+            check_links(path, data, files)
     return {f"{root}/{path}": files[path] for path in sorted(files)}
 
 
@@ -98,6 +102,37 @@ def candidate(name):
     return assemble(bundle, source["README.md"], git("show", f"{commit}:LICENSE"), members)
 
 
+def gemini_members(files):
+    """Strip the plugin wrapper. Gemini expects one SKILL.md at the ZIP root."""
+    members = {}
+    for path, data in files.items():
+        parts = path.split("/", 3)
+        if len(parts) == 4 and parts[1] == "skills":
+            _, _, name, relative = parts
+            members.setdefault(name, {})[relative] = data
+    for name, member in members.items():
+        require(NAME.fullmatch(name) and REQUIRED <= set(member), f"Invalid standalone skill: {name}")
+        for path, data in member.items():
+            if path.lower().endswith("readme.md"):
+                check_links(path, data, member)
+    return members
+
+
+def write_gemini(files, destination):
+    """Create a new folder of verified, independent review ZIPs."""
+    members = gemini_members(files)
+    destination.mkdir()
+    for name, member in members.items():
+        archive = destination / f"{name}.zip"
+        data = build(member)
+        digest = sha256(data).hexdigest()
+        with archive.open("xb") as out:
+            out.write(data)
+        with tempfile.TemporaryDirectory() as scratch:
+            extract(member, archive.read_bytes(), digest, Path(scratch) / name)
+        print(f"{digest}  {archive.name}")
+
+
 def extract(files, data, digest, destination):
     """Compare the ZIP with its digest and the committed files, then unpack it."""
     require(sha256(data).hexdigest() == digest, "ZIP SHA-256 differs from the recorded digest")
@@ -109,6 +144,8 @@ def extract(files, data, digest, destination):
         destination.mkdir()
         archive.extractall(destination)
     require(snapshot(destination) == files, "Extracted files differ from committed source")
+    if "SKILL.md" in files:
+        return destination
     [root] = destination.iterdir()
     return root
 
@@ -127,7 +164,8 @@ def run_member_tests(root, scratch):
             require(run.returncode == 0, f"{skill.name} {where}: {run.stderr}")
             count = re.search(r"Ran (\d+) tests", run.stderr)[1]
             skipped = re.search(r"skipped=(\d+)", run.stderr)
-            results.append(f"{skill.name} {where}: {count} tests passed"
+            passed = int(count) - (int(skipped[1]) if skipped else 0)
+            results.append(f"{skill.name} {where}: {passed} tests passed"
                            + (f", {skipped[1]} skipped without reportlab" if skipped else ""))
     return results
 
@@ -137,15 +175,21 @@ if __name__ == "__main__":
     parser.add_argument("name", help="folder in work/, such as calendar-makers")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--build", type=Path, metavar="ZIP", help="write a new ZIP outside the checkout")
+    mode.add_argument("--gemini-dir", type=Path, metavar="DIR",
+                      help="write one root-level skill ZIP per member to a new directory outside the checkout")
     mode.add_argument("--archive", type=Path, metavar="ZIP", help="check a ZIP built earlier and run its tests")
     parser.add_argument("--sha256", help="digest recorded when the ZIP was built")
     args = parser.parse_args()
     if (args.archive is None) != (args.sha256 is None):
         parser.error("--archive and --sha256 must be supplied together")
     files = candidate(args.name)
+    output = args.gemini_dir or args.build
+    if output and HERE.parents[1] in output.resolve().parents:
+        parser.error("Choose a new destination outside the checkout")
+    if args.gemini_dir:
+        write_gemini(files, args.gemini_dir)
+        raise SystemExit(0)
     if args.build:
-        if HERE.parents[1] in args.build.resolve().parents:
-            parser.error("Choose a new ZIP outside the checkout")
         data = build(files)
         with args.build.open("xb") as output:
             output.write(data)

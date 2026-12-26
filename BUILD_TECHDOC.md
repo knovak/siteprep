@@ -138,6 +138,21 @@ skipped when `reportlab` is not installed, as on the build runner. Run the
 command where it is installed before a release. The catalog lists single
 skills only. Publishing a plugin there needs a new record type.
 
+#### Gemini review packages
+
+To rebuild the two Gemini downloads from the same validated commit, run
+`python3 -B "$lib/plugin_bundle.py" calendar-makers --gemini-dir "$scratch/gemini"`
+with the variables above. The destination must be new. The packager prints
+the SHA-256 of each ZIP, verifies its contents and checks that README links
+work without the plugin. Each ZIP contains one complete skill with `SKILL.md`
+at its root. Keep the Claude ZIP separate.
+
+For a review update, copy the two verified archives into
+`initiatives/skills-library/work/gemini-planners/` and commit them together.
+BUILD-25 checks each download against the committed member, including file
+names, contents and permissions. These review copies do not change the
+catalog or create a release.
+
 ### Release procedure
 
 Use only free skills and zero-cost evaluations. Skip any check whose cost
