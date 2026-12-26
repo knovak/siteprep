@@ -85,3 +85,7 @@ Ken excluded paid skills and paid evaluations. The entire initiative has a $0 bu
 ## 2026-12-25 — Transfer the bookmark skill and add the empty Skills catalog in a separate integration PR
 
 Transferred the 12-file bookmark example to the canonical skill and retired the temporary sources and archive. Added the empty Skills catalog, navigation and offline and browser tests. Two local ZIP builds matched. P1–P3, the import rehearsal and local recovery checks passed. The unchanged ZIP still needs no-charge web checks from the merged revision. No skill was released.
+
+## 2026-12-26 — Verify the merged bookmark candidate and record the upload blocker
+
+Rebuilt the unchanged ZIP twice from merged commit `d8e8ab44f20b28b584db403f0c4d230b75acedb1` and verified matching bytes, P1–P3, all five download-verifier tests and the README transfer rehearsal. The original name was absent from the live ChatGPT inventory. Automatic approval review rejected the ZIP upload before installation because payload-and-destination authorization was missing. The inventory remained unchanged; no prompt ran. Kept the task open with a permission blocker and deferred Claude until ChatGPT passes. See [the dated results](notes/merged-candidate-20261226.md).

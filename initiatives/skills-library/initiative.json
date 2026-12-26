@@ -8,7 +8,8 @@
     {
       "id": "verify-merged-candidate",
       "title": "Rebuild the merged bookmark ZIP, repeat P1–P3 and check the unchanged name in ChatGPT then Claude at zero cost, recording any gaps and cleanup",
-      "state": "actionable",
+      "state": "blocked",
+      "blocked_by": "permission:approve uploading the synthetic tag-bookmarks 0.1.0 ZIP from d8e8ab44f20b28b584db403f0c4d230b75acedb1 to ChatGPT for the zero-cost original-name trial; automatic approval review rejected that upload before installation",
       "value": "high",
       "effort": "large",
       "advances_stage": false
