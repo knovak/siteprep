@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="siteprep-version-root" content="../../">
   <meta charset="UTF-8">
+  <meta name="siteprep-version-root" content="../../">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Decisions — Skills Library</title>
   <link rel="stylesheet" href="../../shared/site_base/site_base.css">
@@ -86,6 +86,15 @@
 <p>Testing only Claude would verify the second required app. Including Gemini also tests the optional route, at the cost of another trial. Approval for one run would require a new decision for every repeat.</p>
 <h4>What remains open</h4>
 <p>Gemini must wait for a Claude pass, including cleanup. This approval covers neither real bookmarks nor paid API calls. It does not change the spending decision, release checks or publication permissions.</p>
+<h3>2026-12-25 — Which skills and evaluations can the library use?</h3>
+<p><strong>Free skills and zero-cost evaluations only.</strong> Ken ruled out supporting or using any paid skill or paid skill evaluation. The maximum spend is $0 across the initiative, including retries.</p>
+<h4>Alternatives considered</h4>
+<p>A positive spending limit would allow metered comparisons and require billing controls. A zero limit keeps the examples reproducible without a purchase. Ken chose the zero limit and excluded paid skills themselves.</p>
+<h4>Consequences</h4>
+<p>Do not import, list, recommend, install, run or evaluate a paid skill. Skip any trial that requires payment, paid credits or a separately billed service. If the cost is unclear, leave the result unverified. Use offline checks or a confirmed no-charge route. This supersedes the earlier request for a service and spending ceiling. There is no outstanding budget decision.</p>
+<h3>2026-12-25 — May the integration change files outside the initiative?</h3>
+<p><strong>Yes, in a separate integration PR.</strong> Ken authorized transferring <code>tag-bookmarks</code> to its canonical folder, creating the empty catalog and connecting the build, navigation and tests. These changes cross the sweep&#39;s normal write boundaries. Those boundaries remain in place.</p>
+<p>The catalog starts with no selections. The bookmark example remains unreleased. This decision leaves mirror setup, publication credentials, tagging and release outside the integration. The original-name ZIP still needs its own no-charge compatibility checks before any release.</p>
     </div>
   </main>
   <footer class="site-footer" data-version="main" data-root="../../">
