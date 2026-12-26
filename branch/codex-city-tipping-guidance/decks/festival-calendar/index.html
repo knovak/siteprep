@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="siteprep-version-root" content="../../">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Festival Calendar | SitePrep</title>
+  <link rel="icon" href="../../shared_assets/favicon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="preload" href="./assets/world.json" as="fetch" crossorigin>
+  <link rel="stylesheet" href="./assets/leaflet/leaflet.css">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script src="./assets/scripts.js"></script>
+  <script defer src="./assets/leaflet/leaflet.js"></script>
+  <script type="module" src="./assets/calendar.js"></script>
+</head>
+<body>
+  <header class="card">
+    <div class="card-header">
+      <a class="tag" href="index.html">Option Deck</a>
+      <div class="title-line">
+        <h1>Festival Calendar</h1>
+        <span id="period"></span>
+      </div>
+      <div class="summary">
+        <p id="summary" role="status">Loading the world arts calendar…</p>
+        <a href="./data/festivals.csv" download="Festival-Calendar.csv">Download full CSV</a>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to explore the map and table, or use the full CSV above.</noscript>
+    <div class="card-content" id="filters" hidden>
+      <div class="compact-controls">
+        <button id="toggle-filters" aria-expanded="false" aria-controls="filter-options quick-views">More filters</button>
+        <button id="reset-compact">Reset filters</button>
+        <button id="skip-map">View list ↓</button>
+      </div>
+      <div class="fields" id="filter-options">
+        <label>Search
+          <span class="search-box">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+            <input type="search" id="search" placeholder="Festival, city or art form" autocomplete="off">
+          </span>
+        </label>
+        <label>Region<select id="region"><option value="">All regions</option></select></label>
+        <label>Country or territory<select id="country"></select></label>
+        <label>Art form<select id="kind"><option value="">All art forms</option><option value="both">Multi-arts &amp; fringe</option></select></label>
+        <label>Date status<select id="status"><option value="">All dates</option><option value="days">All day ranges</option></select></label>
+        <label>Duration
+          <select id="duration">
+            <option value="">Any length</option>
+            <option value="7,31">7–31 days</option>
+            <option value="5,35">5–35 days</option>
+            <option value="4,6">4–6 days</option>
+            <option value="7,14">7–14 days</option>
+            <option value="15,31">15–31 days</option>
+            <option value="32,Infinity">32+ days</option>
+            <option value="unknown">Unknown</option>
+          </select>
+        </label>
+      </div>
+      <div id="months" role="group" aria-label="Travel month"></div>
+      <div class="examples" id="quick-views" aria-label="Quick views">
+        <span>Quick views</span>
+        <button data-kind="both">Multi-arts &amp; fringe</button>
+        <button data-country="Australia">Australia</button>
+        <button data-query="Adelaide" data-when="03">Adelaide in March</button>
+        <button data-query="Edinburgh" data-when="08">Edinburgh in August</button>
+        <button data-query="Venice">Venice</button>
+        <button data-query="San Francisco">San Francisco</button>
+        <button id="reset">Reset filters</button>
+      </div>
+    </div>
+  </header>
+  <main class="card" id="calendar" hidden>
+    <div class="card-content">
+      <section id="geography">
+        <h2 id="map-heading">Festival map</h2>
+        <div class="map-wrap">
+          <div class="map-bar">
+            <span id="counts" aria-live="polite"></span>
+            <button id="clear-area" hidden>Clear map selection ×</button>
+            <div class="map-actions">
+              <button id="fit">Fit results</button>
+              <button id="world">World</button>
+              <button id="expand" aria-label="Expand map" title="Expand map" aria-pressed="false">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="map-stage">
+            <div id="map" role="region" aria-label="World map of matching festivals"></div>
+            <aside id="details" aria-label="Festival details" hidden>
+              <div class="panel-top">
+                <strong id="selection"></strong>
+                <button id="close" aria-label="Close festival details">×</button>
+              </div>
+              <div id="panel-actions">
+                <button id="zoom">Zoom in</button>
+                <button id="show-list">Show in table</button>
+              </div>
+              <div id="panel-list"></div>
+            </aside>
+            <p id="map-message" role="status" hidden></p>
+          </div>
+          <div class="map-caption">
+            <span><i class="key-pin"></i> One festival <i class="key-group">5</i> Group of festivals</span>
+            <span>Drag to pan. Pinch or scroll to zoom. Select a marker for dates and sources.</span>
+          </div>
+        </div>
+      </section>
+      <section id="results">
+        <h2>Festival list</h2>
+        <div class="list-bar">
+          <span id="result"></span>
+          <button id="unrestrict" hidden>Clear map selection ×</button>
+          <button id="download" class="primary">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+            Download filtered CSV
+          </button>
+        </div>
+        <details class="guide">
+          <summary>How to read the dates</summary>
+          <div class="definitions">
+            <p><span class="status published">Published</span>A source lists start and end dates. Check the organizer’s site for changes before booking.</p>
+            <p><span class="status provisional">Provisional</span>The range is tentative or sources disagree.</p>
+            <p><span class="status window">Year window</span>A source gives a month, season or partial program for the year shown.</p>
+            <p><span class="status usual">Usual timing</span>Based on typical months or an earlier edition. The festival could move or skip a year.</p>
+          </div>
+          <p>A month includes festivals already underway. Days count both endpoints, except for separate runs. Some days may have no performances. An unknown duration stays blank in the CSV.</p>
+          <p id="coverage"></p>
+        </details>
+        <div class="sheet">
+          <table id="listing" aria-label="Festivals matching your filters">
+            <thead><tr>
+              <th><button data-sort="timing">When</button></th>
+              <th><button data-sort="name">Festival</button></th>
+              <th><button data-sort="city">City or area</button></th>
+              <th><button data-sort="kind">Art form</button></th>
+              <th><button data-sort="status">Status</button></th>
+              <th><button data-sort="days">Days</button></th>
+              <th><button data-sort="url">Source</button></th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="empty" hidden>No festivals match. Try a different month or <button id="clear-empty">reset filters</button>.</p>
+        </div>
+        <a class="return" href="#filters">Back to filters ↑</a>
+      </section>
+      <p class="credits">Markers show cities and representative points for larger areas. Coordinates adapted from
+        <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+        Map boundaries from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
+    </div>
+  </main>
+  <footer class="site-footer" data-version="codex/city-tipping-guidance" data-root="../../" data-deck="index.html">
+    <script src="../../shared/site_footer/site_footer.js"></script>
+  </footer>
+</body>
+</html>
