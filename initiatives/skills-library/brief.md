@@ -6,15 +6,17 @@
 
 ## Done
 
-The bookmark example now lives in one skill folder. Two ZIP builds
-matched, and the offline tests covered tagging, reimport and removing
-only the new tags. The Skills catalog has no releases.
+The bookmark example now lives in one skill folder. Two ZIP builds from
+the merged commit matched; P1–P3, five download-verifier tests and the
+reimport and selective-removal rehearsal passed. The Skills catalog has
+no releases.
 
 ## Remaining work
 
-Rebuild from the merged commit. Verify the unchanged ZIP under its
-original name in ChatGPT and then Claude at zero cost. Earlier web tests
-used temporary names. Gemini rejected the Node.js helper.
+Verify the unchanged ZIP under its original name in ChatGPT and then
+Claude at zero cost, including all six cases and cleanup for each.
+Original-name web acceptance remains unverified; earlier web tests used
+temporary names. Gemini rejected the Node.js helper.
 
 ## Optional later
 
