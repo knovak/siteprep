@@ -1,7 +1,8 @@
 # Site base - assets for generated site-level pages
 
 The stylesheet and script used by the pages `scripts/build.sh` generates for the
-site as a whole: the root deck index, the demos index, and the version browser.
+site as a whole, including the root deck index, demos index, initiative pages,
+Skills catalog and version browser.
 
 ## Why this exists
 
@@ -32,12 +33,18 @@ are not used by decks:
 | `ul.currency` | One row per deployment environment, saying where it stands against main |
 | `.verdict`, `.verdict-current`, `.verdict-behind`, `.verdict-ahead`, `.verdict-differs` | The currency chip. The verdict is a word first and a colour second, so it still reads printed, or to a reader who cannot separate the hues |
 
+The Skills catalog and its guide and example pages use `.skills-page`.
+Long hashes and preformatted text wrap on narrow screens. Wide tables
+scroll within the guide.
+
 ## `site_base.js`
 
 Two jobs:
 
 1. **Service worker registration**, scoped to the deployment root so a branch
-   preview registers its own rather than the one on `main`.
+   preview registers its own. Resolve `../../sw.js` from the URL of
+   `shared/site_base/site_base.js`. That URL gives the same deployment
+   root for a catalog, a nested sample and the home page.
 2. **The nav bar**, by loading `shared/nav_bar/` and calling `SiteNav.render()`.
    Which button is marked as current comes from the script tag:
 

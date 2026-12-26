@@ -16,7 +16,7 @@
   var DEFAULT_DOCS_HREF =
     'https://drive.google.com/drive/folders/1BDF-8Vz_8P5PIH_78GikTFfYA_ZtOoUS?usp=drive_link';
 
-  var DEFAULT_BUTTONS = ['home', 'top', 'documents', 'demos', 'initiatives', 'back', 'forward'];
+  var DEFAULT_BUTTONS = ['home', 'top', 'documents', 'demos', 'initiatives', 'skills', 'back', 'forward'];
 
   /**
    * Collections that own a "top of" button. The key is the path segment; the
@@ -118,6 +118,7 @@
       documents: { href: options.docsHref || docsHref(), label: 'Documents', icon: '🔺' },
       demos: { href: resolve('demos/index.html', root), label: 'Demos', icon: '🧪' },
       initiatives: { href: resolve('initiatives/index.html', root), label: 'Initiatives', icon: '🧭' },
+      skills: { href: resolve('skills/index.html', root), label: 'Skills', icon: '🧩' },
       back: { label: 'Back', icon: '◀', action: function () { global.history.back(); } },
       forward: { label: 'Forward', icon: '▶', action: function () { global.history.forward(); } }
     };

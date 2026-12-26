@@ -289,3 +289,42 @@ a.tag:focus {
     flex-direction: column;
   }
 }
+
+/* Skill guides can include long file names, hashes and preformatted samples. */
+.skills-page .card {
+  overflow-wrap: anywhere;
+}
+
+.skills-page pre {
+  padding: 1rem;
+  background: #f7f9fc;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  tab-size: 2;
+}
+
+.skills-page .doc-body h2,
+.skills-page .doc-body h3 {
+  color: var(--primary);
+}
+
+.skills-page .doc-body table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+
+.skills-page .doc-body th,
+.skills-page .doc-body td {
+  border: 1px solid #e5e7eb;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.skills-page .doc-body th {
+  background: #eef2ff;
+}
