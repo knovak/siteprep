@@ -39,12 +39,14 @@ instructions, memory or a scheduled task's prompt), then from this table.
 | Always-current copies | `years-planner.pdf` in two cloud folders (see *Always-current copies*) | Name other paths, change or skip either one, or skip both |
 | Sunday cleanup | The `Calendar makers` folder | Name another folder to clean, or skip the cleanup |
 
-- **A named output replaces the default outputs.** "Save it as
-  `~/Desktop/trips.pdf`" produces that one file. Skip the dated file, the
-  always-current copies and the Sunday cleanup unless the user asks for them.
-- **A change to one row leaves the others alone.** "Skip the iCloud copy" or
-  "use `~/Planners` in place of `Calendar makers`" changes only that
-  location. Supplying different events changes only the events.
+- **A planner file, folder or chat download replaces all default outputs.**
+  "Save it in ~/Planners" makes just the dated planner there. "Save it as
+  ~/Desktop/trips.pdf" makes just that file. Return a requested download in
+  chat from the session workspace. In each case, skip all other copies and
+  cleanup unless explicitly requested. For multiple formats, run the bundled
+  script once per format with a separate output path.
+- **Changing the event source or one optional copy affects only that item.**
+  For example, "skip the iCloud copy" keeps the other defaults.
 - **Create a folder only when the user named it.** The script does not create
   folders, so run `mkdir -p` first.
 - **Report a location that fails.** If the user named it, say what went wrong
@@ -178,6 +180,7 @@ Events:
 Output:
   --output PATH             Output path. Extension picks the format unless --format is given.
                             Default: years-planner-YYYYMMDD.pdf in the current folder.
+                            With --format html the default extension is .html.
                             Pass --output every time, so the name follows the
                             rules under 'Default outputs'.
   --format {pdf,html}       Override format. Default: inferred from --output extension.
@@ -277,14 +280,15 @@ Mechanics:
 1. Settle the locations (see *Where events come from and where files go*).
    With nothing specified, use every default. If the user asks for a planner
    with no events, leave out `--events` and the script draws an empty one.
-2. If the default outputs apply and today is a Sunday, run the cleanup first.
+2. On Sunday, run cleanup for default outputs unless skipped, or when
+   explicitly requested. Follow *Sunday cleanup* below.
 3. Don't ask about range settings the user didn't mention. The defaults
    (rolling 12 months from today, `light`, `small`) are the intended ones.
 4. Render. Use PDF and the default style unless the user asks otherwise. Pass
    `--style` only when they name a look, and mention which style was used in the
    summary.
 5. Deliver the planner and say where it was saved, with a `computer://` link in
-   Cowork. For the default outputs, also update each always-current copy.
+   Cowork. For the default outputs, update each always-current copy for PDF only.
 
 ## Default outputs
 
@@ -318,50 +322,45 @@ an unattended run.
 
 ### Sunday cleanup
 
-Dated files accumulate in the `Calendar makers` folder. **Only when the day
-this skill runs is a Sunday**, delete old ones before generating:
+Run only on Sunday in the connected default folder or a folder explicitly
+chosen for cleanup. Skip cleanup if the location is unavailable or ambiguous.
+An output folder alone never authorizes cleanup. Apply the same rule everywhere,
+even in another folder called `Calendar makers`.
 
-- Look at files ending in `.pdf` or `.tsv` directly in the folder.
-- Read the first date in the file name, as `YYYY-MM-DD` or `YYYYMMDD`.
-- Delete the file if that date is **more than 20 days before today**.
-- Leave everything else, including files with no date and all subfolders.
-
-Clean only the `Calendar makers` folder or a folder the user named for
-cleanup. Choosing a new output folder does not make it a cleanup folder. In
-any folder other than `Calendar makers`, this code deletes only files whose
-names start with `weeks-planner-` or `years-planner-`.
+Remove only regular files directly in that folder whose complete names match
+a dated weeks or years planner PDF or events TSV. Accept ISO or compact dates
+and `-alt` copies. Keep the last 20 days, undated files, links, subfolders
+and all other names. Report any failures and list the files removed.
 
 ```bash
 python3 - "<folder to clean>" <<'PY'
-import datetime, os, re, sys
-folder = sys.argv[1]
+import datetime, re, sys
+from pathlib import Path
+
+folder = Path(sys.argv[1])
 today = datetime.date.today()
-if today.weekday() != 6:                      # Monday=0 ... Sunday=6
-    raise SystemExit("not Sunday, skipping cleanup")
-default = os.path.basename(os.path.abspath(folder)) == "Calendar makers"
+if today.weekday() != 6:
+    sys.exit(0)
+if folder.is_symlink() or not folder.is_dir():
+    raise SystemExit("Cleanup requires a directory, not a link")
 cutoff = today - datetime.timedelta(days=20)
-pat = re.compile(r"(20\d{2})-?(\d{2})-?(\d{2})")
-for name in sorted(os.listdir(folder)):
-    if not name.lower().endswith((".pdf", ".tsv")):
-        continue
-    if not default and not name.startswith(("weeks-planner-", "years-planner-")):
-        continue
-    m = pat.search(name)
-    if not m:
+pattern = re.compile(
+    r"(?:weeks|years)-planner-(20\d{2}-\d{2}-\d{2}|20\d{6})"
+    r"(?:(?:-alt)?\.pdf|(?:-events)?(?:-alt)?\.tsv)"
+)
+for path in sorted(folder.iterdir()):
+    match = pattern.fullmatch(path.name)
+    if not match or path.is_symlink() or not path.is_file():
         continue
     try:
-        d = datetime.date(*map(int, m.groups()))
+        stamp = datetime.datetime.strptime(match[1].replace("-", ""), "%Y%m%d").date()
     except ValueError:
         continue
-    if d < cutoff:
-        os.remove(os.path.join(folder, name))
-        print("deleted", name, d)
+    if stamp < cutoff:
+        path.unlink()
+        print("deleted", path.name, stamp)
 PY
 ```
-
-If a delete fails with `Operation not permitted`, call
-`allow_cowork_file_delete` with the path and retry. List the deleted files in
-the summary.
 
 ## Architecture (for evolution)
 

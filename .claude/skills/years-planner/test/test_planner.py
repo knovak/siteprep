@@ -8,6 +8,7 @@ PDF checks are skipped when reportlab is not installed. Nothing else needs it.
 from datetime import date
 from importlib.util import find_spec
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -55,6 +56,12 @@ class PlannerTest(unittest.TestCase):
         self.assertIn("Porto trip", html)
         self.assertIn("Trade fair", html)
         self.assertEqual(self.files(), ["cwd/year.html"])
+
+    def test_default_html_name(self):
+        self.run_cli("--format", "html", "--events", "-", stdin=EVENTS)
+        [name] = self.files()
+        self.assertRegex(name, r"^cwd/years-planner-\d{8}\.html$")
+        self.assertIn("Porto trip", (self.root / name).read_text())
 
     def test_html_does_not_need_reportlab(self):
         blocked = ("import runpy, sys; sys.modules['reportlab'] = None; "
@@ -112,6 +119,41 @@ class PlannerTest(unittest.TestCase):
         [bar] = build_spans(spans)
         self.assertEqual((bar.start, bar.end, bar.highs),
                          (date(2027, 5, 1), date(2027, 9, 1), [(date(2027, 6, 1), date(2027, 7, 1))]))
+
+
+class CleanupTest(unittest.TestCase):
+    """Exercise the documented snippet only inside disposable folders."""
+
+    OLD = {"weeks-planner-2027-01-01.pdf", "weeks-planner-2027-02-07-events-alt.tsv",
+           "years-planner-20270101.tsv", "years-planner-2027-01-01-alt.pdf"}
+    KEEP = {"invoice-2027-01-01.pdf", "weeks-planner-2027-01-01-tax.pdf",
+            "weeks-planner-2027-02-08.pdf", "weeks-planner-2027-02-30.pdf",
+            "weeks-planner.pdf", "weeks-planner-2027-01-01.html",
+            "years-planner-2025-0101.pdf", "weeks-planner-2027-01-02.pdf",
+            "weeks-planner-2027-01-03.pdf"}
+
+    def clean(self, folder_name, today):
+        code = re.search(r"<<'PY'\n(.*?)\nPY\n", (SKILL / "SKILL.md").read_text(encoding="utf-8"), re.S)[1]
+        code = code.replace("datetime.date.today()", f"datetime.date.fromisoformat('{today}')")
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp) / folder_name
+            folder.mkdir(parents=True)
+            for name in (self.OLD | self.KEEP) - {"weeks-planner-2027-01-02.pdf", "weeks-planner-2027-01-03.pdf"}:
+                (folder / name).touch()
+            (folder / "weeks-planner-2027-01-02.pdf").symlink_to("weeks-planner.pdf")
+            (folder / "weeks-planner-2027-01-03.pdf").mkdir()
+            subprocess.run([sys.executable, "-", str(folder)], input=code, check=True,
+                           capture_output=True, text=True)
+            return {p.name for p in folder.iterdir()}
+
+    def test_only_on_sunday(self):
+        self.assertEqual(self.clean("Calendar makers", "2027-03-01"), self.OLD | self.KEEP)
+
+    def test_only_recognized_planner_files_even_in_lookalike_folders(self):
+        # Feb 8 is exactly 20 days earlier. It must survive.
+        for folder in ("Calendar makers", "other/Calendar makers", "Documents"):
+            with self.subTest(folder=folder):
+                self.assertEqual(self.clean(folder, "2027-02-28"), self.KEEP)
 
 
 if __name__ == "__main__":

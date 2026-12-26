@@ -12,6 +12,22 @@ Ask for it in plain words:
 > Make me a years planner for 2027 with a cabin week February 8 to 14 and a
 > Porto trip April 10 to 17. Save it as 2027.pdf on my Desktop.
 
+## Gemini on the web
+
+1. Open **Customize → Skills**, choose the upload option and select
+   `years-planner.zip`. Keep the ZIP intact. Confirm the name and create the skill.
+   The combined Claude plugin has a different layout.
+2. Start a new conversation. Select **Task** and **Helium**. Type
+   `@years-planner` and choose the skill from the list. Regular Chat did
+   not complete the script in our tests.
+3. Paste events or attach a file, then send a request like this one.
+
+> Make a 2027 years planner for a trade fair on May 18–22 and a picnic on November 24. Use the bundled scripts/planner.py. Return PDF and HTML downloads here only. Skip cloud copies and cleanup.
+
+Open the PDF to print or download the HTML to view in a browser. If Task is
+unavailable, use the offline instructions below. No upgrade is needed to
+run the scripts locally.
+
 ## Before you start
 
 - **Python 3.9 or later.** PDF output also needs `reportlab`
@@ -34,9 +50,9 @@ The defaults suit the author's setup. You can replace each one.
 | Events | Google Sheet `home stuff`, tab `who is where` | "Use these events: ..." or "Use ~/trips.csv" |
 | Planner | `years-planner-YYYY-MM-DD.pdf` in `Calendar makers` | "Save it as ~/Desktop/2027.pdf" |
 | Always-current copies | `years-planner.pdf` in iCloud Drive `0 top` and Google Drive `My Drive` | "No cloud copies" |
-| Sunday cleanup | Deletes dated `.pdf` and `.tsv` files over 20 days old in `Calendar makers` | "Skip the cleanup" |
+| Sunday cleanup | Removes only dated planner PDFs and event TSVs over 20 days old in `Calendar makers` | "Skip the cleanup" |
 
-Naming an output file or folder replaces all the default outputs, so nothing
+Naming an output file, folder or chat download replaces the default outputs, so nothing
 else is written or deleted. To change a default for good, put it in your
 project instructions, for example: "For the years planner, read events from
 ~/Planners/year.csv, save in ~/Planners and make no other copies."
@@ -87,8 +103,6 @@ Two events on one day split it diagonally. Three or more make stripes.
 - A name too long for the events column is cut with an ellipsis.
 - Seasonal bars and styles apply to PDF only. At most 8 seasonal bars fit.
 - A range is 1 to 60 weeks or 1 to 24 months. Weeks start on Sunday.
-- `--format html` without `--output` writes HTML to a file named `.pdf`. Name
-  the output file to avoid this.
 
 ## Change it
 

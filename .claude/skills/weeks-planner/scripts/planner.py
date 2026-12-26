@@ -57,8 +57,8 @@ def _infer_format(path: str, override: Optional[str]) -> str:
     return "pdf"
 
 
-def _default_output_name() -> str:
-    return f"weeks-planner-{date.today().strftime('%Y%m%d')}.pdf"
+def _default_output_name(fmt: str) -> str:
+    return f"weeks-planner-{date.today().strftime('%Y%m%d')}.{fmt}"
 
 
 def main(argv=None):
@@ -67,7 +67,7 @@ def main(argv=None):
                     "for each event in the input table."
     )
     ap.add_argument("--events", help="Path to events file (- for stdin)")
-    ap.add_argument("--output", default=_default_output_name(), help="Output file path")
+    ap.add_argument("--output", help="Output file path (default: weeks-planner-YYYYMMDD with the selected extension)")
     ap.add_argument("--format", choices=supported_formats(), help="Force output format")
 
     ap.add_argument("--from-date", dest="from_date",
@@ -135,6 +135,8 @@ def main(argv=None):
     )
 
     # Render
+    if args.output is None:
+        args.output = _default_output_name(args.format or "pdf")
     fmt = _infer_format(args.output, args.format)
     renderer = get_renderer(fmt)
     renderer(

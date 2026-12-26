@@ -25,6 +25,7 @@ Output: list of Event(name, start, end) with start <= end.
 
 from __future__ import annotations
 
+import csv
 import re
 from dataclasses import dataclass
 from datetime import date
@@ -137,31 +138,22 @@ def _split_range(token: str) -> Optional[Tuple[str, str]]:
 
 # -------------------- row tokenization --------------------
 
-def _tokenize_row(line: str) -> List[str]:
-    """
-    Split a row into fields using the most structured delimiter available.
-
-    Priority:
-      1. If the row contains a tab character, split on tabs. Strip each field.
-         (This lets descriptions contain commas and still parse cleanly.)
-      2. Else if any comma is present AND the number of comma fields is at
-         least 3, split on commas.
-      3. Else split on whitespace — but in this case we know the description
-         may contain spaces, so the caller treats the last two tokens as the
-         dates.
-    """
+def _tokenize_row(line: str, *, reference_today=None) -> Tuple[List[str], bool]:
+    """Keep structured titles intact, including quoted commas and spaces."""
     if "\t" in line:
-        # Keep empty fields out of the way — a blank END column is legitimate
-        # (it means "one-day event"), and the date scanner reads positionally.
-        return [p.strip() for p in line.split("\t") if p.strip() != ""]
-
-    if "," in line:
-        fields = [p.strip() for p in line.split(",") if p.strip() != ""]
-        if len(fields) >= 3:
-            return fields
-
-    # Whitespace fallback — keep all tokens; caller will find the dates at the end.
-    return line.split()
+        fields = line.split("\t")
+    elif "," in line:
+        fields = next(csv.reader([line], skipinitialspace=True))
+        # A prose title can contain a comma, as in "Dinner, Porto 5/6".
+        # Recognize a two-field CSV when the second field starts with a date.
+        if len(fields) == 2:
+            tail = fields[1].split()
+            if tail and not (_parse_date(tail[0], reference_today=reference_today)
+                             or _split_range(tail[0])):
+                return line.split(), False
+    else:
+        return line.split(), False
+    return [field.strip() for field in fields if field.strip()], True
 
 
 def _extract_dates_from_tail(tokens: List[str], *, reference_today: Optional[date] = None) -> Tuple[str, Optional[str], Optional[str]]:
@@ -228,31 +220,17 @@ def _strip_trailing_tag(tokens: List[str], *, reference_today: Optional[date] = 
 
 def _parse_row(line: str, *, reference_today: Optional[date] = None) -> Optional[Event]:
     """Strip an optional trailing tag column, then parse the rest of the row."""
-    tokens = _tokenize_row(line)
+    tokens, structured = _tokenize_row(line, reference_today=reference_today)
     if not tokens:
         return None
-
     tokens, tag = _strip_trailing_tag(tokens, reference_today=reference_today)
-    if tag:
-        # Downstream branches inspect `line` for delimiters; rebuild it without
-        # the tag so the tab/comma structured branches still count fields right.
-        structured = ("\t" in line) or ("," in line and len(line.split(",")) >= 3)
-        line = ("\t" if structured else " ").join(tokens)
-
-    ev = _parse_row_core(line, reference_today=reference_today)
-    if ev is not None:
-        ev.tag = tag
+    ev = _parse_row_core(line, tokens, structured, reference_today=reference_today)
+    ev.tag = tag
     return ev
 
 
-def _parse_row_core(line: str, *, reference_today: Optional[date] = None) -> Optional[Event]:
-    tokens = _tokenize_row(line)
-
-    if not tokens:
-        return None
-
-    # If we got structured fields (tab/comma, 3+), treat parts as name + dates.
-    if ("\t" in line or ("," in line and len([p for p in line.split(",")]) >= 3)) and len(tokens) >= 3:
+def _parse_row_core(line: str, tokens: List[str], structured: bool, *, reference_today=None) -> Event:
+    if structured and len(tokens) >= 3:
         # Description is first field. Start and end come from the LAST two fields,
         # because some rows have extra trailing fields we don't care about (like a
         # "type" column from the sibling year-planner).
@@ -277,7 +255,7 @@ def _parse_row_core(line: str, *, reference_today: Optional[date] = None) -> Opt
             return _build_event(name, start_str, end_str, line, reference_today=reference_today)
 
     # Two-field structured case ("Name\t...") — several sub-cases:
-    if ("\t" in line) and len(tokens) == 2:
+    if structured and len(tokens) == 2:
         # (a) Second field itself contains whitespace-separated dates,
         #     e.g. "Dev/Cleo in Oslo\t 5/31 6/1". Split by whitespace and
         #     look for the last two date tokens.

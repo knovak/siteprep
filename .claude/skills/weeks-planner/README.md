@@ -11,6 +11,22 @@ Ask for it in plain words:
 > Make me a weeks planner: Porto April 10 to 14, a concert on April 17,
 > Oslo April 20 to 23. Save it as trips.pdf on my Desktop.
 
+## Gemini on the web
+
+1. Open **Customize → Skills**, choose the upload option and select
+   `weeks-planner.zip`. Keep the ZIP intact. Confirm the name and create the skill.
+   The combined Claude plugin has a different layout.
+2. Start a new conversation. Select **Task** and **Helium**. Type
+   `@weeks-planner` and choose the skill from the list. Regular Chat did
+   not complete the script in our tests.
+3. Paste events or attach a file, then send a request like this one.
+
+> Make a weeks planner for a ferry trip on April 9–12, 2027 and a recital on April 17, 2027. Use the bundled scripts/planner.py. Return PDF and HTML downloads here only. Skip cloud copies and cleanup.
+
+Open the PDF to print or download the HTML to view in a browser. If Task is
+unavailable, use the offline instructions below. No upgrade is needed to
+run the scripts locally.
+
 ## Before you start
 
 - **Python 3.9 or later.** PDF output also needs `reportlab`
@@ -31,9 +47,9 @@ The defaults suit the author's setup. You can replace each one.
 | Planner | `weeks-planner-YYYY-MM-DD.pdf` in `Calendar makers` | "Save it as ~/Desktop/trips.pdf" |
 | Events copy | `weeks-planner-YYYY-MM-DD-events.tsv` beside the planner | "Don't keep the events file" |
 | Always-current copies | `weeks-planner.pdf` in iCloud Drive `0 top` and Google Drive `My Drive` | "No cloud copies" |
-| Sunday cleanup | Deletes dated `.pdf` and `.tsv` files over 20 days old in `Calendar makers` | "Skip the cleanup" |
+| Sunday cleanup | Removes only dated planner PDFs and event TSVs over 20 days old in `Calendar makers` | "Skip the cleanup" |
 
-Naming an output file or folder replaces all the default outputs, so nothing
+Naming an output file, folder or chat download replaces the default outputs, so nothing
 else is written or deleted. To change a default for good, put it in your
 project instructions, for example: "For the weeks planner, read events from
 ~/Planners/trips.csv, save in ~/Planners and make no other copies."
@@ -77,10 +93,9 @@ One event per line: description, start, end, colors. The last two are optional.
 
 ## Limitations
 
-- A label too long for its bar is cut with an ellipsis.
+- The fitted PDF reduces the label size before using an ellipsis. A crowded
+  week continues on the next page with the dates repeated.
 - Styles and bar ends other than the default apply to PDF only.
-- `--format html` without `--output` writes HTML to a file named `.pdf`. Name
-  the output file to avoid this.
 - Weeks start on Sunday.
 
 ## Change it

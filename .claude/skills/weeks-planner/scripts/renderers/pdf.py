@@ -7,7 +7,7 @@ Draws a 7-column calendar grid (Sun..Sat) with bars overlaid across days:
     - each Segment drawn as a bar from mid(start day) to mid(end day)
       (with bar_gap/2 trimmed off at the real event start/end), its real
       start/end edges shaped by `caps` (default: pill)
-    - label drawn inside the first segment; truncated with an ellipsis if too narrow
+    - label drawn inside the widest segment; truncated with an ellipsis if too narrow
 
 Every visual decision comes from a Style (see styles.py) so alternative looks are
 data, not code. `--style legacy` reproduces the original output exactly.
@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import os
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from typing import Optional
 
@@ -278,7 +278,9 @@ def _bar_path(c, x0, x1, y, h, left_kind, right_kind, radius):
 
 def _label_inset(kind, h):
     if kind == "pill":
-        return h * 0.42
+        # Text sits near the centerline. Tall fitted bars must leave room
+        # for the label even when a single day is narrower than the bar height.
+        return min(h * 0.42, 5.0)
     if kind == "chevron":
         return min(h * 0.9, 8.0) * 0.7
     if kind in ("cap", "hairline"):
@@ -368,9 +370,14 @@ def _draw_segment(c: rl_canvas.Canvas, g: _Geom, st: Style, y_top: float, seg: S
     font = st.label_font
     font_size = g.label_size
     inset = _label_inset(caps, bar_h) if seg.is_event_start else 0.0
-    text = _truncate_to_width(seg.event_name, font, font_size,
-                              x_right - x_left - 6 - inset
-                              - (_label_inset(caps, bar_h) if seg.is_event_end else 0.0))
+    available = x_right - x_left - 6 - inset
+    if seg.is_event_end:
+        available -= _label_inset(caps, bar_h)
+    if st.fit_to_page:
+        width = pdfmetrics.stringWidth(seg.event_name, font, font_size)
+        if width > available and width > 0:
+            font_size = max(7.5, font_size * available / width)
+    text = _truncate_to_width(seg.event_name, font, font_size, available + 0.001)
     if not text:
         return
     ink = _hex(shade(base, 0.58)) if st.label_color == "shade" else white
@@ -419,6 +426,7 @@ def render(
     _title = title or "Weeks Planner"
 
     week_idx = 0
+    first_row = 0
     page_num = 1
     while week_idx < len(layout.weeks):
         top = page_h - margin
@@ -429,13 +437,32 @@ def render(
         top = _draw_day_header(c, g, st, top)
 
         first_on_page = True
-        # Tolerance absorbs float error so a fitted range can't spill one week over.
-        while week_idx < len(layout.weeks) and top - g.week_h >= margin - 0.75:
+        while week_idx < len(layout.weeks):
+            # Move a normal week intact. If a week exceeds a fresh page,
+            # repeat its dates and continue with the remaining rows.
+            capacity = int((top - margin + 0.75 - g.date_strip_h) // g.bar_row_h)
+            if not first_on_page and capacity < g.row_count:
+                break
+            if capacity < 1:
+                raise ValueError("Paper too small for one planner row")
             week_start = layout.weeks[week_idx]
             segs = layout.segments_for_week(week_start)
-            _draw_week_row(c, g, st, top, week_start, segs, palette,
+            rows = g.row_count
+            if rows > capacity or first_row:
+                # The global row count may come from a different busy week.
+                rows = max((seg.row + 1 for seg in segs), default=1)
+            end_row = min(first_row + capacity, rows)
+            count = end_row - first_row
+            page_geom = replace(g, row_count=count, week_h=g.date_strip_h + count * g.bar_row_h)
+            visible = [replace(seg, row=seg.row - first_row) for seg in segs
+                       if first_row <= seg.row < end_row]
+            _draw_week_row(c, page_geom, st, top, week_start, visible, palette,
                            show_month_on_first_cell=first_on_page, caps=caps)
-            top -= g.week_h
+            top -= page_geom.week_h
+            if end_row < rows:
+                first_row = end_row
+                break
+            first_row = 0
             week_idx += 1
             first_on_page = False
 

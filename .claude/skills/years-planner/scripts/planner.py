@@ -67,7 +67,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     # Output
     p.add_argument("--output", type=str, default=None,
-                   help="Output file path. Default: ./years-planner-<YYYYMMDD>.pdf")
+                   help="Output file path. Default: years-planner-YYYYMMDD with the selected extension")
     p.add_argument("--format", type=str, choices=supported_formats(), default=None,
                    help="Output format. Default: inferred from --output extension.")
 
@@ -116,7 +116,7 @@ def main(argv=None) -> int:
     output = args.output
     if output is None:
         today_tag = date.today().strftime("%Y%m%d")
-        output = f"years-planner-{today_tag}.pdf"
+        output = f"years-planner-{today_tag}.{args.format or 'pdf'}"
     fmt = args.format or _infer_format(output)
     if fmt is None:
         fmt = "pdf"

@@ -31,7 +31,7 @@ class PlannerTest(unittest.TestCase):
 
     def run_cli(self, *args, stdin=None, code=0, python=()):
         run = subprocess.run([sys.executable, "-B", *python, str(SCRIPT), *map(str, args)],
-                             cwd=self.cwd, input=stdin, capture_output=True, text=True, encoding="utf-8")
+                             cwd=self.cwd, input=stdin, timeout=15, capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(run.returncode, code, run.stderr)
         return run
 
@@ -55,6 +55,46 @@ class PlannerTest(unittest.TestCase):
         self.assertIn("Porto trip", html)
         self.assertIn("Opera", html)
         self.assertEqual(self.files(), ["cwd/trips.html"])
+
+    def test_default_html_name(self):
+        self.run_cli("--format", "html", "--events", "-", stdin=EVENTS)
+        [name] = self.files()
+        self.assertRegex(name, r"^cwd/weeks-planner-\d{8}\.html$")
+        self.assertIn("Porto trip", (self.root / name).read_text())
+
+    def test_one_day_csv(self):
+        data = 'Maple recital,2027-04-17\n"Concert, Porto",2027-04-18,,purple\n'
+        self.run_cli("--events", "-", "--output", "day.html", stdin=data)
+        html = (self.cwd / "day.html").read_text()
+        self.assertIn("Maple recital", html)
+        self.assertIn("Concert, Porto", html)
+        self.assertNotIn("Maple recital,", html)
+
+    @unittest.skipUnless(HAS_PDF, "reportlab is not installed")
+    def test_short_bars_and_crowded_weeks_keep_every_label(self):
+        # Observe the labels sent to ReportLab without requiring a PDF reader.
+        record = """import runpy, sys
+from reportlab.pdfgen.canvas import Canvas
+draw = Canvas.drawString
+def capture(canvas, x, y, text, *args, **kwargs):
+    print(canvas.getPageNumber(), text)
+    return draw(canvas, x, y, text, *args, **kwargs)
+Canvas.drawString = capture
+sys.argv = sys.argv[1:]
+runpy.run_path(sys.argv[0], run_name='__main__')
+"""
+        rows = "Indigo ferry,2027-04-09,2027-04-12\nMaple recital,2027-04-17\n"
+        run = self.run_cli("--events", "-", "--output", "short.pdf", stdin=rows, python=("-c", record))
+        self.assertIn("1 Maple recital\n", run.stdout)
+        self.assertIn("1 Indigo ferry\n", run.stdout)
+        names = [f"Item{i:02d}" for i in range(95)]
+        dense = "".join(f"{name},2027-04-17\n" for name in names)
+        for orientation in ("portrait", "landscape"):
+            run = self.run_cli("--events", "-", "--output", "dense.pdf", "--orientation", orientation,
+                               stdin=dense, python=("-c", record))
+            labels = re.findall(r"^(\d+) (Item\d+)$", run.stdout, re.M)
+            self.assertCountEqual([label for _, label in labels], names)
+            self.assertEqual({p for p, _ in labels}, {"1", "2", "3"})
 
     def test_html_does_not_need_reportlab(self):
         blocked = ("import runpy, sys; sys.modules['reportlab'] = None; "
@@ -110,36 +150,38 @@ class PlannerTest(unittest.TestCase):
 
 
 class CleanupTest(unittest.TestCase):
-    """Run the cleanup code exactly as SKILL.md gives it, on a chosen weekday."""
+    """Exercise the documented snippet only inside disposable folders."""
 
-    FILES = ["weeks-planner-2027-01-01.pdf", "years-planner-20270101.tsv", "tax-2027-01-01.pdf",
-             "weeks-planner-2027-02-08.pdf", "weeks-planner-2027-02-07.pdf", "weeks-planner.pdf",
-             "weeks-planner-2027-01-01.html"]
+    OLD = {"weeks-planner-2027-01-01.pdf", "weeks-planner-2027-02-07-events-alt.tsv",
+           "years-planner-20270101.tsv", "years-planner-2027-01-01-alt.pdf"}
+    KEEP = {"invoice-2027-01-01.pdf", "weeks-planner-2027-01-01-tax.pdf",
+            "weeks-planner-2027-02-08.pdf", "weeks-planner-2027-02-30.pdf",
+            "weeks-planner.pdf", "weeks-planner-2027-01-01.html",
+            "years-planner-2025-0101.pdf", "weeks-planner-2027-01-02.pdf",
+            "weeks-planner-2027-01-03.pdf"}
 
     def clean(self, folder_name, today):
         code = re.search(r"<<'PY'\n(.*?)\nPY\n", (SKILL / "SKILL.md").read_text(encoding="utf-8"), re.S)[1]
         code = code.replace("datetime.date.today()", f"datetime.date.fromisoformat('{today}')")
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp) / folder_name
-            folder.mkdir()
-            for name in self.FILES:
+            folder.mkdir(parents=True)
+            for name in (self.OLD | self.KEEP) - {"weeks-planner-2027-01-02.pdf", "weeks-planner-2027-01-03.pdf"}:
                 (folder / name).touch()
-            subprocess.run([sys.executable, "-", str(folder)], input=code, capture_output=True, text=True)
-            return sorted(set(self.FILES) - {p.name for p in folder.iterdir()})
+            (folder / "weeks-planner-2027-01-02.pdf").symlink_to("weeks-planner.pdf")
+            (folder / "weeks-planner-2027-01-03.pdf").mkdir()
+            subprocess.run([sys.executable, "-", str(folder)], input=code, check=True,
+                           capture_output=True, text=True)
+            return {p.name for p in folder.iterdir()}
 
     def test_only_on_sunday(self):
-        self.assertEqual(self.clean("Calendar makers", "2027-03-01"), [])
+        self.assertEqual(self.clean("Calendar makers", "2027-03-01"), self.OLD | self.KEEP)
 
-    def test_default_folder_keeps_its_rule(self):
-        # 2027-02-28 is a Sunday. 20 days earlier is February 8, which is kept.
-        self.assertEqual(self.clean("Calendar makers", "2027-02-28"),
-                         ["tax-2027-01-01.pdf", "weeks-planner-2027-01-01.pdf",
-                          "weeks-planner-2027-02-07.pdf", "years-planner-20270101.tsv"])
-
-    def test_other_folders_lose_only_planner_files(self):
-        self.assertEqual(self.clean("Documents", "2027-02-28"),
-                         ["weeks-planner-2027-01-01.pdf", "weeks-planner-2027-02-07.pdf",
-                          "years-planner-20270101.tsv"])
+    def test_only_recognized_planner_files_even_in_lookalike_folders(self):
+        # Feb 8 is exactly 20 days earlier. It must survive.
+        for folder in ("Calendar makers", "other/Calendar makers", "Documents"):
+            with self.subTest(folder=folder):
+                self.assertEqual(self.clean(folder, "2027-02-28"), self.KEEP)
 
 
 if __name__ == "__main__":

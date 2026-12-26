@@ -13,7 +13,9 @@ First version prepared for sharing, in the `calendar-makers` plugin.
 - Events in the conversation go to the script on standard input. No input file
   is needed.
 - The Sunday cleanup runs only in `Calendar makers` or a folder the user names
-  for cleanup. In any other folder it deletes only planner files.
+  for cleanup. It only deletes recognized dated planner files in either case.
+- A separate Gemini ZIP includes instructions for Task mode.
+- `--format html` now defaults to an HTML file name.
 - The skill runs its own bundled script. Before this, it preferred a separate
   working copy in the `Calendar makers` folder when one was connected.
 - Replaced the examples with made-up events and added tests. The script itself
