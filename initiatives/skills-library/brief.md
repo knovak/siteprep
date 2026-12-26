@@ -6,16 +6,19 @@
 
 ## Done
 
-The bookmark example now lives in one skill folder. Two ZIP builds
-matched, and the offline tests covered tagging, reimport and removing
-only the new tags. The Skills catalog has no releases.
+The library holds three shareable skills. The bookmark example passed its
+offline tests. weeks-planner and years-planner also build into one plugin,
+`calendar-makers` 0.1.0, and pass their tests alone and inside it. The Skills
+catalog has no releases.
 
 ## Remaining work
 
-Rebuild from the merged commit. Verify the unchanged ZIP under its
-original name in ChatGPT and then Claude at zero cost. Earlier web tests
-used temporary names. Gemini rejected the Node.js helper.
+Rebuild the bookmark ZIP from the merged commit. Verify it under its original
+name in ChatGPT and then Claude at zero cost. Earlier web tests used temporary
+names. Gemini rejected the Node.js helper. The calendar plugin has not been
+tried in an assistant.
 
 ## Optional later
 
-Desktop apps, bundles and shared code are separate experiments.
+Desktop apps, shared code and listing plugins in the catalog are separate
+experiments.
