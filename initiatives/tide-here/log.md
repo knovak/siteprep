@@ -421,3 +421,14 @@ and the verification note, and changed `verify-extremity-on-test-site` to a
 ## 2026-12-18 — Check the extremity marks for NOAA and CHS in an ordinary browser on the deployed Site
 
 The user checked Seattle (NOAA) and Halifax (CHS) on the deployed Site in an ordinary browser and reported that both work well. With the Bureau and FES checks of 2026-11-25, all four sources have passed on a deployed Site. Recorded in decisions.md.
+
+## 2026-12-26 — Publish the Tide Here Arrow widget for iPhone and iPad
+
+The user made this widget with the Claude app and asked for the repository to
+distribute and document it. Added the source, previews and an install page at
+`demos/Tide here/widget/`, a link on the Tide here card of the Demos index, and an
+entry in `outputs[]`. Claude widgets cannot be shared by link, so the page gives
+readers the two source files and a prompt. Replaced helper code that came from
+Claude's widget-builder skill, whose licence does not allow redistribution.
+Installing from the published files on a device has not been tested. No Site was
+deployed. See section 11 of `spec.md`.

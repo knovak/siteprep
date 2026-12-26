@@ -109,6 +109,53 @@ zone, including when the five-day range crosses a daylight-saving change.
 Heights are metres relative to the datum named in the source details.
 Predictions are informational and are not for navigation or safety decisions.
 
+## iPhone and iPad widget
+
+**Tide Here Arrow** puts the page's arrow on a Home Screen or Lock Screen. It
+runs in the Claude app and shows whether the tide is rising or falling, the time
+and height of the next tide, and, in the larger sizes, the tides of the coming
+days with sunrise, sunset and the moon.
+
+- **Install page:**
+  [knovak.github.io/siteprep/demos/Tide%20here/widget/](https://knovak.github.io/siteprep/demos/Tide%20here/widget/).
+  It has the files, the prompt, the reading guide and what is sent where.
+- **Source:** [`demos/Tide here/widget/`](https://github.com/knovak/siteprep/tree/main/demos/Tide%20here/widget).
+  `widget.js` is the whole program and `widget.json` lists its name, hosts and
+  permissions. This is the only copy in the repository.
+
+Claude does not let one person share a widget with another, so there is no
+install link. A reader gives Claude the two files and a prompt, and Claude makes
+a widget that belongs to them. [`spec.md`](spec.md) section 11 has the reasons,
+the coast rules and the checks.
+
+### Keep installed widgets working
+
+An installed widget is a copy on someone's device. Nothing in this repository
+can update it, so a Site release has to keep what the widget calls:
+
+- the production address, `tide-here-five-coast-local-days.ken-novak.chatgpt.site`
+- `GET /stations?provider=australia-standard-ports`
+- `POST /resolve`, `POST /forecast` and `POST /extremity`, with their current
+  request and response fields
+
+Each installed widget outside NOAA and CHS coverage calls the production Site
+about once an hour.
+
+### Change the widget
+
+1. Change `widget.js` or `widget.json` in `demos/Tide here/widget/`. When the
+   change was made in the Claude app, copy those two files from the widget's
+   artifact. Remove the `skill` and `harness` fields from `widget.json`, and
+   keep `prompt` free of personal details.
+2. Do not copy code from Claude's widget-builder skill into the repository. Its
+   licence does not allow redistribution, and widgets that Claude writes often
+   contain its helper functions. Replace those first, as described in the
+   specification.
+3. Ask Claude to run its widget checks on the two files, and replace the pictures
+   in `previews/` with the ones the check draws.
+4. Tell people who installed it. They get the change only by asking Claude to
+   update their widget from the new files.
+
 ## Local history and privacy
 
 Tide Here requests one browser location fix on normal page load and when

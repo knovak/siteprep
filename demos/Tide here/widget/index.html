@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tide Here widget for iPhone and iPad</title>
+  <meta name="description" content="Put the Tide Here arrow on your iPhone or iPad: rising or falling, and when the tide turns next.">
+  <style>
+    :root { --navy: #0c1b2e; --ink: #14233a; --soft: #4b5b70; --aqua: #0b7a70; --line: #d5dde8; --page: #eef2f7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    a { color: var(--aqua); text-underline-offset: .18em; }
+    header { background: var(--navy); color: #fff; padding: 2.25rem 1.25rem 2.75rem; }
+    header > div, main { max-width: 860px; margin: 0 auto; }
+    header a { color: #7fe9dc; }
+    h1 { font-size: clamp(1.9rem, 6vw, 2.75rem); line-height: 1.15; margin: .5rem 0 .75rem; }
+    h2 { font-size: 1.4rem; line-height: 1.25; margin: 0 0 .75rem; }
+    h3 { font-size: 1.0625rem; margin: 1.5rem 0 .35rem; }
+    header p { max-width: 38rem; margin: 0; }
+    main { padding: 1.5rem 1.25rem 3rem; }
+    section { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; margin-top: 1.25rem; }
+    section > :last-child { margin-bottom: 0; }
+    li + li { margin-top: .5rem; }
+    ul, ol { padding-left: 1.35rem; }
+    .previews { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-start; margin: 0; padding: 0; list-style: none; }
+    .previews li { margin: 0; max-width: 100%; }
+    .previews img { display: block; max-width: 100%; height: auto; }
+    .previews span, .note { color: var(--soft); font-size: .9375rem; }
+    .previews span { display: block; margin-top: .4rem; }
+    .lock { display: flex; gap: .75rem; align-items: center; }
+    .lock img { border-radius: 14px; }
+    .lock img + img { background: rgb(36,54,92); padding: 5px 12px; box-sizing: content-box; }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: .75rem 0; }
+    .button { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1.1rem; border: 1px solid var(--aqua); border-radius: 10px; background: #fff; color: var(--aqua); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+    button.button { background: var(--aqua); color: #fff; }
+    pre { background: var(--page); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; margin: .75rem 0; font: .9375rem/1.55 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    pre + .button { margin-bottom: .5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <a href="../../index.html">Demos</a>
+      <h1>Tide Here widget</h1>
+      <p>See whether the tide is rising or falling, and when it turns, on your iPhone or iPad. The widget runs in the Claude app and uses the same tide sources as the <a href="https://tide-here-five-coast-local-days.ken-novak.chatgpt.site/">Tide Here website</a>.</p>
+    </div>
+  </header>
+  <main>
+    <section aria-labelledby="looks">
+      <h2 id="looks">What it looks like</h2>
+      <ul class="previews">
+        <li>
+          <img src="previews/small.svg" width="162" height="162" alt="Small widget for San Francisco: an upward arrow partly filled with aqua, beside Rising to 7.2 ft and the time left until high tide.">
+          <span>Small</span>
+        </li>
+        <li>
+          <img src="previews/medium.svg" width="342" height="162" alt="Medium widget: the arrow, 12:46 PM, Rising to high, 7.2 ft, and the two tides after that.">
+          <span>Medium</span>
+        </li>
+        <li>
+          <img src="previews/large.svg" width="342" height="358" alt="Large widget: the arrow, the next tide, today's four tides, and a list of tomorrow's tides.">
+          <span>Large</span>
+        </li>
+        <li>
+          <div class="lock">
+            <img src="previews/circular.svg" width="58" height="58" alt="Round Lock Screen widget: an up arrow over 12:46.">
+            <img src="previews/rectangular.svg" width="148" height="58" alt="Rectangular Lock Screen widget: San Francisco, High 12:46 PM, Rising to 7.2 ft.">
+          </div>
+          <span>Lock Screen</span>
+        </li>
+      </ul>
+      <p class="note">San Francisco tides for December 26, 2026, drawn by Claude's widget checker. The font on your device differs slightly.</p>
+    </section>
+
+    <section aria-labelledby="need">
+      <h2 id="need">What you need</h2>
+      <ul>
+        <li>An iPhone or iPad with iOS or iPadOS 26.4 or later. This version isn't for Android.</li>
+        <li>The latest Claude app, with a Pro, Max or Ultra plan. Claude widgets are in beta on those plans as of December 2026. See <a href="https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios">Anthropic's widget guide</a>.</li>
+      </ul>
+      <p>Claude widgets can't be shared by link. Instead, you give Claude the two files below and it makes a copy that belongs to you. Making it counts toward your plan's usage. Once installed, the widget doesn't ask Claude anything.</p>
+    </section>
+
+    <section aria-labelledby="install">
+      <h2 id="install">Install it</h2>
+      <ol>
+        <li>Save both files to your iPhone or iPad.
+          <div class="actions">
+            <a class="button" href="widget.js" download>Download widget.js</a>
+            <a class="button" href="widget.json" download>Download widget.json</a>
+          </div>
+        </li>
+        <li>Copy this prompt.
+          <pre id="prompt">Make me an iPhone and iPad widget from the attached files, widget.js and widget.json. They are a finished widget called Tide Here Arrow. Keep the code, name, layout and Location setting as they are, and don't redesign it. Run your usual widget checks, change the code only where a check fails, and tell me what you changed.
+
+If the files aren't attached, read them here:
+https://knovak.github.io/siteprep/demos/Tide%20here/widget/widget.js
+https://knovak.github.io/siteprep/demos/Tide%20here/widget/widget.json</pre>
+          <button class="button" type="button" id="copy">Copy prompt</button>
+          <span role="status" id="copied" class="note"></span>
+        </li>
+        <li>In the Claude app, start a new chat that isn't incognito. Attach both files, paste the prompt and send it.</li>
+        <li>When the widget's card appears, tap it. If it asks, tap <strong>Review</strong> or <strong>Allow</strong> to let it use your location and the four tide and map services.</li>
+        <li>Touch and hold the Home Screen, tap <strong>Edit</strong>, then <strong>Add Widget</strong>. Choose Claude, swipe to <strong>Widgets</strong> in the size you want, and tap <strong>Add Widget</strong>.</li>
+        <li>Tap <strong>Choose</strong> and pick Tide Here Arrow.</li>
+      </ol>
+      <p>For the Lock Screen, touch and hold it, tap <strong>Customize</strong>, tap the area above or below the clock, choose Claude and add <strong>Widgets</strong>. Then tap the new widget to choose Tide Here Arrow.</p>
+    </section>
+
+    <section aria-labelledby="read">
+      <h2 id="read">Read it</h2>
+      <ul>
+        <li><strong>Direction:</strong> the arrow points up while the tide is rising and down while it is falling.</li>
+        <li><strong>Fill:</strong> the aqua rises to the top by high tide and drains by low tide. It follows the predicted times and isn't a measured water level.</li>
+        <li><strong>Length:</strong> a longer arrow means a bigger range between today's highest and lowest tides, on that coast's scale for the year.</li>
+        <li><strong>Blue top edge:</strong> one of today's high tides is among the highest 20% of the year. A thick edge means the highest 5%.</li>
+        <li><strong>Amber bottom edge:</strong> one of today's low tides is among the lowest 20% of the year. A thick edge means the lowest 5%.</li>
+        <li><strong>Heights:</strong> feet on US coasts and meters elsewhere.</li>
+        <li><strong>Modeled tides:</strong> the large sizes show this heading when no official station is clearly the nearest. The times are then approximate, from the FES2022 ocean model.</li>
+      </ul>
+      <h3>Show another place</h3>
+      <p>Touch and hold the widget, tap <strong>Edit Widget</strong>, and type a place such as <em>Half Moon Bay</em>, or coordinates such as <em>47.61, -122.33</em>, under <strong>Location</strong>. Leave it empty to follow your own location.</p>
+    </section>
+
+    <section aria-labelledby="privacy">
+      <h2 id="privacy">Where your location goes</h2>
+      <p>iOS gives the widget your location after you allow it, rounded to about one kilometer unless you turn on Exact location. On your device, the widget stores the latest place and the results for place names you typed.</p>
+      <ul>
+        <li><strong>An official station is clearly the nearest:</strong> your device picks it. The tide service (NOAA, the Canadian Hydrographic Service, or the Tide Here website for Australia) receives the station's ID and not your coordinates.</li>
+        <li><strong>No station is clearly the nearest:</strong> your coordinates go to the Tide Here website, which finds the closest point of its ocean model. Its logs don't record coordinates.</li>
+        <li><strong>To show the place's name:</strong> iOS looks it up with Apple.</li>
+        <li><strong>You typed a place name:</strong> the name goes to OpenStreetMap's Nominatim search to find its coordinates.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="limits">
+      <h2 id="limits">Limits</h2>
+      <ul>
+        <li>These are predictions for information only. Don't use them for navigation or safety decisions. Wind, pressure and rivers can change the real water level and time.</li>
+        <li>The widget asks for new data about once an hour, but iOS decides when it runs. The time left in the small size moves in steps of about five minutes.</li>
+        <li>Open the Claude app at least once a week, or the widget can stop updating.</li>
+        <li>Far from any coast it says "No coast nearby".</li>
+        <li>Your copy doesn't update when these files change. To get a newer version, ask Claude to update your widget from the new files.</li>
+      </ul>
+      <p class="note">The code is free to use under the MIT license of the <a href="https://github.com/knovak/siteprep">SitePrep repository</a>.</p>
+    </section>
+  </main>
+  <script>
+    document.getElementById("copy").addEventListener("click", async () => {
+      const prompt = document.getElementById("prompt"), status = document.getElementById("copied");
+      try {
+        await navigator.clipboard.writeText(prompt.textContent);
+        status.textContent = "Copied";
+      } catch {
+        getSelection().selectAllChildren(prompt);
+        status.textContent = "Selected. Copy it from here.";
+      }
+    });
+  </script>
+</body>
+</html>
