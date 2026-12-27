@@ -6,16 +6,18 @@
 
 ## Done
 
-The bookmark example passed its offline tests. Both planners passed their
-tests individually and in the calendar-makers plugin. Their separate Gemini
-ZIPs installed and produced PDF and HTML downloads in Task mode with Helium.
-The Skills catalog has no releases.
+Two bookmark ZIP builds from the merged commit matched; P1–P3, five
+download-verifier tests and the import/removal rehearsal passed. Both
+planners passed locally alone and in the calendar-makers plugin, and their
+separate Gemini ZIPs produced PDF and HTML downloads in Task mode with
+Helium. The Skills catalog has no releases.
 
 ## Remaining work
 
-Rebuild the bookmark ZIP from the merged commit and verify its original name
-in ChatGPT and then Claude at zero cost. Gemini rejected its Node.js helper.
-The combined calendar plugin still needs a trial in Claude.
+Verify the unchanged bookmark ZIP under its original name in ChatGPT and
+then Claude at zero cost, including all six cases and cleanup for each;
+earlier web trials used temporary names. Gemini rejected the bookmark's
+Node.js helper. The combined calendar plugin still needs a trial in Claude.
 
 ## Optional later
 
