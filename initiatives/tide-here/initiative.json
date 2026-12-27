@@ -5,7 +5,13 @@
   "display_group": "stable",
   "display_order": 40,
   "value": "medium",
-  "outputs": [],
+  "outputs": [
+    {
+      "kind": "demo",
+      "path": "demos/Tide here/widget",
+      "status": "iPhone and iPad widget; installing from the published files not yet tested on a device"
+    }
+  ],
   "deployments": [
     {
       "kind": "chatgpt-site",

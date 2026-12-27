@@ -1,0 +1,2 @@
+# ReportLab examples can look like text. Keep their byte offsets intact.
+.claude/skills/*-planner/examples/*.pdf binary

@@ -502,11 +502,11 @@ if find "$OUTPUT_DIR/skills" -type f ! -name '*.html' -print -quit | grep -q .; 
 fi
 node --test "$ROOT_DIR/scripts/skills_catalog.test.mjs" "$ROOT_DIR/tests/skills-site.test.mjs" ||
   fail "BUILD-25 Skills catalog or page checks failed"
-for suite in test_release_fixtures test_catalog_samples test_recovery test_web_trial; do
+for suite in test_release_fixtures test_catalog_samples test_recovery test_web_trial test_plugin_bundle; do
   python3 -B "$ROOT_DIR/initiatives/skills-library/lib/$suite.py" ||
     fail "BUILD-25 $suite failed"
 done
-pass "BUILD-25 Skills catalog, archive, local trial and recovery checks passed"
+pass "BUILD-25 Skills catalog, archive, local trial, recovery and plugin checks passed"
 
 # BUILD-12: Clean build capability
 # This test verifies build can work from clean state

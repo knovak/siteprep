@@ -131,7 +131,9 @@ conventions they follow.
 - [`tag-newsletter-stories`](.claude/skills/tag-newsletter-stories/SKILL.md) — Add theme tags, event clusters, and cluster paraphrases to a Newsletter Story Harvester JSON store.
 - [`update-deck-events`](.claude/skills/update-deck-events/SKILL.md) — Refresh the Events topic of every current or future deck page that has a date range, by searching for festivals, fairs, religious celebrations, concerts, and theater happening in that place during that window and reconciling them against the events already on the page and on its reject page.
 - [`update-festival-calendar`](.claude/skills/update-festival-calendar/SKILL.md) — Refresh the Festival Calendar Option deck with worldwide arts festivals for the current month and the next 12 months.
+- [`weeks-planner`](.claude/skills/weeks-planner/SKILL.md) — Produce a traditional 7-days-wide calendar where each event is a horizontal colored bar across the days it spans, its description inside the bar.
 - [`write-brief`](.claude/skills/write-brief/SKILL.md) — Write or refresh an initiative's brief - the short "where this stands" summary shown at the top of its overview page, covering what is done, what others owe, what work remains, and what is deferred.
+- [`years-planner`](.claude/skills/years-planner/SKILL.md) — Produce a vertical week-by-week planner spanning up to one year — the "years-planner" (sibling of `weeks-planner`).
 
 <!-- END GENERATED SKILLS INDEX -->
 

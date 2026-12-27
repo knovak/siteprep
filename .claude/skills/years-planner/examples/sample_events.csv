@@ -1,0 +1,19 @@
+# Made-up events with seasonal bars.
+# Rows typed high or low that share a description are one bar in the left margin.
+#   low  = the bar's full reach      high = the core of the season inside it
+# Where high and low overlap, high wins.
+Ski season,2027-01-04,2027-04-04,low
+Ski season,2027-01-25,2027-03-07,high
+Whale season,2027-05-15,2027-10-10,low
+Whale season,2027-06-20,2027-08-22,high
+# Ordinary events
+Cabin week,2027-02-08,2027-02-14,firm
+Trade fair,2027-03-15,2027-03-19,soft
+Porto trip,2027-04-10,2027-04-17,firm
+Garden show,2027-05-01,2027-05-23,others
+Family reunion,2027-07-02,2027-07-05,firm
+Bike race,2027-07-04,2027-07-04,soft
+Language course,2027-09-06,2027-10-01,others
+Oslo?,2027-09-18,2027-09-25,soft
+Board meeting,2027-11-04,firm
+Holiday break,2027-12-22,2027-12-31,soft

@@ -428,3 +428,70 @@ deployed worker. NOAA's direct annual browser request also passed. Full hosted
 acceptance remains open because CHS responses omit the required CORS header;
 the combined direct-provider catalogue load also causes NOAA searches to fall
 back to FES when CHS fails.
+
+## 11. iPhone and iPad widget (2026-12-26)
+
+The user made a Home Screen widget with the Claude app, **Tide Here Arrow**, and
+asked for this repository to distribute and document it. It is published at
+`demos/Tide here/widget/` with an install page.
+
+### 11.1 Alternatives considered: distribution
+
+| Route | Result |
+|---|---|
+| Share the widget's Claude link | Not possible. Anthropic's [widget guide](https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios) says a widget's link opens only for its owner, and that another person can ask Claude for their own. |
+| Publish only the prompt | Each reader would get a different widget. The coast rules and the arrow would be written again each time, without the checks below. |
+| **Publish the source and a prompt that asks for it unchanged** | **Chosen.** Each reader owns their copy, and every copy starts from the same checked code. |
+| Write a native iOS app | Would need an App Store account and review, and a second program to maintain. |
+
+### 11.2 How it chooses a coast
+
+The widget applies the Site's rules by itself, because it cannot run the Site's
+page:
+
+1. The nearest official station, when it is within 25 km and clearly the closest
+   (no more than 0.6 times the distance of the second).
+2. Otherwise the FES2022 model point that `POST /resolve` returns, which is within
+   40 km.
+3. Otherwise the nearest official station within 150 km.
+
+NOAA and CHS are read directly. The Bureau's ports, the model and their yearly
+scales come from the production Site. NOAA and CHS yearly scales are worked out on
+the device. When an official table has no tides for the coming days, the widget
+uses the model. A change to these rules on the Site does not reach the widget.
+
+### 11.3 Differences from the page
+
+- There is no list of alternative coasts. A person can type another place under
+  **Location** in Edit Widget.
+- Only the large sizes name the station, or say "Modeled tides" for the FES2022
+  model. No size shows the provider or the datum.
+- iOS decides when the widget loads. It asks once an hour, and between loads it
+  redraws from the tides that it already has.
+
+### 11.4 The published copy differs from the user's own widget
+
+About 3,700 of the 22,700 characters of the original `widget.js` (spaces not
+counted) were helper code from Claude's widget-builder skill: date arithmetic,
+the moon formula and layout shortcuts. The skill's licence does not allow
+redistribution, so these were written again for the repository. `prompt` in
+`widget.json` was also reworded, because it mentioned an attached picture that
+readers do not have.
+
+The moon percentage changed as a result. It is now within 0.3 percentage points
+of the library that the Site uses, where the original was up to 2 points away.
+Nothing else that the widget draws changed.
+
+### 11.5 Checks on 2026-12-26
+
+- **Live sources:** `load()` ran against the live services for Seattle and
+  Honolulu (NOAA), Halifax (CHS), Brisbane (Bureau), San Francisco, Galway and
+  Oslo (FES2022), Denver (no coast) and the typed place Half Moon Bay. Each gave
+  the expected source and units.
+- **Same output as the original:** 4,500 renders over ten places, five sizes, two
+  time formats and five days matched, apart from the moon percentage. Local
+  midnight matched on 9,000 dates in 12 time zones, including clock changes.
+- **Claude's widget checker** passed the published files as a new widget, and its
+  publishing step accepted them.
+- **Not tested:** installing from the published files on an iPhone or iPad, and
+  from a second person's Claude account.

@@ -1,0 +1,11 @@
+{
+  "name": "calendar-makers",
+  "version": "0.1.0",
+  "description": "Turn a list of events into a printable planner. weeks-planner draws a seven-day calendar with a bar for each event. years-planner draws one row per week for up to a year. Supply events in the conversation, in a file or from a sheet, and choose where the planner is saved.",
+  "author": { "name": "Ken Novak" },
+  "license": "MIT",
+  "skills": {
+    "weeks-planner": "0.4.0",
+    "years-planner": "0.6.0"
+  }
+}
