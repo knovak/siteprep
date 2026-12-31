@@ -34,7 +34,7 @@
     "country": "Egypt",
     "lat": 29.203171,
     "lng": 25.519545,
-    "description": "Oasis orientation only; final META hotel and eclipse site are unpublished"
+    "description": "Oasis orientation only; META / Astro Trails hotel and exact eclipse sites are unpublished"
   },
   {
     "name": "Cádiz viewing region",
@@ -434,7 +434,98 @@
     "lat": 30.917,
     "lng": -6.917,
     "description": "Karam stay city; Palace/Resort identity to confirm, not the eclipse site"
-  }
+  },
+{
+    "name": "Gammarth / قمرت",
+    "country": "Tunisia",
+    "lat": 36.90972,
+    "lng": 10.28667,
+    "description": "Tunisia TWO base region; hotel unpublished, outside totality"
+},
+{
+    "name": "Carthage / قرطاج",
+    "country": "Tunisia",
+    "lat": 36.8528,
+    "lng": 10.3233,
+    "description": "Tunisia TWO excursion region; not the eclipse site"
+},
+{
+    "name": "Sidi Bou Said / سيدي بوسعيد",
+    "country": "Tunisia",
+    "lat": 36.87167,
+    "lng": 10.34722,
+    "description": "Tunisia TWO excursion village; not the eclipse site"
+},
+{
+    "name": "Kairouan / القيروان",
+    "country": "Tunisia",
+    "lat": 35.67722,
+    "lng": 10.10083,
+    "description": "Tunisia TWO itinerary city, not an assigned hotel"
+},
+{
+    "name": "Sfax / صفاقس",
+    "country": "Tunisia",
+    "lat": 34.74,
+    "lng": 10.76,
+    "description": "Tunisia TWO overnight region; eclipse excursion is to Chaffar"
+},
+{
+    "name": "Chaffar / Astro Trails olive grove / الشفار",
+    "country": "Tunisia",
+    "lat": 34.542428,
+    "lng": 10.562356,
+    "description": "Operator-published private viewing coordinates; group access only, not public admission"
+},
+{
+    "name": "El Djem / الجم",
+    "country": "Tunisia",
+    "lat": 35.29667,
+    "lng": 10.71278,
+    "description": "Tunisia TWO itinerary town; not its eclipse site"
+},
+{
+    "name": "Monastir / المنستير",
+    "country": "Tunisia",
+    "lat": 35.76944,
+    "lng": 10.81944,
+    "description": "Tunisia TWO overnight region; hotel unpublished"
+},
+{
+    "name": "Hammamet / الحمامات",
+    "country": "Tunisia",
+    "lat": 36.4,
+    "lng": 10.617,
+    "description": "Tunisia TWO itinerary town orientation; not an eclipse site"
+},
+{
+    "name": "Rabat / الرباط",
+    "country": "Morocco",
+    "lat": 34.02111,
+    "lng": -6.84139,
+    "description": "Ediacara route city; hotel unpublished, not its eclipse site"
+},
+{
+    "name": "Asilah / أصيلة",
+    "country": "Morocco",
+    "lat": 35.467,
+    "lng": -6.033,
+    "description": "Ediacara route city; not a promised observing site"
+},
+{
+    "name": "Tetouan / تطوان",
+    "country": "Morocco",
+    "lat": 35.567,
+    "lng": -5.367,
+    "description": "Ediacara excursion city; eclipse is planned near Tangier"
+},
+{
+    "name": "El Alamein / العلمين",
+    "country": "Egypt",
+    "lat": 30.833,
+    "lng": 28.95,
+    "description": "Astro Trails Siwa TWO route stop; not the eclipse site"
+}
 ];
   const colors = { Spain:'#db7c19', Morocco:'#b63f66', Algeria:'#168268', Tunisia:'#774fc4', Egypt:'#2467bc', Transit:'#607080' };
   const selected = document.querySelector('meta[name="eclipse-map-scope"]')?.content === 'countries'
