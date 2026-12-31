@@ -166,3 +166,24 @@ Both displays now have 60 markers; the five `countryMarker` entries are unchange
 Research notes retain coordinate sources and the unresolved programme/local
 totality-duration conflict. Source paragraphs still supply the table, sorts and
 filters; no separate inventory dataset or booking behavior was added.
+
+
+## 31 December 2026 inventory refresh
+
+The comparison has 40 offers: Tunisia TWO {516} restored under the recorded
+research policy, plus Ediacara Morocco {702} and distinct Astro Trails Siwa TWO
+{434}. Holding has 279 records. Villa Kamose {973} now lists only one suite,
+so it moves into the existing cannot-fit room filter; Al Wadi {240} is the sole
+operator-reported room-fit record. The focused browser fixture is updated for
+that inventory fact. Its request-only price stays nonnumeric in the current
+price field so the existing unknown-price handling applies. Prior fares and
+availability remain in dated details.
+
+`package-map.js` adds thirteen sourced locations for the new Tunisia, Morocco
+and Siwa routes. Both main map displays now have 73 points; the same five
+country overview markers remain. Chaffar uses operator-published private-site
+coordinates, with restricted access stated; other additions are town/region
+orientation points. Research notes list coordinate sources and evidence gaps.
+No table logic, filters or booking behavior changed. The current source
+paragraphs still supply each table cell. Availability and review dates remain
+independent.

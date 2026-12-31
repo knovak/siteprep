@@ -1,13 +1,12 @@
 # Eclipse 2027 package research and upkeep
 
-Availability review: 24 December 2026 (America/Denver). All 38 prior included
-offers were revisited; two explicit closures moved to holding and one released
-departure returned, leaving 37 offers. Six Minutes {938} remains unconfirmed
-because its product is missing and a materially different tour shares its
-availability ID. Every description and generated table row separates general
-stock from four adults in two private rooms/cabins. Previous quotes and review
-assessments retain their own dates. Five new leads remain in holding pending
-evidence. No provider was contacted or booking/payment submitted.
+Availability review: 31 December 2026 (America/Los_Angeles). All 37 prior
+included offers were revisited; Tunisia TWO was restored and two newly found
+departures added, leaving 40 offers. General stock and four adults in two
+private rooms/cabins remain separate in descriptions and the generated table.
+Villa Kamose now has one suite and cannot fit four. Previous quotes and review
+assessments keep their own dates. Three new leads remain in holding. No provider
+was contacted or booking/payment submitted.
 
 The deck compares packages that include viewing the 2 August 2027 total solar
 eclipse. The five topics are classified by the eclipse viewing country/region,
@@ -51,6 +50,105 @@ Every main-page description has `.package-availability` and
 The first records general stock; the second records the strongest evidence for
 the requested party. Unknown room stock is not sold out. See
 `../../ECLIPSE_PACKAGES_TECHDOC.md` for the extraction and validation contract.
+
+## 31 December 2026 refresh
+
+Research checked 31 December 2026 (America/Los_Angeles). Verified [PR #833](https://github.com/knovak/siteprep/pull/833) merged on 24 December, fetched main `0206c8b2f`, and used an isolated checkout to preserve unrelated local changes. No provider contact, traveler details, terms acceptance, booking confirmation, deliberate hold or payment was submitted.
+
+All **37 previous included offers** were revisited. **40 offers** now appear: Spain 6, Morocco 4, Algeria 2, Tunisia 2, Egypt 26. Restored **Tunisia TWO {516}** from research holding after explicit limited-stock evidence; added distinct **Ediacara Morocco {702}** and **Astro Trails Siwa TWO {434}**. Retained offers keep their IDs and relative order. Current descriptions remain the single source for both availability columns in the table. Previous current paragraphs and changed fares are archived in dated details; earlier review assessments retain their dates.
+
+### Changes that affect the two-couple brief
+
+- **Villa Kamose {973}:** [InLuxor](https://inluxor.com/eclipse) now has one suite, with price by request. It cannot provide two suites for four. The former US$10,000 per suite / US$20,000 pair is historical. Separate Nile Citadel lead {237} stays in holding pending a full quote and property verification.
+- **Spice {691}:** the [revised checkout](https://www.spice-escapes.co.uk/checkout/chasing-the-eclipse) accepts four adults, two twin rooms and own flights, total **£11,596**, deposit **£3,600**, balance **£7,996 on 1 May 2027**. The room card says it will ask to room the travelers together; a priced selection remains subject to final private-room allocation. No personal details or Continue submission. Cleared room selections. [Option table](https://www.spice-escapes.co.uk/holidays/chasing-the-eclipse/) remains four own-flight, nine twin-share, two double-room traveler places, six singles; pools overlap. Programme now specifies rooftop viewing in Vejer; exact rooftop unpublished.
+- **Virgin {815}:** the [exact two-sailor flow](https://www.virginvoyages.com/book/voyage-planner/pre-checkout?currencyCode=USD&fromDate=2027-07-28&packageCode=11NBSE&priceType=perCabin&sailors=2&selectedPackages=11NBSE&toDate=2027-08-08&voyageId=RS27072811NBSE) exposes selectable Central Sea Terrace **US$11,208 for two** and Cheeky Corner / Pretty Big Terrace **US$22,660 for two**, taxes/fees included. Seriously Suite is unavailable; its US$19,250 quote remains dated 24 December. Two Central cabins **US$22,416** is arithmetic only. No simultaneous pair. Gratuities remain US$20 pp/night prepaid or US$22 onboard, adjustable onboard. Stopped before assigning a cabin.
+- **Dabuka Red Sea / Dendera / Abydos {789}:** [dated calculator](https://eclipse-2027.com/booking/egypt-2027-total-solar-eclipse-the-red-sea?availability=15&type=trip&date=2027-07-28) now prices four adults **€12,360** at **€3,090 pp**, versus €14,260 / €3,565 previously. Nine traveler places; no rooms. The 12% promotional display must not be applied again to this already displayed total.
+- **Zero {323}** still three places; **Dragoman {462}** still one on the exact 26 July–15 August selection. Both cannot take four. **Al Wadi {240}** still lists four rooms, including two Double packages totaling €13,800, operator-reported fit subject to simultaneous allocation and beds. It is now the only included operator-reported room-fit record.
+- **Mara Hathor {284}:** the [exact programme](https://marahouseluxor.com/dahabiya-eclipse-2027/) states 27 July–8 August. Removed the stale party-paragraph claim that no end date is published; the metadata already had the correct dates. Junior Suites remain sold, no two-cabin stock. The index still lists four programmes open. Conditional discount is unchanged.
+
+### New and restored departures
+
+**[Tunisia TWO {516}](https://www.astro-trails.com/tunisia-2-eclipse):** exact programme and [status index](https://www.astro-trails.com/solar-eclipse-2027-itineraries) now explicitly advertise limited availability. Thu 29 July–Fri 6 August, nine days/eight nights; £2,350 / US$2,795 pp twin/double. Four base fares £9,400 / US$11,180, arithmetic only. The public provisional form asks for rooms and guests but does not expose dated room inventory. This is separate from original Tunisia ONE, still sold out. Hotel names remain unpublished; airport transfers and other extras are unquoted. Original holding body is retained with the restored item.
+
+**[Siwa TWO {434}](https://www.astro-trails.com/2027-siwa-oasis-eclipse-two-itinerary):** distinct Fri 30 July–Sat 7 August, nine days/eight nights; £3,395 / US$4,045 pp sharing, four £13,580 / US$16,180 arithmetic only. Current product and index say limited availability. This is not a release of Siwa ONE in grouped {706}. Cairo–El Alamein–Siwa–Alexandria–Cairo, with unnamed hotels and Cairo airport transfers. No two-room allocation. Day 7 heading says Alexandria while the body says Cairo; written route needed. [Siwa city prediction](https://www.timeanddate.com/eclipse/in/egypt/siwa-oasis?iso=20270802) is about 5m31s versus operator about 5m33s; final site still unpublished.
+
+For both Astro Trails variants, [FAQ payment stages](https://www.astro-trails.com/egypt-tunisia-morocco-faqs-aug-2027) include 30% installments due August 2025 and 2026, before these November-2026 costings. Do not assume what is due now. Obtain a revised invoice schedule; final balance is shown as 31 March 2027 and limited-space deposits may be due in three working days. [Terms](https://www.astro-trails.com/terms-conditions) add 3% for non-UK cards and generally do not recover supplier deposits on customer cancellation. Applicable amounts need a written quote.
+
+**New Astro Trails review check, 31 December:** [Tripadvisor](https://www.tripadvisor.co.uk/Attraction_Review-g312843-d21251455-Reviews-Astro_Trails-San_Martin_de_los_Andes_Province_of_Neuquen_Patagonia.html), 2.9/5 from 11 reviews. The location label is Argentina, but the matching reviews include 2026 Spain trips. Hotels, communication and viewing attract praise; a 28 November account reports deficiencies in eclipse-day facilities and group handling. The [2024 Mexico passenger report](https://www.reddit.com/r/solareclipse/comments/1c2l8pe/astro_trails_mexico_april_2024_eclipse_review/) concerns another ground team. No dependable Tunisia/Siwa property match is possible until hotels are named. Old Red Sea review evidence was not re-dated.
+
+**[Ediacara Morocco {702}](https://ediacara-expeditions.net/trip/total-solar-eclipse-2027-casablanca-rabat-tangier/):** Fri 30 July–Wed 4 August, six days/five nights, €1,890 pp sharing, 17 advertised places. Selected the exact date and entered four travelers on the double/twin basis; no combined quote or two-room allocation before Book. Four €7,560 arithmetic only. Cleared departure selection without Book/hold. [Terms](https://ediacara-expeditions.net/terms-and-conditions/) offer 30% deposit/balance on arrival, cancellation deposit / 50% / 75% / 100% at 60+ / 59–30 / 29–15 / 14-or-fewer days. Glance panel says two days/~181 km while main route says six/~570 km; confirm in writing. Named hotels and exact Tangier viewing site are absent. Focused exact-operator review search found no dependable independent sample; the operator's empty trip-review panel does not establish performance. Hotel classification is not a guest review.
+
+### Repeated public calculations and unchanged findings
+
+The following were repeated without names, agreements or payment. META selections are two packages/cabins with two adults in each; final hotel/train/guesthouse rooming and beds remain unconfirmed. Insight prices only one cabin at a time; its multiple-cabin route is an enquiry. Optional conference/participation quantities stayed zero; prior fee/date conflicts remain.
+
+| ID | 31 December public selection | Remaining limitation |
+| --- | --- | --- |
+| {716} | Four travelers €6,760; six advertised places | Two rooms, beds, hotel identity, guiding language and viewing-site/duration conflicts |
+| {270} | Two Land Packages, four guests US$9,476; initial card US$2,928 | Hotel assignments and private rooms unconfirmed |
+| {214} | Two Nile Deck cabins, four guests US$27,960; initial card US$8,640 | Guesthouse and train rooming unconfirmed |
+| {555} | Two double packages, four guests US$13,960; initial card US$4,314 | Hotel and train allocation unconfirmed |
+| {403} | Four Classic Double Middle Deck travelers US$47,996; deposit US$9,600 | Final private rooms/cabins and beds unconfirmed |
+| {972} | Two guests, E ocean view, US$12,008 | Second simultaneous cabin and required extras unconfirmed |
+| {891} | Two guests, Standard Cabin, US$9,200 | Second simultaneous cabin and programme-price discrepancy |
+| {880} | Two guests, Classic Cabin, US$8,850 | Second simultaneous cabin; fee/end-date conflicts |
+
+Adonis still shows four Classic Middle Deck places, 1 March US$19,200 and 1 June US$19,196 following the deposit. Cleared quantity to zero. META remains 30/30/40 with non-refundable payments and 3% card fees. No later booking/confirmation step was submitted. All research calculator tabs were closed.
+
+**Balmoral {559}:** G £2,699 and E £2,949 pp / last few cabins unchanged. Saved E route now reaches correct dated guest-selection page instead of Session Expired, but did not advance to a new cabin quote; a callback overlay was dismissed without details. Four E fares £11,796 arithmetic. **Valentin {519}:** exact programme still offers four categories at £4,499 / £5,499 / £5,899 / £5,999; no room counts. Its 86-of-549 rooms described as booked for the group is not remaining stock. **Royal {234}:** rendered CMS still 20/20 and shared mountain gîtes, unsuitable for two private rooms throughout. **Joe {592}:** five places, €2,290 pp; dated Morocco card exists alongside misleading old Spain navigation links, so use the exact Morocco card. **Tangier {488}:** Available index and US$4,440 base fare. **RJ Oran {750}:** Available, 16, US$2,490; all two-room allocations remain unconfirmed. **SOAR {271}:** Available Now refers to the first-five-cabin fare tier, not five remaining cabins. **Temple World {722}:** Good twin/double stock at £6,195 pp, very limited singles, old payment-date error unresolved. These review assessments were not refreshed.
+
+### Dabuka catalogue and four-adult checks
+
+Expanded all **21/21** catalogue cards. Repeated thirteen current four-adult calculators. Each displayed traveler quantity, not two-room inventory. Catalogue/calculator dates still render one day earlier than product/ISO dates. Countdown wording asks to complete booking to secure a spot; no Confirm Booking action, details or payment was submitted. Aqua Magic's exact product links to the tested availability ID 25.
+
+| ID | Current traveler places | Four-adult total repeated 31 December |
+| --- | --- | --- |
+| {683} | 15 | €6,280 |
+| {546} | 14 | €8,240 |
+| {798} | 18 | €13,400 |
+| {974} | 14 | €11,580 |
+| {161} | 7, down from 8 | €17,880 |
+| {920} | 8 | €15,024; complete whole-charter cost unresolved |
+| {789} | 9 | €12,360, reduced |
+| {708} | 8 | €10,440 |
+| {369} | 7 | €9,380 |
+| {575} | 4 | €19,160 |
+| {413} | 10 | €19,620 |
+| {778} | 8 | €17,700 |
+| {127} | 9 | €18,440 |
+| {938} | Original not reconfirmed | €13,720 remains 17 December evidence |
+
+Original **Six Minutes {938}** is still absent from the current catalogue; the current Chrome page explicitly returns 404, while web extraction returns an older three-week cache. **Straight Totality {125}** remains a different six-day candidate sharing availability ID 21, twelve places / €2,105. Do not substitute it or count the allocation twice. The product retains a 2026 final-day typo and terms with 50% deposit, balance **2 January 2027**, **96% cancellation from 1 January 2027**. This policy is product-specific. Held Desert in Style {922} still 24 places; prior Dakhla/Assiut viewing-transfer conflict unresolved.
+
+### Discovery and research holding
+
+Searched across Spain, Morocco, Algeria, Tunisia and Egypt for specialist/local tours, hotel stays, cruises, retreat and observation-only leads. Useful queries: `2027 eclipse Spain tour spaces available`, `2027 eclipse Morocco places available`, `2027 eclipse Algeria Tunisia limited availability`, `2027 solar eclipse Egypt new tour packages available rooms`, exact Ediacara operator reviews, and Nile Citadel property identity/reviews. Search directories remain discovery evidence; exact provider pages supplied inclusion evidence. This is not an exhaustive new audit of every directory row or every old holding.
+
+Three new held records: **Nile Citadel {237}**, **HOWUK Tetouan retreat {275}**, **Teide Stars Cádiz day event {582}**. Their current primary pages and precise next checks are in their records. New Ediacara and Siwa TWO qualified for the main comparison; Tunisia TWO was restored with its permanent ID. [Elzaghandi {654}](https://solareclipse.tours/) now publishes three available packages at substantially higher prices than the old directory. Kept its grouped ID; camp coordinates, private room/tent arrangements, named hotel, full terms and separate review matches still need verification.
+
+**Twenty prior holding records revisited, including the restored {516}:** {388}, {291}, {775}, {376}, {936}, {922}, {125}, {534}, {848}, {779}, {120}, {875}, {301}, {475}, {603}, {918}, {422}, {654}, {706}, {516}. Explicit closed Dabuka offers stay closed; TravelQuest still says all 2027 departures full/waitlist. Encounters Tunisia Deluxe B {120} now explicitly sold out, superseding its old retrieval-only gap. Original Astro Trails offers remain closed, separate from the new TWO variants. Other holdings retain their own dates. Final holding count **279** = 277 − one restoration + three new records. **257 old held bodies remain unchanged**.
+
+### Map provenance and next checks
+
+Added thirteen points to the existing sixty, **73 on each main map**, with five country markers unchanged. Town coordinates are orientation only; no hotel identity or precise observing allocation is implied. Chaffar uses the operator's public private-site coordinates, 34°32′32.74″N, 10°33′44.48″E, rounded to **34.542428, 10.562356**; access is restricted to its group. The existing Siwa point now covers both operators. Holding stays map-free.
+
+| New point | Latitude, longitude | Source |
+| --- | --- | --- |
+| Gammarth | 36.90972, 10.28667 | [Wikipedia coordinate](https://en.wikipedia.org/wiki/Gammarth) |
+| Carthage | 36.8528, 10.3233 | [Wikipedia coordinate](https://en.wikipedia.org/wiki/Carthage) |
+| Sidi Bou Said | 36.87167, 10.34722 | [Wikipedia coordinate](https://en.wikipedia.org/wiki/Sidi_Bou_Said) |
+| Kairouan | 35.67722, 10.10083 | [Wikipedia coordinate](https://en.wikipedia.org/wiki/Kairouan) |
+| Sfax | 34.74000, 10.76000 | [Wikipedia coordinate](https://en.wikipedia.org/wiki/Sfax) |
+| Chaffar private olive grove | 34.542428, 10.562356 | [Astro Trails published position](https://www.astro-trails.com/eclipse-2027-observation-sites) |
+| El Djem | 35.29667, 10.71278 | [Wikipedia coordinate](https://en.wikipedia.org/wiki/El_Djem) |
+| Monastir | 35.76944, 10.81944 | [Wikipedia coordinate](https://en.wikipedia.org/wiki/Monastir,_Tunisia) |
+| Hammamet town | 36.400, 10.617 | [Wikipedia headline coordinate](https://en.wikipedia.org/wiki/Hammamet,_Tunisia); infobox has a different town-region point |
+| Rabat | 34.02111, −6.84139 | [Wikipedia coordinate](https://en.wikipedia.org/wiki/Rabat) |
+| Asilah | 35.467, −6.033 | [Wikipedia coordinate](https://en.wikipedia.org/wiki/Asilah) |
+| Tetouan | 35.567, −5.367 | [Wikipedia coordinate](https://en.wikipedia.org/wiki/T%C3%A9touan) |
+| El Alamein | 30.833, 28.950 | [Wikipedia coordinate](https://en.wikipedia.org/wiki/El_Alamein) |
+
+Next checks: a current two-room quotation and hotel identities for both Astro Trails TWO variants; corrected payment stages and Siwa Day 7; Ediacara's final rooms/hotels and duration typo; released Villa Kamose suite or priced Nile Citadel pair; simultaneous Virgin/Insight cabins; META final rooming; original Six Minutes identity; Dabuka written dates and imminent January terms. No operator communication or reservation was made.
 
 ## 24 December 2026 refresh
 

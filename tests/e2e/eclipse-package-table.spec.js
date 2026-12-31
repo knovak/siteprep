@@ -139,7 +139,7 @@ test('checkbox filters combine countries and USD bands while preserving sorting'
   await page.locator('[data-filter="party"]').click();
   await box('Operator-reported fit (not held)').check();
   expect(await matches.evaluateAll((elements) => elements.map((row) => row.dataset.packageId).sort()))
-    .toEqual(['package-240', 'package-973']);
+    .toEqual(['package-240']);
   await box('Operator-reported fit (not held)').uncheck();
   await expect(matches).toHaveCount(total);
   await expect(clear).toBeDisabled();
