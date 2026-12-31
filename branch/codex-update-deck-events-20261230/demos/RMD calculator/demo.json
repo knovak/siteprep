@@ -1,0 +1,9 @@
+{
+  "title": "RMD calculator",
+  "description": "Project retirement account balances and required minimum distributions (RMDs). The Extended version adds spending, taxes and Roth conversions. Instructions for both versions.",
+  "root": "index.html",
+  "links": [
+    { "label": "Extended version", "href": "extended.html" },
+    { "label": "Instructions", "href": "instructions.html" }
+  ]
+}
