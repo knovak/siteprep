@@ -101,6 +101,7 @@ test('checkbox filters combine countries and USD bands while preserving sorting'
   await price.click();
   await expect(page.getByRole('group', { name: 'Price', exact: true }).locator('label')).toHaveText([
     'Under US$5,000', 'US$5,000–US$10,000', 'Over US$10,000',
+    'Unknown / no comparable fare',
   ]);
   await box('US$5,000–US$10,000').check();
   // Both €4,799 and £4,499 cross US$5,000 after conversion.
@@ -141,6 +142,14 @@ test('checkbox filters combine countries and USD bands while preserving sorting'
   expect(await matches.evaluateAll((elements) => elements.map((row) => row.dataset.packageId).sort()))
     .toEqual(['package-240']);
   await box('Operator-reported fit (not held)').uncheck();
+  await expect(matches).toHaveCount(total);
+  await expect(clear).toBeDisabled();
+
+  await price.click();
+  await box('Unknown / no comparable fare').check();
+  expect(await matches.evaluateAll((elements) => elements.map((row) => row.dataset.packageId)))
+    .toEqual(['package-973']);
+  await clear.click();
   await expect(matches).toHaveCount(total);
   await expect(clear).toBeDisabled();
 });

@@ -179,6 +179,10 @@ that inventory fact. Its request-only price stays nonnumeric in the current
 price field so the existing unknown-price handling applies. Prior fares and
 availability remain in dated details.
 
+The price-filter browser fixture includes the resulting `Unknown / no comparable
+fare` choice and verifies that it selects Villa Kamose alone. It clears that
+choice and checks that all rows return; the published filter behavior is unchanged.
+
 `package-map.js` adds thirteen sourced locations for the new Tunisia, Morocco
 and Siwa routes. Both main map displays now have 73 points; the same five
 country overview markers remain. Chaffar uses operator-published private-site
