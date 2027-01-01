@@ -30,6 +30,34 @@
       th, td { padding: .55rem .4rem; }
       tbody th { width: 30%; }
     }
+    .transit-panel { border: 1px solid #cad5e5; border-radius: 12px; background: #f7f9fc; overflow: hidden; }
+    .transit-views, #bus-lines { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .65rem; font-size: .9rem; }
+    .transit-views :is(button, select) { font: inherit; font-weight: 600; color: var(--primary); border: 1px solid #b7c7dc; border-radius: 7px; padding: .45rem .65rem; background: white; cursor: pointer; }
+    .transit-views select { margin-left: auto; max-width: 100%; min-width: 0; }
+    .transit-views button:is(:hover, :focus-visible) { background: #e0e7ff; }
+    #festival-map { margin: 0; height: clamp(440px, 62vh, 580px); border-radius: 0; }
+    #festival-map .leaflet-tile-pane { filter: saturate(.45); }
+    #festival-map .leaflet-popup-content { max-width: calc(100vw - 164px); overflow-wrap: anywhere; }
+    #bus-lines[hidden] { display: none; }
+    #festival-map .venue-dot { border: 2px solid white; background: #142641; border-radius: 50%; box-shadow: 0 0 0 1px #142641; }
+    #festival-map .stop-dot { background: #006d77; box-shadow: 0 0 0 1px #006d77; }
+    #festival-map .venue-name { border: 0; border-radius: 4px; padding: 2px 5px; color: #142641; font: 600 12px/1.35 system-ui, sans-serif; }
+    #bus-lines { column-gap: 1rem; row-gap: .2rem; background: white; }
+    #bus-lines label { display: inline-flex; align-items: center; gap: .3rem; cursor: pointer; min-height: 36px; font-weight: 600; }
+    #bus-lines input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--line); }
+    #bus-lines span { width: 1.5rem; border-top: 4px solid var(--line); }
+    #bus-lines input[value="CHAT"] + span { border-top-style: dashed; }
+    #bus-lines input[value="Walk"] + span { border-top-style: dotted; }
+    #bus-lines input:not(:checked) + span { opacity: .25; }
+    .card-content .route-note { font-size: .88rem; line-height: 1.5; color: #455468; margin: .7rem 0 1rem; }
+    @media (max-width: 640px) {
+      .transit-views { display: grid; grid-template-columns: 1fr 1fr; }
+      .transit-views select { grid-column: 1 / -1; width: 100%; }
+      #bus-lines { font-size: .8rem; column-gap: .8rem; }
+      #bus-lines span { width: 1rem; }
+      .bus-routes thead th:first-child { width: 23%; }
+      .bus-routes { font-size: .9rem; }
+    }
   </style>
 </head>
 <body>
@@ -50,6 +78,9 @@
         <li><strong>Tipping</strong> is customary but voluntary. At sit-down restaurants, leave <a href="https://emilypost.com/advice/general-tipping-guide">15–20% before tax</a> unless gratuity is included. Some restaurants charge an <a href="https://www.besocialcolorado.com/bouldersocial/">operations fee</a> separately from the tip. Taxi drivers usually get 15–20% and hotel housekeepers $2–5 a day.</li>
       </ul>
 
+      <div class="highlight"><strong>Accomodation:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=589+Laramie+Blvd+Boulder+CO+80304-4749+USA">589 Laramie Blvd, 80304-4749 Boulder, Colorado, United States</a><br>
+        Walk 10–15 minutes to the <a href="#festival-buses">southbound SKIP</a> for downtown and CU. <a href="#bus-map">Bus and venue map</a></div>
+
       <h2>Walking times and venue addresses</h2>
       <p>From Boulder Theater, allow <strong>22 minutes on foot to Macky Auditorium, 24 minutes to Dairy Arts Center, or 45 minutes to Chautauqua Auditorium</strong>. Add time for snow, road crossings, and the admission line. <a href="https://sundancevisitorguide.com/sundance-film-festival/2027-guide/venues/?utm_source=chatgpt.com">Walking estimates</a> · <a href="https://www.rtd-denver.com/sundance">RTD service and route maps</a>.</p>
       <p>Use these street addresses for directions. Each festival ticket gives the venue and showtime.</p>
@@ -59,23 +90,67 @@
         <li><strong>Chautauqua.</strong> Chautauqua Auditorium is on the historic grounds at <a href="https://www.google.com/maps/search/?api=1&amp;query=Chautauqua%20Auditorium%2C%20900%20Baseline%20Rd%2C%20Boulder%2C%20CO">900 Baseline Rd</a>.</li>
       </ul>
 
-      <h2>North Boulder to the festival by bus</h2>
-      <div class="highlight"><strong>Take SKIP south on Broadway.</strong> From <a href="https://bouldercolorado.gov/locations/dakota-ridge-park">Dakota Ridge Park</a> at <a href="https://www.google.com/maps/search/?api=1&amp;query=Dakota+Ridge+Park+501+Dakota+Blvd+Boulder+CO">501 Dakota Blvd</a>, walk southeast to <strong>Front Range Ave &amp; Broadway</strong>. Allow about 15 minutes on foot, then about 15 minutes on the bus to downtown, plus the wait. <a href="https://www.google.com/maps/dir/?api=1&amp;origin=501+Dakota+Blvd+Boulder+CO&amp;destination=40.06284%2C-105.282297&amp;travelmode=walking">Walking directions</a> · <a href="https://app.rtd-denver.com/nextride/stop/24253">Live departures at stop 24253</a> · <a href="https://app.rtd-denver.com/route/SKIP/schedule?direction=Southbound">SKIP timetable</a>.</div>
-      <table class="bus-routes" aria-label="Festival venues by bus from Dakota Ridge Park">
-        <thead><tr><th scope="col">Destination</th><th scope="col">From the southbound SKIP</th></tr></thead>
+      <h2 id="festival-buses">North Boulder to the festival by bus</h2>
+      <p><strong>SKIP is the only one of the four routes near 589 Laramie Blvd.</strong> Walk east on Laramie, then south on Broadway to <a href="https://www.google.com/maps/dir/?api=1&amp;origin=589+Laramie+Blvd+Boulder+CO&amp;destination=40.06284%2C-105.282297&amp;travelmode=walking">Front Range Ave &amp; Broadway</a>. Allow 10–15 minutes for the 0.48-mile walk (770 m). Board the southbound SKIP at <a href="https://app.rtd-denver.com/nextride/stop/24253">stop 24253</a>. The scheduled ride to Broadway &amp; Spruce takes 8–12 minutes. Add time for the wait.</p>
+      <div class="highlight"><strong>Last SKIP home from <a href="https://app.rtd-denver.com/nextride/stop/12591">Broadway &amp; Spruce, stop 12591</a></strong><br>
+        The last bus leaves at <strong>1:18 a.m.</strong> after a weekday show, <strong>1:25 a.m.</strong> after a Saturday show and <strong>12:54 a.m.</strong> after a Sunday show. On Saturday night there’s a 45-minute gap between the 12:10 and 12:55 a.m. buses. Look for <strong>Front Range/Broadway</strong> and get off at the last stop, <a href="https://app.rtd-denver.com/nextride/stop/33233">33233</a>. Check live departures before the film. The last bus home leaves well before 2 a.m.</div>
+
+      <p><strong>For Cinema Interruptus at 10 a.m.</strong> Take the 8:56 a.m. SKIP on Sat Jan 30 and the 8:55 a.m. SKIP on Sun Jan 31. Both are scheduled to reach Broadway &amp; University by 9:10 a.m., leaving time to walk to Old Main and line up.</p>
+
+      <h3 id="bus-map">Free buses and festival venues</h3>
+      <p>Ride <a href="https://www.rtd-denver.com/sundance">SKIP, HOP, JUMP and CHAT free January 21–31, 2027</a>. No pass is needed. Use the checkboxes to separate overlapping lines. Pick a venue for its address and bus connection. Zoom in for nearby stops.</p>
+      <div class="transit-panel">
+        <div class="transit-views">
+          <button type="button" data-view="venues">Venues</button>
+          <button type="button" data-view="trip">From lodging</button>
+          <button type="button" data-view="walk">Walk to SKIP</button>
+          <button type="button" data-view="routes" disabled>Full routes</button>
+          <select id="find-venue" aria-label="Find a festival venue">
+            <option value="">Find a venue…</option>
+          </select>
+        </div>
+        <div id="festival-map" class="map-container" aria-label="Festival buses, venues and lodging in Boulder"></div>
+        <div id="bus-lines" aria-label="Visible bus routes" role="group">
+          <label><input type="checkbox" checked value="SKIP"><span></span>SKIP</label>
+          <label><input type="checkbox" checked value="HOP-CW"><span></span>HOP clockwise</label>
+          <label><input type="checkbox" checked value="HOP-CCW"><span></span>HOP counterclockwise</label>
+          <label><input type="checkbox" checked value="JUMP"><span></span>JUMP</label>
+          <label><input type="checkbox" checked value="CHAT"><span></span>CHAT (approx.)</label>
+          <label><input type="checkbox" checked value="Walk"><span></span>Walk</label>
+        </div>
+      </div>
+      <p class="route-note" id="route-status" role="status">Loading routes…</p>
+      <p class="route-note"><strong>CHAT is approximate.</strong> The dashed green line follows <a href="https://cdn.rtd-denver.com/image/upload/v1795479987/Sundance_Boulder_Routes_Map_1_eytkm7.pdf">RTD’s venue map</a>. The <a href="https://sunins.mcbmap.com/SundanceFilmFestivalMap2027.pdf">Sundance map</a> shows a different eastern turnaround. RTD’s December 30 schedule has no CHAT stop list. Confirm where to board in <a href="https://app.rtd-denver.com/nextride">NextRide</a>.</p>
+
+      <h3>How often buses run</h3>
+      <table class="bus-routes" aria-label="Festival service in Boulder local time">
+        <thead><tr><th scope="col">Route</th><th scope="col">Typical time between buses</th><th scope="col">Service hours</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Boulder Theater and eTown Hall</th><td>Leave at <strong>Broadway &amp; Spruce</strong>. Walk east along Spruce to 14th for Boulder Theater or continue past 15th to eTown Hall.</td></tr>
-          <tr><th scope="row">Canyon Theater and Boulder High</th><td>Leave at <strong>Broadway &amp; Canyon</strong>. Walk west to the library’s north entrance. For Boulder High, walk south across the creek, then east on Arapahoe.</td></tr>
-          <tr><th scope="row">Macky Auditorium</th><td>Stay on through downtown to <strong>Broadway &amp; University</strong>. Walk east along <a href="https://www.colorado.edu/macky/your-visit/directions">University Avenue toward 17th Street</a>.</td></tr>
-          <tr><th scope="row">Dairy Arts Center</th><td>Get off at <strong>Broadway &amp; Walnut</strong> and walk east to <a href="https://www.google.com/maps/search/?api=1&amp;query=Downtown+Boulder+Station+1800+14th+St+Boulder+CO">Downtown Boulder Station, 1800 14th St</a>. Take the <a href="https://bouldercolorado.gov/services/hop-bus">clockwise HOP from Gate J</a> to Pearl &amp; Folsom. Walk southeast to 26th &amp; Walnut. For the return, take the <a href="https://bouldercolorado.gov/hop-bus-timetables">counterclockwise HOP</a> from Pearl near 26th back to Spruce &amp; Broadway.</td></tr>
-          <tr><th scope="row">Chautauqua Auditorium</th><td>Change downtown to <strong>CHAT</strong> for Chautauqua Park. The festival shuttle runs every 10 minutes from 8 a.m. to midnight. Check the return before a late show. <a href="https://bouldercolorado.gov/getting-around-boulder-sundance-film-festival">City route guide</a>.</td></tr>
+          <tr><th scope="row"><a href="https://app.rtd-denver.com/route/SKIP/schedule?direction=Southbound">SKIP</a><br>Broadway</th><td>From Front Range, about <strong>10 min</strong> on weekdays, sometimes 5 at rush hour. About <strong>15 min</strong> evenings and weekends. Allow 30 min before 8:26 a.m. Sat or 10:54 a.m. Sun.</td><td>Mon–Fri 5:15 a.m.–2 a.m.<br>Sat–Sun 7 a.m.–2 a.m.</td></tr>
+          <tr><th scope="row"><a href="https://bouldercolorado.gov/services/hop-bus">HOP</a><br>City loop</th><td><strong>10–15 min</strong> in both directions. Downtown, University Hill, CU, Twenty Ninth Street and Boulder Junction. During Sundance the loop uses Broadway and 11th instead of 9th.</td><td>Daily 6 a.m.–2:30 a.m.</td></tr>
+          <tr><th scope="row"><a href="https://app.rtd-denver.com/route/JUMP/schedule?direction=Eastbound">JUMP</a><br>Arapahoe</th><td>East from Downtown Boulder Station, about <strong>15 min</strong> weekdays until 7 p.m., then <strong>30 min</strong>. Roughly 30 min on weekends, with gaps of up to an hour before 8 a.m. Only some trips continue to Lafayette or Erie.</td><td>Mon–Fri 5:30 a.m.–2:30 a.m.<br>Sat–Sun 6:15 a.m.–2 a.m.</td></tr>
+          <tr><th scope="row"><a href="https://bouldercolorado.gov/getting-around-boulder-sundance-film-festival">CHAT</a><br>Festival shuttle</th><td><strong>10 min</strong> between downtown, Chautauqua Park and Twenty Ninth Street. Allow time to walk from Baseline Road to the auditorium.</td><td>Daily 8 a.m.–midnight</td></tr>
         </tbody>
       </table>
-      <p><strong>Returning to North Boulder.</strong> Take the northbound SKIP marked <strong>Front Range/Broadway</strong> to the end of the line. RTD lists service until 2 a.m. during the festival. Check the last northbound departure at your stop before going in. Use neighborhood streets after 11 p.m. when <a href="https://bouldercolorado.gov/general-park-rules-and-regulations">city parks close</a>.</p>
-      <p><strong>Fares and alternatives.</strong> <a href="https://www.rtd-denver.com/sundance">SKIP, HOP, CHAT, JUMP and BOLT are free Jan 21–31</a>. On Jan 20 and Feb 1 use regular schedules and fares. <a href="https://app.rtd-denver.com/route/204/schedule">Route 204</a> also links Front Range &amp; Broadway with Downtown Boulder Station in about 20 minutes via 19th Street, at the regular fare. For a venue-specific route, search “Sundance” in <a href="https://app.rtd-denver.com/nextride">RTD NextRide</a>. <a href="https://cdn.rtd-denver.com/image/upload/v1795479987/Sundance_Boulder_Routes_Map_1_eytkm7.pdf">Bus and venue map (PDF)</a>.</p>
+      <p class="route-note">Times are local. <a href="https://www.rtd-denver.com/sundance">Service hours</a> cover the whole route. SKIP and JUMP paths, intervals and last trips use <a href="https://www.rtd-denver.com/open-records/open-spatial-information/gtfs">RTD’s December 30 schedule data</a>, including the extra festival trips. The HOP paths combine <a href="https://passio3.com/viaboulder/passioTransit/gtfs/google_transit.zip">Via’s routes (ZIP)</a> with <a href="https://bouldercolorado.gov/services/hop-bus#section-56064">Boulder’s festival detour</a>. The walk follows OSRM directions using <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
+      <p>BOLT to Longmont is also free. Route <a href="https://app.rtd-denver.com/route/204/schedule">204</a> runs from the same Front Range stop to Downtown Boulder Station via 19th Street in about 20 minutes at the regular fare. On Jan 20 and Feb 1, regular fares and schedules apply.</p>
+
+      <h3>Where to get off</h3>
+      <table class="bus-routes" aria-label="Festival venues by bus from 589 Laramie Blvd">
+        <thead><tr><th scope="col">Destination</th><th scope="col">From the southbound SKIP</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Casey Middle School</th><td>Get off at <strong>Broadway &amp; Portland</strong>. Walk east to the school at <a href="https://www.google.com/maps/search/?api=1&amp;query=Casey+Middle+School+1301+High+St+Boulder+CO">1301 High St</a>.</td></tr>
+          <tr><th scope="row">Boulder Theater and eTown Hall</th><td>Leave at <strong>Broadway &amp; Spruce</strong>. Walk east along Spruce to 14th for Boulder Theater or continue past 15th to eTown Hall.</td></tr>
+          <tr><th scope="row">Canyon Theater, festival HQ and Boulder High</th><td>Leave at <strong>Broadway &amp; Canyon</strong>. Walk west to the library or east to The Rink at <a href="https://www.google.com/maps/search/?api=1&amp;query=1722+14th+St+Boulder+CO">1722 14th St</a>. For Boulder High, walk south across the creek, then east on Arapahoe. The eastbound JUMP also stops at Arapahoe &amp; 16th.</td></tr>
+          <tr><th scope="row">CU campus</th><td>Ride to <strong>Broadway &amp; University</strong> for <a href="https://www.colorado.edu/macky/your-visit/directions">Macky Auditorium</a> and Old Main. For <a href="https://www.colorado.edu/sundance/venues">Roe Green Theatre and Muenzinger Auditorium</a>, continue to Broadway &amp; College and walk east or change downtown to a counterclockwise HOP for Colorado Avenue.</td></tr>
+          <tr><th scope="row">Fox Theatre</th><td>At <strong>Broadway &amp; College</strong>, head west toward 13th for the ASCAP Music Café at <a href="https://www.google.com/maps/search/?api=1&amp;query=Fox+Theatre+1135+13th+St+Boulder+CO">1135 13th St</a>.</td></tr>
+          <tr><th scope="row">Dairy Arts Center and Cinemark</th><td>Get off at <strong>Broadway &amp; Walnut</strong> and walk east to <a href="https://www.google.com/maps/search/?api=1&amp;query=Downtown+Boulder+Station+1800+14th+St+Boulder+CO">Downtown Boulder Station, 1800 14th St</a>. Take the <a href="https://bouldercolorado.gov/services/hop-bus">clockwise HOP from Gate J</a> to Pearl &amp; Folsom for the Dairy at 26th &amp; Walnut. Stay on to Twenty Ninth Street for <a href="https://www.google.com/maps/search/?api=1&amp;query=Cinemark+Century+1700+29th+St+Boulder+CO">Cinemark, 1700 29th St</a>. From the Dairy, take the <a href="https://bouldercolorado.gov/hop-bus-timetables">counterclockwise HOP</a> from Pearl near 26th back to Spruce &amp; Broadway.</td></tr>
+          <tr><th scope="row">Chautauqua Auditorium</th><td>Change downtown to <strong>CHAT</strong> for Chautauqua Park. Check the return before a late show. CHAT finishes at midnight.</td></tr>
+        </tbody>
+      </table>
 
       <h2>Which weekend?</h2>
-      <div class="highlight"><strong>Choose opening weekend for premieres and filmmaker Q&amp;As, closing weekend for audience favorites.</strong> Stay downtown to walk to the theaters or near Dakota Ridge Park for a direct bus into town. <a href="https://www.sundance.org/blogs/what-to-know-about-the-2027-sundance-film-festival?utm_source=chatgpt.com">Festival overview</a>.</div>
+      <div class="highlight"><strong>Choose opening weekend for premieres and filmmaker Q&amp;As, closing weekend for audience favorites.</strong> <a href="https://www.sundance.org/blogs/what-to-know-about-the-2027-sundance-film-festival?utm_source=chatgpt.com">Festival overview</a>.</div>
       <table class="weekends" aria-label="Opening and closing weekend comparison">
         <thead><tr><th scope="col"><strong>Opening weekend</strong>Thu Jan 21–Sun Jan 24</th><th scope="col"><strong>Closing weekend</strong>Thu Jan 28–Sun Jan 31</th></tr></thead>
         <tbody>
@@ -145,7 +220,7 @@
       </ul>
 
       <h2>Map</h2>
-      <p>Select a place in either legend to see where it sits relative to the venues and bus stops. Dakota Ridge Park marks the North Boulder base, Boulder High School marks Goss–Grove and the Pearl Street kiosk marks downtown. <a href="https://festival.sundance.org/media/maps">Full Sundance venue map</a>.</p>
+      <p>Select a place in either legend to see where it sits relative to the venues and bus stops. For route lines and the walk from 589 Laramie Blvd, use the <a href="#bus-map">festival bus map</a>. <a href="https://festival.sundance.org/media/maps">Full Sundance venue map</a>.</p>
       <h3>OpenStreetMap</h3>
       <div id="sundance-osm" class="map-container"></div>
       <div id="sundance-osm-legend" class="map-legend"></div>
@@ -157,38 +232,57 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="../../../../shared/standard_map/standard_map.js"></script>
   <script>
-    StandardMap.render({
+    const lodging = { name: '589 Laramie Blvd', type: 'Lodging · North Boulder', lat: 40.066924, lng: -105.287326, color: '#9a511d', icon: '🏠', zoom: 17 };
+    const boarding = { name: 'Front Range & Broadway · board', type: 'Southbound SKIP and 204 · stop 24253', lat: 40.06284, lng: -105.282297, color: '#006d77', icon: '🚌', zoom: 18 };
+    const returning = { name: 'Front Range & Broadway · return', type: 'Northbound SKIP and 204 · stop 33233', lat: 40.062838, lng: -105.282576, color: '#006d77', icon: '🚌', zoom: 18 };
+    const venues = [
+      { name: 'Boulder High School Auditorium', label: 'Boulder High', side: 'bottom', address: '1604 Arapahoe Ave', type: 'BHS Theater · JUMP at 16th & Arapahoe', lat: 40.013935, lng: -105.273397 },
+      { name: 'Boulder Theater', address: '2032 14th St', type: 'SKIP at Broadway & Spruce', lat: 40.019205, lng: -105.277425, side: 'left' },
+      { name: 'Canyon Theater and galleries', label: 'Canyon Theater', address: '1000 Canyon Blvd', type: 'Library north entrance · SKIP at Broadway & Canyon', lat: 40.014802, lng: -105.282313, side: 'left' },
+      { name: 'Casey Middle School', label: 'Casey', address: '1301 High St', type: 'SKIP at Broadway & Portland', lat: 40.023192, lng: -105.279662 },
+      { name: 'Chautauqua Auditorium', label: 'Chautauqua', address: '900 Baseline Rd', type: 'CHAT to Chautauqua Park', lat: 39.997707, lng: -105.280154 },
+      { name: 'Cinemark Century', label: 'Cinemark', address: '1700 29th St', type: 'HOP to Twenty Ninth Street', lat: 40.017292, lng: -105.254308 },
+      { name: 'Dairy Arts Center', label: 'The Dairy', side: 'top', address: '2590 Walnut St', type: 'Boedecker, Gordon Gamm, Grace Gamm, McMahon and Vandeveer · clockwise HOP to Pearl & Folsom', lat: 40.019288, lng: -105.261192 },
+      { name: 'eTown Hall', address: '1535 Spruce St', type: 'SKIP at Broadway & Spruce', lat: 40.020167, lng: -105.275401 },
+      { name: 'Fox Theatre', address: '1135 13th St', type: 'ASCAP Music Café · SKIP at Broadway & College', lat: 40.008026, lng: -105.276399, side: 'left' },
+      { name: 'Macky Auditorium', label: 'Macky', side: 'top', address: '1595 Pleasant St', type: 'Closing Night · SKIP at Broadway & University', lat: 40.009979, lng: -105.272787 },
+      { name: 'Muenzinger Auditorium', label: 'Muenzinger', side: 'bottom', address: '1905 Colorado Ave', type: 'Memento · Jan 29 · HOP on Colorado Ave', lat: 40.008432, lng: -105.268939 },
+      { name: 'Old Main Chapel', label: 'Old Main', address: '1600 Pleasant St', type: 'Cinema Interruptus · Jan 30–31 · SKIP at Broadway & University', lat: 40.009219, lng: -105.273345 },
+      { name: 'Roe Green Theatre', label: 'Roe Green', address: '1515 Central Campus Mall', type: 'University Theatre, second floor · SKIP at Broadway & College', lat: 40.008142, lng: -105.273548, side: 'bottom' },
+      { name: 'The Rink', label: 'Festival HQ', address: '1722 14th St', type: 'Festival headquarters · SKIP at Broadway & Canyon', lat: 40.01532, lng: -105.275939 }
+    ].map(place => ({ ...place, color: '#1e3a8a', icon: '🎬', zoom: 17 }));
+
+    const transferStops = [
+      { name: 'Broadway & Portland', type: 'SKIP southbound · Casey', lat: 40.022729, lng: -105.281727, color: '#006d77', icon: '🚌' },
+      { name: 'Broadway & Spruce · return', type: 'SKIP northbound · stop 12591', lat: 40.019366, lng: -105.280402, color: '#006d77', icon: '🚌', zoom: 17 },
+      { name: 'Broadway & College', type: 'SKIP southbound · CU and Fox Theatre', lat: 40.007812, lng: -105.275329, color: '#006d77', icon: '🚌' },
+      { name: 'Arapahoe & 16th', type: 'JUMP eastbound · Boulder High', lat: 40.014509, lng: -105.273491, color: '#006d77', icon: '🚌' },
+      { name: 'Broadway & Spruce', type: 'SKIP southbound · downtown', lat: 40.018459, lng: -105.280279, color: '#006d77', icon: '🚌' },
+      { name: 'Broadway & Walnut', type: 'SKIP southbound · walk to HOP', lat: 40.016503, lng: -105.279604, color: '#006d77', icon: '🚌' },
+      { name: 'Broadway & Canyon', type: 'SKIP southbound · library and Boulder High', lat: 40.015157, lng: -105.279133, color: '#006d77', icon: '🚌' },
+      { name: 'Broadway & University', type: 'SKIP southbound · Macky', lat: 40.009841, lng: -105.27658, color: '#006d77', icon: '🚌' },
+      { name: 'Downtown Boulder Station', type: 'HOP Gate J, JUMP Gate M, 204 · Boulder Flipside', lat: 40.01704, lng: -105.27653, color: '#006d77', icon: '🚌' },
+      { name: 'Pearl & Folsom', type: 'HOP clockwise · walk to Dairy', lat: 40.021374, lng: -105.262543, color: '#006d77', icon: '🚌' },
+      { name: 'Pearl near 26th', type: 'HOP counterclockwise · return downtown', lat: 40.021823, lng: -105.261334, color: '#006d77', icon: '🚌' },
+    ];
+
+    if (window.StandardMap) StandardMap.render({
       osmMapId: 'sundance-osm',
       osmLegendId: 'sundance-osm-legend',
       topoMapId: 'sundance-topo',
       topoLegendId: 'sundance-topo-legend',
       locations: [
+          lodging, boarding, returning, ...venues,
           { name: 'Dakota Ridge Park', type: 'North Boulder · 501 Dakota Blvd', lat: 40.06605, lng: -105.28772, color: '#236d4f', icon: '🌳' },
-          { name: 'Front Range Ave & Broadway', type: 'SKIP and 204 · stop 24253', lat: 40.06284, lng: -105.282297, color: '#006d77', icon: '🚌' },
-          { name: 'Broadway & Spruce', type: 'SKIP southbound · downtown', lat: 40.018387, lng: -105.280267, color: '#006d77', icon: '🚌' },
-          { name: 'Broadway & Walnut', type: 'SKIP southbound · walk to HOP', lat: 40.017152, lng: -105.27965, color: '#006d77', icon: '🚌' },
-          { name: 'Broadway & Canyon', type: 'SKIP southbound · library and Boulder High', lat: 40.015157, lng: -105.279133, color: '#006d77', icon: '🚌' },
-          { name: 'Broadway & University', type: 'SKIP southbound · Macky', lat: 40.009841, lng: -105.27658, color: '#006d77', icon: '🚌' },
-          { name: 'Downtown Boulder Station', type: 'HOP and 204 · Boulder Flipside', lat: 40.01704, lng: -105.27653, color: '#006d77', icon: '🚌' },
-          { name: 'Pearl & Folsom', type: 'HOP clockwise · walk to Dairy', lat: 40.021374, lng: -105.262543, color: '#006d77', icon: '🚌' },
-          { name: 'Pearl near 26th', type: 'HOP counterclockwise · return downtown', lat: 40.021823, lng: -105.261334, color: '#006d77', icon: '🚌' },
+          ...transferStops,
           { name: 'Postino Boulder', type: 'The Upbeat · jazz', lat: 40.01843, lng: -105.27622, color: '#9a511d', icon: '🎷' },
           { name: 'First United Methodist Church', type: 'St. Olaf Band', lat: 40.01978, lng: -105.27729, color: '#9a511d', icon: '🎵' },
           { name: 'Grusin Music Hall', type: 'CU Philharmonia Orchestra', lat: 40.00612, lng: -105.26897, color: '#9a511d', icon: '🎻' },
           { name: 'Criterion Mobile Closet · 13th & Canyon', type: 'Jan 23–24 · timed-entry lottery', lat: 40.01621, lng: -105.27799, color: '#1e3a8a', icon: '🎬' },
-          { name: 'Boulder High School Auditorium', type: 'Screenings · Goss–Grove search area', lat: 40.01361, lng: -105.27389, color: '#1e3a8a', icon: '🎬' },
           { name: 'Pearl Street Mall', type: 'Downtown · visitor information', lat: 40.01808, lng: -105.27766, color: '#9a511d', icon: '🚶' },
-          { name: 'Boulder Theater', type: 'Downtown screenings', lat: 40.01917, lng: -105.27736, color: '#1e3a8a', icon: '🎬' },
-          { name: 'eTown Hall', type: 'Screenings and talks', lat: 40.02024, lng: -105.2755, color: '#1e3a8a', icon: '🎬' },
-          { name: 'Canyon Theater and galleries', type: 'Main Library · talks and exhibitions', lat: 40.01535, lng: -105.2811, color: '#1e3a8a', icon: '🎬' },
-          { name: 'Old Main Chapel', type: 'Cinema Interruptus · Jan 30–31', lat: 40.009219, lng: -105.273345, color: '#1e3a8a', icon: '🎬' },
-          { name: 'Muenzinger Auditorium', type: 'Memento · Jan 29', lat: 40.008252, lng: -105.268415, color: '#1e3a8a', icon: '🎬' },
           { name: 'Rosetta Hall', type: 'United Lodge · Jan 22–24', lat: 40.0169, lng: -105.28063, color: '#9a511d', icon: '☕' },
           { name: 'Limelight Boulder', type: 'The Boulder Debut · Jan 22', lat: 40.01107, lng: -105.27659, color: '#1e3a8a', icon: '🎬' },
           { name: 'The Market', type: 'Jury and audience awards · Jan 29', lat: 40.013653, lng: -105.278983, color: '#1e3a8a', icon: '🎬' },
-          { name: 'Macky Auditorium', type: 'CU campus screenings · Closing Night', lat: 40.009722, lng: -105.272762, color: '#1e3a8a', icon: '🎬' },
-          { name: 'Dairy Arts Center', type: 'Screenings, talks and New Frontier', lat: 40.0194, lng: -105.26104, color: '#1e3a8a', icon: '🎬' },
-          { name: 'Chautauqua Auditorium', type: 'Screenings · CHAT bus', lat: 39.99762, lng: -105.27962, color: '#1e3a8a', icon: '🎬' },
           { name: 'Boulder Dushanbe Teahouse', type: 'Tea and meals', lat: 40.01544, lng: -105.27719, color: '#9a511d', icon: '☕' },
           { name: 'Boulder Museum of Contemporary Art', type: 'Adobe House Jan 22–25 · galleries closed', lat: 40.01517, lng: -105.27732, color: '#9a511d', icon: '🎨' },
           { name: 'Former Macy’s building', type: 'Winter Schmoozer · Jan 21', lat: 40.0197625, lng: -105.2555715, color: '#9a511d', icon: '🎬' },
@@ -199,6 +293,132 @@
           { name: 'CU Events Center', type: 'Women’s basketball', lat: 40.0047, lng: -105.2606, color: '#236d4f', icon: '🏀' }
       ]
     });
+
+    function showTransitMap() {
+      const status = document.getElementById('route-status');
+      if (!window.L || !window.StandardMap) {
+        document.querySelector('.transit-panel').hidden = true;
+        status.textContent = 'Map unavailable. Use the linked route maps and timetables below.';
+        return;
+      }
+      const walkPoints = [lodging, boarding, returning];
+      const places = [...venues, ...walkPoints];
+      const { map, markers } = StandardMap.render({ osmMapId: 'festival-map', locations: places }).osm;
+      map.options.zoomSnap = .25;
+      map.scrollWheelZoom.disable();
+      const bounds = points => L.latLngBounds(points.map(p => [p.lat, p.lng]));
+      const views = { venues: bounds(venues), walk: bounds(walkPoints), trip: bounds(places), routes: bounds(places) };
+      const picker = document.getElementById('find-venue');
+      const dot = L.divIcon({ className: 'venue-dot', iconSize: [13, 13] });
+      venues.forEach((v, index) => {
+        const link = document.createElement('a');
+        link.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v.name + ', ' + v.address + ', Boulder, CO');
+        link.textContent = v.address;
+        const marker = markers[index].setIcon(dot);
+        marker.getElement().setAttribute('aria-label', v.name);
+        marker.setPopupContent('<strong>' + v.name + '</strong><br>' + link.outerHTML + '<br>' + v.type);
+        marker.bindTooltip(v.label || v.name, {
+          permanent: true, direction: v.side || 'right', className: 'venue-name', offset: [0, 0]
+        });
+        picker.add(new Option(v.name, index));
+      });
+      // Hide colliding labels at overview scales. Every venue is also in the picker.
+      function positionLabels() {
+        const occupied = [];
+        const frame = map.getContainer().getBoundingClientRect();
+        venues.forEach((_, i) => {
+          const label = markers[i].getTooltip().getElement();
+          if (!label) return;
+          const box = label.getBoundingClientRect();
+          const show = map.getZoom() >= 13 && box.left >= frame.left && box.right <= frame.right
+            && box.top >= frame.top && box.bottom <= frame.bottom
+            && !occupied.some(r => box.left < r.right + 2 && box.right > r.left - 2
+              && box.top < r.bottom + 2 && box.bottom > r.top - 2);
+          label.style.visibility = show ? 'visible' : 'hidden';
+          if (show) occupied.push(box);
+        });
+      }
+      const [home, board, back] = markers.slice(venues.length);
+      home.bindTooltip('Lodging', { permanent: true, direction: 'right', offset: [8, -26] });
+      const stopDot = L.divIcon({ className: 'venue-dot stop-dot', iconSize: [11, 11] });
+      board.setIcon(stopDot);
+      back.setIcon(stopDot);
+      board.bindTooltip('Board · 24253', { permanent: true, direction: 'right' });
+      back.bindTooltip('Return · 33233', { permanent: true, direction: 'left' });
+      const nearby = L.layerGroup([board.remove(), back.remove()]);
+      transferStops.forEach(stop => {
+        L.circleMarker([stop.lat, stop.lng], {
+          radius: 5, color: stop.color, weight: 3, fillColor: 'white', fillOpacity: 1
+        }).bindPopup('<strong>' + stop.name + '</strong><br>' + stop.type).addTo(nearby);
+      });
+      function showStops() {
+        if (map.getZoom() >= 15 || (map.getZoom() >= 14 && map.getBounds().contains(home.getLatLng()))) nearby.addTo(map);
+        else nearby.remove();
+      }
+      map.on('moveend resize', positionLabels);
+      map.on('zoomend', showStops);
+      picker.onchange = () => {
+        if (!picker.value) return;
+        const marker = markers[Number(picker.value)];
+        map.setView(marker.getLatLng(), 16, { animate: false });
+        marker.openPopup();
+        picker.value = '';
+      };
+      function focusView(key) {
+        map.closePopup();
+        const pad = key === 'walk'
+          ? { paddingTopLeft: [32, 58], paddingBottomRight: [108, 46] }
+          : { padding: [36, 56] };
+        map.fitBounds(views[key], { ...pad, maxZoom: 17, animate: false });
+      }
+      document.querySelectorAll('.transit-views [data-view]').forEach(button => {
+        button.onclick = () => focusView(button.dataset.view);
+      });
+      focusView('venues');
+      showStops();
+      positionLabels();
+
+      // Wide strokes go underneath narrow ones where several buses share Broadway.
+      const styles = {
+        SKIP: { color: '#1657bf', weight: 10 },
+        JUMP: { color: '#7433a8', weight: 6 },
+        'HOP-CW': { color: '#b31454', weight: 7 },
+        'HOP-CCW': { color: '#ed8000', weight: 4 },
+        CHAT: { color: '#006b4c', weight: 4, dashArray: '8 8' },
+        Walk: { color: '#492615', weight: 5, dashArray: '1 8' }
+      };
+      const controls = [...document.querySelectorAll('#bus-lines input')];
+      controls.forEach(control => control.parentElement.style.setProperty('--line', styles[control.value].color));
+      fetch('festival-routes.geojson').then(response => {
+        if (!response.ok) throw new Error('Route data unavailable');
+        return response.json();
+      }).then(data => {
+        const layers = {};
+        data.features.forEach(feature => {
+          const route = feature.properties.route;
+          const layer = L.geoJSON(feature, { style: styles[route], smoothFactor: 0 });
+          layer.bindTooltip(controls.find(input => input.value === route).parentElement.textContent);
+          layers[route] = layer;
+          views.routes.extend(layer.getBounds());
+        });
+        function redraw() {
+          controls.forEach(input => {
+            const layer = layers[input.value];
+            if (input.checked) layer.addTo(map).bringToFront();
+            else layer.remove();
+          });
+          nearby.eachLayer(layer => layer.bringToFront?.());
+        }
+        controls.forEach(input => { input.onchange = redraw; });
+        redraw();
+        document.querySelector('[data-view="routes"]').disabled = false;
+        status.hidden = true;
+      }).catch(() => {
+        document.getElementById('bus-lines').hidden = true;
+        status.textContent = 'Route lines unavailable. Use the linked maps below.';
+      });
+    }
+    showTransitMap();
   </script>
 </body>
 </html>
