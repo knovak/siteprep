@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b3337">
+<title>Lab · Private AI compute cluster</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="simulation.js"></script><script defer src="evidence.js"></script><script defer src="lab.js"></script>
+</head>
+<body class="lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+<div class="wrap">
+<a href="index.html" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Cluster guide</a>
+<nav aria-label="Main"><a href="index.html">Overview</a><a href="guide.html">Field guide</a><a href="lab.html" aria-current="page">Lab</a><a href="benchmarks.html">Benchmarks</a><a href="talks.html">Briefings</a></nav>
+</div>
+</header>
+<main id="main">
+<div class="wrap">
+<div class="intro">
+<div class="eyebrow">Planning tools &nbsp; / &nbsp; Local only</div>
+<h1>Cluster lab</h1>
+<p>Change the workload, lose a worker or check what fits in memory. All calculations run in your browser with editable assumptions.</p>
+</div>
+<div class="tabs" aria-label="Experiments" role="group">
+<button data-view="queue">Request queues</button>
+<button data-view="sharing">Sharing by team</button>
+<button data-view="memory">GPU memory</button>
+<button data-view="cost">Cost recovery</button>
+<button data-view="policy">Access decisions</button>
+</div>
+<noscript>These tools need JavaScript. Read the <a href="guide.html#simulation">worked examples</a> or <a href="results/scenarios.csv">download the scenarios</a>.</noscript>
+<div id="experiment">
+<div class="controls">
+<label id="presets">Scenario <small id="changed" hidden>Edited</small><select id="preset"></select></label>
+<div id="fields"></div>
+<button id="reset">Reset inputs</button>
+<button id="results">See results ↓</button>
+</div>
+<div class="output">
+<div id="headline" tabindex="-1" aria-live="polite"></div>
+<div id="display"></div>
+<div id="downloads"></div>
+</div>
+</div>
+<div id="method"></div>
+</div>
+
+</main>
+<footer><div class="wrap"><strong>Private AI compute cluster</strong>
+<a href="guide.html#sources">Sources and methods</a>
+<a href="kit.zip" download>Download Python kit</a>
+<a href="guide.pdf">Read the PDF</a>
+<a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

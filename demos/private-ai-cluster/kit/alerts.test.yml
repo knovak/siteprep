@@ -1,0 +1,80 @@
+rule_files:
+  - alerts.yml
+evaluation_interval: 30s
+tests:
+  - name: The alert includes held credits and waits for the threshold duration
+    interval: 30s
+    input_series:
+      - series: 'cluster_lab_spent_credits{job="cluster-lab",project="atlas"}'
+        values: '60 60 60 60 60 60'
+      - series: 'cluster_lab_held_credits{job="cluster-lab",project="atlas"}'
+        values: '19 20 21 21 0 0'
+      - series: 'cluster_lab_limit_credits{job="cluster-lab",project="atlas"}'
+        values: '100 100 100 100 100 100'
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: ClusterBudgetNearLimit
+        exp_alerts: []
+      - eval_time: 1m30s
+        alertname: ClusterBudgetNearLimit
+        exp_alerts:
+          - exp_labels:
+              job: cluster-lab
+              project: atlas
+              severity: warning
+            exp_annotations:
+              summary: Check project spend and unsettled reservations.
+      - eval_time: 2m
+        alertname: ClusterBudgetNearLimit
+        exp_alerts: []
+  - name: A provisional outcome stays open until corrected
+    interval: 30s
+    input_series:
+      - series: 'cluster_lab_uncertain_jobs{job="cluster-lab",route="review"}'
+        values: '1 1 1 1 1 0'
+    alert_rule_test:
+      - eval_time: 1m30s
+        alertname: ClusterOutcomeUncertain
+        exp_alerts: []
+      - eval_time: 2m
+        alertname: ClusterOutcomeUncertain
+        exp_alerts:
+          - exp_labels:
+              job: cluster-lab
+              route: review
+              severity: warning
+            exp_annotations:
+              summary: Verify worker receipts before retrying or correcting a charge.
+      - eval_time: 2m30s
+        alertname: ClusterOutcomeUncertain
+        exp_alerts: []
+  - name: Scrape failure and restoration
+    interval: 30s
+    input_series:
+      - series: 'up{job="cluster-lab",instance="127.0.0.1:8765"}'
+        values: '0 0 0 0 0 1'
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: ClusterMonitorLost
+        exp_alerts:
+          - exp_labels:
+              instance: '127.0.0.1:8765'
+              job: cluster-lab
+              severity: critical
+            exp_annotations:
+              summary: Verify the service, scrape key and monitoring route.
+      - eval_time: 2m30s
+        alertname: ClusterMonitorLost
+        exp_alerts: []
+  - name: The scrape target was removed entirely
+    interval: 30s
+    input_series: []
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: ClusterMonitorLost
+        exp_alerts:
+          - exp_labels:
+              job: cluster-lab
+              severity: critical
+            exp_annotations:
+              summary: Verify the service, scrape key and monitoring route.

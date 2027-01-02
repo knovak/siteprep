@@ -1,0 +1,13 @@
+{
+  "title": "Private AI compute cluster",
+  "description": "Design a shared service for a few NVIDIA or AMD accelerators. Read the field guide, run the capacity lab, inspect model benchmarks or present a briefing. Includes a Python kit and a pilot checklist.",
+  "root": "index.html",
+  "links": [
+    {"label": "field guide", "href": "guide.html"},
+    {"label": "capacity lab", "href": "lab.html"},
+    {"label": "model benchmarks", "href": "benchmarks.html"},
+    {"label": "briefing", "href": "talks.html"},
+    {"label": "Python kit", "href": "kit.zip"},
+    {"label": "pilot checklist", "href": "readiness.html"}
+  ]
+}
